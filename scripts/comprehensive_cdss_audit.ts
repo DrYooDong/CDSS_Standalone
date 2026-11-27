@@ -4,17 +4,17 @@
  * across all 10 CDSS modules.
  */
 
-import { calculateRenalMetrics } from '../antibiotic/src/utils/clinicalFormulas';
-import { extractDrugData, calculateDose } from '../antibiotic/src/utils/drugDataExtractor';
-import { ANTIBIOTICS } from '../antibiotic/src/data/antibiotics';
-import { classifyRiskGroup, getEmpiricRegimens } from '../antibiotic/src/selection/engine';
-import { GENERAL_MDR_RISK_FACTORS, MRSA_RISK_FACTORS } from '../antibiotic/src/selection/data/riskFactors';
+import { calculateRenalMetrics } from '../infectosepsis/src/utils/clinicalFormulas';
+import { extractDrugData, calculateDose } from '../infectosepsis/src/utils/drugDataExtractor';
+import { ANTIBIOTICS } from '../infectosepsis/src/data/antibiotics';
+import { classifyRiskGroup, getEmpiricRegimens } from '../infectosepsis/src/selection/engine';
+import { GENERAL_MDR_RISK_FACTORS, MRSA_RISK_FACTORS } from '../infectosepsis/src/selection/data/riskFactors';
 
 import { analyzeABG } from '../abg/abg-engine';
 import { calculateWeightAdjustment, classifyAgeGroup } from '../dengue/dengue-engine';
 import { calculateBMI, calculateCorrectedSodium, calculateEffectiveOsmolality, calculateAnionGap, calculateInsulinPlan } from '../diacare/src/utils/calculations';
 import { analyzeCSF } from '../csf/src/utils/csfAnalyzer';
-import { calculateMAP, calculateNEWS2 } from '../sepsis/src/utils/calculators';
+import { calculateMAP, calculateNEWS2 } from '../infectosepsis/src/sepsis/calculators';
 import { calculateRenalFunction, calculateBodyMetrics } from '../vancomycin/src/utils/pharmacokinetics';
 import { FibrosisEngine } from '../hepa/src/engine/scores/fib4';
 import { ChildPughEngine } from '../hepa/src/engine/scores/childPugh';

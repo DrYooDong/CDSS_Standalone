@@ -26,28 +26,28 @@
       standaloneUrl: "dengue/index.html"
     },
     {
-      id: "cdss-sepsis-risk",
-      slug: "sepsis",
-      title: "Ph\xE2n T\u1EA7ng Nguy C\u01A1 Nhi\u1EC5m Tr\xF9ng & S\u1ED1c Nhi\u1EC5m Khu\u1EA9n (SepsisCDSS)",
-      titleEn: "Sepsis & Septic Shock Clinical Decision Support System",
-      shortTitle: "SepsisCDSS",
-      brandCode: "SEPSIS-3",
-      department: "H\u1ED3i S\u1EE9c T\xEDch C\u1EF1c \u2022 C\u1EA5p C\u1EE9u",
+      id: "cdss-infectosepsis",
+      slug: "infectosepsis",
+      title: "S\xE0ng L\u1ECDc Sepsis Gi\u1EDD V\xE0ng, Ph\xE2n T\u1EA7ng VK\u0110K & T\xEDnh Li\u1EC1u 43 Kh\xE1ng Sinh (InfectoSepsis CDSS)",
+      titleEn: "Unified Sepsis Hour-1 Triage, MDR Stratification & 43-Antibiotic Dosing CDSS",
+      shortTitle: "InfectoSepsis",
+      brandCode: "INFECTOSEPSIS",
+      department: "H\u1ED3i S\u1EE9c \u2022 Truy\u1EC1n Nhi\u1EC5m \u2022 D\u01B0\u1EE3c L\xE2m S\xE0ng",
       urgency: "stat",
-      statTrigger: "S\u1ED1t Cao / H\u1EA1 Nhi\u1EC7t \u2022 T\u1EE5t HA \u2022 Lactate > 2 \u2022 T\u0103ng \u0110i\u1EC3m SOFA",
-      shortDesc: "S\xE0ng l\u1ECDc \u0111a ph\u01B0\u01A1ng th\u1EE9c, nh\u1EADn di\u1EC7n v\xE0 ph\xE2n t\u1EA7ng nguy c\u01A1 nhi\u1EC5m tr\xF9ng, nhi\u1EC5m khu\u1EA9n huy\u1EBFt v\xE0 s\u1ED1c nhi\u1EC5m khu\u1EA9n theo NICE 2024/2026, Sepsis-3 (SOFA/qSOFA), Phoenix 2024 v\xE0 t\u1EF7 s\u1ED1 NLR.",
+      statTrigger: "S\u1ED1t / T\u1EE5t HA / Lactate > 2 / SOFA \u2022 Nguy C\u01A1 VK\u0110K MDR \u2022 Ch\u1EC9nh Li\u1EC1u 43 KS Theo CrCl/HD/CRRT",
+      shortDesc: "Si\xEAu h\u1EC7 th\u1ED1ng h\u1EE3p nh\u1EA5t 1 h\u1ED3 s\u01A1 b\u1EC7nh nh\xE2n & 4 giai \u0111o\u1EA1n li\xEAn ho\xE0n: (1) S\xE0ng l\u1ECDc Sepsis \u0111a thang \u0111i\u1EC3m NICE NG253, Sepsis-3 SOFA, Phoenix 2024, Obstetric SOFA, LP-NEWS, NLR & G\xF3i 1 gi\u1EDD; (2) Ph\xE2n t\u1EA7ng VK\u0110K MDR & ph\xE1c \u0111\u1ED3 BVBND 2026 / WHO AWaRe; (3) T\xEDnh li\u1EC1u c\xE1 th\u1EC3 h\xF3a 43 kh\xE1ng sinh theo CrCl/HD/CRRT & DDI; (4) T\xE1i \u0111\xE1nh gi\xE1 48\u201372h & AMS.",
       category: "resuscitation",
-      categoryName: "H\u1ED3i S\u1EE9c C\u1EA5p C\u1EE9u",
-      version: "2.0.0 (NICE & Phoenix)",
-      updatedAt: "2026-09-23",
-      author: "CliniPortal Critical Care Squad & NICE NG253 / SSC 2024",
-      guidelineSource: "NICE NG253 (2024/2026), Surviving Sepsis Campaign (SSC) & Phoenix 2024",
-      icd10: ["A41.9", "R65.2", "R65.21", "A40"],
-      icon: "fa-solid fa-biohazard",
-      badge: "NICE 2024 + Phoenix",
-      features: ["Thang \u0111i\u1EC3m SOFA & qSOFA", "Phoenix 2024 (Nhi khoa)", "NICE NG253 Ph\xE2n t\u1EA7ng nguy c\u01A1", "T\u1EF7 s\u1ED1 NLR & G\xF3i 1 gi\u1EDD SSC"],
+      categoryName: "H\u1ED3i S\u1EE9c & Kh\xE1ng Sinh",
+      version: "5.0.0 (NICE NG253 + BVBND 2026)",
+      updatedAt: "2026-11-27",
+      author: "CliniPortal Critical Care & Infectious Disease Squad",
+      guidelineSource: "NICE NG253 (2024/2026), Sepsis-3, Phoenix 2024, BV B\u1EC7nh Nhi\u1EC7t \u0110\u1EDBi 2026 & Q\u0110 5631/Q\u0110-BYT",
+      icd10: ["A41.9", "R65.2", "R65.21", "Z16", "N18"],
+      icon: "fa-solid fa-shield-virus",
+      badge: "Sepsis 1h + BVBND 2026 + 43 KS",
+      features: ["S\xE0ng l\u1ECDc Sepsis-3 / Phoenix / NICE NG253 & G\xF3i 1h", "Ph\xE2n t\u1EA7ng VK\u0110K Nh\xF3m 1-2 & Ph\xE1c \u0111\u1ED3 BVBND/WHO", "T\xEDnh li\u1EC1u 43 kh\xE1ng sinh theo CrCl / HD / CRRT & DDI", "T\xE1i \u0111\xE1nh gi\xE1 48-72h, T2MR & Qu\u1EA3n l\xFD AMS"],
       isStandalone: true,
-      standaloneUrl: "sepsis/index.html"
+      standaloneUrl: "infectosepsis/index.html"
     },
     {
       id: "cdss-ecg-analysis",
@@ -96,30 +96,6 @@
       features: ["L\u01B0u \u0111\u1ED3 6 b\u01B0\u1EDBc toan ki\u1EC1m", "Nomogram Siggaard-Andersen", "24 Ca b\u1EC7nh k\xE8m gi\u1EA3i th\xEDch", "Anion Gap & GOLDMARK"],
       isStandalone: true,
       standaloneUrl: "abg/index.html"
-    },
-    {
-      id: "cdss-antibiotic-dosing",
-      slug: "antibiotic",
-      title: "\u0110\xE1nh Gi\xE1 Nhi\u1EC5m Tr\xF9ng & Ph\xE1c \u0110\u1ED3, Li\u1EC1u Kh\xE1ng Sinh (InfectoDose CDSS)",
-      titleEn: "Infection Assessment, MDR Risk Stratification & Antibiotic Dosing",
-      shortTitle: "InfectoDose",
-      brandCode: "INFECTODOSE",
-      department: "Truy\u1EC1n Nhi\u1EC5m \u2022 D\u01B0\u1EE3c L\xE2m S\xE0ng",
-      urgency: "urgent",
-      statTrigger: "Nhi\u1EC5m Tr\xF9ng B\u1EC7nh Vi\u1EC7n \u2022 Nguy C\u01A1 MDR \u2022 Ch\u1EC9nh Li\u1EC1u Theo Th\u1EADn",
-      shortDesc: "H\u1EC7 th\u1ED1ng 2 ph\xE2n h\u1EC7 ho\xE0n ch\u1EC9nh: (1) \u0110\xE1nh gi\xE1 nhi\u1EC5m tr\xF9ng NHSN-CDC, ph\xE2n t\u1EA7ng nguy c\u01A1 vi khu\u1EA9n \u0111a kh\xE1ng v\xE0 ph\xE1c \u0111\u1ED3 kh\u1EDFi \u0111\u1EA7u; (2) C\xE1 th\u1EC3 h\xF3a t\xEDnh li\u1EC1u 43 kh\xE1ng sinh, hi\u1EC7u ch\u1EC9nh CrCl/eGFR, l\u1ECDc m\xE1u HD/CRRT v\xE0 t\u01B0\u01A1ng t\xE1c DDI.",
-      category: "pharmacology",
-      categoryName: "Kh\xE1ng Sinh & D\u01B0\u1EE3c L\xFD",
-      version: "3.0.0 (BVBND 2026 & NHSN)",
-      updatedAt: "2026-10-10",
-      author: "CliniPortal CDSS Squad & BV B\u1EC7nh Nhi\u1EC7t \u0110\u1EDBi & Sanford/Stanford",
-      guidelineSource: "BV B\u1EC7nh Nhi\u1EC7t \u0110\u1EDBi (eMed 2026) & Q\u0110 5631/Q\u0110-BYT 2020",
-      icd10: ["A41", "A49", "Z16", "N18"],
-      icon: "fa-solid fa-viruses",
-      badge: "BVBND 2026 + 43 KS",
-      features: ["\u0110\xE1nh gi\xE1 nhi\u1EC5m tr\xF9ng NHSN-CDC", "Ph\xE2n t\u1EA7ng nguy c\u01A1 vi khu\u1EA9n MDR", "T\xEDnh li\u1EC1u 43 kh\xE1ng sinh", "Hi\u1EC7u ch\u1EC9nh CrCl & L\u1ECDc m\xE1u HD/CRRT"],
-      isStandalone: true,
-      standaloneUrl: "antibiotic/index.html"
     },
     {
       id: "cdss-vancomycin-pk",
@@ -252,7 +228,7 @@
   // src/index.ts
   var STAT_TRIAGE_ITEMS = [
     { slug: "dengue", label: "Dengue S\u1ED1c", trigger: "Hct cao, c\xF4 \u0111\u1EB7c m\xE1u, s\u1ED1c t\u1EE5t HA", icon: "fa-solid fa-droplet", color: "#e11d48" },
-    { slug: "sepsis", label: "Sepsis-3", trigger: "S\u1ED1t cao, t\u1EE5t HA, Lactate > 2, SOFA", icon: "fa-solid fa-biohazard", color: "#dc2626" },
+    { slug: "infectosepsis", label: "InfectoSepsis", trigger: "Sepsis-3, S\u1ED1c NK, VK\u0110K MDR & 43 Kh\xE1ng Sinh", icon: "fa-solid fa-shield-virus", color: "#dc2626" },
     { slug: "ecg", label: "ECG STEMI", trigger: "\u0110au ng\u1EF1c, STEMI \u0111\u1ECBnh khu, QTc, Caliper", icon: "fa-solid fa-heart-pulse", color: "#f43f5e" },
     { slug: "abg", label: "Kh\xED M\xE1u ABG", trigger: "Toan ki\u1EC1m, PaO2/PaCO2, Anion Gap", icon: "fa-solid fa-lungs", color: "#0d9488" },
     { slug: "csf", label: "D\u1ECBch N\xE3o T\u1EE7y", trigger: "S\u1ED1t, \u0111au \u0111\u1EA7u, vi\xEAm m\xE0ng n\xE3o, SAH", icon: "fa-solid fa-brain", color: "#9333ea" }
@@ -331,7 +307,7 @@
       // %
     };
     const categories = [
-      { id: "all", label: "T\u1EA5t c\u1EA3 (10)", icon: "fa-solid fa-shapes" },
+      { id: "all", label: "T\u1EA5t c\u1EA3 (9)", icon: "fa-solid fa-shapes" },
       { id: "stat", label: "C\u1EA5p c\u1EE9u STAT (5)", icon: "fa-solid fa-bolt-lightning", isStat: true },
       { id: "resus", label: "H\u1ED3i s\u1EE9c", icon: "fa-solid fa-truck-medical" },
       { id: "cardio-resp", label: "Tim - H\xF4 h\u1EA5p", icon: "fa-solid fa-heart-pulse" },
@@ -351,7 +327,7 @@
         } else if (activeCategory === "cardio-resp") {
           matchCat = m.category === "cardiology" || m.category === "respiratory";
         } else if (activeCategory === "pharma") {
-          matchCat = m.category === "pharmacology";
+          matchCat = m.category === "pharmacology" || m.slug === "infectosepsis";
         } else if (activeCategory === "internal") {
           matchCat = m.category === "gastroenterology" || m.category === "endocrinology" || m.category === "neurology" || m.category === "internal";
         } else {
@@ -615,7 +591,7 @@
               Kh\xF4ng c\xF3 c\xF4ng c\u1EE5 n\xE0o kh\u1EDBp v\u1EDBi t\u1EEB kh\xF3a "<strong>${searchQuery}</strong>". Th\u1EED t\xECm ki\u1EBFm v\u1EDBi t\u1EEB kh\xF3a kh\xE1c nh\u01B0 <em>Dengue, Sepsis, ABG, ECG, Vancomycin, Insulin, DNT</em>.
             </p>
             <button type="button" id="cdss-empty-reset" class="cdss-empty-btn">
-              <i class="fa-solid fa-arrows-rotate"></i> Xem t\u1EA5t c\u1EA3 10 c\xF4ng c\u1EE5 CDSS
+              <i class="fa-solid fa-arrows-rotate"></i> Xem t\u1EA5t c\u1EA3 9 c\xF4ng c\u1EE5 CDSS
             </button>
           </div>
         ` : ""}
@@ -1025,7 +1001,7 @@
 
             <div class="cdss-calc-nav-hint">
               <i class="fa-solid fa-arrow-right text-teal-600"></i>
-              <a href="antibiotic/index.html" class="cdss-calc-link">Chuy\u1EC3n sang ph\xE2n h\u1EC7 InfectoDose 43 Kh\xE1ng Sinh &gt;</a>
+              <a href="infectosepsis/index.html?stage=3" class="cdss-calc-link">Chuy\u1EC3n sang InfectoSepsis \u2014 T\xEDnh Li\u1EC1u 43 Kh\xE1ng Sinh &gt;</a>
             </div>
           </div>
         </div>
@@ -1114,7 +1090,7 @@
 
             <div class="cdss-calc-nav-hint">
               <i class="fa-solid fa-arrow-right text-teal-600"></i>
-              <a href="sepsis/index.html" class="cdss-calc-link">Chuy\u1EC3n sang CDSS Sepsis &amp; S\u1ED1c Nhi\u1EC5m Khu\u1EA9n &gt;</a>
+              <a href="infectosepsis/index.html?stage=1" class="cdss-calc-link">Chuy\u1EC3n sang InfectoSepsis \u2014 S\xE0ng L\u1ECDc Sepsis &amp; S\u1ED1c Nhi\u1EC5m Khu\u1EA9n &gt;</a>
             </div>
           </div>
         </div>
@@ -1203,7 +1179,7 @@
                 </div>
                 <div class="cdss-calc-nav-hint">
                   <i class="fa-solid fa-arrow-right text-teal-600"></i>
-                  <a href="antibiotic/index.html" class="cdss-calc-link">Chuy\u1EC3n sang ph\xE2n h\u1EC7 InfectoDose 43 Kh\xE1ng Sinh &gt;</a>
+                  <a href="infectosepsis/index.html?stage=3" class="cdss-calc-link">Chuy\u1EC3n sang InfectoSepsis \u2014 T\xEDnh Li\u1EC1u 43 Kh\xE1ng Sinh &gt;</a>
                 </div>
               `;
               } else if (calcTab === "body") {
@@ -1250,7 +1226,7 @@
                 </div>
                 <div class="cdss-calc-nav-hint">
                   <i class="fa-solid fa-arrow-right text-teal-600"></i>
-                  <a href="sepsis/index.html" class="cdss-calc-link">Chuy\u1EC3n sang CDSS Sepsis &amp; S\u1ED1c Nhi\u1EC5m Khu\u1EA9n &gt;</a>
+                  <a href="infectosepsis/index.html?stage=1" class="cdss-calc-link">Chuy\u1EC3n sang InfectoSepsis \u2014 S\xE0ng L\u1ECDc Sepsis &amp; S\u1ED1c Nhi\u1EC5m Khu\u1EA9n &gt;</a>
                 </div>
               `;
               } else if (calcTab === "pf") {

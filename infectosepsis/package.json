@@ -1,0 +1,32 @@
+{
+  "name": "infectosepsis-cdss",
+  "private": true,
+  "version": "5.0.0",
+  "type": "module",
+  "description": "InfectoSepsis CDSS — Hệ thống hợp nhất Sàng lọc Sepsis Giờ Vàng, Phân tầng VKĐK (BVBND 2026 / WHO AWaRe), Tính liều 43 Kháng sinh & Quản lý AMS 48-72h",
+  "scripts": {
+    "dev": "vite --port=3000 --host=0.0.0.0",
+    "build": "node build-css.mjs && node build-bundle.cjs && vite build",
+    "preview": "vite preview",
+    "lint": "tsc --noEmit",
+    "test": "npx tsx src/selection/engine.test.ts && npx tsx src/sepsis/patientBridge.test.ts"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^5.0.4",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^6.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "~5.8.2"
+  }
+}

@@ -20,7 +20,7 @@ interface TriageItem {
 
 const STAT_TRIAGE_ITEMS: TriageItem[] = [
   { slug: 'dengue', label: 'Dengue Sốc', trigger: 'Hct cao, cô đặc máu, sốc tụt HA', icon: 'fa-solid fa-droplet', color: '#e11d48' },
-  { slug: 'sepsis', label: 'Sepsis-3', trigger: 'Sốt cao, tụt HA, Lactate > 2, SOFA', icon: 'fa-solid fa-biohazard', color: '#dc2626' },
+  { slug: 'infectosepsis', label: 'InfectoSepsis', trigger: 'Sepsis-3, Sốc NK, VKĐK MDR & 43 Kháng Sinh', icon: 'fa-solid fa-shield-virus', color: '#dc2626' },
   { slug: 'ecg', label: 'ECG STEMI', trigger: 'Đau ngực, STEMI định khu, QTc, Caliper', icon: 'fa-solid fa-heart-pulse', color: '#f43f5e' },
   { slug: 'abg', label: 'Khí Máu ABG', trigger: 'Toan kiềm, PaO2/PaCO2, Anion Gap', icon: 'fa-solid fa-lungs', color: '#0d9488' },
   { slug: 'csf', label: 'Dịch Não Tủy', trigger: 'Sốt, đau đầu, viêm màng não, SAH', icon: 'fa-solid fa-brain', color: '#9333ea' }
@@ -106,7 +106,7 @@ export function initCDSSHub(containerId: string): void {
   };
 
   const categories = [
-    { id: 'all', label: 'Tất cả (10)', icon: 'fa-solid fa-shapes' },
+    { id: 'all', label: 'Tất cả (9)', icon: 'fa-solid fa-shapes' },
     { id: 'stat', label: 'Cấp cứu STAT (5)', icon: 'fa-solid fa-bolt-lightning', isStat: true },
     { id: 'resus', label: 'Hồi sức', icon: 'fa-solid fa-truck-medical' },
     { id: 'cardio-resp', label: 'Tim - Hô hấp', icon: 'fa-solid fa-heart-pulse' },
@@ -127,7 +127,7 @@ export function initCDSSHub(containerId: string): void {
       } else if (activeCategory === 'cardio-resp') {
         matchCat = m.category === 'cardiology' || m.category === 'respiratory';
       } else if (activeCategory === 'pharma') {
-        matchCat = m.category === 'pharmacology';
+        matchCat = m.category === 'pharmacology' || m.slug === 'infectosepsis';
       } else if (activeCategory === 'internal') {
         matchCat = m.category === 'gastroenterology' || m.category === 'endocrinology' || m.category === 'neurology' || m.category === 'internal';
       } else {
@@ -416,7 +416,7 @@ export function initCDSSHub(containerId: string): void {
               Không có công cụ nào khớp với từ khóa "<strong>${searchQuery}</strong>". Thử tìm kiếm với từ khóa khác như <em>Dengue, Sepsis, ABG, ECG, Vancomycin, Insulin, DNT</em>.
             </p>
             <button type="button" id="cdss-empty-reset" class="cdss-empty-btn">
-              <i class="fa-solid fa-arrows-rotate"></i> Xem tất cả 10 công cụ CDSS
+              <i class="fa-solid fa-arrows-rotate"></i> Xem tất cả 9 công cụ CDSS
             </button>
           </div>
         ` : ''}
@@ -838,7 +838,7 @@ export function initCDSSHub(containerId: string): void {
 
             <div class="cdss-calc-nav-hint">
               <i class="fa-solid fa-arrow-right text-teal-600"></i>
-              <a href="antibiotic/index.html" class="cdss-calc-link">Chuyển sang phân hệ InfectoDose 43 Kháng Sinh &gt;</a>
+              <a href="infectosepsis/index.html?stage=3" class="cdss-calc-link">Chuyển sang InfectoSepsis — Tính Liều 43 Kháng Sinh &gt;</a>
             </div>
           </div>
         </div>
@@ -929,7 +929,7 @@ export function initCDSSHub(containerId: string): void {
 
             <div class="cdss-calc-nav-hint">
               <i class="fa-solid fa-arrow-right text-teal-600"></i>
-              <a href="sepsis/index.html" class="cdss-calc-link">Chuyển sang CDSS Sepsis &amp; Sốc Nhiễm Khuẩn &gt;</a>
+              <a href="infectosepsis/index.html?stage=1" class="cdss-calc-link">Chuyển sang InfectoSepsis — Sàng Lọc Sepsis &amp; Sốc Nhiễm Khuẩn &gt;</a>
             </div>
           </div>
         </div>
@@ -1027,7 +1027,7 @@ export function initCDSSHub(containerId: string): void {
                 </div>
                 <div class="cdss-calc-nav-hint">
                   <i class="fa-solid fa-arrow-right text-teal-600"></i>
-                  <a href="antibiotic/index.html" class="cdss-calc-link">Chuyển sang phân hệ InfectoDose 43 Kháng Sinh &gt;</a>
+                  <a href="infectosepsis/index.html?stage=3" class="cdss-calc-link">Chuyển sang InfectoSepsis — Tính Liều 43 Kháng Sinh &gt;</a>
                 </div>
               `;
             } else if (calcTab === 'body') {
@@ -1074,7 +1074,7 @@ export function initCDSSHub(containerId: string): void {
                 </div>
                 <div class="cdss-calc-nav-hint">
                   <i class="fa-solid fa-arrow-right text-teal-600"></i>
-                  <a href="sepsis/index.html" class="cdss-calc-link">Chuyển sang CDSS Sepsis &amp; Sốc Nhiễm Khuẩn &gt;</a>
+                  <a href="infectosepsis/index.html?stage=1" class="cdss-calc-link">Chuyển sang InfectoSepsis — Sàng Lọc Sepsis &amp; Sốc Nhiễm Khuẩn &gt;</a>
                 </div>
               `;
             } else if (calcTab === 'pf') {

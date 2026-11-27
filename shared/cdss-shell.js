@@ -18,10 +18,10 @@
   var THEME_KEY = 'cliniportal_theme';
 
   // Determine relative prefix depending on current page depth
-  var isSubModule = /[\/\\](dengue|ecg|abg|hepa|sepsis|antibiotic|vancomycin|diacare|inpatient|csf)[\/\\]/i.test(window.location.pathname);
+  var isSubModule = /[\/\\](dengue|ecg|abg|hepa|infectosepsis|vancomycin|diacare|inpatient|csf)[\/\\]/i.test(window.location.pathname);
   var rootPrefix = isSubModule ? '../' : './';
 
-  // Master Registry of 10 CDSS Modules
+  // Master Registry of 9 CDSS Modules
   var MODULES = [
     {
       id: 'dengue',
@@ -72,73 +72,61 @@
       badge: 'Chuẩn ACG 2017'
     },
     {
-      id: 'sepsis',
+      id: 'infectosepsis',
       num: 5,
-      title: 'Nhiễm Khuẩn Huyết & Sốc (SepsisCDSS)',
-      short: 'Sepsis CDSS',
-      desc: 'Phân tầng nguy cơ NICE 2024, Sepsis-3 SOFA/qSOFA, Phoenix 2024 nhi khoa',
-      slug: 'sepsis',
-      url: rootPrefix + (isSubModule ? 'sepsis/index.html' : 'sepsis/index.html'),
-      icon: 'fa-solid fa-biohazard',
-      color: '#d97706',
-      badge: 'NICE 2024 + SOFA'
-    },
-    {
-      id: 'antibiotic',
-      num: 6,
-      title: 'Kháng Sinh & Chỉnh Thận (InfectoDose)',
-      short: 'InfectoDose',
-      desc: 'Tiêu chuẩn NHSN, phân tầng vi khuẩn MDR, tính liều 43 KS theo CrCl & lọc máu',
-      slug: 'antibiotic',
-      url: rootPrefix + (isSubModule ? 'antibiotic/index.html' : 'antibiotic/index.html'),
-      icon: 'fa-solid fa-viruses',
-      color: '#8b5cf6',
-      badge: 'BVBND 2026 + 43 KS'
+      title: 'Sepsis Giờ Vàng, VKĐK & 43 Kháng Sinh (InfectoSepsis CDSS)',
+      short: 'InfectoSepsis',
+      desc: 'Sàng lọc Sepsis NICE NG253 / SOFA / Phoenix, phác đồ VKĐK BVBND 2026 & tính liều 43 KS theo CrCl/HD/CRRT',
+      slug: 'infectosepsis',
+      url: rootPrefix + 'infectosepsis/index.html',
+      icon: 'fa-solid fa-shield-virus',
+      color: '#0d9488',
+      badge: 'Sepsis 1h + 43 KS'
     },
     {
       id: 'vancomycin',
-      num: 7,
+      num: 6,
       title: 'Dược Động Học Vancomycin & TDM (ASHP 2020)',
       short: 'Vancomycin PK',
       desc: 'Liều nạp 25-35 mg/kg, duy trì theo CrCl, mục tiêu AUC24/MIC 400-600, lọc máu IHD',
       slug: 'vancomycin',
-      url: rootPrefix + (isSubModule ? 'vancomycin/index.html' : 'vancomycin/index.html'),
+      url: rootPrefix + 'vancomycin/index.html',
       icon: 'fa-solid fa-syringe',
       color: '#6366f1',
       badge: 'ASHP 2020 + AUC/MIC'
     },
     {
       id: 'diacare',
-      num: 8,
+      num: 7,
       title: 'Insulin & Đường Huyết Nội Viện (DiaCare)',
       short: 'DiaCare Insulin',
       desc: 'Phác đồ Basal-Bolus, phác đồ trượt SSI, cấp cứu DKA/HHS theo ADA 2026',
       slug: 'diacare',
-      url: rootPrefix + (isSubModule ? 'diacare/index.html' : 'diacare/index.html'),
+      url: rootPrefix + 'diacare/index.html',
       icon: 'fa-solid fa-vial-circle-check',
       color: '#f59e0b',
       badge: 'ADA 2026 + Basal-Bolus'
     },
     {
       id: 'inpatient',
-      num: 9,
+      num: 8,
       title: 'Khám Bệnh Lâm Sàng & Bệnh Sử (Bates)',
       short: 'Khám Nội Trú',
       desc: 'Hỏi bệnh 7 thuộc tính OPQRST, khám hệ cơ quan Bates & Macleod có hệ thống',
       slug: 'inpatient',
-      url: rootPrefix + (isSubModule ? 'inpatient/index.html' : 'inpatient/index.html'),
+      url: rootPrefix + 'inpatient/index.html',
       icon: 'fa-solid fa-stethoscope',
       color: '#059669',
       badge: 'Bates & Macleod'
     },
     {
       id: 'csf',
-      num: 10,
+      num: 9,
       title: 'Phân Tích Dịch Não Tủy & Viêm Màng Não (CSF CDSS)',
       short: 'Dịch Não Tủy',
       desc: 'Phân tầng Vi khuẩn/Virus/Lao/Nấm, chạm mạch vs SAH, tỷ số glucose DNT & cẩm nang LP',
       slug: 'csf',
-      url: rootPrefix + (isSubModule ? 'csf/index.html' : 'csf/index.html'),
+      url: rootPrefix + 'csf/index.html',
       icon: 'fa-solid fa-brain',
       color: '#4f46e5',
       badge: 'EFNS + LP Guide'
@@ -171,8 +159,8 @@
     {
       title: 'Sốc Nhiễm Khuẩn (Sepsis-3 SOFA & Gói 1 Giờ SSC)',
       desc: 'Nhận diện sốc nhiễm khuẩn, đích MAP ≥ 65 mmHg và kháng sinh sớm',
-      targetUrl: rootPrefix + 'sepsis/index.html',
-      icon: 'fa-solid fa-biohazard',
+      targetUrl: rootPrefix + 'infectosepsis/index.html?stage=1',
+      icon: 'fa-solid fa-shield-virus',
       tag: 'Cấp Cứu'
     },
     {
@@ -185,8 +173,8 @@
     {
       title: 'Chỉnh Liều 43 Kháng Sinh Theo Chức Năng Thận (CrCl)',
       desc: 'Cá thể hóa liều theo Cockcroft-Gault & phác đồ lọc máu HD/CRRT',
-      targetUrl: rootPrefix + 'antibiotic/index.html',
-      icon: 'fa-solid fa-viruses',
+      targetUrl: rootPrefix + 'infectosepsis/index.html?stage=3',
+      icon: 'fa-solid fa-pills',
       tag: 'Dược Lý'
     },
     {

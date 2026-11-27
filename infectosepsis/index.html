@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InfectoSepsis CDSS v5.0 — Sàng Lọc Sepsis Giờ Vàng, Phác Đồ VKĐK &amp; Tính Liều 43 Kháng Sinh | CliniPortal CDSS</title>
+    <meta name="description" content="Hệ thống hỗ trợ ra quyết định lâm sàng hợp nhất 4 giai đoạn liên hoàn: (1) Sàng lọc Sepsis đa thang điểm NICE NG253, Sepsis-3, Phoenix 2024, Obstetric SOFA, NEWS2, LP-NEWS, NLR &amp; Gói 1 giờ; (2) Phân tầng nguy cơ vi khuẩn đa kháng BVBND 2026 &amp; WHO AWaRe; (3) Cá thể hóa liều 43 kháng sinh theo CrCl/HD/CRRT/CAPD &amp; DDI; (4) Tái đánh giá 48-72h, phác đồ đích MDR &amp; quản lý AMS." />
+    <meta property="og:title" content="InfectoSepsis CDSS v5.0 — Sepsis Giờ Vàng &amp; Quản Lý Kháng Sinh Hợp Nhất | CliniPortal CDSS" />
+    <meta property="og:description" content="1 Hồ sơ bệnh nhân duy nhất, 4 giai đoạn lâm sàng liên hoàn: Sàng lọc Sepsis giờ vàng, Phân tầng MDR BVBND 2026, Tính liều 43 kháng sinh và Quản lý AMS 48-72h." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="../shared/cdss-logo.svg">
+
+    <!-- Unified Clinical Light Theme -->
+    <script>
+      (function () {
+        try {
+          document.documentElement.setAttribute('data-theme', 'light');
+          document.documentElement.classList.remove('dark');
+          if (document.body) {
+            document.body.setAttribute('data-theme', 'light');
+            document.body.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- CliniPortal CDSS Shell Styles & Navigation Script -->
+    <link rel="stylesheet" href="../shared/cdss-shell.css">
+    <script src="../shared/cdss-shell.js"></script>
+
+    <script>
+      window.__CDSS_ASSETS_BASE__ = './assets';
+    </script>
+
+    <link rel="stylesheet" href="./assets/infectosepsis.css?v=5.0.0">
+    <script type="module" src="./assets/infectosepsis.esm.js?v=5.0.0"></script>
+  </head>
+  <body class="bg-[#f4f7f9] text-slate-900 font-sans antialiased selection:bg-teal-600 selection:text-white">
+    <!-- CliniPortal Master Navigation Bar -->
+    <header class="cdss-portal-navbar">
+      <div class="cdss-portal-nav-breadcrumbs">
+        <a href="../index.html" class="cdss-brand-link flex items-center gap-2">
+          <img src="../shared/cdss-logo.svg" alt="CDSS Logo" class="cdss-brand-logo-img" style="width:22px; height:22px; display:inline-block;" />
+          <span class="font-bold">CDSS Platform Suite</span>
+        </a>
+        <i class="fa-solid fa-chevron-right separator"></i>
+        <span class="active"><i class="fa-solid fa-shield-virus text-teal-600"></i> InfectoSepsis CDSS v5.0 — Sepsis Giờ Vàng &amp; Kháng Sinh</span>
+      </div>
+
+      <div class="cdss-portal-nav-right">
+        <a href="../index.html" class="cdss-portal-nav-btn cdss-portal-icon-btn" title="Trở về Danh Mục CDSS" aria-label="Trở về Danh Mục CDSS">
+          <i class="fa-solid fa-th-large"></i>
+        </a>
+        <button id="theme-toggle" class="cdss-portal-theme-btn" title="Chuyển chế độ Sáng/Tối" aria-label="Toggle Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mount Point for Unified React Application -->
+    <div id="root"></div>
+
+    <!-- Offline file:/// Fallback Loader -->
+    <script>
+      function checkAndLoadIife() {
+        const rootEl = document.getElementById('root');
+        if (rootEl && rootEl.children.length === 0) {
+          console.info('Module pending or blocked under file:///, activating standalone IIFE bundle...');
+          const s = document.createElement('script');
+          s.src = './assets/infectosepsis.iife.js?v=' + Date.now();
+          document.body.appendChild(s);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(checkAndLoadIife, 150));
+      } else {
+        setTimeout(checkAndLoadIife, 150);
+      }
+    </script>
+  </body>
+</html>
