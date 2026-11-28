@@ -281,6 +281,9 @@
     } catch (e) {
     }
   }
+  function escapeHtml(str) {
+    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
   function initCDSSHub(containerId) {
     const container = document.getElementById(containerId);
     if (!container) return;
@@ -292,6 +295,37 @@
     let infoModalSlug = null;
     let isCalculatorOpen = false;
     let isShortcutsOpen = false;
+    let lastTriggerEl = null;
+    function syncNavbarStates() {
+      const navCalc = document.getElementById("nav-calc-btn");
+      if (navCalc) {
+        navCalc.setAttribute("aria-pressed", String(isCalculatorOpen));
+        navCalc.classList.toggle("is-active", isCalculatorOpen);
+      }
+      const navStat = document.getElementById("nav-stat-btn");
+      const isStatActive = activeCategory === "stat";
+      if (navStat) {
+        navStat.setAttribute("aria-pressed", String(isStatActive));
+        navStat.classList.toggle("is-active-stat", isStatActive);
+      }
+      const navShortcuts = document.getElementById("nav-shortcuts-btn");
+      if (navShortcuts) {
+        navShortcuts.setAttribute("aria-pressed", String(isShortcutsOpen));
+        navShortcuts.classList.toggle("is-active", isShortcutsOpen);
+      }
+    }
+    function focusModalOnOpen(selector) {
+      requestAnimationFrame(() => {
+        const target = document.querySelector(selector);
+        if (target) target.focus();
+      });
+    }
+    function restoreLastFocus() {
+      if (lastTriggerEl && document.contains(lastTriggerEl)) {
+        lastTriggerEl.focus();
+      }
+      lastTriggerEl = null;
+    }
     let calcTab = "renal";
     let calcData = {
       age: 60,
@@ -410,16 +444,48 @@
       const pinnedModules = CDSS_MODULES.filter((m) => pinnedSlugs.includes(m.slug));
       const recentModules = recentSlugs.map((s) => CDSS_MODULES.find((m) => m.slug === s)).filter(Boolean);
       const modalModule = infoModalSlug ? CDSS_MODULES.find((m) => m.slug === infoModalSlug) : null;
+      const safeQuery = escapeHtml(searchQuery);
+      syncNavbarStates();
       container.innerHTML = `
       <div class="cdss-hub-workspace">
 
         <!-- ================================================================
+             0. COMPACT CLINICAL LAUNCHPAD HEADER
+             ================================================================ -->
+        <header class="cdss-launch-header">
+          <div class="cdss-header-left">
+            <div class="cdss-title-row">
+              <h1 class="cdss-header-title">H\u1EC7 Th\u1ED1ng H\u1ED7 Tr\u1EE3 Quy\u1EBFt \u0110\u1ECBnh L\xE2m S\xE0ng</h1>
+              <span class="cdss-version-tag">9 CDSS \xB7 EBM</span>
+            </div>
+            <div class="cdss-header-meta">
+              <span><i class="fa-solid fa-shield-heart" aria-hidden="true"></i> Chu\u1EA9n B\u1ED9 Y T\u1EBF VN &amp; EBM Qu\u1ED1c T\u1EBF</span>
+              <span aria-hidden="true">\xB7</span>
+              <span><i class="fa-solid fa-wifi" aria-hidden="true"></i> 100% Client-Side Offline</span>
+            </div>
+          </div>
+
+          <div class="cdss-header-actions">
+            <button type="button" id="hub-open-calc" class="cdss-icon-action-btn ${isCalculatorOpen ? "active" : ""}" aria-pressed="${isCalculatorOpen}">
+              <i class="fa-solid fa-calculator" aria-hidden="true"></i>
+              <span class="cdss-action-label">M\xE1y t\xEDnh t\u1EA1i gi\u01B0\u1EDDng</span>
+              <kbd class="cdss-btn-kbd" aria-hidden="true">Alt+C</kbd>
+            </button>
+            <button type="button" id="hub-open-palette" class="cdss-icon-action-btn cdss-icon-action-btn--primary">
+              <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+              <span class="cdss-action-label">Chuy\u1EC3n nhanh</span>
+              <kbd class="cdss-btn-kbd" aria-hidden="true">Ctrl+K</kbd>
+            </button>
+          </div>
+        </header>
+
+        <!-- ================================================================
              1. STAT RAPID EMERGENCY STRIP (1-Tap Immediate Jump)
              ================================================================ -->
-        <div class="cdss-stat-rapid-strip" id="cdss-rapid-bar">
+        <section class="cdss-stat-rapid-strip" id="cdss-rapid-bar" aria-label="L\u1ED1i t\u1EAFt c\u1EA5p c\u1EE9u STAT">
           <div class="cdss-stat-strip-lead">
-            <i class="fa-solid fa-bolt-lightning text-rose-500"></i>
-            <span>C\u1EA5p C\u1EE9u STAT:</span>
+            <i class="fa-solid fa-bolt-lightning text-rose-500" aria-hidden="true"></i>
+            <span>C\u1EA5p C\u1EE9u STAT</span>
           </div>
           <div class="cdss-stat-buttons-track">
             ${STAT_TRIAGE_ITEMS.map((item) => `
@@ -429,74 +495,78 @@
                 data-slug="${item.slug}"
                 title="${item.label}: ${item.trigger}"
               >
-                <i class="${item.icon}" style="color: ${item.color};"></i>
+                <i class="${item.icon}" style="color: ${item.color};" aria-hidden="true"></i>
                 <span class="cdss-stat-btn-title">${item.label}</span>
-                <i class="fa-solid fa-arrow-right cdss-stat-arrow"></i>
+                <i class="fa-solid fa-arrow-right cdss-stat-arrow" aria-hidden="true"></i>
               </a>
             `).join("")}
           </div>
-        </div>
+        </section>
 
         <!-- ================================================================
              2. SEARCH, CATEGORIES & VIEW SWITCHER
              ================================================================ -->
-        <section class="cdss-control-deck">
+        <section class="cdss-control-deck" aria-label="T\xECm ki\u1EBFm v\xE0 l\u1ECDc c\xF4ng c\u1EE5 CDSS">
           <!-- Search & View Mode Switcher Row -->
           <div class="cdss-search-row">
             <div class="cdss-search-wrap">
-              <i class="fa-solid fa-magnifying-glass cdss-search-icon"></i>
+              <label for="cdss-search-input" class="cdss-sr-only">Tra c\u1EE9u c\xF4ng c\u1EE5 CDSS, thu\u1ED1c, b\u1EC7nh l\xFD ho\u1EB7c x\xE9t nghi\u1EC7m</label>
+              <i class="fa-solid fa-magnifying-glass cdss-search-icon" aria-hidden="true"></i>
               <input 
                 id="cdss-search-input" 
-                type="text" 
+                type="search" 
                 class="cdss-search-input"
                 placeholder="Tra c\u1EE9u nhanh CDSS, thu\u1ED1c, b\u1EC7nh l\xFD, x\xE9t nghi\u1EC7m (Nh\u1EA5n / \u0111\u1EC3 t\xECm)..." 
-                value="${searchQuery}"
+                value="${safeQuery}"
                 autocomplete="off"
                 spellcheck="false"
               />
               ${searchQuery ? `
-                <button id="cdss-clear-search" class="cdss-search-clear" title="X\xF3a t\xECm ki\u1EBFm" aria-label="X\xF3a">
-                  <i class="fa-solid fa-xmark"></i>
+                <button type="button" id="cdss-clear-search" class="cdss-search-clear" title="X\xF3a t\xECm ki\u1EBFm" aria-label="X\xF3a t\u1EEB kh\xF3a t\xECm ki\u1EBFm">
+                  <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                 </button>
               ` : `
-                <span class="cdss-search-kbd">/</span>
+                <span class="cdss-search-kbd" aria-hidden="true">/</span>
               `}
             </div>
 
             <!-- View Mode Switcher (Icon Buttons Only) -->
-            <div class="cdss-view-switch-group">
+            <div class="cdss-view-switch-group" role="group" aria-label="Ch\u1EBF \u0111\u1ED9 hi\u1EC3n th\u1ECB danh s\xE1ch">
               <button 
                 type="button" 
                 class="cdss-view-icon-btn ${viewMode === "grid" ? "active" : ""}" 
                 data-mode="grid"
                 title="D\u1EA1ng Th\u1EBB G\u1ECDn (Grid)"
-                aria-label="Th\u1EBB g\u1ECDn"
+                aria-label="Hi\u1EC3n th\u1ECB d\u1EA1ng th\u1EBB g\u1ECDn"
+                aria-pressed="${viewMode === "grid"}"
               >
-                <i class="fa-solid fa-table-cells-large"></i>
+                <i class="fa-solid fa-table-cells-large" aria-hidden="true"></i>
               </button>
               <button 
                 type="button" 
                 class="cdss-view-icon-btn ${viewMode === "tiles" ? "active" : ""}" 
                 data-mode="tiles"
                 title="D\u1EA1ng Ma Tr\u1EADn Bi\u1EC3u T\u01B0\u1EE3ng (Tiles)"
-                aria-label="Ma tr\u1EADn bi\u1EC3u t\u01B0\u1EE3ng"
+                aria-label="Hi\u1EC3n th\u1ECB d\u1EA1ng ma tr\u1EADn bi\u1EC3u t\u01B0\u1EE3ng"
+                aria-pressed="${viewMode === "tiles"}"
               >
-                <i class="fa-solid fa-grip"></i>
+                <i class="fa-solid fa-grip" aria-hidden="true"></i>
               </button>
               <button 
                 type="button" 
                 class="cdss-view-icon-btn ${viewMode === "list" ? "active" : ""}" 
                 data-mode="list"
                 title="D\u1EA1ng Danh S\xE1ch Tr\u1EF1c \u0110i Bu\u1ED3ng (List)"
-                aria-label="Danh s\xE1ch tr\u1EF1c"
+                aria-label="Hi\u1EC3n th\u1ECB d\u1EA1ng danh s\xE1ch tr\u1EF1c \u0111i bu\u1ED3ng"
+                aria-pressed="${viewMode === "list"}"
               >
-                <i class="fa-solid fa-list-ul"></i>
+                <i class="fa-solid fa-list-ul" aria-hidden="true"></i>
               </button>
             </div>
           </div>
 
           <!-- Category Filter Buttons -->
-          <div class="cdss-categories-bar">
+          <div class="cdss-categories-bar" role="group" aria-label="L\u1ECDc theo chuy\xEAn khoa">
             ${categories.map((cat) => {
         const isActive = activeCategory === cat.id;
         return `
@@ -504,8 +574,9 @@
                   type="button" 
                   class="cdss-cat-btn ${isActive ? "active" : ""} ${cat.isStat ? "stat-cat" : ""}" 
                   data-cat="${cat.id}"
+                  aria-pressed="${isActive}"
                 >
-                  <i class="${cat.icon}"></i>
+                  <i class="${cat.icon}" aria-hidden="true"></i>
                   <span>${cat.label}</span>
                 </button>
               `;
@@ -520,16 +591,16 @@
           <div class="cdss-access-row">
             ${pinnedModules.length > 0 ? `
               <div class="cdss-chips-group">
-                <span class="cdss-chips-label"><i class="fa-solid fa-star text-amber-500"></i> \u0110\xE3 ghim:</span>
+                <span class="cdss-chips-label"><i class="fa-solid fa-star text-amber-500" aria-hidden="true"></i> \u0110\xE3 ghim:</span>
                 <div class="cdss-chips-list">
                   ${pinnedModules.map((m) => `
                     <div class="cdss-chip">
                       <a href="${m.standaloneUrl}" class="cdss-chip-link" data-slug="${m.slug}">
-                        <i class="${m.icon}"></i>
+                        <i class="${m.icon}" aria-hidden="true"></i>
                         <span>${m.shortTitle || m.title}</span>
                       </a>
-                      <button type="button" class="cdss-chip-unpin" data-unpin-slug="${m.slug}" title="B\u1ECF ghim">
-                        <i class="fa-solid fa-xmark"></i>
+                      <button type="button" class="cdss-chip-unpin" data-unpin-slug="${m.slug}" title="B\u1ECF ghim ${m.shortTitle || m.title}" aria-label="B\u1ECF ghim ${m.shortTitle || m.title}">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                       </button>
                     </div>
                   `).join("")}
@@ -539,11 +610,11 @@
 
             ${recentModules.length > 0 ? `
               <div class="cdss-chips-group">
-                <span class="cdss-chips-label"><i class="fa-solid fa-clock-rotate-left text-slate-400"></i> M\u1EDBi m\u1EDF:</span>
+                <span class="cdss-chips-label"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> M\u1EDBi m\u1EDF:</span>
                 <div class="cdss-chips-list">
                   ${recentModules.map((m) => `
                     <a href="${m.standaloneUrl}" class="cdss-recent-chip" data-slug="${m.slug}" title="${m.title}">
-                      <i class="${m.icon}"></i>
+                      <i class="${m.icon}" aria-hidden="true"></i>
                       <span>${m.shortTitle || m.title}</span>
                     </a>
                   `).join("")}
@@ -554,22 +625,22 @@
         ` : ""}
 
         <!-- Active Results / Status Strip -->
-        <div class="cdss-results-bar">
+        <div class="cdss-results-bar" aria-live="polite">
           <div class="cdss-results-text">
             <span>Hi\u1EC3n th\u1ECB <strong>${filtered.length}</strong> / ${CDSS_MODULES.length} c\xF4ng c\u1EE5</span>
             ${activeCategory !== "all" ? `
               <span class="cdss-active-tag">
                 ${categories.find((c) => c.id === activeCategory)?.label}
-                <button type="button" data-reset="category" title="B\u1ECF l\u1ECDc">
-                  <i class="fa-solid fa-xmark"></i>
+                <button type="button" data-reset="category" title="B\u1ECF l\u1ECDc chuy\xEAn khoa" aria-label="B\u1ECF l\u1ECDc chuy\xEAn khoa">
+                  <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                 </button>
               </span>
             ` : ""}
             ${searchQuery ? `
               <span class="cdss-active-tag">
-                "${searchQuery}"
-                <button type="button" data-reset="search" title="X\xF3a t\xECm ki\u1EBFm">
-                  <i class="fa-solid fa-xmark"></i>
+                "${safeQuery}"
+                <button type="button" data-reset="search" title="X\xF3a t\xECm ki\u1EBFm" aria-label="X\xF3a t\u1EEB kh\xF3a t\xECm ki\u1EBFm">
+                  <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                 </button>
               </span>
             ` : ""}
@@ -577,21 +648,21 @@
 
           ${activeCategory !== "all" || searchQuery ? `
             <button type="button" id="cdss-reset-filters-btn" class="cdss-reset-btn">
-              <i class="fa-solid fa-rotate-left"></i> \u0110\u1EB7t l\u1EA1i
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> \u0110\u1EB7t l\u1EA1i b\u1ED9 l\u1ECDc
             </button>
           ` : ""}
         </div>
 
         <!-- Empty State -->
         ${filtered.length === 0 ? `
-          <div class="cdss-empty-box">
-            <i class="fa-solid fa-magnifying-glass cdss-empty-icon"></i>
-            <h3 class="cdss-empty-title">Kh\xF4ng t\xECm th\u1EA5y c\xF4ng c\u1EE5 ph\xF9 h\u1EE3p</h3>
+          <div class="cdss-empty-box" role="status">
+            <i class="fa-solid fa-magnifying-glass cdss-empty-icon" aria-hidden="true"></i>
+            <h2 class="cdss-empty-title">Kh\xF4ng t\xECm th\u1EA5y c\xF4ng c\u1EE5 ph\xF9 h\u1EE3p</h2>
             <p class="cdss-empty-desc">
-              Kh\xF4ng c\xF3 c\xF4ng c\u1EE5 n\xE0o kh\u1EDBp v\u1EDBi t\u1EEB kh\xF3a "<strong>${searchQuery}</strong>". Th\u1EED t\xECm ki\u1EBFm v\u1EDBi t\u1EEB kh\xF3a kh\xE1c nh\u01B0 <em>Dengue, Sepsis, ABG, ECG, Vancomycin, Insulin, DNT</em>.
+              Kh\xF4ng c\xF3 c\xF4ng c\u1EE5 n\xE0o kh\u1EDBp v\u1EDBi t\u1EEB kh\xF3a "<strong>${safeQuery}</strong>". Th\u1EED t\xECm ki\u1EBFm v\u1EDBi t\u1EEB kh\xF3a kh\xE1c nh\u01B0 <em>Dengue, Sepsis, ABG, ECG, Vancomycin, Insulin, DNT</em>.
             </p>
             <button type="button" id="cdss-empty-reset" class="cdss-empty-btn">
-              <i class="fa-solid fa-arrows-rotate"></i> Xem t\u1EA5t c\u1EA3 9 c\xF4ng c\u1EE5 CDSS
+              <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Xem t\u1EA5t c\u1EA3 9 c\xF4ng c\u1EE5 CDSS
             </button>
           </div>
         ` : ""}
@@ -650,27 +721,27 @@
                   <p class="cdss-modal-subtitle">Thanh th\u1EA3i th\u1EADn, Th\u1EC3 tr\u1EA1ng dinh d\u01B0\u1EE1ng, Huy\u1EBFt \u0111\u1ED9ng MAP v\xE0 Trao \u0111\u1ED5i kh\xED P/F</p>
                 </div>
               </div>
-              <button type="button" id="cdss-close-calc" class="cdss-modal-close-btn" title="\u0110\xF3ng (Esc)">
-                <i class="fa-solid fa-xmark"></i>
+              <button type="button" id="cdss-close-calc" class="cdss-modal-close-btn" title="\u0110\xF3ng (Esc)" aria-label="\u0110\xF3ng m\xE1y t\xEDnh l\xE2m s\xE0ng">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
               </button>
             </div>
 
             <!-- Calculator Segmented Tabs -->
-            <div class="cdss-calc-tabs">
-              <button type="button" class="cdss-calc-tab ${calcTab === "renal" ? "active" : ""}" data-calc-tab="renal">
-                <i class="fa-solid fa-droplet"></i>
+            <div class="cdss-calc-tabs" role="tablist" aria-label="Danh m\u1EE5c m\xE1y t\xEDnh l\xE2m s\xE0ng">
+              <button type="button" role="tab" aria-selected="${calcTab === "renal"}" class="cdss-calc-tab ${calcTab === "renal" ? "active" : ""}" data-calc-tab="renal">
+                <i class="fa-solid fa-droplet" aria-hidden="true"></i>
                 <span>Thanh Th\u1EA3i Th\u1EADn (CrCl / eGFR)</span>
               </button>
-              <button type="button" class="cdss-calc-tab ${calcTab === "body" ? "active" : ""}" data-calc-tab="body">
-                <i class="fa-solid fa-weight-scale"></i>
+              <button type="button" role="tab" aria-selected="${calcTab === "body"}" class="cdss-calc-tab ${calcTab === "body" ? "active" : ""}" data-calc-tab="body">
+                <i class="fa-solid fa-weight-scale" aria-hidden="true"></i>
                 <span>Th\u1EC3 Tr\u1EA1ng (BMI / IBW / AdjBW)</span>
               </button>
-              <button type="button" class="cdss-calc-tab ${calcTab === "map" ? "active" : ""}" data-calc-tab="map">
-                <i class="fa-solid fa-heart-pulse"></i>
+              <button type="button" role="tab" aria-selected="${calcTab === "map"}" class="cdss-calc-tab ${calcTab === "map" ? "active" : ""}" data-calc-tab="map">
+                <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>
                 <span>Huy\u1EBFt \u0110\u1ED9ng (Huy\u1EBFt \xC1p MAP)</span>
               </button>
-              <button type="button" class="cdss-calc-tab ${calcTab === "pf" ? "active" : ""}" data-calc-tab="pf">
-                <i class="fa-solid fa-lungs"></i>
+              <button type="button" role="tab" aria-selected="${calcTab === "pf"}" class="cdss-calc-tab ${calcTab === "pf" ? "active" : ""}" data-calc-tab="pf">
+                <i class="fa-solid fa-lungs" aria-hidden="true"></i>
                 <span>Trao \u0110\u1ED5i Kh\xED (T\u1EF7 s\u1ED1 P/F)</span>
               </button>
             </div>
@@ -690,7 +761,7 @@
           <div class="cdss-modal-container" role="dialog" aria-modal="true" aria-labelledby="info-title">
             <div class="cdss-modal-header">
               <div class="cdss-modal-title-wrap">
-                <div class="cdss-modal-icon-badge cdss-icon--${modalModule.category}">
+                <div class="cdss-modal-icon-badge cdss-icon--${modalModule.category}" aria-hidden="true">
                   <i class="${modalModule.icon}"></i>
                 </div>
                 <div>
@@ -699,12 +770,12 @@
                     <span>${modalModule.department || modalModule.categoryName}</span>
                     <span aria-hidden="true">\xB7</span>
                     <span>${modalModule.brandCode}</span>
-                    ${modalModule.urgency === "stat" ? '<span class="cdss-stat-tag">\u{1F6A8} C\u1EA5p c\u1EE9u STAT</span>' : ""}
+                    ${modalModule.urgency === "stat" ? '<span class="cdss-stat-tag"><i class="fa-solid fa-bolt-lightning" aria-hidden="true"></i> C\u1EA5p c\u1EE9u STAT</span>' : ""}
                   </div>
                 </div>
               </div>
-              <button type="button" id="cdss-close-info" class="cdss-modal-close-btn" title="\u0110\xF3ng (Esc)">
-                <i class="fa-solid fa-xmark"></i>
+              <button type="button" id="cdss-close-info" class="cdss-modal-close-btn" title="\u0110\xF3ng (Esc)" aria-label="\u0110\xF3ng c\u1EEDa s\u1ED5 th\xF4ng tin">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
               </button>
             </div>
 
@@ -766,13 +837,17 @@
                   <p class="cdss-modal-subtitle">T\u1ED1i \u01B0u t\u1ED1c \u0111\u1ED9 kh\xE1m &amp; tra c\u1EE9u t\u1EA1i gi\u01B0\u1EDDng b\u1EC7nh</p>
                 </div>
               </div>
-              <button type="button" id="cdss-close-shortcuts" class="cdss-modal-close-btn" title="\u0110\xF3ng (Esc)">
-                <i class="fa-solid fa-xmark"></i>
+              <button type="button" id="cdss-close-shortcuts" class="cdss-modal-close-btn" title="\u0110\xF3ng (Esc)" aria-label="\u0110\xF3ng b\u1EA3ng ph\xEDm t\u1EAFt">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
               </button>
             </div>
 
             <div class="cdss-modal-body">
               <div class="cdss-shortcuts-list">
+                <div class="cdss-shortcut-item">
+                  <kbd>Ctrl</kbd> + <kbd>K</kbd>
+                  <span>M\u1EDF b\u1EA3ng Chuy\u1EC3n nhanh &amp; Tra c\u1EE9u to\xE0n h\u1EC7 th\u1ED1ng</span>
+                </div>
                 <div class="cdss-shortcut-item">
                   <kbd>/</kbd>
                   <span>T\xECm ki\u1EBFm nhanh c\xF4ng c\u1EE5 / ch\u1EC9 \u0111\u1ECBnh l\xE2m s\xE0ng</span>
@@ -806,27 +881,39 @@
       const isStat = m.urgency === "stat";
       return `
       <article class="cdss-card-clean ${isStat ? "is-stat-card" : ""}" data-slug="${m.slug}">
-        <div class="cdss-card-clean-top">
-          <!-- Icon Container -->
-          <div class="cdss-icon-box cdss-icon--${m.category}">
-            <i class="${m.icon}"></i>
+        <div class="cdss-card-body-main">
+          <div class="cdss-card-clean-top">
+            <!-- Icon Container -->
+            <div class="cdss-icon-box cdss-icon--${m.category}" aria-hidden="true">
+              <i class="${m.icon}"></i>
+            </div>
+
+            <!-- Title & Department -->
+            <div class="cdss-card-title-col">
+              <div class="cdss-card-dept-row">
+                <span class="cdss-card-dept-label">${m.department || m.categoryName}</span>
+                ${isStat ? `<span class="cdss-stat-micro-badge"><i class="fa-solid fa-bolt-lightning" aria-hidden="true"></i> STAT</span>` : ""}
+              </div>
+              <h2 class="cdss-card-clean-title">
+                <a href="${m.standaloneUrl}" class="cdss-card-link-title" data-slug="${m.slug}">
+                  ${m.shortTitle || m.title}
+                </a>
+              </h2>
+            </div>
           </div>
 
-          <!-- Title & Department -->
-          <div class="cdss-card-title-col">
-            <div class="cdss-card-dept-row">
-              <span class="cdss-card-dept-label">${m.department || m.categoryName}</span>
-              ${isStat ? `<span class="cdss-stat-micro-badge"><i class="fa-solid fa-bolt-lightning"></i> STAT</span>` : ""}
+          ${m.statTrigger ? `
+            <p class="cdss-card-trigger" title="${escapeHtml(m.statTrigger)}">${m.statTrigger}</p>
+          ` : ""}
+
+          ${m.badge ? `
+            <div class="cdss-card-meta-row">
+              <span class="cdss-card-ebm-pill"><i class="fa-solid fa-book-medical" aria-hidden="true"></i> ${m.badge}</span>
             </div>
-            <h3 class="cdss-card-clean-title">
-              <a href="${m.standaloneUrl}" class="cdss-card-link-title" data-slug="${m.slug}">
-                ${m.shortTitle || m.title}
-              </a>
-            </h3>
-          </div>
+          ` : ""}
         </div>
 
-        <!-- Bottom Action Buttons Strip (Icon-optimized for rapid clinician interaction) -->
+        <!-- Bottom Action Buttons Strip (Ergonomic touch targets >= 36px/44px) -->
         <div class="cdss-card-action-strip">
           <div class="cdss-action-left-icons">
             <!-- Pin Favorite Button -->
@@ -835,9 +922,10 @@
               class="cdss-tool-icon-btn ${isPinned ? "is-pinned" : ""}" 
               data-pin-slug="${m.slug}" 
               title="${isPinned ? "B\u1ECF ghim kh\u1ECFi \u0111\u1EA7u trang" : "Ghim c\xF4ng c\u1EE5 y\xEAu th\xEDch"}"
-              aria-label="${isPinned ? "B\u1ECF ghim" : "Ghim"}"
+              aria-label="${isPinned ? `B\u1ECF ghim ${m.shortTitle || m.title}` : `Ghim ${m.shortTitle || m.title}`}"
+              aria-pressed="${isPinned}"
             >
-              <i class="${isPinned ? "fa-solid" : "fa-regular"} fa-star"></i>
+              <i class="${isPinned ? "fa-solid" : "fa-regular"} fa-star" aria-hidden="true"></i>
             </button>
 
             <!-- Quick Info / Guideline Modal Button -->
@@ -846,9 +934,9 @@
               class="cdss-tool-icon-btn cdss-info-trigger-btn" 
               data-info-slug="${m.slug}" 
               title="Xem nhanh ch\u1EC9 \u0111\u1ECBnh, h\u01B0\u1EDBng d\u1EABn EBM &amp; ph\xE1c \u0111\u1ED3"
-              aria-label="Th\xF4ng tin l\xE2m s\xE0ng"
+              aria-label="Xem th\xF4ng tin l\xE2m s\xE0ng ${m.shortTitle || m.title}"
             >
-              <i class="fa-solid fa-circle-info"></i>
+              <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
             </button>
           </div>
 
@@ -859,8 +947,8 @@
             data-slug="${m.slug}"
             title="M\u1EDF c\xF4ng c\u1EE5 ${m.shortTitle || m.title}"
           >
-            <span>M\u1EDF</span>
-            <i class="fa-solid fa-arrow-right"></i>
+            <span>M\u1EDF c\xF4ng c\u1EE5</span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
           </a>
         </div>
       </article>
@@ -951,105 +1039,57 @@
       </div>
     `;
     }
-    function renderCalculatorContent() {
+    function renderCalculatorResultsInner() {
       if (calcTab === "renal") {
         const crcl = calculateCrCl();
         const egfr = calculateCKDEPI();
         return `
-        <div class="cdss-calc-grid">
-          <div class="cdss-calc-inputs">
-            <div class="cdss-calc-form-group">
-              <label>Tu\u1ED5i (n\u0103m):</label>
-              <input type="number" id="calc-age" class="cdss-calc-input" value="${calcData.age}" min="1" max="120" />
-            </div>
-            <div class="cdss-calc-form-group">
-              <label>Gi\u1EDBi t\xEDnh:</label>
-              <div class="cdss-calc-radio-group">
-                <label><input type="radio" name="calc-sex" value="male" ${calcData.sex === "male" ? "checked" : ""} /> Nam</label>
-                <label><input type="radio" name="calc-sex" value="female" ${calcData.sex === "female" ? "checked" : ""} /> N\u1EEF</label>
-              </div>
-            </div>
-            <div class="cdss-calc-form-group">
-              <label>C\xE2n n\u1EB7ng (kg):</label>
-              <input type="number" id="calc-weight" class="cdss-calc-input" value="${calcData.weight}" min="10" max="300" />
-            </div>
-            <div class="cdss-calc-form-group">
-              <label>Serum Creatinine (\xB5mol/L):</label>
-              <input type="number" id="calc-scr" class="cdss-calc-input" value="${calcData.scr}" min="10" max="2000" />
-            </div>
+        <h5 class="cdss-calc-res-title">K\u1EBFt Qu\u1EA3 Ch\u1EE9c N\u0103ng Th\u1EADn</h5>
+        <div class="cdss-calc-metrics">
+          <div class="cdss-metric-box">
+            <span class="cdss-metric-label">Cockcroft-Gault (CrCl)</span>
+            <span class="cdss-metric-val ${crcl < 30 ? "text-red-500" : crcl < 60 ? "text-amber-500" : "text-teal-600"}">
+              ${crcl} <small>mL/ph\xFAt</small>
+            </span>
+            <span class="cdss-metric-sub">D\xF9ng hi\u1EC7u ch\u1EC9nh li\u1EC1u kh\xE1ng sinh &amp; Vancomycin</span>
           </div>
 
-          <div class="cdss-calc-results-card" id="calc-results-panel">
-            <h5 class="cdss-calc-res-title">K\u1EBFt Qu\u1EA3 Ch\u1EE9c N\u0103ng Th\u1EADn</h5>
-            <div class="cdss-calc-metrics">
-              <div class="cdss-metric-box">
-                <span class="cdss-metric-label">Cockcroft-Gault (CrCl)</span>
-                <span class="cdss-metric-val ${crcl < 30 ? "text-red-500" : crcl < 60 ? "text-amber-500" : "text-teal-600"}">
-                  ${crcl} <small>mL/ph\xFAt</small>
-                </span>
-                <span class="cdss-metric-sub">D\xF9ng hi\u1EC7u ch\u1EC9nh li\u1EC1u kh\xE1ng sinh &amp; Vancomycin</span>
-              </div>
-
-              <div class="cdss-metric-box">
-                <span class="cdss-metric-label">CKD-EPI 2021 (eGFR)</span>
-                <span class="cdss-metric-val ${egfr < 30 ? "text-red-500" : egfr < 60 ? "text-amber-500" : "text-teal-600"}">
-                  ${egfr} <small>mL/ph\xFAt/1.73m\xB2</small>
-                </span>
-                <span class="cdss-metric-sub">Ph\xE2n giai \u0111o\u1EA1n b\u1EC7nh th\u1EADn m\u1EA1n (KDIGO)</span>
-              </div>
-            </div>
-
-            <div class="cdss-calc-nav-hint">
-              <i class="fa-solid fa-arrow-right text-teal-600"></i>
-              <a href="infectosepsis/index.html?stage=3" class="cdss-calc-link">Chuy\u1EC3n sang InfectoSepsis \u2014 T\xEDnh Li\u1EC1u 43 Kh\xE1ng Sinh &gt;</a>
-            </div>
+          <div class="cdss-metric-box">
+            <span class="cdss-metric-label">CKD-EPI 2021 (eGFR)</span>
+            <span class="cdss-metric-val ${egfr < 30 ? "text-red-500" : egfr < 60 ? "text-amber-500" : "text-teal-600"}">
+              ${egfr} <small>mL/ph\xFAt/1.73m\xB2</small>
+            </span>
+            <span class="cdss-metric-sub">Ph\xE2n giai \u0111o\u1EA1n b\u1EC7nh th\u1EADn m\u1EA1n (KDIGO)</span>
           </div>
+        </div>
+
+        <div class="cdss-calc-nav-hint">
+          <i class="fa-solid fa-arrow-right text-teal-600" aria-hidden="true"></i>
+          <a href="infectosepsis/index.html?stage=3" class="cdss-calc-link">Chuy\u1EC3n sang InfectoSepsis \u2014 T\xEDnh Li\u1EC1u 43 Kh\xE1ng Sinh</a>
         </div>
       `;
       }
       if (calcTab === "body") {
         const { bmi, ibw, adjbw, cat } = calculateBMI();
         return `
-        <div class="cdss-calc-grid">
-          <div class="cdss-calc-inputs">
-            <div class="cdss-calc-form-group">
-              <label>Chi\u1EC1u cao (cm):</label>
-              <input type="number" id="calc-height" class="cdss-calc-input" value="${calcData.height}" min="50" max="250" />
-            </div>
-            <div class="cdss-calc-form-group">
-              <label>C\xE2n n\u1EB7ng th\u1EF1c t\u1EBF (kg):</label>
-              <input type="number" id="calc-weight-body" class="cdss-calc-input" value="${calcData.weight}" min="10" max="300" />
-            </div>
-            <div class="cdss-calc-form-group">
-              <label>Gi\u1EDBi t\xEDnh:</label>
-              <div class="cdss-calc-radio-group">
-                <label><input type="radio" name="calc-sex-body" value="male" ${calcData.sex === "male" ? "checked" : ""} /> Nam</label>
-                <label><input type="radio" name="calc-sex-body" value="female" ${calcData.sex === "female" ? "checked" : ""} /> N\u1EEF</label>
-              </div>
-            </div>
+        <h5 class="cdss-calc-res-title">Ch\u1EC9 S\u1ED1 Nh\xE2n Tr\u1EAFc &amp; Li\u1EC1u D\xF9ng</h5>
+        <div class="cdss-calc-metrics">
+          <div class="cdss-metric-box">
+            <span class="cdss-metric-label">BMI Th\u1EC3 Tr\u1EA1ng: <strong>${cat}</strong></span>
+            <span class="cdss-metric-val ${bmi >= 30 ? "text-red-500" : bmi >= 25 ? "text-amber-500" : "text-teal-600"}">
+              ${bmi} <small>kg/m\xB2</small>
+            </span>
           </div>
 
-          <div class="cdss-calc-results-card" id="calc-results-panel">
-            <h5 class="cdss-calc-res-title">Ch\u1EC9 S\u1ED1 Nh\xE2n Tr\u1EAFc &amp; Li\u1EC1u D\xF9ng</h5>
-            <div class="cdss-calc-metrics">
-              <div class="cdss-metric-box">
-                <span class="cdss-metric-label">BMI Th\u1EC3 Tr\u1EA1ng: <strong>${cat}</strong></span>
-                <span class="cdss-metric-val ${bmi >= 30 ? "text-red-500" : bmi >= 25 ? "text-amber-500" : "text-teal-600"}">
-                  ${bmi} <small>kg/m\xB2</small>
-                </span>
-              </div>
+          <div class="cdss-metric-box">
+            <span class="cdss-metric-label">C\xE2n N\u1EB7ng L\xFD T\u01B0\u1EDFng (IBW Devine)</span>
+            <span class="cdss-metric-val">${ibw} <small>kg</small></span>
+          </div>
 
-              <div class="cdss-metric-box">
-                <span class="cdss-metric-label">C\xE2n N\u1EB7ng L\xFD T\u01B0\u1EDFng (IBW Devine)</span>
-                <span class="cdss-metric-val">${ibw} <small>kg</small></span>
-              </div>
-
-              <div class="cdss-metric-box">
-                <span class="cdss-metric-label">C\xE2n N\u1EB7ng Hi\u1EC7u Ch\u1EC9nh (AdjBW 40%)</span>
-                <span class="cdss-metric-val">${adjbw} <small>kg</small></span>
-                <span class="cdss-metric-sub">S\u1EED d\u1EE5ng khi b\u1EC7nh nh\xE2n b\xE9o ph\xEC (TBW &gt; 120% IBW)</span>
-              </div>
-            </div>
+          <div class="cdss-metric-box">
+            <span class="cdss-metric-label">C\xE2n N\u1EB7ng Hi\u1EC7u Ch\u1EC9nh (AdjBW 40%)</span>
+            <span class="cdss-metric-val">${adjbw} <small>kg</small></span>
+            <span class="cdss-metric-sub">S\u1EED d\u1EE5ng khi b\u1EC7nh nh\xE2n b\xE9o ph\xEC (TBW &gt; 120% IBW)</span>
           </div>
         </div>
       `;
@@ -1057,78 +1097,146 @@
       if (calcTab === "map") {
         const { map, isHypotension } = calculateMAP();
         return `
-        <div class="cdss-calc-grid">
-          <div class="cdss-calc-inputs">
-            <div class="cdss-calc-form-group">
-              <label>Huy\u1EBFt \xE1p t\xE2m thu (SBP mmHg):</label>
-              <input type="number" id="calc-sbp" class="cdss-calc-input" value="${calcData.sbp}" min="40" max="300" />
-            </div>
-            <div class="cdss-calc-form-group">
-              <label>Huy\u1EBFt \xE1p t\xE2m tr\u01B0\u01A1ng (DBP mmHg):</label>
-              <input type="number" id="calc-dbp" class="cdss-calc-input" value="${calcData.dbp}" min="20" max="200" />
-            </div>
-          </div>
-
-          <div class="cdss-calc-results-card" id="calc-results-panel">
-            <h5 class="cdss-calc-res-title">Huy\u1EBFt \xC1p \u0110\u1ED9ng M\u1EA1ch Trung B\xECnh (MAP)</h5>
-            <div class="cdss-calc-metrics">
-              <div class="cdss-metric-box">
-                <span class="cdss-metric-label">C\xF4ng th\u1EE9c: MAP = [SBP + (2 \xD7 DBP)] / 3</span>
-                <span class="cdss-metric-val ${isHypotension ? "text-red-500" : "text-teal-600"}">
-                  ${map} <small>mmHg</small>
-                </span>
-                ${isHypotension ? `
-                  <div class="cdss-alert-strip-red">
-                    <i class="fa-solid fa-triangle-exclamation"></i>
-                    <span><strong>C\u1EA2NH B\xC1O T\u1EE4T HUY\u1EBET \xC1P (MAP &lt; 65 mmHg):</strong> Nguy c\u01A1 gi\u1EA3m t\u01B0\u1EDBi m\xE1u t\u1EA1ng, k\xEDch ho\u1EA1t h\u1ED3i s\u1EE9c d\u1ECBch Sepsis / V\u1EADn m\u1EA1ch!</span>
-                  </div>
-                ` : `
-                  <span class="cdss-metric-sub text-emerald-600">\u2713 \u0110\u1EA1t \u0111\xEDch t\u01B0\u1EDBi m\xE1u m\xF4 t\u1ED1i thi\u1EC3u (MAP \u2265 65 mmHg)</span>
-                `}
+        <h5 class="cdss-calc-res-title">Huy\u1EBFt \xC1p \u0110\u1ED9ng M\u1EA1ch Trung B\xECnh (MAP)</h5>
+        <div class="cdss-calc-metrics">
+          <div class="cdss-metric-box">
+            <span class="cdss-metric-label">C\xF4ng th\u1EE9c: MAP = [SBP + (2 \xD7 DBP)] / 3</span>
+            <span class="cdss-metric-val ${isHypotension ? "text-red-500" : "text-teal-600"}">
+              ${map} <small>mmHg</small>
+            </span>
+            ${isHypotension ? `
+              <div class="cdss-alert-strip-red" role="alert">
+                <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                <span><strong>C\u1EA2NH B\xC1O T\u1EE4T HUY\u1EBET \xC1P (MAP &lt; 65 mmHg):</strong> Nguy c\u01A1 gi\u1EA3m t\u01B0\u1EDBi m\xE1u t\u1EA1ng, k\xEDch ho\u1EA1t h\u1ED3i s\u1EE9c d\u1ECBch Sepsis / V\u1EADn m\u1EA1ch!</span>
               </div>
-            </div>
-
-            <div class="cdss-calc-nav-hint">
-              <i class="fa-solid fa-arrow-right text-teal-600"></i>
-              <a href="infectosepsis/index.html?stage=1" class="cdss-calc-link">Chuy\u1EC3n sang InfectoSepsis \u2014 S\xE0ng L\u1ECDc Sepsis &amp; S\u1ED1c Nhi\u1EC5m Khu\u1EA9n &gt;</a>
-            </div>
+            ` : `
+              <span class="cdss-metric-sub cdss-metric-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> \u0110\u1EA1t \u0111\xEDch t\u01B0\u1EDBi m\xE1u m\xF4 t\u1ED1i thi\u1EC3u (MAP \u2265 65 mmHg)</span>
+            `}
           </div>
+        </div>
+
+        <div class="cdss-calc-nav-hint">
+          <i class="fa-solid fa-arrow-right text-teal-600" aria-hidden="true"></i>
+          <a href="infectosepsis/index.html?stage=1" class="cdss-calc-link">Chuy\u1EC3n sang InfectoSepsis \u2014 S\xE0ng L\u1ECDc Sepsis &amp; S\u1ED1c Nhi\u1EC5m Khu\u1EA9n</a>
         </div>
       `;
       }
       const { pf, ards, color } = calculatePF();
       return `
-      <div class="cdss-calc-grid">
-        <div class="cdss-calc-inputs">
-          <div class="cdss-calc-form-group">
-            <label>PaO2 (mmHg - t\u1EEB kh\xED m\xE1u \u0111\u1ED9ng m\u1EA1ch):</label>
-            <input type="number" id="calc-pao2" class="cdss-calc-input" value="${calcData.pao2}" min="20" max="600" />
-          </div>
-          <div class="cdss-calc-form-group">
-            <label>FiO2 (% - n\u1ED3ng \u0111\u1ED9 oxy h\xEDt v\xE0o):</label>
-            <input type="number" id="calc-fio2" class="cdss-calc-input" value="${calcData.fio2}" min="21" max="100" />
-            <span class="cdss-input-subtext">Kh\xED ph\xF2ng: 21%, Canula 1-6L: 24-44%, Mask: 40-100%</span>
+      <h5 class="cdss-calc-res-title">Ch\u1EC9 S\u1ED1 Oxy H\xF3a M\xE1u (Horowitz P/F Ratio)</h5>
+      <div class="cdss-calc-metrics">
+        <div class="cdss-metric-box">
+          <span class="cdss-metric-label">T\u1EF7 S\u1ED1 PaO2 / FiO2</span>
+          <span class="cdss-metric-val" style="color: ${color};">
+            ${pf} <small>mmHg</small>
+          </span>
+          <div class="cdss-metric-sub" style="font-weight: 700; color: ${color};">
+            ${ards}
           </div>
         </div>
+      </div>
 
-        <div class="cdss-calc-results-card" id="calc-results-panel">
-          <h5 class="cdss-calc-res-title">Ch\u1EC9 S\u1ED1 Oxy H\xF3a M\xE1u (Horowitz P/F Ratio)</h5>
-          <div class="cdss-calc-metrics">
-            <div class="cdss-metric-box">
-              <span class="cdss-metric-label">T\u1EF7 S\u1ED1 PaO2 / FiO2</span>
-              <span class="cdss-metric-val" style="color: ${color};">
-                ${pf} <small>mmHg</small>
-              </span>
-              <div class="cdss-metric-sub" style="font-weight: 700; color: ${color};">
-                ${ards}
+      <div class="cdss-calc-nav-hint">
+        <i class="fa-solid fa-arrow-right text-teal-600" aria-hidden="true"></i>
+        <a href="abg/index.html" class="cdss-calc-link">Ph\xE2n t\xEDch chuy\xEAn s\xE2u t\u1EA1i Kh\xED M\xE1u \u0110\u1ED9ng M\u1EA1ch ABG Pro</a>
+      </div>
+    `;
+    }
+    function renderCalculatorContent() {
+      if (calcTab === "renal") {
+        return `
+        <div class="cdss-calc-grid">
+          <div class="cdss-calc-inputs">
+            <div class="cdss-calc-form-group">
+              <label for="calc-age">Tu\u1ED5i (n\u0103m):</label>
+              <input type="number" inputmode="numeric" id="calc-age" class="cdss-calc-input" value="${calcData.age}" min="1" max="120" />
+            </div>
+            <div class="cdss-calc-form-group">
+              <span class="cdss-calc-group-label" id="calc-sex-label">Gi\u1EDBi t\xEDnh:</span>
+              <div class="cdss-calc-radio-group" role="radiogroup" aria-labelledby="calc-sex-label">
+                <label class="cdss-calc-radio-pill ${calcData.sex === "male" ? "checked" : ""}"><input type="radio" name="calc-sex" value="male" ${calcData.sex === "male" ? "checked" : ""} /> <span>Nam</span></label>
+                <label class="cdss-calc-radio-pill ${calcData.sex === "female" ? "checked" : ""}"><input type="radio" name="calc-sex" value="female" ${calcData.sex === "female" ? "checked" : ""} /> <span>N\u1EEF</span></label>
+              </div>
+            </div>
+            <div class="cdss-calc-form-group">
+              <label for="calc-weight">C\xE2n n\u1EB7ng (kg):</label>
+              <input type="number" inputmode="decimal" id="calc-weight" class="cdss-calc-input" value="${calcData.weight}" min="10" max="300" />
+            </div>
+            <div class="cdss-calc-form-group">
+              <label for="calc-scr">Serum Creatinine (\xB5mol/L):</label>
+              <input type="number" inputmode="decimal" id="calc-scr" class="cdss-calc-input" value="${calcData.scr}" min="10" max="2000" />
+            </div>
+          </div>
+
+          <div class="cdss-calc-results-card" id="calc-results-panel" aria-live="polite">
+            ${renderCalculatorResultsInner()}
+          </div>
+        </div>
+      `;
+      }
+      if (calcTab === "body") {
+        return `
+        <div class="cdss-calc-grid">
+          <div class="cdss-calc-inputs">
+            <div class="cdss-calc-form-group">
+              <label for="calc-height">Chi\u1EC1u cao (cm):</label>
+              <input type="number" inputmode="decimal" id="calc-height" class="cdss-calc-input" value="${calcData.height}" min="50" max="250" />
+            </div>
+            <div class="cdss-calc-form-group">
+              <label for="calc-weight-body">C\xE2n n\u1EB7ng th\u1EF1c t\u1EBF (kg):</label>
+              <input type="number" inputmode="decimal" id="calc-weight-body" class="cdss-calc-input" value="${calcData.weight}" min="10" max="300" />
+            </div>
+            <div class="cdss-calc-form-group">
+              <span class="cdss-calc-group-label" id="calc-sex-body-label">Gi\u1EDBi t\xEDnh:</span>
+              <div class="cdss-calc-radio-group" role="radiogroup" aria-labelledby="calc-sex-body-label">
+                <label class="cdss-calc-radio-pill ${calcData.sex === "male" ? "checked" : ""}"><input type="radio" name="calc-sex-body" value="male" ${calcData.sex === "male" ? "checked" : ""} /> <span>Nam</span></label>
+                <label class="cdss-calc-radio-pill ${calcData.sex === "female" ? "checked" : ""}"><input type="radio" name="calc-sex-body" value="female" ${calcData.sex === "female" ? "checked" : ""} /> <span>N\u1EEF</span></label>
               </div>
             </div>
           </div>
 
-          <div class="cdss-calc-nav-hint">
-            <i class="fa-solid fa-arrow-right text-teal-600"></i>
-            <a href="abg/index.html" class="cdss-calc-link">Ph\xE2n t\xEDch chuy\xEAn s\xE2u t\u1EA1i Kh\xED M\xE1u \u0110\u1ED9ng M\u1EA1ch ABG Pro &gt;</a>
+          <div class="cdss-calc-results-card" id="calc-results-panel" aria-live="polite">
+            ${renderCalculatorResultsInner()}
           </div>
+        </div>
+      `;
+      }
+      if (calcTab === "map") {
+        return `
+        <div class="cdss-calc-grid">
+          <div class="cdss-calc-inputs">
+            <div class="cdss-calc-form-group">
+              <label for="calc-sbp">Huy\u1EBFt \xE1p t\xE2m thu (SBP mmHg):</label>
+              <input type="number" inputmode="numeric" id="calc-sbp" class="cdss-calc-input" value="${calcData.sbp}" min="40" max="300" />
+            </div>
+            <div class="cdss-calc-form-group">
+              <label for="calc-dbp">Huy\u1EBFt \xE1p t\xE2m tr\u01B0\u01A1ng (DBP mmHg):</label>
+              <input type="number" inputmode="numeric" id="calc-dbp" class="cdss-calc-input" value="${calcData.dbp}" min="20" max="200" />
+            </div>
+          </div>
+
+          <div class="cdss-calc-results-card" id="calc-results-panel" aria-live="polite">
+            ${renderCalculatorResultsInner()}
+          </div>
+        </div>
+      `;
+      }
+      return `
+      <div class="cdss-calc-grid">
+        <div class="cdss-calc-inputs">
+          <div class="cdss-calc-form-group">
+            <label for="calc-pao2">PaO2 (mmHg - t\u1EEB kh\xED m\xE1u \u0111\u1ED9ng m\u1EA1ch):</label>
+            <input type="number" inputmode="decimal" id="calc-pao2" class="cdss-calc-input" value="${calcData.pao2}" min="20" max="600" />
+          </div>
+          <div class="cdss-calc-form-group">
+            <label for="calc-fio2">FiO2 (% - n\u1ED3ng \u0111\u1ED9 oxy h\xEDt v\xE0o):</label>
+            <input type="number" inputmode="numeric" id="calc-fio2" class="cdss-calc-input" value="${calcData.fio2}" min="21" max="100" />
+            <span class="cdss-input-subtext">Kh\xED ph\xF2ng: 21%, Canula 1-6L: 24-44%, Mask: 40-100%</span>
+          </div>
+        </div>
+
+        <div class="cdss-calc-results-card" id="calc-results-panel" aria-live="polite">
+          ${renderCalculatorResultsInner()}
         </div>
       </div>
     `;
@@ -1139,11 +1247,9 @@
       const calcTabBtns = container.querySelectorAll(".cdss-calc-tab");
       calcTabBtns.forEach((btn) => {
         const t = btn.getAttribute("data-calc-tab");
-        if (t === calcTab) {
-          btn.classList.add("active");
-        } else {
-          btn.classList.remove("active");
-        }
+        const isSelected = t === calcTab;
+        btn.classList.toggle("active", isSelected);
+        btn.setAttribute("aria-selected", String(isSelected));
       });
       modalBody.innerHTML = renderCalculatorContent();
       bindCalculatorInputs();
@@ -1156,100 +1262,7 @@
             calcData[key] = Number(el.value);
             const panel = document.getElementById("calc-results-panel");
             if (panel) {
-              if (calcTab === "renal") {
-                const crcl = calculateCrCl();
-                const egfr = calculateCKDEPI();
-                panel.innerHTML = `
-                <h5 class="cdss-calc-res-title">K\u1EBFt Qu\u1EA3 Ch\u1EE9c N\u0103ng Th\u1EADn</h5>
-                <div class="cdss-calc-metrics">
-                  <div class="cdss-metric-box">
-                    <span class="cdss-metric-label">Cockcroft-Gault (CrCl)</span>
-                    <span class="cdss-metric-val ${crcl < 30 ? "text-red-500" : crcl < 60 ? "text-amber-500" : "text-teal-600"}">
-                      ${crcl} <small>mL/ph\xFAt</small>
-                    </span>
-                    <span class="cdss-metric-sub">D\xF9ng hi\u1EC7u ch\u1EC9nh li\u1EC1u kh\xE1ng sinh &amp; Vancomycin</span>
-                  </div>
-                  <div class="cdss-metric-box">
-                    <span class="cdss-metric-label">CKD-EPI 2021 (eGFR)</span>
-                    <span class="cdss-metric-val ${egfr < 30 ? "text-red-500" : egfr < 60 ? "text-amber-500" : "text-teal-600"}">
-                      ${egfr} <small>mL/ph\xFAt/1.73m\xB2</small>
-                    </span>
-                    <span class="cdss-metric-sub">Ph\xE2n giai \u0111o\u1EA1n b\u1EC7nh th\u1EADn m\u1EA1n (KDIGO)</span>
-                  </div>
-                </div>
-                <div class="cdss-calc-nav-hint">
-                  <i class="fa-solid fa-arrow-right text-teal-600"></i>
-                  <a href="infectosepsis/index.html?stage=3" class="cdss-calc-link">Chuy\u1EC3n sang InfectoSepsis \u2014 T\xEDnh Li\u1EC1u 43 Kh\xE1ng Sinh &gt;</a>
-                </div>
-              `;
-              } else if (calcTab === "body") {
-                const { bmi, ibw, adjbw, cat } = calculateBMI();
-                panel.innerHTML = `
-                <h5 class="cdss-calc-res-title">Ch\u1EC9 S\u1ED1 Nh\xE2n Tr\u1EAFc &amp; Li\u1EC1u D\xF9ng</h5>
-                <div class="cdss-calc-metrics">
-                  <div class="cdss-metric-box">
-                    <span class="cdss-metric-label">BMI Th\u1EC3 Tr\u1EA1ng: <strong>${cat}</strong></span>
-                    <span class="cdss-metric-val ${bmi >= 30 ? "text-red-500" : bmi >= 25 ? "text-amber-500" : "text-teal-600"}">
-                      ${bmi} <small>kg/m\xB2</small>
-                    </span>
-                  </div>
-                  <div class="cdss-metric-box">
-                    <span class="cdss-metric-label">C\xE2n N\u1EB7ng L\xFD T\u01B0\u1EDFng (IBW Devine)</span>
-                    <span class="cdss-metric-val">${ibw} <small>kg</small></span>
-                  </div>
-                  <div class="cdss-metric-box">
-                    <span class="cdss-metric-label">C\xE2n N\u1EB7ng Hi\u1EC7u Ch\u1EC9nh (AdjBW 40%)</span>
-                    <span class="cdss-metric-val">${adjbw} <small>kg</small></span>
-                    <span class="cdss-metric-sub">S\u1EED d\u1EE5ng khi b\u1EC7nh nh\xE2n b\xE9o ph\xEC (TBW &gt; 120% IBW)</span>
-                  </div>
-                </div>
-              `;
-              } else if (calcTab === "map") {
-                const { map, isHypotension } = calculateMAP();
-                panel.innerHTML = `
-                <h5 class="cdss-calc-res-title">Huy\u1EBFt \xC1p \u0110\u1ED9ng M\u1EA1ch Trung B\xECnh (MAP)</h5>
-                <div class="cdss-calc-metrics">
-                  <div class="cdss-metric-box">
-                    <span class="cdss-metric-label">C\xF4ng th\u1EE9c: MAP = [SBP + (2 \xD7 DBP)] / 3</span>
-                    <span class="cdss-metric-val ${isHypotension ? "text-red-500" : "text-teal-600"}">
-                      ${map} <small>mmHg</small>
-                    </span>
-                    ${isHypotension ? `
-                      <div class="cdss-alert-strip-red">
-                        <i class="fa-solid fa-triangle-exclamation"></i>
-                        <span><strong>C\u1EA2NH B\xC1O T\u1EE4T HUY\u1EBET \xC1P (MAP &lt; 65 mmHg):</strong> Nguy c\u01A1 gi\u1EA3m t\u01B0\u1EDBi m\xE1u t\u1EA1ng, k\xEDch ho\u1EA1t h\u1ED3i s\u1EE9c d\u1ECBch Sepsis / V\u1EADn m\u1EA1ch!</span>
-                      </div>
-                    ` : `
-                      <span class="cdss-metric-sub text-emerald-600">\u2713 \u0110\u1EA1t \u0111\xEDch t\u01B0\u1EDBi m\xE1u m\xF4 t\u1ED1i thi\u1EC3u (MAP \u2265 65 mmHg)</span>
-                    `}
-                  </div>
-                </div>
-                <div class="cdss-calc-nav-hint">
-                  <i class="fa-solid fa-arrow-right text-teal-600"></i>
-                  <a href="infectosepsis/index.html?stage=1" class="cdss-calc-link">Chuy\u1EC3n sang InfectoSepsis \u2014 S\xE0ng L\u1ECDc Sepsis &amp; S\u1ED1c Nhi\u1EC5m Khu\u1EA9n &gt;</a>
-                </div>
-              `;
-              } else if (calcTab === "pf") {
-                const { pf, ards, color } = calculatePF();
-                panel.innerHTML = `
-                <h5 class="cdss-calc-res-title">Ch\u1EC9 S\u1ED1 Oxy H\xF3a M\xE1u (Horowitz P/F Ratio)</h5>
-                <div class="cdss-calc-metrics">
-                  <div class="cdss-metric-box">
-                    <span class="cdss-metric-label">T\u1EF7 S\u1ED1 PaO2 / FiO2</span>
-                    <span class="cdss-metric-val" style="color: ${color};">
-                      ${pf} <small>mmHg</small>
-                    </span>
-                    <div class="cdss-metric-sub" style="font-weight: 700; color: ${color};">
-                      ${ards}
-                    </div>
-                  </div>
-                </div>
-                <div class="cdss-calc-nav-hint">
-                  <i class="fa-solid fa-arrow-right text-teal-600"></i>
-                  <a href="abg/index.html" class="cdss-calc-link">Ph\xE2n t\xEDch chuy\xEAn s\xE2u t\u1EA1i Kh\xED M\xE1u \u0110\u1ED9ng M\u1EA1ch ABG Pro &gt;</a>
-                </div>
-              `;
-              }
+              panel.innerHTML = renderCalculatorResultsInner();
             }
           });
         }
@@ -1272,6 +1285,23 @@
       });
     }
     function attachEvents() {
+      const hubCalcBtn = document.getElementById("hub-open-calc");
+      if (hubCalcBtn) {
+        hubCalcBtn.addEventListener("click", () => {
+          lastTriggerEl = hubCalcBtn;
+          isCalculatorOpen = !isCalculatorOpen;
+          render();
+          if (isCalculatorOpen) focusModalOnOpen("#cdss-close-calc");
+        });
+      }
+      const hubPaletteBtn = document.getElementById("hub-open-palette");
+      if (hubPaletteBtn) {
+        hubPaletteBtn.addEventListener("click", () => {
+          if (window.CliniPortal && typeof window.CliniPortal.openPalette === "function") {
+            window.CliniPortal.openPalette();
+          }
+        });
+      }
       const searchInput = document.getElementById("cdss-search-input");
       if (searchInput) {
         searchInput.addEventListener("input", (e) => {
@@ -1317,6 +1347,7 @@
         closeCalcBtn.addEventListener("click", () => {
           isCalculatorOpen = false;
           render();
+          restoreLastFocus();
         });
       }
       const calcOverlay = document.getElementById("cdss-calc-overlay");
@@ -1325,6 +1356,7 @@
           if (e.target === calcOverlay) {
             isCalculatorOpen = false;
             render();
+            restoreLastFocus();
           }
         });
       }
@@ -1344,6 +1376,7 @@
         closeShortcutsBtn.addEventListener("click", () => {
           isShortcutsOpen = false;
           render();
+          restoreLastFocus();
         });
       }
       const shortcutsOverlay = document.getElementById("cdss-shortcuts-overlay");
@@ -1352,6 +1385,7 @@
           if (e.target === shortcutsOverlay) {
             isShortcutsOpen = false;
             render();
+            restoreLastFocus();
           }
         });
       }
@@ -1362,8 +1396,10 @@
           e.preventDefault();
           const slug = btn.getAttribute("data-info-slug");
           if (slug) {
+            lastTriggerEl = btn;
             infoModalSlug = slug;
             render();
+            focusModalOnOpen("#cdss-close-info");
           }
         });
       });
@@ -1372,6 +1408,7 @@
         closeInfoBtn.addEventListener("click", () => {
           infoModalSlug = null;
           render();
+          restoreLastFocus();
         });
       }
       const infoOverlay = document.getElementById("cdss-info-overlay");
@@ -1380,6 +1417,7 @@
           if (e.target === infoOverlay) {
             infoModalSlug = null;
             render();
+            restoreLastFocus();
           }
         });
       }
@@ -1463,8 +1501,11 @@
     if (navCalcBtn) {
       navCalcBtn.addEventListener("click", (e) => {
         e.preventDefault();
+        lastTriggerEl = navCalcBtn;
         isCalculatorOpen = !isCalculatorOpen;
         render();
+        if (isCalculatorOpen) focusModalOnOpen("#cdss-close-calc");
+        else restoreLastFocus();
       });
     }
     const navStatBtn = document.getElementById("nav-stat-btn");
@@ -1479,8 +1520,10 @@
     if (navShortcutsBtn) {
       navShortcutsBtn.addEventListener("click", (e) => {
         e.preventDefault();
+        lastTriggerEl = navShortcutsBtn;
         isShortcutsOpen = true;
         render();
+        focusModalOnOpen("#cdss-close-shortcuts");
       });
     }
     document.addEventListener("keydown", (e) => {
@@ -1494,8 +1537,11 @@
       }
       if (e.altKey && e.key.toLowerCase() === "c") {
         e.preventDefault();
+        lastTriggerEl = document.activeElement;
         isCalculatorOpen = !isCalculatorOpen;
         render();
+        if (isCalculatorOpen) focusModalOnOpen("#cdss-close-calc");
+        else restoreLastFocus();
       }
       if (e.altKey && e.key.toLowerCase() === "s") {
         e.preventDefault();
@@ -1504,8 +1550,10 @@
       }
       if (e.key === "?" && document.activeElement?.tagName !== "INPUT" && document.activeElement?.tagName !== "TEXTAREA") {
         e.preventDefault();
+        lastTriggerEl = document.activeElement;
         isShortcutsOpen = true;
         render();
+        focusModalOnOpen("#cdss-close-shortcuts");
       }
       if (e.key === "Escape") {
         if (isCalculatorOpen || isShortcutsOpen || infoModalSlug) {
@@ -1513,6 +1561,7 @@
           isShortcutsOpen = false;
           infoModalSlug = null;
           render();
+          restoreLastFocus();
         } else if (searchQuery) {
           searchQuery = "";
           render();

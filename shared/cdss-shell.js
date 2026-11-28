@@ -303,9 +303,11 @@
     if (!toast) {
       toast = document.createElement('div');
       toast.className = 'cdss-shell-toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
       document.body.appendChild(toast);
     }
-    toast.innerHTML = '<i class="fa-solid fa-circle-check"></i> <span>' + message + '</span>';
+    toast.innerHTML = '<i class="fa-solid fa-circle-check" aria-hidden="true"></i> <span>' + message + '</span>';
     toast.classList.add('show');
     clearTimeout(toast._timeout);
     toast._timeout = setTimeout(function () {
@@ -321,6 +323,7 @@
   var cmdBody = null;
   var selectedIndex = 0;
   var currentFilteredItems = [];
+  var lastFocusedBeforeOverlay = null;
 
   function buildCommandPaletteDOM() {
     if (document.querySelector('.cdss-cmd-overlay')) return;
@@ -330,11 +333,11 @@
     cmdOverlay.innerHTML = [
       '<div class="cdss-cmd-modal" role="dialog" aria-modal="true" aria-label="Tra cứu và chuyển nhanh CDSS">',
       '  <div class="cdss-cmd-search-wrap">',
-      '    <i class="fa-solid fa-magnifying-glass"></i>',
-      '    <input type="text" class="cdss-cmd-input" placeholder="Tìm CDSS, thuốc, phác đồ, sốc, ECG, ABG, men gan... (nhấn 1-9 để nhảy nhanh)" autocomplete="off" />',
-      '    <span class="cdss-cmd-badge">ESC để đóng</span>',
+      '    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>',
+      '    <input type="text" class="cdss-cmd-input" aria-label="Tìm công cụ CDSS hoặc phác đồ lâm sàng" placeholder="Tìm CDSS, thuốc, phác đồ, sốc, ECG, ABG, men gan... (nhấn 1-9 để nhảy nhanh)" autocomplete="off" />',
+      '    <span class="cdss-cmd-badge" aria-hidden="true">ESC</span>',
       '  </div>',
-      '  <div class="cdss-cmd-body"></div>',
+      '  <div class="cdss-cmd-body" role="listbox" aria-label="Kết quả tra cứu nhanh"></div>',
       '  <div class="cdss-cmd-footer">',
       '    <div class="cdss-cmd-hints">',
       '      <span><span class="cdss-cmd-kbd">↑</span> <span class="cdss-cmd-kbd">↓</span> Di chuyển</span>',
@@ -389,6 +392,7 @@
 
   function openCommandPalette() {
     triggerHaptic();
+    lastFocusedBeforeOverlay = document.activeElement;
     buildCommandPaletteDOM();
     cmdOverlay.classList.add('open');
     cmdInput.value = '';
@@ -401,6 +405,10 @@
   function closeCommandPalette() {
     if (cmdOverlay) {
       cmdOverlay.classList.remove('open');
+    }
+    if (lastFocusedBeforeOverlay && typeof lastFocusedBeforeOverlay.focus === 'function') {
+      lastFocusedBeforeOverlay.focus();
+      lastFocusedBeforeOverlay = null;
     }
   }
 
@@ -556,13 +564,22 @@
 
   function openBottomSheet() {
     triggerHaptic();
+    lastFocusedBeforeOverlay = document.activeElement;
     buildBottomSheetDOM();
     sheetOverlay.classList.add('open');
+    var closeBtn = sheetOverlay.querySelector('.cdss-sheet-close');
+    if (closeBtn) {
+      setTimeout(function () { closeBtn.focus(); }, 60);
+    }
   }
 
   function closeBottomSheet() {
     if (sheetOverlay) {
       sheetOverlay.classList.remove('open');
+    }
+    if (lastFocusedBeforeOverlay && typeof lastFocusedBeforeOverlay.focus === 'function') {
+      lastFocusedBeforeOverlay.focus();
+      lastFocusedBeforeOverlay = null;
     }
   }
 
@@ -697,6 +714,14 @@
 
     // Universal Global Hotkey Listener
     window.addEventListener('keydown', function (e) {
+      // Escape closes open command palette or bottom sheet
+      if (e.key === 'Escape') {
+        if (cmdOverlay && cmdOverlay.classList.contains('open')) {
+          closeCommandPalette();
+        } else if (sheetOverlay && sheetOverlay.classList.contains('open')) {
+          closeBottomSheet();
+        }
+      }
       // Ctrl+K or Cmd+K
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();

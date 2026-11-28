@@ -42,7 +42,7 @@ function getPinnedSlugs(): string[] {
 function setPinnedSlugs(slugs: string[]): void {
   try {
     localStorage.setItem(PINNED_STORAGE_KEY, JSON.stringify(slugs));
-  } catch (e) {}
+  } catch (e) { }
 }
 
 function getRecentSlugs(): string[] {
@@ -60,7 +60,7 @@ function recordRecentSlug(slug: string): void {
     recent.unshift(slug);
     recent = recent.slice(0, 5);
     localStorage.setItem(RECENT_STORAGE_KEY, JSON.stringify(recent));
-  } catch (e) {}
+  } catch (e) { }
 }
 
 function getStoredViewMode(): ViewMode {
@@ -75,7 +75,16 @@ function getStoredViewMode(): ViewMode {
 function setStoredViewMode(mode: ViewMode): void {
   try {
     localStorage.setItem(VIEW_MODE_STORAGE_KEY, mode);
-  } catch (e) {}
+  } catch (e) { }
+}
+
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 export function initCDSSHub(containerId: string): void {
@@ -90,6 +99,40 @@ export function initCDSSHub(containerId: string): void {
   let infoModalSlug: string | null = null;
   let isCalculatorOpen = false;
   let isShortcutsOpen = false;
+  let lastTriggerEl: HTMLElement | null = null;
+
+  function syncNavbarStates() {
+    const navCalc = document.getElementById('nav-calc-btn');
+    if (navCalc) {
+      navCalc.setAttribute('aria-pressed', String(isCalculatorOpen));
+      navCalc.classList.toggle('is-active', isCalculatorOpen);
+    }
+    const navStat = document.getElementById('nav-stat-btn');
+    const isStatActive = activeCategory === 'stat';
+    if (navStat) {
+      navStat.setAttribute('aria-pressed', String(isStatActive));
+      navStat.classList.toggle('is-active-stat', isStatActive);
+    }
+    const navShortcuts = document.getElementById('nav-shortcuts-btn');
+    if (navShortcuts) {
+      navShortcuts.setAttribute('aria-pressed', String(isShortcutsOpen));
+      navShortcuts.classList.toggle('is-active', isShortcutsOpen);
+    }
+  }
+
+  function focusModalOnOpen(selector: string) {
+    requestAnimationFrame(() => {
+      const target = document.querySelector(selector) as HTMLElement | null;
+      if (target) target.focus();
+    });
+  }
+
+  function restoreLastFocus() {
+    if (lastTriggerEl && document.contains(lastTriggerEl)) {
+      lastTriggerEl.focus();
+    }
+    lastTriggerEl = null;
+  }
 
   // Bedside Calculator State
   let calcTab: 'renal' | 'body' | 'map' | 'pf' = 'renal';
@@ -234,17 +277,50 @@ export function initCDSSHub(containerId: string): void {
     const pinnedModules = CDSS_MODULES.filter(m => pinnedSlugs.includes(m.slug));
     const recentModules = recentSlugs.map(s => CDSS_MODULES.find(m => m.slug === s)).filter(Boolean) as CDSSModuleMeta[];
     const modalModule = infoModalSlug ? CDSS_MODULES.find(m => m.slug === infoModalSlug) : null;
+    const safeQuery = escapeHtml(searchQuery);
+
+    syncNavbarStates();
 
     container.innerHTML = `
       <div class="cdss-hub-workspace">
 
         <!-- ================================================================
+             0. COMPACT CLINICAL LAUNCHPAD HEADER
+             ================================================================ -->
+        <header class="cdss-launch-header">
+          <div class="cdss-header-left">
+            <div class="cdss-title-row">
+              <h1 class="cdss-header-title">Hệ Thống Hỗ Trợ Quyết Định Lâm Sàng</h1>
+              <span class="cdss-version-tag">9 CDSS · EBM</span>
+            </div>
+            <div class="cdss-header-meta">
+              <span><i class="fa-solid fa-shield-heart" aria-hidden="true"></i> Chuẩn Bộ Y Tế VN &amp; EBM Quốc Tế</span>
+              <span aria-hidden="true">·</span>
+              <span><i class="fa-solid fa-wifi" aria-hidden="true"></i> 100% Client-Side Offline</span>
+            </div>
+          </div>
+
+          <div class="cdss-header-actions">
+            <button type="button" id="hub-open-calc" class="cdss-icon-action-btn ${isCalculatorOpen ? 'active' : ''}" aria-pressed="${isCalculatorOpen}">
+              <i class="fa-solid fa-calculator" aria-hidden="true"></i>
+              <span class="cdss-action-label">Máy tính tại giường</span>
+              <kbd class="cdss-btn-kbd" aria-hidden="true">Alt+C</kbd>
+            </button>
+            <button type="button" id="hub-open-palette" class="cdss-icon-action-btn cdss-icon-action-btn--primary">
+              <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+              <span class="cdss-action-label">Chuyển nhanh</span>
+              <kbd class="cdss-btn-kbd" aria-hidden="true">Ctrl+K</kbd>
+            </button>
+          </div>
+        </header>
+
+        <!-- ================================================================
              1. STAT RAPID EMERGENCY STRIP (1-Tap Immediate Jump)
              ================================================================ -->
-        <div class="cdss-stat-rapid-strip" id="cdss-rapid-bar">
+        <section class="cdss-stat-rapid-strip" id="cdss-rapid-bar" aria-label="Lối tắt cấp cứu STAT">
           <div class="cdss-stat-strip-lead">
-            <i class="fa-solid fa-bolt-lightning text-rose-500"></i>
-            <span>Cấp Cứu STAT:</span>
+            <i class="fa-solid fa-bolt-lightning text-rose-500" aria-hidden="true"></i>
+            <span>Cấp Cứu STAT</span>
           </div>
           <div class="cdss-stat-buttons-track">
             ${STAT_TRIAGE_ITEMS.map(item => `
@@ -254,87 +330,92 @@ export function initCDSSHub(containerId: string): void {
                 data-slug="${item.slug}"
                 title="${item.label}: ${item.trigger}"
               >
-                <i class="${item.icon}" style="color: ${item.color};"></i>
+                <i class="${item.icon}" style="color: ${item.color};" aria-hidden="true"></i>
                 <span class="cdss-stat-btn-title">${item.label}</span>
-                <i class="fa-solid fa-arrow-right cdss-stat-arrow"></i>
+                <i class="fa-solid fa-arrow-right cdss-stat-arrow" aria-hidden="true"></i>
               </a>
             `).join('')}
           </div>
-        </div>
+        </section>
 
         <!-- ================================================================
              2. SEARCH, CATEGORIES & VIEW SWITCHER
              ================================================================ -->
-        <section class="cdss-control-deck">
+        <section class="cdss-control-deck" aria-label="Tìm kiếm và lọc công cụ CDSS">
           <!-- Search & View Mode Switcher Row -->
           <div class="cdss-search-row">
             <div class="cdss-search-wrap">
-              <i class="fa-solid fa-magnifying-glass cdss-search-icon"></i>
+              <label for="cdss-search-input" class="cdss-sr-only">Tra cứu công cụ CDSS, thuốc, bệnh lý hoặc xét nghiệm</label>
+              <i class="fa-solid fa-magnifying-glass cdss-search-icon" aria-hidden="true"></i>
               <input 
                 id="cdss-search-input" 
-                type="text" 
+                type="search" 
                 class="cdss-search-input"
                 placeholder="Tra cứu nhanh CDSS, thuốc, bệnh lý, xét nghiệm (Nhấn / để tìm)..." 
-                value="${searchQuery}"
+                value="${safeQuery}"
                 autocomplete="off"
                 spellcheck="false"
               />
               ${searchQuery ? `
-                <button id="cdss-clear-search" class="cdss-search-clear" title="Xóa tìm kiếm" aria-label="Xóa">
-                  <i class="fa-solid fa-xmark"></i>
+                <button type="button" id="cdss-clear-search" class="cdss-search-clear" title="Xóa tìm kiếm" aria-label="Xóa từ khóa tìm kiếm">
+                  <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                 </button>
               ` : `
-                <span class="cdss-search-kbd">/</span>
+                <span class="cdss-search-kbd" aria-hidden="true">/</span>
               `}
             </div>
 
             <!-- View Mode Switcher (Icon Buttons Only) -->
-            <div class="cdss-view-switch-group">
+            <div class="cdss-view-switch-group" role="group" aria-label="Chế độ hiển thị danh sách">
               <button 
                 type="button" 
                 class="cdss-view-icon-btn ${viewMode === 'grid' ? 'active' : ''}" 
                 data-mode="grid"
                 title="Dạng Thẻ Gọn (Grid)"
-                aria-label="Thẻ gọn"
+                aria-label="Hiển thị dạng thẻ gọn"
+                aria-pressed="${viewMode === 'grid'}"
               >
-                <i class="fa-solid fa-table-cells-large"></i>
+                <i class="fa-solid fa-table-cells-large" aria-hidden="true"></i>
               </button>
               <button 
                 type="button" 
                 class="cdss-view-icon-btn ${viewMode === 'tiles' ? 'active' : ''}" 
                 data-mode="tiles"
                 title="Dạng Ma Trận Biểu Tượng (Tiles)"
-                aria-label="Ma trận biểu tượng"
+                aria-label="Hiển thị dạng ma trận biểu tượng"
+                aria-pressed="${viewMode === 'tiles'}"
               >
-                <i class="fa-solid fa-grip"></i>
+                <i class="fa-solid fa-grip" aria-hidden="true"></i>
               </button>
               <button 
                 type="button" 
                 class="cdss-view-icon-btn ${viewMode === 'list' ? 'active' : ''}" 
                 data-mode="list"
                 title="Dạng Danh Sách Trực Đi Buồng (List)"
-                aria-label="Danh sách trực"
+                aria-label="Hiển thị dạng danh sách trực đi buồng"
+                aria-pressed="${viewMode === 'list'}"
               >
-                <i class="fa-solid fa-list-ul"></i>
+                <i class="fa-solid fa-list-ul" aria-hidden="true"></i>
               </button>
             </div>
           </div>
 
           <!-- Category Filter Buttons -->
-          <div class="cdss-categories-bar">
+          <div class="cdss-categories-bar" role="group" aria-label="Lọc theo chuyên khoa">
             ${categories.map(cat => {
-              const isActive = activeCategory === cat.id;
-              return `
+      const isActive = activeCategory === cat.id;
+      return `
                 <button 
                   type="button" 
                   class="cdss-cat-btn ${isActive ? 'active' : ''} ${cat.isStat ? 'stat-cat' : ''}" 
                   data-cat="${cat.id}"
+                  aria-pressed="${isActive}"
                 >
-                  <i class="${cat.icon}"></i>
+                  <i class="${cat.icon}" aria-hidden="true"></i>
                   <span>${cat.label}</span>
                 </button>
               `;
-            }).join('')}
+    }).join('')}
           </div>
         </section>
 
@@ -345,16 +426,16 @@ export function initCDSSHub(containerId: string): void {
           <div class="cdss-access-row">
             ${pinnedModules.length > 0 ? `
               <div class="cdss-chips-group">
-                <span class="cdss-chips-label"><i class="fa-solid fa-star text-amber-500"></i> Đã ghim:</span>
+                <span class="cdss-chips-label"><i class="fa-solid fa-star text-amber-500" aria-hidden="true"></i> Đã ghim:</span>
                 <div class="cdss-chips-list">
                   ${pinnedModules.map(m => `
                     <div class="cdss-chip">
                       <a href="${m.standaloneUrl}" class="cdss-chip-link" data-slug="${m.slug}">
-                        <i class="${m.icon}"></i>
+                        <i class="${m.icon}" aria-hidden="true"></i>
                         <span>${m.shortTitle || m.title}</span>
                       </a>
-                      <button type="button" class="cdss-chip-unpin" data-unpin-slug="${m.slug}" title="Bỏ ghim">
-                        <i class="fa-solid fa-xmark"></i>
+                      <button type="button" class="cdss-chip-unpin" data-unpin-slug="${m.slug}" title="Bỏ ghim ${m.shortTitle || m.title}" aria-label="Bỏ ghim ${m.shortTitle || m.title}">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                       </button>
                     </div>
                   `).join('')}
@@ -364,11 +445,11 @@ export function initCDSSHub(containerId: string): void {
 
             ${recentModules.length > 0 ? `
               <div class="cdss-chips-group">
-                <span class="cdss-chips-label"><i class="fa-solid fa-clock-rotate-left text-slate-400"></i> Mới mở:</span>
+                <span class="cdss-chips-label"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Mới mở:</span>
                 <div class="cdss-chips-list">
                   ${recentModules.map(m => `
                     <a href="${m.standaloneUrl}" class="cdss-recent-chip" data-slug="${m.slug}" title="${m.title}">
-                      <i class="${m.icon}"></i>
+                      <i class="${m.icon}" aria-hidden="true"></i>
                       <span>${m.shortTitle || m.title}</span>
                     </a>
                   `).join('')}
@@ -379,22 +460,22 @@ export function initCDSSHub(containerId: string): void {
         ` : ''}
 
         <!-- Active Results / Status Strip -->
-        <div class="cdss-results-bar">
+        <div class="cdss-results-bar" aria-live="polite">
           <div class="cdss-results-text">
             <span>Hiển thị <strong>${filtered.length}</strong> / ${CDSS_MODULES.length} công cụ</span>
             ${activeCategory !== 'all' ? `
               <span class="cdss-active-tag">
                 ${categories.find(c => c.id === activeCategory)?.label}
-                <button type="button" data-reset="category" title="Bỏ lọc">
-                  <i class="fa-solid fa-xmark"></i>
+                <button type="button" data-reset="category" title="Bỏ lọc chuyên khoa" aria-label="Bỏ lọc chuyên khoa">
+                  <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                 </button>
               </span>
             ` : ''}
             ${searchQuery ? `
               <span class="cdss-active-tag">
-                "${searchQuery}"
-                <button type="button" data-reset="search" title="Xóa tìm kiếm">
-                  <i class="fa-solid fa-xmark"></i>
+                "${safeQuery}"
+                <button type="button" data-reset="search" title="Xóa tìm kiếm" aria-label="Xóa từ khóa tìm kiếm">
+                  <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                 </button>
               </span>
             ` : ''}
@@ -402,21 +483,21 @@ export function initCDSSHub(containerId: string): void {
 
           ${(activeCategory !== 'all' || searchQuery) ? `
             <button type="button" id="cdss-reset-filters-btn" class="cdss-reset-btn">
-              <i class="fa-solid fa-rotate-left"></i> Đặt lại
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Đặt lại bộ lọc
             </button>
           ` : ''}
         </div>
 
         <!-- Empty State -->
         ${filtered.length === 0 ? `
-          <div class="cdss-empty-box">
-            <i class="fa-solid fa-magnifying-glass cdss-empty-icon"></i>
-            <h3 class="cdss-empty-title">Không tìm thấy công cụ phù hợp</h3>
+          <div class="cdss-empty-box" role="status">
+            <i class="fa-solid fa-magnifying-glass cdss-empty-icon" aria-hidden="true"></i>
+            <h2 class="cdss-empty-title">Không tìm thấy công cụ phù hợp</h2>
             <p class="cdss-empty-desc">
-              Không có công cụ nào khớp với từ khóa "<strong>${searchQuery}</strong>". Thử tìm kiếm với từ khóa khác như <em>Dengue, Sepsis, ABG, ECG, Vancomycin, Insulin, DNT</em>.
+              Không có công cụ nào khớp với từ khóa "<strong>${safeQuery}</strong>". Thử tìm kiếm với từ khóa khác như <em>Dengue, Sepsis, ABG, ECG, Vancomycin, Insulin, DNT</em>.
             </p>
             <button type="button" id="cdss-empty-reset" class="cdss-empty-btn">
-              <i class="fa-solid fa-arrows-rotate"></i> Xem tất cả 9 công cụ CDSS
+              <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Xem tất cả 9 công cụ CDSS
             </button>
           </div>
         ` : ''}
@@ -475,27 +556,27 @@ export function initCDSSHub(containerId: string): void {
                   <p class="cdss-modal-subtitle">Thanh thải thận, Thể trạng dinh dưỡng, Huyết động MAP và Trao đổi khí P/F</p>
                 </div>
               </div>
-              <button type="button" id="cdss-close-calc" class="cdss-modal-close-btn" title="Đóng (Esc)">
-                <i class="fa-solid fa-xmark"></i>
+              <button type="button" id="cdss-close-calc" class="cdss-modal-close-btn" title="Đóng (Esc)" aria-label="Đóng máy tính lâm sàng">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
               </button>
             </div>
 
             <!-- Calculator Segmented Tabs -->
-            <div class="cdss-calc-tabs">
-              <button type="button" class="cdss-calc-tab ${calcTab === 'renal' ? 'active' : ''}" data-calc-tab="renal">
-                <i class="fa-solid fa-droplet"></i>
+            <div class="cdss-calc-tabs" role="tablist" aria-label="Danh mục máy tính lâm sàng">
+              <button type="button" role="tab" aria-selected="${calcTab === 'renal'}" class="cdss-calc-tab ${calcTab === 'renal' ? 'active' : ''}" data-calc-tab="renal">
+                <i class="fa-solid fa-droplet" aria-hidden="true"></i>
                 <span>Thanh Thải Thận (CrCl / eGFR)</span>
               </button>
-              <button type="button" class="cdss-calc-tab ${calcTab === 'body' ? 'active' : ''}" data-calc-tab="body">
-                <i class="fa-solid fa-weight-scale"></i>
+              <button type="button" role="tab" aria-selected="${calcTab === 'body'}" class="cdss-calc-tab ${calcTab === 'body' ? 'active' : ''}" data-calc-tab="body">
+                <i class="fa-solid fa-weight-scale" aria-hidden="true"></i>
                 <span>Thể Trạng (BMI / IBW / AdjBW)</span>
               </button>
-              <button type="button" class="cdss-calc-tab ${calcTab === 'map' ? 'active' : ''}" data-calc-tab="map">
-                <i class="fa-solid fa-heart-pulse"></i>
+              <button type="button" role="tab" aria-selected="${calcTab === 'map'}" class="cdss-calc-tab ${calcTab === 'map' ? 'active' : ''}" data-calc-tab="map">
+                <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>
                 <span>Huyết Động (Huyết Áp MAP)</span>
               </button>
-              <button type="button" class="cdss-calc-tab ${calcTab === 'pf' ? 'active' : ''}" data-calc-tab="pf">
-                <i class="fa-solid fa-lungs"></i>
+              <button type="button" role="tab" aria-selected="${calcTab === 'pf'}" class="cdss-calc-tab ${calcTab === 'pf' ? 'active' : ''}" data-calc-tab="pf">
+                <i class="fa-solid fa-lungs" aria-hidden="true"></i>
                 <span>Trao Đổi Khí (Tỷ số P/F)</span>
               </button>
             </div>
@@ -515,7 +596,7 @@ export function initCDSSHub(containerId: string): void {
           <div class="cdss-modal-container" role="dialog" aria-modal="true" aria-labelledby="info-title">
             <div class="cdss-modal-header">
               <div class="cdss-modal-title-wrap">
-                <div class="cdss-modal-icon-badge cdss-icon--${modalModule.category}">
+                <div class="cdss-modal-icon-badge cdss-icon--${modalModule.category}" aria-hidden="true">
                   <i class="${modalModule.icon}"></i>
                 </div>
                 <div>
@@ -524,12 +605,12 @@ export function initCDSSHub(containerId: string): void {
                     <span>${modalModule.department || modalModule.categoryName}</span>
                     <span aria-hidden="true">·</span>
                     <span>${modalModule.brandCode}</span>
-                    ${modalModule.urgency === 'stat' ? '<span class="cdss-stat-tag">🚨 Cấp cứu STAT</span>' : ''}
+                    ${modalModule.urgency === 'stat' ? '<span class="cdss-stat-tag"><i class="fa-solid fa-bolt-lightning" aria-hidden="true"></i> Cấp cứu STAT</span>' : ''}
                   </div>
                 </div>
               </div>
-              <button type="button" id="cdss-close-info" class="cdss-modal-close-btn" title="Đóng (Esc)">
-                <i class="fa-solid fa-xmark"></i>
+              <button type="button" id="cdss-close-info" class="cdss-modal-close-btn" title="Đóng (Esc)" aria-label="Đóng cửa sổ thông tin">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
               </button>
             </div>
 
@@ -591,13 +672,17 @@ export function initCDSSHub(containerId: string): void {
                   <p class="cdss-modal-subtitle">Tối ưu tốc độ khám &amp; tra cứu tại giường bệnh</p>
                 </div>
               </div>
-              <button type="button" id="cdss-close-shortcuts" class="cdss-modal-close-btn" title="Đóng (Esc)">
-                <i class="fa-solid fa-xmark"></i>
+              <button type="button" id="cdss-close-shortcuts" class="cdss-modal-close-btn" title="Đóng (Esc)" aria-label="Đóng bảng phím tắt">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
               </button>
             </div>
 
             <div class="cdss-modal-body">
               <div class="cdss-shortcuts-list">
+                <div class="cdss-shortcut-item">
+                  <kbd>Ctrl</kbd> + <kbd>K</kbd>
+                  <span>Mở bảng Chuyển nhanh &amp; Tra cứu toàn hệ thống</span>
+                </div>
                 <div class="cdss-shortcut-item">
                   <kbd>/</kbd>
                   <span>Tìm kiếm nhanh công cụ / chỉ định lâm sàng</span>
@@ -628,34 +713,46 @@ export function initCDSSHub(containerId: string): void {
     attachEvents();
   }
 
-  // Render individual clean card (NO LENGTHY TEXT, ICON-OPTIMIZED)
+  // Render individual clean card (SCANNABLE, HIGH-CONTRAST, BEDSIDE-OPTIMIZED)
   function renderCleanCard(m: CDSSModuleMeta): string {
     const isPinned = pinnedSlugs.includes(m.slug);
     const isStat = m.urgency === 'stat';
 
     return `
       <article class="cdss-card-clean ${isStat ? 'is-stat-card' : ''}" data-slug="${m.slug}">
-        <div class="cdss-card-clean-top">
-          <!-- Icon Container -->
-          <div class="cdss-icon-box cdss-icon--${m.category}">
-            <i class="${m.icon}"></i>
+        <div class="cdss-card-body-main">
+          <div class="cdss-card-clean-top">
+            <!-- Icon Container -->
+            <div class="cdss-icon-box cdss-icon--${m.category}" aria-hidden="true">
+              <i class="${m.icon}"></i>
+            </div>
+
+            <!-- Title & Department -->
+            <div class="cdss-card-title-col">
+              <div class="cdss-card-dept-row">
+                <span class="cdss-card-dept-label">${m.department || m.categoryName}</span>
+                ${isStat ? `<span class="cdss-stat-micro-badge"><i class="fa-solid fa-bolt-lightning" aria-hidden="true"></i> STAT</span>` : ''}
+              </div>
+              <h2 class="cdss-card-clean-title">
+                <a href="${m.standaloneUrl}" class="cdss-card-link-title" data-slug="${m.slug}">
+                  ${m.shortTitle || m.title}
+                </a>
+              </h2>
+            </div>
           </div>
 
-          <!-- Title & Department -->
-          <div class="cdss-card-title-col">
-            <div class="cdss-card-dept-row">
-              <span class="cdss-card-dept-label">${m.department || m.categoryName}</span>
-              ${isStat ? `<span class="cdss-stat-micro-badge"><i class="fa-solid fa-bolt-lightning"></i> STAT</span>` : ''}
+          ${m.statTrigger ? `
+            <p class="cdss-card-trigger" title="${escapeHtml(m.statTrigger)}">${m.statTrigger}</p>
+          ` : ''}
+
+          ${m.badge ? `
+            <div class="cdss-card-meta-row">
+              <span class="cdss-card-ebm-pill"><i class="fa-solid fa-book-medical" aria-hidden="true"></i> ${m.badge}</span>
             </div>
-            <h3 class="cdss-card-clean-title">
-              <a href="${m.standaloneUrl}" class="cdss-card-link-title" data-slug="${m.slug}">
-                ${m.shortTitle || m.title}
-              </a>
-            </h3>
-          </div>
+          ` : ''}
         </div>
 
-        <!-- Bottom Action Buttons Strip (Icon-optimized for rapid clinician interaction) -->
+        <!-- Bottom Action Buttons Strip (Ergonomic touch targets >= 36px/44px) -->
         <div class="cdss-card-action-strip">
           <div class="cdss-action-left-icons">
             <!-- Pin Favorite Button -->
@@ -664,9 +761,10 @@ export function initCDSSHub(containerId: string): void {
               class="cdss-tool-icon-btn ${isPinned ? 'is-pinned' : ''}" 
               data-pin-slug="${m.slug}" 
               title="${isPinned ? 'Bỏ ghim khỏi đầu trang' : 'Ghim công cụ yêu thích'}"
-              aria-label="${isPinned ? 'Bỏ ghim' : 'Ghim'}"
+              aria-label="${isPinned ? `Bỏ ghim ${m.shortTitle || m.title}` : `Ghim ${m.shortTitle || m.title}`}"
+              aria-pressed="${isPinned}"
             >
-              <i class="${isPinned ? 'fa-solid' : 'fa-regular'} fa-star"></i>
+              <i class="${isPinned ? 'fa-solid' : 'fa-regular'} fa-star" aria-hidden="true"></i>
             </button>
 
             <!-- Quick Info / Guideline Modal Button -->
@@ -675,9 +773,9 @@ export function initCDSSHub(containerId: string): void {
               class="cdss-tool-icon-btn cdss-info-trigger-btn" 
               data-info-slug="${m.slug}" 
               title="Xem nhanh chỉ định, hướng dẫn EBM &amp; phác đồ"
-              aria-label="Thông tin lâm sàng"
+              aria-label="Xem thông tin lâm sàng ${m.shortTitle || m.title}"
             >
-              <i class="fa-solid fa-circle-info"></i>
+              <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
             </button>
           </div>
 
@@ -688,8 +786,8 @@ export function initCDSSHub(containerId: string): void {
             data-slug="${m.slug}"
             title="Mở công cụ ${m.shortTitle || m.title}"
           >
-            <span>Mở</span>
-            <i class="fa-solid fa-arrow-right"></i>
+            <span>Mở công cụ</span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
           </a>
         </div>
       </article>
@@ -787,60 +885,34 @@ export function initCDSSHub(containerId: string): void {
     `;
   }
 
-  // Render Calculator Tab Content
-  function renderCalculatorContent(): string {
+  // Render Calculator Results Panel Inner HTML (Single Source of Truth)
+  function renderCalculatorResultsInner(): string {
     if (calcTab === 'renal') {
       const crcl = calculateCrCl();
       const egfr = calculateCKDEPI();
       return `
-        <div class="cdss-calc-grid">
-          <div class="cdss-calc-inputs">
-            <div class="cdss-calc-form-group">
-              <label>Tuổi (năm):</label>
-              <input type="number" id="calc-age" class="cdss-calc-input" value="${calcData.age}" min="1" max="120" />
-            </div>
-            <div class="cdss-calc-form-group">
-              <label>Giới tính:</label>
-              <div class="cdss-calc-radio-group">
-                <label><input type="radio" name="calc-sex" value="male" ${calcData.sex === 'male' ? 'checked' : ''} /> Nam</label>
-                <label><input type="radio" name="calc-sex" value="female" ${calcData.sex === 'female' ? 'checked' : ''} /> Nữ</label>
-              </div>
-            </div>
-            <div class="cdss-calc-form-group">
-              <label>Cân nặng (kg):</label>
-              <input type="number" id="calc-weight" class="cdss-calc-input" value="${calcData.weight}" min="10" max="300" />
-            </div>
-            <div class="cdss-calc-form-group">
-              <label>Serum Creatinine (µmol/L):</label>
-              <input type="number" id="calc-scr" class="cdss-calc-input" value="${calcData.scr}" min="10" max="2000" />
-            </div>
+        <h5 class="cdss-calc-res-title">Kết Quả Chức Năng Thận</h5>
+        <div class="cdss-calc-metrics">
+          <div class="cdss-metric-box">
+            <span class="cdss-metric-label">Cockcroft-Gault (CrCl)</span>
+            <span class="cdss-metric-val ${crcl < 30 ? 'text-red-500' : crcl < 60 ? 'text-amber-500' : 'text-teal-600'}">
+              ${crcl} <small>mL/phút</small>
+            </span>
+            <span class="cdss-metric-sub">Dùng hiệu chỉnh liều kháng sinh &amp; Vancomycin</span>
           </div>
 
-          <div class="cdss-calc-results-card" id="calc-results-panel">
-            <h5 class="cdss-calc-res-title">Kết Quả Chức Năng Thận</h5>
-            <div class="cdss-calc-metrics">
-              <div class="cdss-metric-box">
-                <span class="cdss-metric-label">Cockcroft-Gault (CrCl)</span>
-                <span class="cdss-metric-val ${crcl < 30 ? 'text-red-500' : crcl < 60 ? 'text-amber-500' : 'text-teal-600'}">
-                  ${crcl} <small>mL/phút</small>
-                </span>
-                <span class="cdss-metric-sub">Dùng hiệu chỉnh liều kháng sinh &amp; Vancomycin</span>
-              </div>
-
-              <div class="cdss-metric-box">
-                <span class="cdss-metric-label">CKD-EPI 2021 (eGFR)</span>
-                <span class="cdss-metric-val ${egfr < 30 ? 'text-red-500' : egfr < 60 ? 'text-amber-500' : 'text-teal-600'}">
-                  ${egfr} <small>mL/phút/1.73m²</small>
-                </span>
-                <span class="cdss-metric-sub">Phân giai đoạn bệnh thận mạn (KDIGO)</span>
-              </div>
-            </div>
-
-            <div class="cdss-calc-nav-hint">
-              <i class="fa-solid fa-arrow-right text-teal-600"></i>
-              <a href="infectosepsis/index.html?stage=3" class="cdss-calc-link">Chuyển sang InfectoSepsis — Tính Liều 43 Kháng Sinh &gt;</a>
-            </div>
+          <div class="cdss-metric-box">
+            <span class="cdss-metric-label">CKD-EPI 2021 (eGFR)</span>
+            <span class="cdss-metric-val ${egfr < 30 ? 'text-red-500' : egfr < 60 ? 'text-amber-500' : 'text-teal-600'}">
+              ${egfr} <small>mL/phút/1.73m²</small>
+            </span>
+            <span class="cdss-metric-sub">Phân giai đoạn bệnh thận mạn (KDIGO)</span>
           </div>
+        </div>
+
+        <div class="cdss-calc-nav-hint">
+          <i class="fa-solid fa-arrow-right text-teal-600" aria-hidden="true"></i>
+          <a href="infectosepsis/index.html?stage=3" class="cdss-calc-link">Chuyển sang InfectoSepsis — Tính Liều 43 Kháng Sinh</a>
         </div>
       `;
     }
@@ -848,46 +920,24 @@ export function initCDSSHub(containerId: string): void {
     if (calcTab === 'body') {
       const { bmi, ibw, adjbw, cat } = calculateBMI();
       return `
-        <div class="cdss-calc-grid">
-          <div class="cdss-calc-inputs">
-            <div class="cdss-calc-form-group">
-              <label>Chiều cao (cm):</label>
-              <input type="number" id="calc-height" class="cdss-calc-input" value="${calcData.height}" min="50" max="250" />
-            </div>
-            <div class="cdss-calc-form-group">
-              <label>Cân nặng thực tế (kg):</label>
-              <input type="number" id="calc-weight-body" class="cdss-calc-input" value="${calcData.weight}" min="10" max="300" />
-            </div>
-            <div class="cdss-calc-form-group">
-              <label>Giới tính:</label>
-              <div class="cdss-calc-radio-group">
-                <label><input type="radio" name="calc-sex-body" value="male" ${calcData.sex === 'male' ? 'checked' : ''} /> Nam</label>
-                <label><input type="radio" name="calc-sex-body" value="female" ${calcData.sex === 'female' ? 'checked' : ''} /> Nữ</label>
-              </div>
-            </div>
+        <h5 class="cdss-calc-res-title">Chỉ Số Nhân Trắc &amp; Liều Dùng</h5>
+        <div class="cdss-calc-metrics">
+          <div class="cdss-metric-box">
+            <span class="cdss-metric-label">BMI Thể Trạng: <strong>${cat}</strong></span>
+            <span class="cdss-metric-val ${bmi >= 30 ? 'text-red-500' : bmi >= 25 ? 'text-amber-500' : 'text-teal-600'}">
+              ${bmi} <small>kg/m²</small>
+            </span>
           </div>
 
-          <div class="cdss-calc-results-card" id="calc-results-panel">
-            <h5 class="cdss-calc-res-title">Chỉ Số Nhân Trắc &amp; Liều Dùng</h5>
-            <div class="cdss-calc-metrics">
-              <div class="cdss-metric-box">
-                <span class="cdss-metric-label">BMI Thể Trạng: <strong>${cat}</strong></span>
-                <span class="cdss-metric-val ${bmi >= 30 ? 'text-red-500' : bmi >= 25 ? 'text-amber-500' : 'text-teal-600'}">
-                  ${bmi} <small>kg/m²</small>
-                </span>
-              </div>
+          <div class="cdss-metric-box">
+            <span class="cdss-metric-label">Cân Nặng Lý Tưởng (IBW Devine)</span>
+            <span class="cdss-metric-val">${ibw} <small>kg</small></span>
+          </div>
 
-              <div class="cdss-metric-box">
-                <span class="cdss-metric-label">Cân Nặng Lý Tưởng (IBW Devine)</span>
-                <span class="cdss-metric-val">${ibw} <small>kg</small></span>
-              </div>
-
-              <div class="cdss-metric-box">
-                <span class="cdss-metric-label">Cân Nặng Hiệu Chỉnh (AdjBW 40%)</span>
-                <span class="cdss-metric-val">${adjbw} <small>kg</small></span>
-                <span class="cdss-metric-sub">Sử dụng khi bệnh nhân béo phì (TBW &gt; 120% IBW)</span>
-              </div>
-            </div>
+          <div class="cdss-metric-box">
+            <span class="cdss-metric-label">Cân Nặng Hiệu Chỉnh (AdjBW 40%)</span>
+            <span class="cdss-metric-val">${adjbw} <small>kg</small></span>
+            <span class="cdss-metric-sub">Sử dụng khi bệnh nhân béo phì (TBW &gt; 120% IBW)</span>
           </div>
         </div>
       `;
@@ -896,80 +946,152 @@ export function initCDSSHub(containerId: string): void {
     if (calcTab === 'map') {
       const { map, isHypotension } = calculateMAP();
       return `
+        <h5 class="cdss-calc-res-title">Huyết Áp Động Mạch Trung Bình (MAP)</h5>
+        <div class="cdss-calc-metrics">
+          <div class="cdss-metric-box">
+            <span class="cdss-metric-label">Công thức: MAP = [SBP + (2 × DBP)] / 3</span>
+            <span class="cdss-metric-val ${isHypotension ? 'text-red-500' : 'text-teal-600'}">
+              ${map} <small>mmHg</small>
+            </span>
+            ${isHypotension ? `
+              <div class="cdss-alert-strip-red" role="alert">
+                <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                <span><strong>CẢNH BÁO TỤT HUYẾT ÁP (MAP &lt; 65 mmHg):</strong> Nguy cơ giảm tưới máu tạng, kích hoạt hồi sức dịch Sepsis / Vận mạch!</span>
+              </div>
+            ` : `
+              <span class="cdss-metric-sub cdss-metric-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Đạt đích tưới máu mô tối thiểu (MAP ≥ 65 mmHg)</span>
+            `}
+          </div>
+        </div>
+
+        <div class="cdss-calc-nav-hint">
+          <i class="fa-solid fa-arrow-right text-teal-600" aria-hidden="true"></i>
+          <a href="infectosepsis/index.html?stage=1" class="cdss-calc-link">Chuyển sang InfectoSepsis — Sàng Lọc Sepsis &amp; Sốc Nhiễm Khuẩn</a>
+        </div>
+      `;
+    }
+
+    const { pf, ards, color } = calculatePF();
+    return `
+      <h5 class="cdss-calc-res-title">Chỉ Số Oxy Hóa Máu (Horowitz P/F Ratio)</h5>
+      <div class="cdss-calc-metrics">
+        <div class="cdss-metric-box">
+          <span class="cdss-metric-label">Tỷ Số PaO2 / FiO2</span>
+          <span class="cdss-metric-val" style="color: ${color};">
+            ${pf} <small>mmHg</small>
+          </span>
+          <div class="cdss-metric-sub" style="font-weight: 700; color: ${color};">
+            ${ards}
+          </div>
+        </div>
+      </div>
+
+      <div class="cdss-calc-nav-hint">
+        <i class="fa-solid fa-arrow-right text-teal-600" aria-hidden="true"></i>
+        <a href="abg/index.html" class="cdss-calc-link">Phân tích chuyên sâu tại Khí Máu Động Mạch ABG Pro</a>
+      </div>
+    `;
+  }
+
+  // Render Calculator Tab Content
+  function renderCalculatorContent(): string {
+    if (calcTab === 'renal') {
+      return `
         <div class="cdss-calc-grid">
           <div class="cdss-calc-inputs">
             <div class="cdss-calc-form-group">
-              <label>Huyết áp tâm thu (SBP mmHg):</label>
-              <input type="number" id="calc-sbp" class="cdss-calc-input" value="${calcData.sbp}" min="40" max="300" />
+              <label for="calc-age">Tuổi (năm):</label>
+              <input type="number" inputmode="numeric" id="calc-age" class="cdss-calc-input" value="${calcData.age}" min="1" max="120" />
             </div>
             <div class="cdss-calc-form-group">
-              <label>Huyết áp tâm trương (DBP mmHg):</label>
-              <input type="number" id="calc-dbp" class="cdss-calc-input" value="${calcData.dbp}" min="20" max="200" />
+              <span class="cdss-calc-group-label" id="calc-sex-label">Giới tính:</span>
+              <div class="cdss-calc-radio-group" role="radiogroup" aria-labelledby="calc-sex-label">
+                <label class="cdss-calc-radio-pill ${calcData.sex === 'male' ? 'checked' : ''}"><input type="radio" name="calc-sex" value="male" ${calcData.sex === 'male' ? 'checked' : ''} /> <span>Nam</span></label>
+                <label class="cdss-calc-radio-pill ${calcData.sex === 'female' ? 'checked' : ''}"><input type="radio" name="calc-sex" value="female" ${calcData.sex === 'female' ? 'checked' : ''} /> <span>Nữ</span></label>
+              </div>
+            </div>
+            <div class="cdss-calc-form-group">
+              <label for="calc-weight">Cân nặng (kg):</label>
+              <input type="number" inputmode="decimal" id="calc-weight" class="cdss-calc-input" value="${calcData.weight}" min="10" max="300" />
+            </div>
+            <div class="cdss-calc-form-group">
+              <label for="calc-scr">Serum Creatinine (µmol/L):</label>
+              <input type="number" inputmode="decimal" id="calc-scr" class="cdss-calc-input" value="${calcData.scr}" min="10" max="2000" />
             </div>
           </div>
 
-          <div class="cdss-calc-results-card" id="calc-results-panel">
-            <h5 class="cdss-calc-res-title">Huyết Áp Động Mạch Trung Bình (MAP)</h5>
-            <div class="cdss-calc-metrics">
-              <div class="cdss-metric-box">
-                <span class="cdss-metric-label">Công thức: MAP = [SBP + (2 × DBP)] / 3</span>
-                <span class="cdss-metric-val ${isHypotension ? 'text-red-500' : 'text-teal-600'}">
-                  ${map} <small>mmHg</small>
-                </span>
-                ${isHypotension ? `
-                  <div class="cdss-alert-strip-red">
-                    <i class="fa-solid fa-triangle-exclamation"></i>
-                    <span><strong>CẢNH BÁO TỤT HUYẾT ÁP (MAP &lt; 65 mmHg):</strong> Nguy cơ giảm tưới máu tạng, kích hoạt hồi sức dịch Sepsis / Vận mạch!</span>
-                  </div>
-                ` : `
-                  <span class="cdss-metric-sub text-emerald-600">✓ Đạt đích tưới máu mô tối thiểu (MAP ≥ 65 mmHg)</span>
-                `}
-              </div>
-            </div>
-
-            <div class="cdss-calc-nav-hint">
-              <i class="fa-solid fa-arrow-right text-teal-600"></i>
-              <a href="infectosepsis/index.html?stage=1" class="cdss-calc-link">Chuyển sang InfectoSepsis — Sàng Lọc Sepsis &amp; Sốc Nhiễm Khuẩn &gt;</a>
-            </div>
+          <div class="cdss-calc-results-card" id="calc-results-panel" aria-live="polite">
+            ${renderCalculatorResultsInner()}
           </div>
         </div>
       `;
     }
 
-    // pf tab
-    const { pf, ards, color } = calculatePF();
-    return `
-      <div class="cdss-calc-grid">
-        <div class="cdss-calc-inputs">
-          <div class="cdss-calc-form-group">
-            <label>PaO2 (mmHg - từ khí máu động mạch):</label>
-            <input type="number" id="calc-pao2" class="cdss-calc-input" value="${calcData.pao2}" min="20" max="600" />
-          </div>
-          <div class="cdss-calc-form-group">
-            <label>FiO2 (% - nồng độ oxy hít vào):</label>
-            <input type="number" id="calc-fio2" class="cdss-calc-input" value="${calcData.fio2}" min="21" max="100" />
-            <span class="cdss-input-subtext">Khí phòng: 21%, Canula 1-6L: 24-44%, Mask: 40-100%</span>
-          </div>
-        </div>
-
-        <div class="cdss-calc-results-card" id="calc-results-panel">
-          <h5 class="cdss-calc-res-title">Chỉ Số Oxy Hóa Máu (Horowitz P/F Ratio)</h5>
-          <div class="cdss-calc-metrics">
-            <div class="cdss-metric-box">
-              <span class="cdss-metric-label">Tỷ Số PaO2 / FiO2</span>
-              <span class="cdss-metric-val" style="color: ${color};">
-                ${pf} <small>mmHg</small>
-              </span>
-              <div class="cdss-metric-sub" style="font-weight: 700; color: ${color};">
-                ${ards}
+    if (calcTab === 'body') {
+      return `
+        <div class="cdss-calc-grid">
+          <div class="cdss-calc-inputs">
+            <div class="cdss-calc-form-group">
+              <label for="calc-height">Chiều cao (cm):</label>
+              <input type="number" inputmode="decimal" id="calc-height" class="cdss-calc-input" value="${calcData.height}" min="50" max="250" />
+            </div>
+            <div class="cdss-calc-form-group">
+              <label for="calc-weight-body">Cân nặng thực tế (kg):</label>
+              <input type="number" inputmode="decimal" id="calc-weight-body" class="cdss-calc-input" value="${calcData.weight}" min="10" max="300" />
+            </div>
+            <div class="cdss-calc-form-group">
+              <span class="cdss-calc-group-label" id="calc-sex-body-label">Giới tính:</span>
+              <div class="cdss-calc-radio-group" role="radiogroup" aria-labelledby="calc-sex-body-label">
+                <label class="cdss-calc-radio-pill ${calcData.sex === 'male' ? 'checked' : ''}"><input type="radio" name="calc-sex-body" value="male" ${calcData.sex === 'male' ? 'checked' : ''} /> <span>Nam</span></label>
+                <label class="cdss-calc-radio-pill ${calcData.sex === 'female' ? 'checked' : ''}"><input type="radio" name="calc-sex-body" value="female" ${calcData.sex === 'female' ? 'checked' : ''} /> <span>Nữ</span></label>
               </div>
             </div>
           </div>
 
-          <div class="cdss-calc-nav-hint">
-            <i class="fa-solid fa-arrow-right text-teal-600"></i>
-            <a href="abg/index.html" class="cdss-calc-link">Phân tích chuyên sâu tại Khí Máu Động Mạch ABG Pro &gt;</a>
+          <div class="cdss-calc-results-card" id="calc-results-panel" aria-live="polite">
+            ${renderCalculatorResultsInner()}
           </div>
+        </div>
+      `;
+    }
+
+    if (calcTab === 'map') {
+      return `
+        <div class="cdss-calc-grid">
+          <div class="cdss-calc-inputs">
+            <div class="cdss-calc-form-group">
+              <label for="calc-sbp">Huyết áp tâm thu (SBP mmHg):</label>
+              <input type="number" inputmode="numeric" id="calc-sbp" class="cdss-calc-input" value="${calcData.sbp}" min="40" max="300" />
+            </div>
+            <div class="cdss-calc-form-group">
+              <label for="calc-dbp">Huyết áp tâm trương (DBP mmHg):</label>
+              <input type="number" inputmode="numeric" id="calc-dbp" class="cdss-calc-input" value="${calcData.dbp}" min="20" max="200" />
+            </div>
+          </div>
+
+          <div class="cdss-calc-results-card" id="calc-results-panel" aria-live="polite">
+            ${renderCalculatorResultsInner()}
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="cdss-calc-grid">
+        <div class="cdss-calc-inputs">
+          <div class="cdss-calc-form-group">
+            <label for="calc-pao2">PaO2 (mmHg - từ khí máu động mạch):</label>
+            <input type="number" inputmode="decimal" id="calc-pao2" class="cdss-calc-input" value="${calcData.pao2}" min="20" max="600" />
+          </div>
+          <div class="cdss-calc-form-group">
+            <label for="calc-fio2">FiO2 (% - nồng độ oxy hít vào):</label>
+            <input type="number" inputmode="numeric" id="calc-fio2" class="cdss-calc-input" value="${calcData.fio2}" min="21" max="100" />
+            <span class="cdss-input-subtext">Khí phòng: 21%, Canula 1-6L: 24-44%, Mask: 40-100%</span>
+          </div>
+        </div>
+
+        <div class="cdss-calc-results-card" id="calc-results-panel" aria-live="polite">
+          ${renderCalculatorResultsInner()}
         </div>
       </div>
     `;
@@ -978,16 +1100,14 @@ export function initCDSSHub(containerId: string): void {
   function updateCalculatorView() {
     const modalBody = document.getElementById('cdss-calc-modal-body');
     if (!modalBody) return;
-    
+
     // Re-render tab buttons active state
     const calcTabBtns = container.querySelectorAll('.cdss-calc-tab');
     calcTabBtns.forEach(btn => {
       const t = btn.getAttribute('data-calc-tab');
-      if (t === calcTab) {
-        btn.classList.add('active');
-      } else {
-        btn.classList.remove('active');
-      }
+      const isSelected = t === calcTab;
+      btn.classList.toggle('active', isSelected);
+      btn.setAttribute('aria-selected', String(isSelected));
     });
 
     modalBody.innerHTML = renderCalculatorContent();
@@ -1004,100 +1124,7 @@ export function initCDSSHub(containerId: string): void {
           // Update only results panel for zero-flicker typing
           const panel = document.getElementById('calc-results-panel');
           if (panel) {
-            if (calcTab === 'renal') {
-              const crcl = calculateCrCl();
-              const egfr = calculateCKDEPI();
-              panel.innerHTML = `
-                <h5 class="cdss-calc-res-title">Kết Quả Chức Năng Thận</h5>
-                <div class="cdss-calc-metrics">
-                  <div class="cdss-metric-box">
-                    <span class="cdss-metric-label">Cockcroft-Gault (CrCl)</span>
-                    <span class="cdss-metric-val ${crcl < 30 ? 'text-red-500' : crcl < 60 ? 'text-amber-500' : 'text-teal-600'}">
-                      ${crcl} <small>mL/phút</small>
-                    </span>
-                    <span class="cdss-metric-sub">Dùng hiệu chỉnh liều kháng sinh &amp; Vancomycin</span>
-                  </div>
-                  <div class="cdss-metric-box">
-                    <span class="cdss-metric-label">CKD-EPI 2021 (eGFR)</span>
-                    <span class="cdss-metric-val ${egfr < 30 ? 'text-red-500' : egfr < 60 ? 'text-amber-500' : 'text-teal-600'}">
-                      ${egfr} <small>mL/phút/1.73m²</small>
-                    </span>
-                    <span class="cdss-metric-sub">Phân giai đoạn bệnh thận mạn (KDIGO)</span>
-                  </div>
-                </div>
-                <div class="cdss-calc-nav-hint">
-                  <i class="fa-solid fa-arrow-right text-teal-600"></i>
-                  <a href="infectosepsis/index.html?stage=3" class="cdss-calc-link">Chuyển sang InfectoSepsis — Tính Liều 43 Kháng Sinh &gt;</a>
-                </div>
-              `;
-            } else if (calcTab === 'body') {
-              const { bmi, ibw, adjbw, cat } = calculateBMI();
-              panel.innerHTML = `
-                <h5 class="cdss-calc-res-title">Chỉ Số Nhân Trắc &amp; Liều Dùng</h5>
-                <div class="cdss-calc-metrics">
-                  <div class="cdss-metric-box">
-                    <span class="cdss-metric-label">BMI Thể Trạng: <strong>${cat}</strong></span>
-                    <span class="cdss-metric-val ${bmi >= 30 ? 'text-red-500' : bmi >= 25 ? 'text-amber-500' : 'text-teal-600'}">
-                      ${bmi} <small>kg/m²</small>
-                    </span>
-                  </div>
-                  <div class="cdss-metric-box">
-                    <span class="cdss-metric-label">Cân Nặng Lý Tưởng (IBW Devine)</span>
-                    <span class="cdss-metric-val">${ibw} <small>kg</small></span>
-                  </div>
-                  <div class="cdss-metric-box">
-                    <span class="cdss-metric-label">Cân Nặng Hiệu Chỉnh (AdjBW 40%)</span>
-                    <span class="cdss-metric-val">${adjbw} <small>kg</small></span>
-                    <span class="cdss-metric-sub">Sử dụng khi bệnh nhân béo phì (TBW &gt; 120% IBW)</span>
-                  </div>
-                </div>
-              `;
-            } else if (calcTab === 'map') {
-              const { map, isHypotension } = calculateMAP();
-              panel.innerHTML = `
-                <h5 class="cdss-calc-res-title">Huyết Áp Động Mạch Trung Bình (MAP)</h5>
-                <div class="cdss-calc-metrics">
-                  <div class="cdss-metric-box">
-                    <span class="cdss-metric-label">Công thức: MAP = [SBP + (2 × DBP)] / 3</span>
-                    <span class="cdss-metric-val ${isHypotension ? 'text-red-500' : 'text-teal-600'}">
-                      ${map} <small>mmHg</small>
-                    </span>
-                    ${isHypotension ? `
-                      <div class="cdss-alert-strip-red">
-                        <i class="fa-solid fa-triangle-exclamation"></i>
-                        <span><strong>CẢNH BÁO TỤT HUYẾT ÁP (MAP &lt; 65 mmHg):</strong> Nguy cơ giảm tưới máu tạng, kích hoạt hồi sức dịch Sepsis / Vận mạch!</span>
-                      </div>
-                    ` : `
-                      <span class="cdss-metric-sub text-emerald-600">✓ Đạt đích tưới máu mô tối thiểu (MAP ≥ 65 mmHg)</span>
-                    `}
-                  </div>
-                </div>
-                <div class="cdss-calc-nav-hint">
-                  <i class="fa-solid fa-arrow-right text-teal-600"></i>
-                  <a href="infectosepsis/index.html?stage=1" class="cdss-calc-link">Chuyển sang InfectoSepsis — Sàng Lọc Sepsis &amp; Sốc Nhiễm Khuẩn &gt;</a>
-                </div>
-              `;
-            } else if (calcTab === 'pf') {
-              const { pf, ards, color } = calculatePF();
-              panel.innerHTML = `
-                <h5 class="cdss-calc-res-title">Chỉ Số Oxy Hóa Máu (Horowitz P/F Ratio)</h5>
-                <div class="cdss-calc-metrics">
-                  <div class="cdss-metric-box">
-                    <span class="cdss-metric-label">Tỷ Số PaO2 / FiO2</span>
-                    <span class="cdss-metric-val" style="color: ${color};">
-                      ${pf} <small>mmHg</small>
-                    </span>
-                    <div class="cdss-metric-sub" style="font-weight: 700; color: ${color};">
-                      ${ards}
-                    </div>
-                  </div>
-                </div>
-                <div class="cdss-calc-nav-hint">
-                  <i class="fa-solid fa-arrow-right text-teal-600"></i>
-                  <a href="abg/index.html" class="cdss-calc-link">Phân tích chuyên sâu tại Khí Máu Động Mạch ABG Pro &gt;</a>
-                </div>
-              `;
-            }
+            panel.innerHTML = renderCalculatorResultsInner();
           }
         });
       }
@@ -1123,6 +1150,26 @@ export function initCDSSHub(containerId: string): void {
   }
 
   function attachEvents() {
+    // 0. Header Quick Actions
+    const hubCalcBtn = document.getElementById('hub-open-calc');
+    if (hubCalcBtn) {
+      hubCalcBtn.addEventListener('click', () => {
+        lastTriggerEl = hubCalcBtn;
+        isCalculatorOpen = !isCalculatorOpen;
+        render();
+        if (isCalculatorOpen) focusModalOnOpen('#cdss-close-calc');
+      });
+    }
+
+    const hubPaletteBtn = document.getElementById('hub-open-palette');
+    if (hubPaletteBtn) {
+      hubPaletteBtn.addEventListener('click', () => {
+        if ((window as any).CliniPortal && typeof (window as any).CliniPortal.openPalette === 'function') {
+          (window as any).CliniPortal.openPalette();
+        }
+      });
+    }
+
     // 1. Search Input
     const searchInput = document.getElementById('cdss-search-input') as HTMLInputElement;
     if (searchInput) {
@@ -1177,6 +1224,7 @@ export function initCDSSHub(containerId: string): void {
       closeCalcBtn.addEventListener('click', () => {
         isCalculatorOpen = false;
         render();
+        restoreLastFocus();
       });
     }
 
@@ -1186,6 +1234,7 @@ export function initCDSSHub(containerId: string): void {
         if (e.target === calcOverlay) {
           isCalculatorOpen = false;
           render();
+          restoreLastFocus();
         }
       });
     }
@@ -1210,6 +1259,7 @@ export function initCDSSHub(containerId: string): void {
       closeShortcutsBtn.addEventListener('click', () => {
         isShortcutsOpen = false;
         render();
+        restoreLastFocus();
       });
     }
 
@@ -1219,6 +1269,7 @@ export function initCDSSHub(containerId: string): void {
         if (e.target === shortcutsOverlay) {
           isShortcutsOpen = false;
           render();
+          restoreLastFocus();
         }
       });
     }
@@ -1231,8 +1282,10 @@ export function initCDSSHub(containerId: string): void {
         e.preventDefault();
         const slug = btn.getAttribute('data-info-slug');
         if (slug) {
+          lastTriggerEl = btn as HTMLElement;
           infoModalSlug = slug;
           render();
+          focusModalOnOpen('#cdss-close-info');
         }
       });
     });
@@ -1242,6 +1295,7 @@ export function initCDSSHub(containerId: string): void {
       closeInfoBtn.addEventListener('click', () => {
         infoModalSlug = null;
         render();
+        restoreLastFocus();
       });
     }
 
@@ -1251,6 +1305,7 @@ export function initCDSSHub(containerId: string): void {
         if (e.target === infoOverlay) {
           infoModalSlug = null;
           render();
+          restoreLastFocus();
         }
       });
     }
@@ -1349,8 +1404,11 @@ export function initCDSSHub(containerId: string): void {
   if (navCalcBtn) {
     navCalcBtn.addEventListener('click', (e) => {
       e.preventDefault();
+      lastTriggerEl = navCalcBtn;
       isCalculatorOpen = !isCalculatorOpen;
       render();
+      if (isCalculatorOpen) focusModalOnOpen('#cdss-close-calc');
+      else restoreLastFocus();
     });
   }
 
@@ -1367,17 +1425,19 @@ export function initCDSSHub(containerId: string): void {
   if (navShortcutsBtn) {
     navShortcutsBtn.addEventListener('click', (e) => {
       e.preventDefault();
+      lastTriggerEl = navShortcutsBtn;
       isShortcutsOpen = true;
       render();
+      focusModalOnOpen('#cdss-close-shortcuts');
     });
   }
 
   // Global Keyboard Shortcuts (bound once)
   document.addEventListener('keydown', (e) => {
     // 1. / key: Search focus
-    if (e.key === '/' && 
-        document.activeElement?.tagName !== 'INPUT' && 
-        document.activeElement?.tagName !== 'TEXTAREA') {
+    if (e.key === '/' &&
+      document.activeElement?.tagName !== 'INPUT' &&
+      document.activeElement?.tagName !== 'TEXTAREA') {
       e.preventDefault();
       const input = document.getElementById('cdss-search-input') as HTMLInputElement;
       if (input) {
@@ -1389,8 +1449,11 @@ export function initCDSSHub(containerId: string): void {
     // 2. Alt+C: Toggle Bedside Calculator
     if (e.altKey && e.key.toLowerCase() === 'c') {
       e.preventDefault();
+      lastTriggerEl = document.activeElement as HTMLElement | null;
       isCalculatorOpen = !isCalculatorOpen;
       render();
+      if (isCalculatorOpen) focusModalOnOpen('#cdss-close-calc');
+      else restoreLastFocus();
     }
 
     // 3. Alt+S: Toggle STAT
@@ -1403,8 +1466,10 @@ export function initCDSSHub(containerId: string): void {
     // 4. ?: Shortcuts help
     if (e.key === '?' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
       e.preventDefault();
+      lastTriggerEl = document.activeElement as HTMLElement | null;
       isShortcutsOpen = true;
       render();
+      focusModalOnOpen('#cdss-close-shortcuts');
     }
 
     // 5. Esc: Close modals or search
@@ -1414,6 +1479,7 @@ export function initCDSSHub(containerId: string): void {
         isShortcutsOpen = false;
         infoModalSlug = null;
         render();
+        restoreLastFocus();
       } else if (searchQuery) {
         searchQuery = '';
         render();

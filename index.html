@@ -36,44 +36,46 @@
   </script>
   
   <!-- CliniPortal CDSS Shell Styles & Theme Script -->
-  <link rel="stylesheet" href="./shared/cdss-shell.css">
-  <link rel="stylesheet" href="./css/cdss-hub.css?v=3.2.0">
-  <script src="./shared/cdss-shell.js"></script>
+  <link rel="stylesheet" href="./shared/cdss-shell.css?v=3.3.0">
+  <link rel="stylesheet" href="./css/cdss-hub.css?v=3.3.0">
+  <script src="./shared/cdss-shell.js?v=3.3.0"></script>
 </head>
 <body>
-  <!-- Standardized Master Top Navigation Bar (HepaCDSS Style) -->
-  <header class="cdss-portal-navbar">
+  <a href="#cdss-hub-app" class="cdss-skip-link">Chuyển thẳng tới danh mục công cụ CDSS</a>
+
+  <!-- Standardized Master Top Navigation Bar (Clinical Accessible Style) -->
+  <header class="cdss-portal-navbar" role="banner">
     <div class="cdss-portal-nav-breadcrumbs">
-      <a href="./index.html" class="cdss-brand-link">
-        <div class="cdss-brand-icon">
-          <img src="./shared/cdss-logo.svg" alt="CDSS Logo" class="cdss-brand-logo-img" style="width:24px; height:24px; display:block;" />
+      <a href="./index.html" class="cdss-brand-link" aria-label="Trang chủ CDSS Platform Suite">
+        <div class="cdss-brand-icon" aria-hidden="true">
+          <img src="./shared/cdss-logo.svg" alt="" class="cdss-brand-logo-img" style="width:24px; height:24px; display:block;" />
         </div>
         <span class="cdss-brand-name">CDSS Platform</span>
       </a>
-      <i class="fa-solid fa-chevron-right separator"></i>
-      <span class="active"><i class="fa-solid fa-shapes text-teal-600"></i> 9 CDSS Lâm Sàng</span>
+      <i class="fa-solid fa-chevron-right separator" aria-hidden="true"></i>
+      <span class="active" aria-current="page"><i class="fa-solid fa-shapes text-teal-600" aria-hidden="true"></i> 9 CDSS Lâm Sàng</span>
     </div>
 
-    <div class="cdss-portal-nav-right">
-      <button id="nav-calc-btn" class="cdss-portal-nav-btn cdss-portal-icon-btn" title="Máy tính lâm sàng cấp tốc (Alt+C)" aria-label="Máy tính lâm sàng">
-        <i class="fa-solid fa-calculator"></i>
+    <div class="cdss-portal-nav-right" role="toolbar" aria-label="Công cụ thao tác nhanh">
+      <button id="nav-calc-btn" type="button" class="cdss-portal-nav-btn cdss-portal-icon-btn" title="Máy tính lâm sàng cấp tốc (Alt+C)" aria-label="Máy tính lâm sàng cấp tốc" aria-pressed="false">
+        <i class="fa-solid fa-calculator" aria-hidden="true"></i>
       </button>
-      <button id="nav-stat-btn" class="cdss-portal-nav-btn cdss-portal-icon-btn" title="Lọc tình huống cấp cứu STAT (Alt+S)" aria-label="Cấp cứu STAT">
-        <i class="fa-solid fa-bolt-lightning text-rose-500"></i>
+      <button id="nav-stat-btn" type="button" class="cdss-portal-nav-btn cdss-portal-icon-btn" title="Lọc tình huống cấp cứu STAT (Alt+S)" aria-label="Lọc tình huống cấp cứu STAT" aria-pressed="false">
+        <i class="fa-solid fa-bolt-lightning text-rose-500" aria-hidden="true"></i>
       </button>
-      <button id="nav-shortcuts-btn" class="cdss-portal-nav-btn cdss-portal-icon-btn" title="Phím tắt thao tác nhanh (?)" aria-label="Phím tắt">
-        <i class="fa-solid fa-keyboard"></i>
+      <button id="nav-shortcuts-btn" type="button" class="cdss-portal-nav-btn cdss-portal-icon-btn" title="Phím tắt thao tác nhanh (?)" aria-label="Phím tắt thao tác nhanh" aria-pressed="false">
+        <i class="fa-solid fa-keyboard" aria-hidden="true"></i>
       </button>
-      <button id="theme-toggle" class="cdss-portal-theme-btn" title="Chuyển chế độ Sáng/Tối" aria-label="Toggle Theme">
-        <i class="fa-solid fa-moon"></i>
+      <button id="theme-toggle" type="button" class="cdss-portal-theme-btn" title="Chuyển chế độ Sáng/Tối" aria-label="Chuyển chế độ giao diện Sáng hoặc Tối">
+        <i class="fa-solid fa-moon" aria-hidden="true"></i>
       </button>
     </div>
   </header>
 
   <!-- CDSS Hub Application Mount Container -->
-  <main id="cdss-hub-app"></main>
+  <main id="cdss-hub-app" tabindex="-1"></main>
 
   <!-- CDSS Hub Application Bundle (Pre-bundled IIFE) -->
-  <script src="./cdss-hub-bundle.js?v=3.2.0"></script>
+  <script src="./cdss-hub-bundle.js?v=3.3.0"></script>
 </body>
 </html>
