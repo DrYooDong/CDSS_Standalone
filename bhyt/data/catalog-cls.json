@@ -1,0 +1,4119 @@
+[
+  {
+    "id": "cls-cbc",
+    "kind": "cls",
+    "category": "Huyết học & Đông máu",
+    "name": "Tổng phân tích tế bào máu ngoại vi (máy đếm tự động laser / nhuộm tiêu bản)",
+    "aliases": [
+      "Công thức máu",
+      "CTM",
+      "CBC",
+      "TPT tế bào máu",
+      "Huyết đồ"
+    ],
+    "riskLevel": "medium",
+    "recommendedIcd": [
+      {
+        "code": "D50-D53",
+        "label": "Thiếu máu do dinh dưỡng",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 38
+      },
+      {
+        "code": "D56",
+        "label": "Thalassemia",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 38
+      },
+      {
+        "code": "D61.9",
+        "label": "Suy tủy xương không xác định",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 38
+      },
+      {
+        "code": "D64.9",
+        "label": "Thiếu máu không đặc hiệu",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 38
+      },
+      {
+        "code": "D69.3",
+        "label": "Giảm tiểu cầu miễn dịch nguyên phát",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 38
+      },
+      {
+        "code": "D69.5",
+        "label": "Giảm tiểu cầu thứ phát",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 38
+      },
+      {
+        "code": "R72",
+        "label": "Bất thường về bạch cầu",
+        "role": "secondary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 38
+      },
+      {
+        "code": "A41.9",
+        "label": "Nhiễm trùng huyết không xác định",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 38
+      },
+      {
+        "code": "R50",
+        "label": "Sốt không rõ nguyên nhân",
+        "role": "secondary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 28
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Đánh giá tình trạng thiếu máu, nhiễm trùng, suy tủy, hoặc rối loạn dòng bạch cầu/tiểu cầu. Theo Thông tư 35/2016/TT-BYT, hệ thống tự động hoàn toàn nhuộm tiêu bản thanh toán 01 lần/đợt khi có nghi ngờ bất thường tế bào.",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "startLine": 38,
+        "endLine": 38
+      }
+    ],
+    "checklist": [
+      {
+        "type": "frequency",
+        "text": "Hệ thống tự động hoàn toàn nhuộm tiêu bản thanh toán 01 lần/đợt khi có nghi ngờ bất thường tế bào (TT 35/2016/TT-BYT)."
+      }
+    ],
+    "legalRefs": [
+      "TT 35/2016/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "01-icd10-can-lam-sang-thuong-gap.md",
+        "section": "Mục 2 - Huyết học & Đông máu",
+        "startLine": 38,
+        "endLine": 38
+      }
+    ]
+  },
+  {
+    "id": "cls-ferritin-iron",
+    "kind": "cls",
+    "category": "Huyết học & Đông máu",
+    "name": "Định lượng Ferritin / Sắt huyết thanh",
+    "aliases": [
+      "Ferritin",
+      "Sắt huyết thanh",
+      "Fe huyết thanh",
+      "Dự trữ sắt"
+    ],
+    "riskLevel": "medium",
+    "recommendedIcd": [
+      {
+        "code": "D50",
+        "label": "Thiếu máu thiếu sắt",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 39
+      },
+      {
+        "code": "D50.0",
+        "label": "Thiếu máu thiếu sắt thứ phát do mất máu",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 39
+      },
+      {
+        "code": "D50.9",
+        "label": "Thiếu máu thiếu sắt không xác định",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 39
+      },
+      {
+        "code": "E83.1",
+        "label": "Rối loạn chuyển hóa sắt (Bệnh nhiễm sắc tố sắt / ứ sắt)",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 39
+      },
+      {
+        "code": "D56",
+        "label": "Thalassemia",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 39
+      },
+      {
+        "code": "N18",
+        "label": "Bệnh thận mạn",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 39
+      },
+      {
+        "code": "N18.5",
+        "label": "Suy thận mạn giai đoạn 5 (có dùng Erythropoietin)",
+        "role": "secondary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 39
+      },
+      {
+        "code": "D64.9",
+        "label": "Thiếu máu không đặc hiệu",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 39
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Chẩn đoán phân biệt thiếu máu thiếu sắt với thiếu máu trong bệnh mạn tính, theo dõi rối loạn chuyển hóa sắt.",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "startLine": 39,
+        "endLine": 39
+      },
+      {
+        "text": "Đánh giá dự trữ sắt trong thiếu máu, suy thận mạn lọc máu hoặc theo dõi thải sắt ở bệnh nhân Thalassemia.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 39,
+        "endLine": 39
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "01-icd10-can-lam-sang-thuong-gap.md",
+        "section": "Mục 2 - Huyết học & Đông máu",
+        "startLine": 39,
+        "endLine": 39
+      },
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.2 - Huyết học & Miễn dịch chuyên sâu",
+        "startLine": 39,
+        "endLine": 39
+      }
+    ]
+  },
+  {
+    "id": "cls-pt-aptt",
+    "kind": "cls",
+    "category": "Huyết học & Đông máu",
+    "name": "Thời gian Prothrombin (PT/TQ) & APTT (TCK)",
+    "aliases": [
+      "PT",
+      "TQ",
+      "INR",
+      "APTT",
+      "TCK",
+      "Đông máu cơ bản",
+      "Prothrombin"
+    ],
+    "riskLevel": "medium",
+    "recommendedIcd": [
+      {
+        "code": "D65",
+        "label": "Đông máu nội mạch rải rác (DIC)",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 40
+      },
+      {
+        "code": "D68.0",
+        "label": "Bệnh Von Willebrand",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 40
+      },
+      {
+        "code": "D68.2",
+        "label": "Thiếu hụt di truyền yếu tố đông máu khác",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 40
+      },
+      {
+        "code": "D68.3",
+        "label": "Rối loạn đông máu do chất chống đông trong máu",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 40
+      },
+      {
+        "code": "K74.6",
+        "label": "Xơ gan khác và không xác định",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 40
+      },
+      {
+        "code": "K72.0",
+        "label": "Suy gan cấp và bán cấp",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 40
+      },
+      {
+        "code": "Z92.1",
+        "label": "Tiền sử dùng thuốc chống đông kéo dài",
+        "role": "secondary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 40
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Đánh giá chức năng đông máu ngoại sinh và nội sinh, theo dõi điều trị thuốc chống đông, chuẩn bị phẫu thuật/thủ thuật, hoặc rà soát nguy cơ chảy máu.",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "startLine": 40,
+        "endLine": 40
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 35/2016/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "01-icd10-can-lam-sang-thuong-gap.md",
+        "section": "Mục 2 - Huyết học & Đông máu",
+        "startLine": 40,
+        "endLine": 40
+      }
+    ]
+  },
+  {
+    "id": "cls-fibrinogen-ddimer",
+    "kind": "cls",
+    "category": "Huyết học & Đông máu",
+    "name": "Định lượng Fibrinogen / D-Dimer",
+    "aliases": [
+      "D-Dimer",
+      "DDimer",
+      "Fibrinogen",
+      "Huyết khối",
+      "DIC"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "D65",
+        "label": "Đông máu nội mạch rải rác (DIC / Hội chứng tiêu fibrin)",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 41
+      },
+      {
+        "code": "I26",
+        "label": "Thuyên tắc phổi",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 38
+      },
+      {
+        "code": "I26.9",
+        "label": "Thuyên tắc mạch phổi không có tim phổi cấp",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 41
+      },
+      {
+        "code": "I80",
+        "label": "Viêm tắc tĩnh mạch sâu",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 38
+      },
+      {
+        "code": "I80.2",
+        "label": "Viêm tĩnh mạch và huyết khối tĩnh mạch sâu chi dưới",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 41
+      },
+      {
+        "code": "I63.9",
+        "label": "Nhồi máu não không xác định",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 41
+      },
+      {
+        "code": "R57.2",
+        "label": "Sốc nhiễm khuẩn",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 41
+      },
+      {
+        "code": "R07.1",
+        "label": "Đau ngực khi thở",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 38
+      },
+      {
+        "code": "O88",
+        "label": "Tắc mạch do thai sản",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 38
+      },
+      {
+        "code": "S82",
+        "label": "Gãy xương cẳng chân",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 38
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Chẩn đoán hội chứng tiêu fibrin, tắc mạch huyết khối, nghi ngờ thuyên tắc phổi hoặc đông máu nội mạch rải rác (DIC).",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "startLine": 41,
+        "endLine": 41
+      },
+      {
+        "text": "Chỉ định chẩn đoán huyết khối tĩnh mạch sâu, thuyên tắc phổi hoặc theo dõi hội chứng DIC.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 38,
+        "endLine": 38
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "01-icd10-can-lam-sang-thuong-gap.md",
+        "section": "Mục 2 - Huyết học & Đông máu",
+        "startLine": 41,
+        "endLine": 41
+      },
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.2 - Huyết học & Miễn dịch chuyên sâu",
+        "startLine": 38,
+        "endLine": 38
+      }
+    ]
+  },
+  {
+    "id": "cls-blood-group",
+    "kind": "cls",
+    "category": "Huyết học & Đông máu",
+    "name": "Định nhóm máu hệ ABO / Rh(D)",
+    "aliases": [
+      "Nhóm máu",
+      "ABO",
+      "Rh(D)",
+      "Định nhóm máu"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "D64.9",
+        "label": "Thiếu máu nặng có chỉ định truyền máu",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 42
+      },
+      {
+        "code": "K92.2",
+        "label": "Xuất huyết tiêu hóa không xác định",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 42
+      },
+      {
+        "code": "T07",
+        "label": "Đa chấn thương không xác định",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 42
+      },
+      {
+        "code": "Z52.0",
+        "label": "Người hiến máu",
+        "role": "secondary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 42
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Xác định nhóm máu chuẩn bị truyền máu hoặc phẫu thuật cấp cứu. Lưu ý: Nếu bệnh nhân không phẫu thuật hoặc không truyền máu, chỉ định này dễ bị xuất toán.",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "startLine": 42,
+        "endLine": 42
+      }
+    ],
+    "checklist": [
+      {
+        "type": "clinical",
+        "text": "Xác nhận bệnh nhân có chỉ định phẫu thuật hoặc truyền máu; nếu không rất dễ bị BHYT xuất toán."
+      }
+    ],
+    "legalRefs": [
+      "TT 35/2016/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "01-icd10-can-lam-sang-thuong-gap.md",
+        "section": "Mục 2 - Huyết học & Đông máu",
+        "startLine": 42,
+        "endLine": 42
+      }
+    ]
+  },
+  {
+    "id": "cls-procalcitonin",
+    "kind": "cls",
+    "category": "Sinh hóa & Dấu ấn Sinh học",
+    "name": "Định lượng Procalcitonin (PCT)",
+    "aliases": [
+      "PCT",
+      "Procalcitonin"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "R57.2",
+        "label": "Sốc nhiễm khuẩn",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 52
+      },
+      {
+        "code": "A41.5",
+        "label": "Nhiễm trùng huyết do vi trùng Gram âm khác",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 52
+      },
+      {
+        "code": "A41.9",
+        "label": "Nhiễm trùng huyết không xác định",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 52
+      },
+      {
+        "code": "J15.9",
+        "label": "Viêm phổi do vi khuẩn không xác định",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 52
+      },
+      {
+        "code": "N17.9",
+        "label": "Suy thận cấp không xác định",
+        "role": "secondary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 52
+      },
+      {
+        "code": "D76.2",
+        "label": "Hội chứng thực bào tế bào máu liên quan nhiễm trùng",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 52
+      },
+      {
+        "code": "R50",
+        "label": "Sốt không rõ nguyên nhân",
+        "role": "secondary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 28
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Thanh toán khi có tình trạng nhiễm trùng nặng với SOFA >= 2 hoặc Lactat máu > 1 mmol/l, hoặc thỏa mãn 2/3 tiêu chuẩn qSOFA (Nhịp thở >= 22, HA tâm thu <= 100, Glasgow < 15). Tần suất: Sốc nhiễm trùng tối đa 01 lần/24h; Nhiễm trùng nặng tối đa 01 lần/48h. Không thanh toán đồng thời với CRP trừ trường hợp đặc biệt.",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "startLine": 52,
+        "endLine": 52
+      }
+    ],
+    "checklist": [
+      {
+        "type": "criteria",
+        "text": "Đạt tiêu chuẩn: SOFA >= 2, hoặc Lactat máu > 1 mmol/l, hoặc >= 2/3 tiêu chuẩn qSOFA (Nhịp thở >= 22, HATT <= 100, Glasgow < 15)."
+      },
+      {
+        "type": "frequency",
+        "text": "Tần suất: Sốc nhiễm trùng tối đa 01 lần/24h; Nhiễm trùng nặng tối đa 01 lần/48h."
+      },
+      {
+        "type": "conflict",
+        "text": "Không thanh toán đồng thời với CRP trừ trường hợp đặc biệt."
+      }
+    ],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT",
+      "TT 50/2017/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "01-icd10-can-lam-sang-thuong-gap.md",
+        "section": "Mục 3 - Sinh hóa & Dấu ấn Sinh học",
+        "startLine": 52,
+        "endLine": 52
+      },
+      {
+        "file": "01-icd10-can-lam-sang-thuong-gap.md",
+        "section": "Mục 6 - Bước 3 Kiểm soát tần suất",
+        "startLine": 111,
+        "endLine": 111
+      }
+    ]
+  },
+  {
+    "id": "cls-crp",
+    "kind": "cls",
+    "category": "Sinh hóa & Dấu ấn Sinh học",
+    "name": "Định lượng CRP / CRP-hs",
+    "aliases": [
+      "CRP",
+      "CRP-hs",
+      "hs-CRP",
+      "Protein phản ứng C"
+    ],
+    "riskLevel": "medium",
+    "recommendedIcd": [
+      {
+        "code": "J18.9",
+        "label": "Viêm phổi không xác định",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 53
+      },
+      {
+        "code": "K85.9",
+        "label": "Viêm tụy cấp không xác định",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 53
+      },
+      {
+        "code": "K52.9",
+        "label": "Viêm dạ dày ruột không nhiễm trùng",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 53
+      },
+      {
+        "code": "I25.1",
+        "label": "Bệnh tim do xơ vữa động mạch",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 53
+      },
+      {
+        "code": "M06.9",
+        "label": "Viêm khớp dạng thấp không xác định",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 53
+      },
+      {
+        "code": "R50",
+        "label": "Sốt không rõ nguyên nhân",
+        "role": "secondary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 28
+      },
+      {
+        "code": "R72",
+        "label": "Bất thường về bạch cầu",
+        "role": "secondary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 28
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Chẩn đoán nhiễm trùng (viêm phổi, viêm ruột, viêm tụy, xơ gan, nhiễm trùng sau mổ) hoặc đánh giá nguy cơ mạch vành (đối với CRP-hs). Lưu ý không thanh toán đồng thời với Procalcitonin (PCT) trừ trường hợp đặc biệt.",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "startLine": 53,
+        "endLine": 53
+      }
+    ],
+    "checklist": [
+      {
+        "type": "conflict",
+        "text": "Tránh chỉ định đồng thời với Procalcitonin (PCT) trừ trường hợp đặc biệt."
+      }
+    ],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT",
+      "TT 50/2017/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "01-icd10-can-lam-sang-thuong-gap.md",
+        "section": "Mục 3 - Sinh hóa & Dấu ấn Sinh học",
+        "startLine": 53,
+        "endLine": 53
+      }
+    ]
+  },
+  {
+    "id": "cls-hba1c",
+    "kind": "cls",
+    "category": "Sinh hóa & Dấu ấn Sinh học",
+    "name": "Định lượng HbA1c [Máu]",
+    "aliases": [
+      "HbA1c",
+      "A1c",
+      "Đường huyết 3 tháng"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "E11.9",
+        "label": "Đái tháo đường týp 2 chưa có biến chứng",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 54
+      },
+      {
+        "code": "E10.9",
+        "label": "Đái tháo đường týp 1 chưa có biến chứng",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 54
+      },
+      {
+        "code": "O24.4",
+        "label": "Đái tháo đường xuất hiện trong thai kỳ",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 54
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Theo Thông tư 39/2024/TT-BYT, thanh toán định kỳ tối thiểu sau mỗi 90 ± 3 ngày để đánh giá kết quả điều trị đái tháo đường. Đái tháo đường thai kỳ dùng Insulin làm mỗi 30 ngày.",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "startLine": 54,
+        "endLine": 54
+      }
+    ],
+    "checklist": [
+      {
+        "type": "frequency",
+        "text": "Kiểm tra khoảng cách lần làm trước: đủ 90 ± 3 ngày (ĐTĐ thường) hoặc mỗi 30 ngày (ĐTĐ thai kỳ dùng Insulin)."
+      }
+    ],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "01-icd10-can-lam-sang-thuong-gap.md",
+        "section": "Mục 3 - Sinh hóa & Dấu ấn Sinh học",
+        "startLine": 54,
+        "endLine": 54
+      },
+      {
+        "file": "01-icd10-can-lam-sang-thuong-gap.md",
+        "section": "Mục 6 - Bước 3 Kiểm soát tần suất",
+        "startLine": 109,
+        "endLine": 109
+      }
+    ]
+  },
+  {
+    "id": "cls-ast-alt-ggt",
+    "kind": "cls",
+    "category": "Sinh hóa & Dấu ấn Sinh học",
+    "name": "Định lượng AST (SGOT) / ALT (SGPT) / GGT",
+    "aliases": [
+      "AST",
+      "SGOT",
+      "ALT",
+      "SGPT",
+      "GGT",
+      "Men gan",
+      "Chức năng gan"
+    ],
+    "riskLevel": "medium",
+    "recommendedIcd": [
+      {
+        "code": "B18.1",
+        "label": "Viêm gan virus B mạn không có tác nhân delta",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 55
+      },
+      {
+        "code": "B18.2",
+        "label": "Viêm gan virus C mạn tính",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 55
+      },
+      {
+        "code": "K70.3",
+        "label": "Xơ gan do rượu",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 55
+      },
+      {
+        "code": "K71.6",
+        "label": "Bệnh gan nhiễm độc có tổn thương gan khác",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 55
+      },
+      {
+        "code": "K76.0",
+        "label": "Gan nhiễm mỡ không phân loại nơi khác",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 55
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Đánh giá hoại tử tế bào gan và tổn thương đường mật. Theo Quyết định 1740/QĐ-BYT năm 2026, ngưỡng ULN ALT chuẩn là 30 U/L ở nam và 19 U/L ở nữ. Diễn tiến men gan tăng kéo dài > 6 tháng là căn cứ xác định viêm gan mạn.",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "startLine": 55,
+        "endLine": 55
+      }
+    ],
+    "checklist": [
+      {
+        "type": "criteria",
+        "text": "Ngưỡng ULN ALT chuẩn theo QĐ 1740/QĐ-BYT năm 2026: Nam 30 U/L, Nữ 19 U/L; tăng kéo dài > 6 tháng là căn cứ viêm gan mạn."
+      }
+    ],
+    "legalRefs": [
+      "QĐ 1740/QĐ-BYT"
+    ],
+    "sources": [
+      {
+        "file": "01-icd10-can-lam-sang-thuong-gap.md",
+        "section": "Mục 3 - Sinh hóa & Dấu ấn Sinh học",
+        "startLine": 55,
+        "endLine": 55
+      }
+    ]
+  },
+  {
+    "id": "cls-urea-creatinin-electrolytes",
+    "kind": "cls",
+    "category": "Sinh hóa & Dấu ấn Sinh học",
+    "name": "Định lượng Ure / Creatinin / Điện giải đồ",
+    "aliases": [
+      "Ure",
+      "Creatinin",
+      "Điện giải đồ",
+      "Ion đồ",
+      "Na",
+      "K",
+      "Cl",
+      "Chức năng thận"
+    ],
+    "riskLevel": "low",
+    "recommendedIcd": [
+      {
+        "code": "N17.0",
+        "label": "Suy thận cấp có hoại tử ống thận",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 56
+      },
+      {
+        "code": "N18.5",
+        "label": "Suy thận mạn giai đoạn 5",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 56
+      },
+      {
+        "code": "I10",
+        "label": "Bệnh lý tăng huyết áp",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 56
+      },
+      {
+        "code": "E87.6",
+        "label": "Hạ kali máu",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 56
+      },
+      {
+        "code": "E87.1",
+        "label": "Giảm áp suất thẩm thấu và giảm Na máu",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 56
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Đánh giá chức năng lọc của thận và rối loạn thăng bằng điện giải kiềm toan.",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "startLine": 56,
+        "endLine": 56
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "01-icd10-can-lam-sang-thuong-gap.md",
+        "section": "Mục 3 - Sinh hóa & Dấu ấn Sinh học",
+        "startLine": 56,
+        "endLine": 56
+      }
+    ]
+  },
+  {
+    "id": "cls-bnp-ntprobnp",
+    "kind": "cls",
+    "category": "Tim mạch & Huyết động",
+    "name": "Định lượng BNP / NT-proBNP",
+    "aliases": [
+      "BNP",
+      "NT-proBNP",
+      "proBNP",
+      "Dấu ấn suy tim"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "I50",
+        "label": "Suy tim",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 27
+      },
+      {
+        "code": "I50.0",
+        "label": "Suy tim sung huyết",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 57
+      },
+      {
+        "code": "I50.9",
+        "label": "Suy tim không xác định",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 57
+      },
+      {
+        "code": "I25.5",
+        "label": "Bệnh cơ tim thiếu máu cục bộ",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 57
+      },
+      {
+        "code": "N18",
+        "label": "Bệnh thận mạn",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 27
+      },
+      {
+        "code": "N18.9",
+        "label": "Bệnh thận mạn không xác định",
+        "role": "secondary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 57
+      },
+      {
+        "code": "I11",
+        "label": "Bệnh tim do tăng huyết áp",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 27
+      },
+      {
+        "code": "I42",
+        "label": "Bệnh cơ tim",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 27
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Chẩn đoán và theo dõi suy tim. Theo Thông tư 35/2016/TT-BYT, BNP thanh toán theo giá BNP khi bệnh nhân suy thận, thanh toán theo NT-proBNP khi không suy thận.",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "startLine": 57,
+        "endLine": 57
+      },
+      {
+        "text": "Thanh toán chẩn đoán và theo dõi suy tim. Đối với bệnh nhân suy thận, thanh toán theo giá BNP/NT-proBNP quy định.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 27,
+        "endLine": 27
+      }
+    ],
+    "checklist": [
+      {
+        "type": "criteria",
+        "text": "Lưu ý phân biệt giá thanh toán: bệnh nhân suy thận thanh toán theo giá BNP; không suy thận thanh toán theo NT-proBNP (TT 35/2016/TT-BYT)."
+      }
+    ],
+    "legalRefs": [
+      "TT 35/2016/TT-BYT",
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "01-icd10-can-lam-sang-thuong-gap.md",
+        "section": "Mục 3 - Sinh hóa & Dấu ấn Sinh học",
+        "startLine": 57,
+        "endLine": 57
+      },
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.1 - Tim mạch & Huyết động chuyên sâu",
+        "startLine": 27,
+        "endLine": 27
+      }
+    ]
+  },
+  {
+    "id": "cls-troponin",
+    "kind": "cls",
+    "category": "Tim mạch & Huyết động",
+    "name": "Định lượng Troponin I / Troponin T (hs-Troponin)",
+    "aliases": [
+      "Troponin",
+      "Troponin T",
+      "Troponin I",
+      "hs-Troponin",
+      "Men tim"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "I20",
+        "label": "Bệnh tim thiếu máu cục bộ / Đau thắt ngực",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 26
+      },
+      {
+        "code": "I20.0",
+        "label": "Đau thắt ngực không ổn định",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 58
+      },
+      {
+        "code": "I21",
+        "label": "Nhồi máu cơ tim cấp",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 26
+      },
+      {
+        "code": "I21.9",
+        "label": "Nhồi máu cơ tim cấp không xác định",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 58
+      },
+      {
+        "code": "I40",
+        "label": "Viêm cơ tim cấp",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 26
+      },
+      {
+        "code": "I40.9",
+        "label": "Viêm cơ tim cấp không xác định",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 58
+      },
+      {
+        "code": "R07.4",
+        "label": "Đau ngực không xác định",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 26
+      },
+      {
+        "code": "I50",
+        "label": "Suy tim",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 26
+      },
+      {
+        "code": "R57.0",
+        "label": "Sốc tim",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 26
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Chẩn đoán hội chứng mạch vành cấp, nhồi máu cơ tim cấp hoặc viêm cơ tim.",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "startLine": 58,
+        "endLine": 58
+      },
+      {
+        "text": "Chỉ định trong nghi ngờ hội chứng vành cấp, tổn thương cơ tim cấp.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 26,
+        "endLine": 26
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "01-icd10-can-lam-sang-thuong-gap.md",
+        "section": "Mục 3 - Sinh hóa & Dấu ấn Sinh học",
+        "startLine": 58,
+        "endLine": 58
+      },
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.1 - Tim mạch & Huyết động chuyên sâu",
+        "startLine": 26,
+        "endLine": 26
+      }
+    ]
+  },
+  {
+    "id": "cls-tumor-markers",
+    "kind": "cls",
+    "category": "Sinh hóa & Dấu ấn Sinh học",
+    "name": "Các dấu ấn chỉ điểm khối u (CEA, AFP, CA 125, CA 19-9, CA 15-3, CA 72-4, PSA)",
+    "aliases": [
+      "CEA",
+      "AFP",
+      "CA 125",
+      "CA125",
+      "CA 19-9",
+      "CA19-9",
+      "CA 15-3",
+      "CA15-3",
+      "CA 72-4",
+      "PSA",
+      "Tumor marker",
+      "Chỉ điểm ung thư"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "C22.0",
+        "label": "Ung thư biểu mô tế bào gan (AFP, PIVKA II)",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 59
+      },
+      {
+        "code": "C50.9",
+        "label": "Ung thư vú (CA 15-3, CEA)",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 59
+      },
+      {
+        "code": "C56",
+        "label": "Ung thư buồng trứng (CA 125)",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 59
+      },
+      {
+        "code": "C25.9",
+        "label": "Ung thư tụy (CA 19-9)",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 59
+      },
+      {
+        "code": "C16.9",
+        "label": "Ung thư dạ dày (CA 72-4, CEA)",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 59
+      },
+      {
+        "code": "C61",
+        "label": "Ung thư tuyến tiền liệt (PSA)",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 59
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Theo Thông tư 35/2016/TT-BYT và Thông tư 50/2017/TT-BYT, chỉ thanh toán khi nghi ngờ u hoặc theo dõi tái phát/di căn ung thư đã xác định. Không thanh toán tầm soát đại trà khi không có triệu chứng hay u nền.",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "startLine": 59,
+        "endLine": 59
+      }
+    ],
+    "checklist": [
+      {
+        "type": "clinical",
+        "text": "Chỉ thanh toán khi nghi ngờ u hoặc theo dõi tái phát/di căn ung thư đã xác định; KHÔNG thanh toán tầm soát đại trà."
+      }
+    ],
+    "legalRefs": [
+      "TT 35/2016/TT-BYT",
+      "TT 50/2017/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "01-icd10-can-lam-sang-thuong-gap.md",
+        "section": "Mục 3 - Sinh hóa & Dấu ấn Sinh học",
+        "startLine": 59,
+        "endLine": 59
+      }
+    ]
+  },
+  {
+    "id": "cls-hbv-pcr",
+    "kind": "cls",
+    "category": "Vi sinh & Sinh học Phân tử",
+    "name": "HBV đo tải lượng Real-time PCR",
+    "aliases": [
+      "HBV DNA",
+      "HBV PCR",
+      "Tải lượng virus B",
+      "Viêm gan B PCR"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "B18.0",
+        "label": "Viêm gan virus B mạn có đồng nhiễm delta",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 69
+      },
+      {
+        "code": "B18.1",
+        "label": "Viêm gan virus B mạn không có đồng nhiễm delta",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 69
+      },
+      {
+        "code": "B18.19",
+        "label": "Viêm gan virus B mạn tính giai đoạn khác/không xác định",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 69
+      },
+      {
+        "code": "K74.0",
+        "label": "Xơ hóa gan",
+        "role": "secondary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 69
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Được bác sĩ đơn vị điều trị viêm gan chỉ định. Thanh toán lần đầu; khi đang điều trị thanh toán mốc tuần thứ 12, 24, 48, sau đó định kỳ mỗi 24-48 tuần hoặc khi ALT tăng không rõ nguyên nhân / nghi ngờ bùng phát virus.",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "startLine": 69,
+        "endLine": 69
+      }
+    ],
+    "checklist": [
+      {
+        "type": "specialist",
+        "text": "Do bác sĩ đơn vị điều trị viêm gan chỉ định."
+      },
+      {
+        "type": "frequency",
+        "text": "Kiểm tra mốc tuần điều trị: lần đầu, tuần 12, 24, 48, sau đó mỗi 24-48 tuần hoặc ghi nhận ALT tăng bùng phát trong tờ điều trị."
+      }
+    ],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "01-icd10-can-lam-sang-thuong-gap.md",
+        "section": "Mục 4 - Vi sinh & Sinh học Phân tử",
+        "startLine": 69,
+        "endLine": 69
+      },
+      {
+        "file": "01-icd10-can-lam-sang-thuong-gap.md",
+        "section": "Mục 6 - Bước 3 Kiểm soát tần suất",
+        "startLine": 110,
+        "endLine": 110
+      }
+    ]
+  },
+  {
+    "id": "cls-hcv-pcr",
+    "kind": "cls",
+    "category": "Vi sinh & Sinh học Phân tử",
+    "name": "HCV đo tải lượng Real-time PCR",
+    "aliases": [
+      "HCV RNA",
+      "HCV PCR",
+      "Tải lượng virus C",
+      "Viêm gan C PCR",
+      "SVR"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "B18.2",
+        "label": "Viêm gan virus C mạn tính",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 70
+      },
+      {
+        "code": "K74.6",
+        "label": "Xơ gan khác và không xác định",
+        "role": "secondary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 70
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Thanh toán lần đầu; khi điều trị thanh toán lần 2 tại tuần thứ 12 sau khi kết thúc phác đồ điều trị để xác định đáp ứng vi sinh bền vững (SVR).",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "startLine": 70,
+        "endLine": 70
+      }
+    ],
+    "checklist": [
+      {
+        "type": "frequency",
+        "text": "Thanh toán lần đầu và lần 2 tại tuần thứ 12 sau kết thúc phác đồ điều trị (đánh giá SVR)."
+      }
+    ],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "01-icd10-can-lam-sang-thuong-gap.md",
+        "section": "Mục 4 - Vi sinh & Sinh học Phân tử",
+        "startLine": 70,
+        "endLine": 70
+      }
+    ]
+  },
+  {
+    "id": "cls-blood-culture",
+    "kind": "cls",
+    "category": "Vi sinh & Sinh học Phân tử",
+    "name": "Cấy máu và định danh vi khuẩn / Kháng sinh đồ",
+    "aliases": [
+      "Cấy máu",
+      "Kháng sinh đồ",
+      "Định danh vi khuẩn"
+    ],
+    "riskLevel": "medium",
+    "recommendedIcd": [
+      {
+        "code": "A41.9",
+        "label": "Nhiễm trùng huyết không xác định",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 71
+      },
+      {
+        "code": "R57.2",
+        "label": "Sốc nhiễm khuẩn",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 71
+      },
+      {
+        "code": "R50.9",
+        "label": "Sốt không xác định",
+        "role": "secondary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 71
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Chỉ định khi nghi ngờ nhiễm khuẩn huyết, sốc nhiễm trùng, sốt kéo dài không rõ nguyên nhân.",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "startLine": 71,
+        "endLine": 71
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "01-icd10-can-lam-sang-thuong-gap.md",
+        "section": "Mục 4 - Vi sinh & Sinh học Phân tử",
+        "startLine": 71,
+        "endLine": 71
+      }
+    ]
+  },
+  {
+    "id": "cls-cdifficile",
+    "kind": "cls",
+    "category": "Vi sinh & Sinh học Phân tử",
+    "name": "Clostridium difficile nuôi cấy / Miễn dịch tự động / Test nhanh",
+    "aliases": [
+      "C. difficile",
+      "Clostridium difficile",
+      "Viêm đại tràng giả mạc"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "A04.7",
+        "label": "Viêm đại tràng do Clostridium difficile",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 72
+      },
+      {
+        "code": "K52.9",
+        "label": "Viêm dạ dày ruột / Viêm đại tràng không nhiễm trùng",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 72
+      },
+      {
+        "code": "Y40",
+        "label": "Tác dụng có hại của kháng sinh trong điều trị",
+        "role": "secondary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 72
+      },
+      {
+        "code": "A09",
+        "label": "Tiêu chảy",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 53
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Thanh toán cho người bị tiêu chảy nghi ngờ nhiễm C. difficile sau đợt điều trị kháng sinh kéo dài.",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "startLine": 72,
+        "endLine": 72
+      },
+      {
+        "text": "Thanh toán đối với người bệnh bị tiêu chảy nghi ngờ nhiễm C. difficile xuất hiện sau đợt điều trị kháng sinh kéo dài.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 53,
+        "endLine": 53
+      }
+    ],
+    "checklist": [
+      {
+        "type": "clinical",
+        "text": "Ghi nhận tiền sử điều trị kháng sinh kéo dài gây tiêu chảy (có thể kèm mã Y40 làm mã bệnh kèm theo, không làm mã bệnh chính)."
+      }
+    ],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "01-icd10-can-lam-sang-thuong-gap.md",
+        "section": "Mục 4 - Vi sinh & Sinh học Phân tử",
+        "startLine": 72,
+        "endLine": 72
+      },
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.3 - Vi sinh & SHPT bổ sung",
+        "startLine": 53,
+        "endLine": 53
+      }
+    ]
+  },
+  {
+    "id": "cls-hpylori-culture",
+    "kind": "cls",
+    "category": "Vi sinh & Sinh học Phân tử",
+    "name": "Helicobacter pylori nuôi cấy & Kháng sinh đồ",
+    "aliases": [
+      "H. pylori",
+      "HP nuôi cấy",
+      "Helicobacter pylori",
+      "Kháng sinh đồ HP"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "K25.9",
+        "label": "Loét dạ dày không xác định",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 73
+      },
+      {
+        "code": "K26.9",
+        "label": "Loét tá tràng không xác định",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 73
+      },
+      {
+        "code": "K29.5",
+        "label": "Viêm dạ dày mạn không xác định",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 73
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Chỉ định sau khi điều trị phác đồ kháng sinh trên 15 ngày nhưng H. pylori vẫn dương tính dai dẳng.",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "startLine": 73,
+        "endLine": 73
+      }
+    ],
+    "checklist": [
+      {
+        "type": "clinical",
+        "text": "Chỉ định sau điều trị phác đồ kháng sinh > 15 ngày nhưng H. pylori vẫn dương tính dai dẳng."
+      }
+    ],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "01-icd10-can-lam-sang-thuong-gap.md",
+        "section": "Mục 4 - Vi sinh & Sinh học Phân tử",
+        "startLine": 73,
+        "endLine": 73
+      }
+    ]
+  },
+  {
+    "id": "cls-doppler-echo-vascular",
+    "kind": "cls",
+    "category": "Chẩn đoán Hình ảnh & TDCN",
+    "name": "Siêu âm Doppler màu tim / Mạch máu",
+    "aliases": [
+      "Siêu âm tim",
+      "Siêu âm Doppler",
+      "Doppler mạch máu",
+      "Siêu âm Doppler màu tim"
+    ],
+    "riskLevel": "medium",
+    "recommendedIcd": [
+      {
+        "code": "I05-I09",
+        "label": "Bệnh tim do thấp",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 29
+      },
+      {
+        "code": "I05.0",
+        "label": "Hẹp van hai lá do thấp",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 83
+      },
+      {
+        "code": "I34-I35",
+        "label": "Bệnh van tim không do thấp",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 29
+      },
+      {
+        "code": "I34.0",
+        "label": "Hở van hai lá không do thấp",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 83
+      },
+      {
+        "code": "I50",
+        "label": "Suy tim",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 29
+      },
+      {
+        "code": "I50.9",
+        "label": "Suy tim không xác định",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 83
+      },
+      {
+        "code": "Q20-Q28",
+        "label": "Dị tật tim bẩm sinh",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 29
+      },
+      {
+        "code": "I70.2",
+        "label": "Xơ vữa động mạch chi dưới",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 83
+      },
+      {
+        "code": "I80.2",
+        "label": "Viêm tắc tĩnh mạch sâu",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 83
+      },
+      {
+        "code": "I10",
+        "label": "Tăng huyết áp",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 29
+      },
+      {
+        "code": "I25",
+        "label": "Bệnh tim thiếu máu mạn",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 29
+      },
+      {
+        "code": "I48",
+        "label": "Rung nhĩ",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 29
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Đánh giá bệnh lý van tim, suy tim, phình tắc mạch máu. Thanh toán 01 lần đối với hệ thống mạch máu đối xứng hai bên.",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "startLine": 83,
+        "endLine": 83
+      },
+      {
+        "text": "Không thanh toán đồng thời khi thực hiện siêu âm tim có cản âm.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 29,
+        "endLine": 29
+      }
+    ],
+    "checklist": [
+      {
+        "type": "frequency",
+        "text": "Thanh toán 01 lần đối với hệ thống mạch máu đối xứng hai bên; không thanh toán đồng thời với siêu âm tim có cản âm."
+      }
+    ],
+    "legalRefs": [
+      "TT 35/2016/TT-BYT",
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "01-icd10-can-lam-sang-thuong-gap.md",
+        "section": "Mục 5 - CĐHA & Thăm dò Chức năng",
+        "startLine": 83,
+        "endLine": 83
+      },
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.1 - Tim mạch & Huyết động chuyên sâu",
+        "startLine": 29,
+        "endLine": 29
+      }
+    ]
+  },
+  {
+    "id": "cls-xray",
+    "kind": "cls",
+    "category": "Chẩn đoán Hình ảnh & TDCN",
+    "name": "Chụp X-quang số hóa (1 phim / 2 phim)",
+    "aliases": [
+      "X-quang",
+      "XQ",
+      "Chụp XQ",
+      "X-quang phổi",
+      "X-quang xương khớp"
+    ],
+    "riskLevel": "low",
+    "recommendedIcd": [
+      {
+        "code": "J18.0",
+        "label": "Viêm phế quản phổi không xác định",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 84
+      },
+      {
+        "code": "M47.8",
+        "label": "Thoái hóa cột sống khác",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 84
+      },
+      {
+        "code": "S52.5",
+        "label": "Gãy đầu dưới xương quay",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 84
+      },
+      {
+        "code": "K56.6",
+        "label": "Tắc ruột khác và không xác định",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 84
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Chẩn đoán bệnh lý hô hấp, xương khớp, bụng cấp. Mỗi tư thế chụp áp dụng cho 01 vị trí giải phẫu.",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "startLine": 84,
+        "endLine": 84
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 35/2016/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "01-icd10-can-lam-sang-thuong-gap.md",
+        "section": "Mục 5 - CĐHA & Thăm dò Chức năng",
+        "startLine": 84,
+        "endLine": 84
+      }
+    ]
+  },
+  {
+    "id": "cls-ct-1-32",
+    "kind": "cls",
+    "category": "Chẩn đoán Hình ảnh & TDCN",
+    "name": "Chụp CT-Scanner từ 1 đến 32 dãy",
+    "aliases": [
+      "CT 1-32",
+      "CT Scanner",
+      "CLVT",
+      "Cắt lớp vi tính"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "S06.9",
+        "label": "Tổn thương nội sọ không xác định (Chấn thương sọ não)",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 85
+      },
+      {
+        "code": "I63.9",
+        "label": "Nhồi máu não không xác định",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 85
+      },
+      {
+        "code": "K85.9",
+        "label": "Viêm tụy cấp không xác định",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 85
+      },
+      {
+        "code": "R10.0",
+        "label": "Bụng cấp",
+        "role": "secondary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 85
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Cần Giám đốc cơ sở y tế phê duyệt danh mục chỉ định hoặc hội chẩn trước khi thực hiện.",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "startLine": 85,
+        "endLine": 85
+      }
+    ],
+    "checklist": [
+      {
+        "type": "consultation",
+        "text": "Cần Giám đốc cơ sở y tế phê duyệt danh mục chỉ định hoặc biên bản hội chẩn trước khi thực hiện."
+      }
+    ],
+    "legalRefs": [
+      "TT 35/2016/TT-BYT",
+      "TT 39/2018/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "01-icd10-can-lam-sang-thuong-gap.md",
+        "section": "Mục 5 - CĐHA & Thăm dò Chức năng",
+        "startLine": 85,
+        "endLine": 85
+      }
+    ]
+  },
+  {
+    "id": "cls-ct-64-256",
+    "kind": "cls",
+    "category": "Chẩn đoán Hình ảnh & TDCN",
+    "name": "Chụp CT-Scanner 64 dãy đến 128 dãy / 256 dãy",
+    "aliases": [
+      "CT 64",
+      "CT 128",
+      "CT 256",
+      "CT đa dãy",
+      "MSCT",
+      "CT động mạch vành"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "I20.0",
+        "label": "Đau thắt ngực không ổn định (Chụp động mạch vành)",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 86
+      },
+      {
+        "code": "I71.0",
+        "label": "Tách động mạch chủ ngực bụng",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 86
+      },
+      {
+        "code": "C34.9",
+        "label": "Ung thư phế quản phổi không xác định (Đánh giá di căn)",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 86
+      },
+      {
+        "code": "T07",
+        "label": "Đa chấn thương",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 86
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Thanh toán theo giá kỹ thuật khi chụp hệ động mạch (não, vành, chủ, tạng, chi), tưới máu não, hoặc đánh giá ung thư/đa chấn thương. Trường hợp khác chỉ thanh toán bằng giá CT 1-32 dãy.",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "startLine": 86,
+        "endLine": 86
+      }
+    ],
+    "checklist": [
+      {
+        "type": "criteria",
+        "text": "Chỉ thanh toán giá 64-256 dãy khi chụp hệ động mạch, tưới máu não, ung thư hoặc đa chấn thương (trường hợp khác thanh toán giá CT 1-32 dãy)."
+      }
+    ],
+    "legalRefs": [
+      "TT 35/2016/TT-BYT",
+      "TT 39/2018/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "01-icd10-can-lam-sang-thuong-gap.md",
+        "section": "Mục 5 - CĐHA & Thăm dò Chức năng",
+        "startLine": 86,
+        "endLine": 86
+      }
+    ]
+  },
+  {
+    "id": "cls-mri-brain-spine",
+    "kind": "cls",
+    "category": "Chẩn đoán Hình ảnh & TDCN",
+    "name": "Chụp Cộng hưởng từ (MRI) Não / Cột sống",
+    "aliases": [
+      "MRI",
+      "Cộng hưởng từ",
+      "MRI não",
+      "MRI cột sống"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "G35",
+        "label": "Xơ cứng rải rác",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 87
+      },
+      {
+        "code": "M50",
+        "label": "Thoát vị đĩa đệm cột sống cổ có chèn ép rễ",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 64
+      },
+      {
+        "code": "M50.1",
+        "label": "Bệnh đĩa đệm cột sống cổ có bệnh rễ thần kinh",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 87
+      },
+      {
+        "code": "M51",
+        "label": "Thoát vị đĩa đệm cột sống thắt lưng có chèn ép rễ",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 64
+      },
+      {
+        "code": "M51.1",
+        "label": "Bệnh đĩa đệm cột sống thắt lưng có bệnh rễ thần kinh",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 87
+      },
+      {
+        "code": "C71",
+        "label": "Ung thư não",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 64
+      },
+      {
+        "code": "C71.9",
+        "label": "U ác của não không xác định",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 87
+      },
+      {
+        "code": "G06",
+        "label": "Áp xe não",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 64
+      },
+      {
+        "code": "G40",
+        "label": "Động kinh",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 64
+      },
+      {
+        "code": "I63",
+        "label": "Nhồi máu não",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 64
+      },
+      {
+        "code": "G45",
+        "label": "Thiếu máu não thoáng qua",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 64
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Cần phê duyệt hội chẩn hoặc đúng danh mục chỉ định kỹ thuật được BHXH chấp thuận.",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "startLine": 87,
+        "endLine": 87
+      },
+      {
+        "text": "Cần có biên bản hội chẩn hoặc phê duyệt của Lãnh đạo cơ sở KCB gửi cơ quan BHXH theo quy định.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 64,
+        "endLine": 64
+      }
+    ],
+    "checklist": [
+      {
+        "type": "consultation",
+        "text": "Bắt buộc có biên bản hội chẩn hoặc phê duyệt của Lãnh đạo cơ sở KCB (đúng danh mục được BHXH chấp thuận)."
+      }
+    ],
+    "legalRefs": [
+      "TT 35/2016/TT-BYT",
+      "TT 39/2018/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "01-icd10-can-lam-sang-thuong-gap.md",
+        "section": "Mục 5 - CĐHA & Thăm dò Chức năng",
+        "startLine": 87,
+        "endLine": 87
+      },
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.4 - CĐHA & Y học Hạt nhân chuyên sâu",
+        "startLine": 64,
+        "endLine": 64
+      }
+    ]
+  },
+  {
+    "id": "cls-pet-ct",
+    "kind": "cls",
+    "category": "Chẩn đoán Hình ảnh & TDCN",
+    "name": "Chụp PET/CT (Chẩn đoán Ung thư, Nốt mờ phổi, Di căn)",
+    "aliases": [
+      "PET/CT",
+      "PET CT",
+      "PETCT",
+      "Y học hạt nhân"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "C00-C97",
+        "label": "Các mã u ác tính",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 65
+      },
+      {
+        "code": "C34",
+        "label": "Ung thư phổi không tế bào nhỏ",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 88
+      },
+      {
+        "code": "C18",
+        "label": "Ung thư đại tràng",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 88
+      },
+      {
+        "code": "C50",
+        "label": "Ung thư vú",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 88
+      },
+      {
+        "code": "C81-C85",
+        "label": "U lympho ác tính (Lymphoma)",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 88
+      },
+      {
+        "code": "R91",
+        "label": "Nốt mờ đơn độc ở phổi >= 8 mm",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 65
+      },
+      {
+        "code": "C79",
+        "label": "Ung thư di căn không rõ u nguyên phát",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 65
+      },
+      {
+        "code": "C80",
+        "label": "U ác không rõ vị trí nguyên phát",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 65
+      },
+      {
+        "code": "Z85",
+        "label": "Tiền sử u ác tính",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 65
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Chỉ thanh toán cho bệnh nhân ung thư đã chẩn đoán xác định để phân giai đoạn, phát hiện tái phát/di căn hoặc đánh giá đáp ứng điều trị (tối đa 01-02 lần/12 tháng).",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "startLine": 88,
+        "endLine": 88
+      },
+      {
+        "text": "Căn cứ Mục 5 Danh mục 1 Thông tư 39/2024/TT-BYT, thanh toán 01 lần cho chẩn đoán ban đầu hoặc tối đa 02 lần/12 tháng để theo dõi điều trị Lymphoma, ung thư phổi không tế bào nhỏ, ung thư đại trực tràng, vòm, thực quản.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 65,
+        "endLine": 65
+      }
+    ],
+    "checklist": [
+      {
+        "type": "frequency",
+        "text": "Thanh toán 01 lần chẩn đoán ban đầu hoặc tối đa 02 lần/12 tháng theo Mục 5 Danh mục 1 TT 39/2024/TT-BYT."
+      }
+    ],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "01-icd10-can-lam-sang-thuong-gap.md",
+        "section": "Mục 5 - CĐHA & Thăm dò Chức năng",
+        "startLine": 88,
+        "endLine": 88
+      },
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.4 - CĐHA & Y học Hạt nhân chuyên sâu",
+        "startLine": 65,
+        "endLine": 65
+      }
+    ]
+  },
+  {
+    "id": "cls-ecg",
+    "kind": "cls",
+    "category": "Chẩn đoán Hình ảnh & TDCN",
+    "name": "Điện tâm đồ (ECG)",
+    "aliases": [
+      "ECG",
+      "Điện tim",
+      "Điện tâm đồ"
+    ],
+    "riskLevel": "low",
+    "recommendedIcd": [
+      {
+        "code": "I48.9",
+        "label": "Rung nhĩ và cuồng động nhĩ không xác định",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 89
+      },
+      {
+        "code": "I49.9",
+        "label": "Loạn nhịp tim không xác định",
+        "role": "general",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 89
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Thăm dò nhịp tim. Lưu ý không thanh toán thêm dịch vụ Điện tâm đồ trong cùng thời điểm thực hiện Lập trình máy tạo nhịp tim.",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "startLine": 89,
+        "endLine": 89
+      },
+      {
+        "text": "Không thanh toán thêm dịch vụ Điện tâm đồ trong cùng thời điểm lập trình máy tạo nhịp tim.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 32,
+        "endLine": 32
+      }
+    ],
+    "checklist": [
+      {
+        "type": "conflict",
+        "text": "Không thanh toán đồng thời với dịch vụ Lập trình máy tạo nhịp tim."
+      }
+    ],
+    "legalRefs": [
+      "TT 35/2016/TT-BYT",
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "01-icd10-can-lam-sang-thuong-gap.md",
+        "section": "Mục 5 - CĐHA & Thăm dò Chức năng",
+        "startLine": 89,
+        "endLine": 89
+      },
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.1 - Tim mạch & Huyết động chuyên sâu",
+        "startLine": 32,
+        "endLine": 32
+      }
+    ]
+  },
+  {
+    "id": "cls-eeg",
+    "kind": "cls",
+    "category": "Thăm dò Chức năng Hô hấp & Thần kinh",
+    "name": "Đo Điện não đồ (EEG / Video EEG)",
+    "aliases": [
+      "EEG",
+      "Video EEG",
+      "Điện não đồ"
+    ],
+    "riskLevel": "medium",
+    "recommendedIcd": [
+      {
+        "code": "G40",
+        "label": "Bệnh động kinh",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 83
+      },
+      {
+        "code": "G40.9",
+        "label": "Động kinh không xác định",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 89
+      },
+      {
+        "code": "R56",
+        "label": "Co giật không phân loại mục khác",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 83
+      },
+      {
+        "code": "G04",
+        "label": "Viêm não",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 83
+      },
+      {
+        "code": "F06",
+        "label": "Rối loạn tâm thần thực tổn",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 83
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Thăm dò sóng điện não đồ trong động kinh hoặc biến cố mạch máu não.",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "startLine": 89,
+        "endLine": 89
+      },
+      {
+        "text": "Chẩn đoán phân biệt các thể động kinh và theo dõi sóng điện não bất thường.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 83,
+        "endLine": 83
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 35/2016/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "01-icd10-can-lam-sang-thuong-gap.md",
+        "section": "Mục 5 - CĐHA & Thăm dò Chức năng",
+        "startLine": 89,
+        "endLine": 89
+      },
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.6 - Thăm dò chức năng Hô hấp & Thần kinh",
+        "startLine": 83,
+        "endLine": 83
+      }
+    ]
+  },
+  {
+    "id": "cls-gi-endoscopy",
+    "kind": "cls",
+    "category": "Chẩn đoán Hình ảnh & TDCN",
+    "name": "Nội soi Dạ dày - Tá tràng / Đại tràng",
+    "aliases": [
+      "Nội soi dạ dày",
+      "Nội soi đại tràng",
+      "Nội soi tiêu hóa"
+    ],
+    "riskLevel": "medium",
+    "recommendedIcd": [
+      {
+        "code": "K25.9",
+        "label": "Loét dạ dày",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 90
+      },
+      {
+        "code": "K26.9",
+        "label": "Loét tá tràng",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 90
+      },
+      {
+        "code": "K92.2",
+        "label": "Xuất huyết tiêu hóa không xác định",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 90
+      },
+      {
+        "code": "K63.5",
+        "label": "Polyp đại tràng",
+        "role": "primary",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "line": 90
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Chẩn đoán loét, xuất huyết tiêu hóa, polyp hoặc nghi ngờ ung thư đường tiêu hóa.",
+        "sourceFile": "01-icd10-can-lam-sang-thuong-gap.md",
+        "startLine": 90,
+        "endLine": 90
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 35/2016/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "01-icd10-can-lam-sang-thuong-gap.md",
+        "section": "Mục 5 - CĐHA & Thăm dò Chức năng",
+        "startLine": 90,
+        "endLine": 90
+      }
+    ]
+  },
+  {
+    "id": "cls-abg",
+    "kind": "cls",
+    "category": "Tim mạch & Huyết động",
+    "name": "Xét nghiệm Khí máu động mạch (ABG)",
+    "aliases": [
+      "ABG",
+      "Khí máu",
+      "Khí máu động mạch",
+      "Toan kiềm"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "J96",
+        "label": "Suy hô hấp",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 28
+      },
+      {
+        "code": "J96.0",
+        "label": "Suy hô hấp cấp",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 28
+      },
+      {
+        "code": "E87.2",
+        "label": "Nhiễm toan",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 28
+      },
+      {
+        "code": "E87.3",
+        "label": "Nhiễm kiềm",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 28
+      },
+      {
+        "code": "R57.2",
+        "label": "Sốc nhiễm khuẩn",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 28
+      },
+      {
+        "code": "E10.1",
+        "label": "ĐTĐ týp 1 nhiễm toan keton",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 28
+      },
+      {
+        "code": "E11.1",
+        "label": "ĐTĐ týp 2 nhiễm toan keton",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 28
+      },
+      {
+        "code": "J44.1",
+        "label": "Đợt cấp COPD",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 28
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Bắt buộc trong theo dõi thở máy, cấp cứu suy hô hấp nặng và rối loạn kiềm toan toàn thân.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 28,
+        "endLine": 28
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.1 - Tim mạch & Huyết động chuyên sâu",
+        "startLine": 28,
+        "endLine": 28
+      }
+    ]
+  },
+  {
+    "id": "cls-mri-cardiac",
+    "kind": "cls",
+    "category": "Tim mạch & Huyết động",
+    "name": "Chụp MRI tim / Động mạch vành",
+    "aliases": [
+      "MRI tim",
+      "MRI mạch vành",
+      "Cộng hưởng từ tim"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "I40",
+        "label": "Viêm cơ tim",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 30
+      },
+      {
+        "code": "I42",
+        "label": "Bệnh cơ tim",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 30
+      },
+      {
+        "code": "I25.3",
+        "label": "Phình động mạch vành",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 30
+      },
+      {
+        "code": "Q25",
+        "label": "Dị tật mạch máu lớn bẩm sinh",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 30
+      },
+      {
+        "code": "I50",
+        "label": "Suy tim (EF < 50%)",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 30
+      },
+      {
+        "code": "M30.3",
+        "label": "Bệnh Kawasaki ở trẻ em",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 30
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Căn cứ Thông tư 39/2024/TT-BYT, chỉ định khi EF < 50% hoặc đánh giá sống còn cơ tim sau nhồi máu, tim bẩm sinh phức tạp.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 30,
+        "endLine": 30
+      }
+    ],
+    "checklist": [
+      {
+        "type": "criteria",
+        "text": "Chỉ định khi EF < 50%, đánh giá sống còn cơ tim sau nhồi máu, hoặc tim bẩm sinh phức tạp (TT 39/2024/TT-BYT)."
+      }
+    ],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.1 - Tim mạch & Huyết động chuyên sâu",
+        "startLine": 30,
+        "endLine": 30
+      }
+    ]
+  },
+  {
+    "id": "cls-dsa-coronary",
+    "kind": "cls",
+    "category": "Tim mạch & Huyết động",
+    "name": "Chụp Động mạch vành (DSA)",
+    "aliases": [
+      "DSA",
+      "Chụp mạch vành",
+      "Can thiệp mạch vành"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "I21",
+        "label": "Nhồi máu cơ tim cấp ST chênh",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 31
+      },
+      {
+        "code": "I20.0",
+        "label": "Đau thắt ngực không ổn định",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 31
+      },
+      {
+        "code": "I20.1",
+        "label": "Đau thắt ngực co thắt",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 31
+      },
+      {
+        "code": "I50",
+        "label": "Suy tim không rõ nguyên nhân",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 31
+      },
+      {
+        "code": "I49",
+        "label": "Loạn nhịp nguy hiểm",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 31
+      },
+      {
+        "code": "Z95.5",
+        "label": "Tiền sử đặt stent",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 31
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Tuân thủ các trường hợp quy định tại Mục 32 Danh mục 2 Thông tư 39/2024/TT-BYT (ngừng tuần hoàn, đau ngực tái phát sau can thiệp).",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 31,
+        "endLine": 31
+      }
+    ],
+    "checklist": [
+      {
+        "type": "criteria",
+        "text": "Tuân thủ Mục 32 Danh mục 2 Thông tư 39/2024/TT-BYT."
+      }
+    ],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.1 - Tim mạch & Huyết động chuyên sâu",
+        "startLine": 31,
+        "endLine": 31
+      }
+    ]
+  },
+  {
+    "id": "cls-pacemaker-programming",
+    "kind": "cls",
+    "category": "Tim mạch & Huyết động",
+    "name": "Lập trình máy tạo nhịp tim",
+    "aliases": [
+      "Máy tạo nhịp",
+      "Pacemaker",
+      "Kiểm tra máy tạo nhịp"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "I44",
+        "label": "Block nhĩ thất",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 32
+      },
+      {
+        "code": "I49.5",
+        "label": "Hội chứng suy nút xoang",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 32
+      },
+      {
+        "code": "Z95.0",
+        "label": "Sự có mặt của máy tạo nhịp",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 32
+      },
+      {
+        "code": "I50",
+        "label": "Suy tim",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 32
+      },
+      {
+        "code": "I45",
+        "label": "Rối loạn dẫn truyền khác",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 32
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Không thanh toán thêm dịch vụ Điện tâm đồ trong cùng thời điểm.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 32,
+        "endLine": 32
+      }
+    ],
+    "checklist": [
+      {
+        "type": "conflict",
+        "text": "Không chỉ định/thanh toán thêm Điện tâm đồ (ECG) trong cùng thời điểm."
+      }
+    ],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.1 - Tim mạch & Huyết động chuyên sâu",
+        "startLine": 32,
+        "endLine": 32
+      }
+    ]
+  },
+  {
+    "id": "cls-esr",
+    "kind": "cls",
+    "category": "Huyết học & Miễn dịch Chuyên sâu",
+    "name": "Máu lắng (Tỷ lệ lắng máu - ESR)",
+    "aliases": [
+      "ESR",
+      "Máu lắng",
+      "VS",
+      "Tốc độ máu lắng"
+    ],
+    "riskLevel": "low",
+    "recommendedIcd": [
+      {
+        "code": "M05",
+        "label": "Viêm khớp dạng thấp có yếu tố dạng thấp",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 40
+      },
+      {
+        "code": "M06",
+        "label": "Viêm khớp dạng thấp khác",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 40
+      },
+      {
+        "code": "M32",
+        "label": "Lupus ban đỏ hệ thống",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 40
+      },
+      {
+        "code": "M86",
+        "label": "Viêm xương tủy",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 40
+      },
+      {
+        "code": "A15-A19",
+        "label": "Bệnh lao",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 40
+      },
+      {
+        "code": "R50",
+        "label": "Sốt không rõ nguyên nhân",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 40
+      },
+      {
+        "code": "M45",
+        "label": "Viêm cột sống dính khớp",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 40
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Theo dõi đợt tiến triển của các bệnh lý viêm hệ thống, tự miễn và nhiễm trùng mạn tính.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 40,
+        "endLine": 40
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 35/2016/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.2 - Huyết học & Miễn dịch chuyên sâu",
+        "startLine": 40,
+        "endLine": 40
+      }
+    ]
+  },
+  {
+    "id": "cls-protein-electrophoresis",
+    "kind": "cls",
+    "category": "Huyết học & Miễn dịch Chuyên sâu",
+    "name": "Điện di Protein / Điện di Miễn dịch huyết thanh",
+    "aliases": [
+      "Điện di đạm",
+      "Điện di protein",
+      "Điện di miễn dịch",
+      "SPEP",
+      "IFE"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "C90.0",
+        "label": "Đa u tủy xương (Multiple Myeloma)",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 41
+      },
+      {
+        "code": "D89",
+        "label": "Tăng gammaglobulin máu",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 41
+      },
+      {
+        "code": "D47.2",
+        "label": "Bệnh lý đơn dòng globulin",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 41
+      },
+      {
+        "code": "N04",
+        "label": "Hội chứng thận hư",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 41
+      },
+      {
+        "code": "M30",
+        "label": "Viêm nút đa động mạch",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 41
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Căn cứ Mục 67 Danh mục 1 Thông tư 35/2016/TT-BYT, chỉ định khi tăng gamma globulin hoặc nghi ngờ bệnh lý đơn dòng.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 41,
+        "endLine": 41
+      }
+    ],
+    "checklist": [
+      {
+        "type": "criteria",
+        "text": "Chỉ định khi tăng gamma globulin hoặc nghi ngờ bệnh lý đơn dòng (Mục 67 Danh mục 1 TT 35/2016/TT-BYT)."
+      }
+    ],
+    "legalRefs": [
+      "TT 35/2016/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.2 - Huyết học & Miễn dịch chuyên sâu",
+        "startLine": 41,
+        "endLine": 41
+      }
+    ]
+  },
+  {
+    "id": "cls-coagulation-factors",
+    "kind": "cls",
+    "category": "Huyết học & Miễn dịch Chuyên sâu",
+    "name": "Định lượng yếu tố đông máu (yếu tố VIII, IX, XIII)",
+    "aliases": [
+      "Yếu tố VIII",
+      "Yếu tố IX",
+      "Yếu tố XIII",
+      "Hemophilia",
+      "Định lượng yếu tố đông máu"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "D66",
+        "label": "Hemophilia A",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 42
+      },
+      {
+        "code": "D67",
+        "label": "Hemophilia B",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 42
+      },
+      {
+        "code": "D68.2",
+        "label": "Thiếu hụt di truyền yếu tố đông máu khác",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 42
+      },
+      {
+        "code": "D68.4",
+        "label": "Giảm yếu tố đông máu do bệnh lý mắc phải",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 42
+      },
+      {
+        "code": "D65",
+        "label": "Đông máu nội mạch rải rác (DIC)",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 42
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Chẩn đoán xác định và theo dõi điều trị bổ sung yếu tố đông máu bị thiếu hụt.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 42,
+        "endLine": 42
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.2 - Huyết học & Miễn dịch chuyên sâu",
+        "startLine": 42,
+        "endLine": 42
+      }
+    ]
+  },
+  {
+    "id": "cls-cd25-il2r",
+    "kind": "cls",
+    "category": "Huyết học & Miễn dịch Chuyên sâu",
+    "name": "Định lượng CD25 (IL-2R) hòa tan",
+    "aliases": [
+      "CD25",
+      "sCD25",
+      "IL-2R",
+      "HLH",
+      "Thực bào máu"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "D76.2",
+        "label": "Hội chứng thực bào tế bào máu liên quan nhiễm trùng (HLH)",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 43
+      },
+      {
+        "code": "Z94",
+        "label": "Sau ghép tế bào gốc / Tạng",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 43
+      },
+      {
+        "code": "D76.1",
+        "label": "Thực bào tế bào máu di truyền",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 43
+      },
+      {
+        "code": "B25",
+        "label": "Nhiễm CMV",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 43
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Căn cứ Mục 33 Danh mục 2 Thông tư 39/2024/TT-BYT, thanh toán chẩn đoán HLH, tăng hoạt tính lympho T hoặc sau ghép tế bào gốc.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 43,
+        "endLine": 43
+      }
+    ],
+    "checklist": [
+      {
+        "type": "criteria",
+        "text": "Tuân thủ Mục 33 Danh mục 2 TT 39/2024/TT-BYT (chẩn đoán HLH, tăng hoạt tính lympho T hoặc sau ghép tế bào gốc)."
+      }
+    ],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.2 - Huyết học & Miễn dịch chuyên sâu",
+        "startLine": 43,
+        "endLine": 43
+      }
+    ]
+  },
+  {
+    "id": "cls-hla-typing",
+    "kind": "cls",
+    "category": "Huyết học & Miễn dịch Chuyên sâu",
+    "name": "Định type HLA (Locus A, B, C, DR, DQ)",
+    "aliases": [
+      "HLA",
+      "Định type HLA",
+      "Ghép tạng",
+      "Ghép tế bào gốc"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "Z94",
+        "label": "Tình trạng có mô và tạng ghép",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 44
+      },
+      {
+        "code": "Z52",
+        "label": "Người hiến tạng",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 44
+      },
+      {
+        "code": "D61",
+        "label": "Suy tủy xương",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 44
+      },
+      {
+        "code": "C91",
+        "label": "Lơ-xê-mi dòng lympho",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 44
+      },
+      {
+        "code": "C92",
+        "label": "Lơ-xê-mi dòng tủy",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 44
+      },
+      {
+        "code": "N18.5",
+        "label": "Suy thận mạn giai đoạn cuối",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 44
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Thanh toán cho người bệnh có chỉ định ghép tạng/ghép tế bào gốc đồng loài và người hiến tạng.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 44,
+        "endLine": 44
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.2 - Huyết học & Miễn dịch chuyên sâu",
+        "startLine": 44,
+        "endLine": 44
+      }
+    ]
+  },
+  {
+    "id": "cls-pivka-ii",
+    "kind": "cls",
+    "category": "Huyết học & Miễn dịch Chuyên sâu",
+    "name": "Định lượng PIVKA II",
+    "aliases": [
+      "PIVKA II",
+      "PIVKA-II",
+      "DCP",
+      "Ung thư gan"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "C22.0",
+        "label": "Ung thư biểu mô tế bào gan (HCC)",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 45
+      },
+      {
+        "code": "K74",
+        "label": "Xơ gan",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 45
+      },
+      {
+        "code": "K76.0",
+        "label": "Gan nhiễm mỡ",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 45
+      },
+      {
+        "code": "B18.1",
+        "label": "Viêm gan B mạn",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 45
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Thanh toán khi có khối u gan trên CĐHA kèm chỉ số AFP < 400 ng/ml để theo dõi tái phát, di căn.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 45,
+        "endLine": 45
+      }
+    ],
+    "checklist": [
+      {
+        "type": "lab",
+        "text": "Xác nhận có khối u gan trên CĐHA kèm chỉ số AFP < 400 ng/ml."
+      }
+    ],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.2 - Huyết học & Miễn dịch chuyên sâu",
+        "startLine": 45,
+        "endLine": 45
+      }
+    ]
+  },
+  {
+    "id": "cls-ngs-sanger",
+    "kind": "cls",
+    "category": "Vi sinh & Sinh học Phân tử",
+    "name": "Vi khuẩn / Vi nấm / Virus giải trình tự gen (NGS/Sanger)",
+    "aliases": [
+      "NGS",
+      "Sanger",
+      "Giải trình tự gen",
+      "Metagenomics"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "A41",
+        "label": "Nhiễm trùng huyết",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 51
+      },
+      {
+        "code": "G00",
+        "label": "Viêm màng não vi khuẩn",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 51
+      },
+      {
+        "code": "B37",
+        "label": "Nhiễm nấm Candida xâm lấn",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 51
+      },
+      {
+        "code": "B45",
+        "label": "Nhiễm nấm Cryptococcus xâm lấn",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 51
+      },
+      {
+        "code": "U84",
+        "label": "Kháng các thuốc kháng sinh (chỉ dùng làm mã kèm theo)",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 51
+      },
+      {
+        "code": "J18",
+        "label": "Viêm phổi nặng",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 51
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Chỉ định khi vi khuẩn/vi nấm không nuôi cấy được, khó nuôi cấy, nuôi cấy > 15 ngày hoặc chưa định hướng được căn nguyên.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 51,
+        "endLine": 51
+      }
+    ],
+    "checklist": [
+      {
+        "type": "clinical",
+        "text": "Ghi rõ vi khuẩn/vi nấm không nuôi cấy được, khó nuôi cấy, nuôi cấy > 15 ngày hoặc chưa định hướng được căn nguyên."
+      }
+    ],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.3 - Vi sinh & SHPT bổ sung",
+        "startLine": 51,
+        "endLine": 51
+      }
+    ]
+  },
+  {
+    "id": "cls-hpv-pcr",
+    "kind": "cls",
+    "category": "Vi sinh & Sinh học Phân tử",
+    "name": "HPV Real-time PCR / HPV Genotype",
+    "aliases": [
+      "HPV",
+      "HPV PCR",
+      "HPV Genotype",
+      "Loạn sản cổ tử cung"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "N87",
+        "label": "Loạn sản cổ tử cung",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 52
+      },
+      {
+        "code": "N87.1",
+        "label": "LSIL (Loạn sản cổ tử cung mức độ vừa)",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 52
+      },
+      {
+        "code": "N87.2",
+        "label": "HSIL (Loạn sản cổ tử cung nặng)",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 52
+      },
+      {
+        "code": "C53",
+        "label": "Ung thư cổ tử cung",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 52
+      },
+      {
+        "code": "Z01.4",
+        "label": "Khám phụ khoa định kỳ có bất thường Pap/Liqui-Prep",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 52
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Xác định các tuýp HPV nguy cơ cao (16, 18,...) phục vụ chẩn đoán và tiên lượng sang thương tiền ung thư.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 52,
+        "endLine": 52
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.3 - Vi sinh & SHPT bổ sung",
+        "startLine": 52,
+        "endLine": 52
+      }
+    ]
+  },
+  {
+    "id": "cls-cmv-pcr",
+    "kind": "cls",
+    "category": "Vi sinh & Sinh học Phân tử",
+    "name": "CMV Real-time PCR / Đo tải lượng",
+    "aliases": [
+      "CMV",
+      "CMV PCR",
+      "Virus đại bào",
+      "Cytomegalovirus"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "B25",
+        "label": "Bệnh nhiễm virus đại bào (CMV)",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 54
+      },
+      {
+        "code": "B25.0",
+        "label": "Viêm phổi do CMV",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 54
+      },
+      {
+        "code": "B25.1",
+        "label": "Viêm gan do CMV",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 54
+      },
+      {
+        "code": "Z94",
+        "label": "Sau ghép tạng",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 54
+      },
+      {
+        "code": "B20",
+        "label": "HIV/AIDS",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 54
+      },
+      {
+        "code": "H30",
+        "label": "Viêm màng mạch - võng mạc",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 54
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Thanh toán chẩn đoán/điều trị bệnh lý não, gan, mắt, ghép tạng, ghép tế bào gốc hoặc sốt kéo dài không rõ nguyên nhân ở bệnh nhân suy giảm miễn dịch.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 54,
+        "endLine": 54
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.3 - Vi sinh & SHPT bổ sung",
+        "startLine": 54,
+        "endLine": 54
+      }
+    ]
+  },
+  {
+    "id": "cls-parasites",
+    "kind": "cls",
+    "category": "Vi sinh & Sinh học Phân tử",
+    "name": "Xét nghiệm Ký sinh trùng (Toxocara, Strongyloides, Echinococcus)",
+    "aliases": [
+      "Ký sinh trùng",
+      "Toxocara",
+      "Giun đũa chó mèo",
+      "Strongyloides",
+      "Giun lươn",
+      "Echinococcus"
+    ],
+    "riskLevel": "medium",
+    "recommendedIcd": [
+      {
+        "code": "B83",
+        "label": "Bệnh do giun tròn khác",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 55
+      },
+      {
+        "code": "B83.0",
+        "label": "Bệnh do giun đũa chó mèo (Toxocara)",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 55
+      },
+      {
+        "code": "B78",
+        "label": "Bệnh giun lươn",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 55
+      },
+      {
+        "code": "L50",
+        "label": "Mày đay mạn",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 55
+      },
+      {
+        "code": "D72.1",
+        "label": "Tăng bạch cầu ái toan",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 55
+      },
+      {
+        "code": "G04",
+        "label": "Viêm não-màng não",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 55
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Bằng chứng cận lâm sàng giải trình cho đợt điều trị mày đay mạn tính dai dẳng hoặc tăng bạch cầu ái toan kéo dài.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 55,
+        "endLine": 55
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.3 - Vi sinh & SHPT bổ sung",
+        "startLine": 55,
+        "endLine": 55
+      }
+    ]
+  },
+  {
+    "id": "cls-mri-liver-specific",
+    "kind": "cls",
+    "category": "Chẩn đoán Hình ảnh & TDCN",
+    "name": "Chụp MRI Gan với chất tương phản đặc hiệu mô",
+    "aliases": [
+      "MRI gan",
+      "Primovist",
+      "Tương phản đặc hiệu mô gan"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "C22.0",
+        "label": "Ung thư gan",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 63
+      },
+      {
+        "code": "D13.4",
+        "label": "U lành của gan",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 63
+      },
+      {
+        "code": "K74",
+        "label": "Xơ gan",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 63
+      },
+      {
+        "code": "K76.8",
+        "label": "Tổn thương khu trú ở gan chưa rõ bản chất",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 63
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Thanh toán khi đã chụp MRI gan bằng chất tương phản thông thường nhưng không xác định được bản chất mô bệnh học.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 63,
+        "endLine": 63
+      }
+    ],
+    "checklist": [
+      {
+        "type": "criteria",
+        "text": "Bắt buộc đã chụp MRI gan với chất tương phản thông thường nhưng chưa xác định được bản chất tổn thương."
+      }
+    ],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.4 - CĐHA & Y học Hạt nhân chuyên sâu",
+        "startLine": 63,
+        "endLine": 63
+      }
+    ]
+  },
+  {
+    "id": "cls-spect",
+    "kind": "cls",
+    "category": "Chẩn đoán Hình ảnh & TDCN",
+    "name": "Xạ hình SPECT (Tim, Não, Thận, Tuyến giáp)",
+    "aliases": [
+      "SPECT",
+      "Xạ hình",
+      "Xạ hình tim",
+      "Xạ hình thận",
+      "Xạ hình tuyến giáp"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "I25",
+        "label": "Bệnh tim thiếu máu cục bộ mạn",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 66
+      },
+      {
+        "code": "E05",
+        "label": "Cường giáp",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 66
+      },
+      {
+        "code": "N18",
+        "label": "Suy thận mạn",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 66
+      },
+      {
+        "code": "G20",
+        "label": "Bệnh Parkinson",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 66
+      },
+      {
+        "code": "I50",
+        "label": "Suy tim",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 66
+      },
+      {
+        "code": "E06",
+        "label": "Viêm tuyến giáp",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 66
+      },
+      {
+        "code": "Q60",
+        "label": "Dị tật bẩm sinh của thận",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 66
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Đánh giá tưới máu cơ tim, chức năng thận ghép, bản chất nhân độc tuyến giáp hoặc phân biệt các rối loạn vận động thần kinh.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 66,
+        "endLine": 66
+      }
+    ],
+    "checklist": [
+      {
+        "type": "consultation",
+        "text": "Cần quy trình phê duyệt hội chẩn hoặc phê duyệt của Lãnh đạo cơ sở KCB theo quy định CĐHA cao cấp."
+      }
+    ],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.4 - CĐHA & Y học Hạt nhân chuyên sâu",
+        "startLine": 66,
+        "endLine": 66
+      }
+    ]
+  },
+  {
+    "id": "cls-cellblock-ihc",
+    "kind": "cls",
+    "category": "Giải phẫu bệnh & SHPT Ung bướu",
+    "name": "Xét nghiệm Khối tế bào (Cell Block) / Hóa mô miễn dịch (IHC)",
+    "aliases": [
+      "Cell Block",
+      "Khối tế bào",
+      "IHC",
+      "Hóa mô miễn dịch",
+      "Giải phẫu bệnh"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "C00-C97",
+        "label": "U ác tính các cơ quan",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 72
+      },
+      {
+        "code": "D37-D48",
+        "label": "U tân sinh không rõ tính chất",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 72
+      },
+      {
+        "code": "C78",
+        "label": "Ung thư di căn cơ quan hô hấp và tiêu hóa",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 72
+      },
+      {
+        "code": "C79",
+        "label": "Ung thư di căn vị trí khác",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 72
+      },
+      {
+        "code": "R18",
+        "label": "Cổ trướng",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 72
+      },
+      {
+        "code": "J90",
+        "label": "Tràn dịch màng phổi",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 72
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Đơn vị tính là mẫu bệnh phẩm cho 01 cơ quan/bộ phận/nhóm hạch, không tính theo số block.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 72,
+        "endLine": 72
+      }
+    ],
+    "checklist": [
+      {
+        "type": "billing",
+        "text": "Đơn vị tính theo mẫu bệnh phẩm cho 01 cơ quan/bộ phận/nhóm hạch (KHÔNG tính theo số block)."
+      }
+    ],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.5 - Giải phẫu bệnh & SHPT Ung bướu",
+        "startLine": 72,
+        "endLine": 72
+      }
+    ]
+  },
+  {
+    "id": "cls-egfr",
+    "kind": "cls",
+    "category": "Giải phẫu bệnh & SHPT Ung bướu",
+    "name": "Xét nghiệm đột biến gen EGFR",
+    "aliases": [
+      "EGFR",
+      "Đột biến gen EGFR",
+      "Ung thư phổi EGFR"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "C34",
+        "label": "Ung thư phổi không tế bào nhỏ",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 73
+      },
+      {
+        "code": "C34.1",
+        "label": "U ác thùy trên phổi",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 73
+      },
+      {
+        "code": "C34.9",
+        "label": "U ác của phổi",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 73
+      },
+      {
+        "code": "C79.3",
+        "label": "Di căn não của ung thư phổi",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 73
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Do bác sĩ chuyên khoa ung bướu chỉ định cho ung thư phổi không tế bào nhỏ giai đoạn 3, 4.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 73,
+        "endLine": 73
+      }
+    ],
+    "checklist": [
+      {
+        "type": "specialist",
+        "text": "Do bác sĩ chuyên khoa ung bướu chỉ định cho ung thư phổi không tế bào nhỏ giai đoạn 3, 4."
+      }
+    ],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.5 - Giải phẫu bệnh & SHPT Ung bướu",
+        "startLine": 73,
+        "endLine": 73
+      }
+    ]
+  },
+  {
+    "id": "cls-kras-braf",
+    "kind": "cls",
+    "category": "Giải phẫu bệnh & SHPT Ung bướu",
+    "name": "Xét nghiệm đột biến gen KRAS / BRAF",
+    "aliases": [
+      "KRAS",
+      "BRAF",
+      "Đột biến KRAS",
+      "Đột biến BRAF",
+      "Cetuximab",
+      "Panitumumab"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "C18",
+        "label": "Ung thư đại tràng",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 74
+      },
+      {
+        "code": "C20",
+        "label": "Ung thư trực tràng",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 74
+      },
+      {
+        "code": "C73",
+        "label": "Ung thư tuyến giáp",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 74
+      },
+      {
+        "code": "C78.7",
+        "label": "Di căn gan của ung thư đại trực tràng",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 74
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Do bác sĩ ung bướu chỉ định để lựa chọn thuốc kháng EGFR (Cetuximab/Panitumumab) hoặc thuốc ức chế BRAF.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 74,
+        "endLine": 74
+      }
+    ],
+    "checklist": [
+      {
+        "type": "specialist",
+        "text": "Do bác sĩ chuyên khoa ung bướu chỉ định để lựa chọn liệu pháp đích."
+      }
+    ],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.5 - Giải phẫu bệnh & SHPT Ung bướu",
+        "startLine": 74,
+        "endLine": 74
+      }
+    ]
+  },
+  {
+    "id": "cls-her2",
+    "kind": "cls",
+    "category": "Giải phẫu bệnh & SHPT Ung bướu",
+    "name": "Xét nghiệm đột biến gen HER2",
+    "aliases": [
+      "HER2",
+      "Trastuzumab",
+      "Đột biến HER2"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "C50",
+        "label": "Ung thư vú",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 75
+      },
+      {
+        "code": "C16",
+        "label": "Ung thư dạ dày",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 75
+      },
+      {
+        "code": "C79.5",
+        "label": "Di căn xương",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 75
+      },
+      {
+        "code": "C78.2",
+        "label": "Di căn màng phổi",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 75
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Do bác sĩ chuyên khoa ung bướu chỉ định để căn cứ sử dụng thuốc nhắm mục đích Trastuzumab.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 75,
+        "endLine": 75
+      }
+    ],
+    "checklist": [
+      {
+        "type": "specialist",
+        "text": "Do bác sĩ chuyên khoa ung bướu chỉ định làm căn cứ dùng Trastuzumab."
+      }
+    ],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.5 - Giải phẫu bệnh & SHPT Ung bướu",
+        "startLine": 75,
+        "endLine": 75
+      }
+    ]
+  },
+  {
+    "id": "cls-spirometry",
+    "kind": "cls",
+    "category": "Thăm dò Chức năng Hô hấp & Thần kinh",
+    "name": "Đo Hô hấp ký (Spirometry / FVC / SVC / DLCO)",
+    "aliases": [
+      "Hô hấp ký",
+      "Spirometry",
+      "FVC",
+      "SVC",
+      "DLCO",
+      "Đo chức năng hô hấp"
+    ],
+    "riskLevel": "medium",
+    "recommendedIcd": [
+      {
+        "code": "J45",
+        "label": "Hen suyễn",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 81
+      },
+      {
+        "code": "J44",
+        "label": "Bệnh phổi tắc nghẽn mạn tính (COPD)",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 81
+      },
+      {
+        "code": "J84",
+        "label": "Bệnh phổi mô kẽ",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 81
+      },
+      {
+        "code": "J47",
+        "label": "Giãn phế quản",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 81
+      },
+      {
+        "code": "M34",
+        "label": "Xơ cứng bì có tổn thương phổi",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 81
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Đánh giá hội chứng tắc nghẽn, hạn chế và khả năng khuếch tán khí của màng phế nang mao mạch.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 81,
+        "endLine": 81
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.6 - Thăm dò chức năng Hô hấp & Thần kinh",
+        "startLine": 81,
+        "endLine": 81
+      }
+    ]
+  },
+  {
+    "id": "cls-polysomnography",
+    "kind": "cls",
+    "category": "Thăm dò Chức năng Hô hấp & Thần kinh",
+    "name": "Đo Đa ký giấc ngủ (Polysomnography)",
+    "aliases": [
+      "Đa ký giấc ngủ",
+      "Polysomnography",
+      "PSG",
+      "Ngừng thở khi ngủ"
+    ],
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "G47.3",
+        "label": "Hội chứng ngừng thở khi ngủ",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 82
+      },
+      {
+        "code": "G47.0",
+        "label": "Mất ngủ",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 82
+      },
+      {
+        "code": "E66",
+        "label": "Béo phì nặng",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 82
+      },
+      {
+        "code": "I10",
+        "label": "Tăng huyết áp kháng trị",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 82
+      },
+      {
+        "code": "I50",
+        "label": "Suy tim",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 82
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Chẩn đoán nguyên nhân ngừng thở khi ngủ do tắc nghẽn hoặc trung ương ở bệnh nhân tăng huyết áp/béo phì.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 82,
+        "endLine": 82
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.6 - Thăm dò chức năng Hô hấp & Thần kinh",
+        "startLine": 82,
+        "endLine": 82
+      }
+    ]
+  },
+  {
+    "id": "cls-emg-ncv",
+    "kind": "cls",
+    "category": "Thăm dò Chức năng Hô hấp & Thần kinh",
+    "name": "Đo Điện cơ & Tốc độ dẫn truyền (EMG / NCV)",
+    "aliases": [
+      "EMG",
+      "NCV",
+      "Điện cơ",
+      "Dẫn truyền thần kinh"
+    ],
+    "riskLevel": "medium",
+    "recommendedIcd": [
+      {
+        "code": "G61.0",
+        "label": "Hội chứng Guillain-Barré",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 84
+      },
+      {
+        "code": "G56.0",
+        "label": "Hội chứng ống cổ tay",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 84
+      },
+      {
+        "code": "G70.0",
+        "label": "Bệnh nhược cơ",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 84
+      },
+      {
+        "code": "E11.4",
+        "label": "ĐTĐ có biến chứng thần kinh",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 84
+      },
+      {
+        "code": "M54.1",
+        "label": "Bệnh rễ thần kinh thắt lưng",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 84
+      },
+      {
+        "code": "G12",
+        "label": "Teo cơ do tủy",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 84
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Chẩn đoán các bệnh lý tổn thương rễ, dây thần kinh ngoại biên, bệnh lý điểm nối thần kinh - cơ.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 84,
+        "endLine": 84
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 39/2024/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 2.6 - Thăm dò chức năng Hô hấp & Thần kinh",
+        "startLine": 84,
+        "endLine": 84
+      }
+    ]
+  }
+]

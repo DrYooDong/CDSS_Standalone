@@ -810,6 +810,7 @@
 .cdss-icon--endocrinology { background: #dcfce7; color: #16a34a; }
 .cdss-icon--neurology { background: #f3e8ff; color: #9333ea; }
 .cdss-icon--internal { background: #e0f2fe; color: #0284c7; }
+.cdss-icon--insurance { background: #d1fae5; color: #047857; }
 
 [data-theme="dark"] .cdss-icon--resuscitation { background: rgba(225, 29, 72, 0.2); color: #fda4af; }
 [data-theme="dark"] .cdss-icon--cardiology { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
@@ -819,6 +820,7 @@
 [data-theme="dark"] .cdss-icon--endocrinology { background: rgba(22, 163, 74, 0.2); color: #86efac; }
 [data-theme="dark"] .cdss-icon--neurology { background: rgba(147, 51, 234, 0.2); color: #d8b4fe; }
 [data-theme="dark"] .cdss-icon--internal { background: rgba(2, 132, 199, 0.2); color: #7dd3fc; }
+[data-theme="dark"] .cdss-icon--insurance { background: rgba(4, 120, 87, 0.24); color: #6ee7b7; }
 
 .cdss-card-title-col {
   flex: 1;
@@ -1716,6 +1718,7 @@
 .cdss-emblem--endocrinology { background: #dcfce7; color: #16a34a; }
 .cdss-emblem--neurology { background: #f3e8ff; color: #9333ea; }
 .cdss-emblem--internal { background: #e0f2fe; color: #0284c7; }
+.cdss-emblem--insurance { background: #d1fae5; color: #047857; }
 
 [data-theme="dark"] .cdss-emblem--resuscitation { background: rgba(225, 29, 72, 0.2); color: #fda4af; }
 [data-theme="dark"] .cdss-emblem--cardiology { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
@@ -1725,6 +1728,7 @@
 [data-theme="dark"] .cdss-emblem--endocrinology { background: rgba(22, 163, 74, 0.2); color: #86efac; }
 [data-theme="dark"] .cdss-emblem--neurology { background: rgba(147, 51, 234, 0.2); color: #d8b4fe; }
 [data-theme="dark"] .cdss-emblem--internal { background: rgba(2, 132, 199, 0.2); color: #7dd3fc; }
+[data-theme="dark"] .cdss-emblem--insurance { background: rgba(4, 120, 87, 0.24); color: #6ee7b7; }
 
 /* Fallbacks for Legacy Classes */
 .cdss-grid {
@@ -1764,6 +1768,304 @@
     align-items: center;
     justify-content: center;
   }
+}
+
+/* ==========================================================================
+   UNIFIED BHYT & ICD-10 SHARED KNOWLEDGE SEARCH PANEL ON HUB
+   ========================================================================== */
+.cdss-bhyt-hub-panel {
+  margin-top: 1.5rem;
+  background: var(--color-surface);
+  border: 1px solid rgba(4, 120, 87, 0.28);
+  border-left: 4px solid #047857;
+  border-radius: var(--cdss-radius-md);
+  padding: 1rem 1.15rem 1.15rem;
+  box-shadow: var(--cdss-shadow-sm);
+}
+
+.cdss-bhyt-hub-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cdss-bhyt-hub-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.cdss-bhyt-hub-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: fit-content;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #047857;
+  background: #d1fae5;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+}
+
+[data-theme="dark"] .cdss-bhyt-hub-badge {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+}
+
+.cdss-bhyt-hub-title {
+  margin: 0;
+  font-family: var(--cdss-font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.cdss-bhyt-hub-title code {
+  font-family: var(--cdss-font-mono);
+  background: var(--color-primary-light);
+  color: var(--color-primary-text);
+  padding: 0.08rem 0.42rem;
+  border-radius: 6px;
+}
+
+.cdss-bhyt-hub-open-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: #047857;
+  padding: 0.48rem 0.85rem;
+  border-radius: var(--cdss-radius-sm);
+  text-decoration: none;
+  transition: background-color 0.16s ease;
+}
+
+.cdss-bhyt-hub-open-all:hover {
+  background: #065f46;
+}
+
+.cdss-bhyt-items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 0.75rem;
+}
+
+.cdss-bhyt-item-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.8rem 0.9rem;
+  background: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--cdss-radius-sm);
+  text-decoration: none;
+  color: var(--color-text);
+  transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.cdss-bhyt-item-card:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--cdss-shadow-sm);
+  transform: translateY(-1px);
+}
+
+.cdss-bhyt-item-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.cdss-bhyt-kind-pill,
+.cdss-bhyt-risk-pill,
+.cdss-bhyt-rate-pill,
+.cdss-bhyt-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+}
+
+.cdss-bhyt-kind-pill.is-drug {
+  background: #ccfbf1;
+  color: #0f766e;
+}
+
+.cdss-bhyt-kind-pill.is-cls {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.cdss-bhyt-risk-pill {
+  background: #ffe4e6;
+  color: #be123c;
+}
+
+.cdss-bhyt-rate-pill {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.cdss-bhyt-cat-pill {
+  background: var(--color-bg);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+}
+
+[data-theme="dark"] .cdss-bhyt-kind-pill.is-drug { background: rgba(20, 184, 166, 0.2); color: #5eead4; }
+[data-theme="dark"] .cdss-bhyt-kind-pill.is-cls { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
+[data-theme="dark"] .cdss-bhyt-risk-pill { background: rgba(244, 63, 94, 0.22); color: #fda4af; }
+[data-theme="dark"] .cdss-bhyt-rate-pill { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+
+.cdss-bhyt-item-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.3;
+}
+
+.cdss-bhyt-item-cat {
+  font-size: 0.74rem;
+  color: var(--color-text-muted);
+}
+
+.cdss-bhyt-code-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+  margin-top: 0.2rem;
+}
+
+.cdss-bhyt-code-chip {
+  font-family: var(--cdss-font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.08rem 0.38rem;
+  border-radius: 5px;
+}
+
+.cdss-bhyt-code-chip.is-rec {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.cdss-bhyt-code-chip.is-excl {
+  background: #fff1f2;
+  color: #be123c;
+  border: 1px solid #fecdd3;
+}
+
+[data-theme="dark"] .cdss-bhyt-code-chip.is-rec {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.3);
+}
+
+[data-theme="dark"] .cdss-bhyt-code-chip.is-excl {
+  background: rgba(244, 63, 94, 0.18);
+  color: #fda4af;
+  border-color: rgba(251, 113, 133, 0.34);
+}
+
+.cdss-bhyt-code-more {
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  padding: 0.08rem 0.25rem;
+}
+
+.cdss-bhyt-rev-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+@media (max-width: 900px) {
+  .cdss-bhyt-rev-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cdss-bhyt-rev-col {
+  background: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--cdss-radius-sm);
+  padding: 0.75rem;
+}
+
+.cdss-bhyt-rev-col-head {
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 0.55rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cdss-bhyt-rev-col-head.is-ok { color: #047857; }
+.cdss-bhyt-rev-col-head.is-cls { color: #0369a1; }
+.cdss-bhyt-rev-col-head.is-danger { color: #be123c; }
+[data-theme="dark"] .cdss-bhyt-rev-col-head.is-ok { color: #34d399; }
+[data-theme="dark"] .cdss-bhyt-rev-col-head.is-cls { color: #38bdf8; }
+[data-theme="dark"] .cdss-bhyt-rev-col-head.is-danger { color: #fb7185; }
+
+.cdss-bhyt-rev-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.cdss-bhyt-rev-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 6px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  text-decoration: none;
+  color: var(--color-text);
+  font-size: 0.8rem;
+  transition: border-color 0.15s ease;
+}
+
+.cdss-bhyt-rev-link:hover {
+  border-color: var(--color-primary);
+}
+
+.cdss-bhyt-rev-link.is-danger {
+  border-color: rgba(225, 29, 72, 0.35);
+  background: rgba(225, 29, 72, 0.05);
+}
+
+.cdss-bhyt-rev-name {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.cdss-bhyt-excl-reason {
+  font-size: 0.72rem;
+  color: #be123c;
+}
+
+[data-theme="dark"] .cdss-bhyt-excl-reason {
+  color: #fda4af;
+}
+
+.cdss-bhyt-rev-empty {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
 }
 
 

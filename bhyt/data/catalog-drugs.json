@@ -1,0 +1,3541 @@
+[
+  {
+    "id": "drug-ppi",
+    "kind": "thuoc",
+    "category": "Tiêu hóa & Chống loét Dạ dày",
+    "name": "Nhóm Ức chế Bơm Proton (PPI: Omeprazol, Esomeprazol, Pantoprazol, Rabeprazol, Lansoprazol)",
+    "aliases": [
+      "PPI",
+      "Omeprazol",
+      "Omeprazole",
+      "Esomeprazol",
+      "Esomeprazole",
+      "Pantoprazol",
+      "Pantoprazole",
+      "Rabeprazol",
+      "Rabeprazole",
+      "Lansoprazol",
+      "Lansoprazole"
+    ],
+    "route": "Uống / Tiêm (phân biệt điều kiện)",
+    "reimbursementRate": "100% theo điều kiện đường dùng",
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "K25",
+        "label": "Loét dạ dày (K25.0 đến K25.9)",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 45
+      },
+      {
+        "code": "K26",
+        "label": "Loét tá tràng (K26.0 đến K26.9)",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 46
+      },
+      {
+        "code": "K27",
+        "label": "Loét dạ dày - tá tràng, vị trí không xác định",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 47
+      },
+      {
+        "code": "K29",
+        "label": "Viêm dạ dày và tá tràng (K29.3, K29.5, K29.7)",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 48
+      },
+      {
+        "code": "K21",
+        "label": "Bệnh trào ngược dạ dày - thực quản (K21.0, K21.9)",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 49
+      },
+      {
+        "code": "K92.2",
+        "label": "Xuất huyết tiêu hóa, không xác định (PPI tiêm truyền cấp cứu/hồi sức)",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 50
+      },
+      {
+        "code": "Z92.2",
+        "label": "Tiền sử bản thân dùng thuốc điều trị kéo dài (dự phòng khi kê NSAID/Corticoid)",
+        "role": "secondary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 51
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Dạng uống: Quỹ BHYT thanh toán theo chỉ định trong tờ HDSD thuốc đã cấp phép hoặc Hướng dẫn chẩn đoán và điều trị của Bộ Y tế.",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "startLine": 36,
+        "endLine": 36
+      },
+      {
+        "text": "Dạng tiêm (Omeprazol, Esomeprazol, Pantoprazol, Rabeprazol): Quỹ BHYT thanh toán theo tờ HDSD đã cấp phép VÀ dự phòng loét dạ dày - tá tràng, xuất huyết tiêu hóa do stress ở bệnh nhân hồi sức tích cực (ICU).",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "startLine": 37,
+        "endLine": 37
+      }
+    ],
+    "checklist": [
+      {
+        "type": "route",
+        "text": "Phân biệt chặt dạng uống vs dạng tiêm (dạng tiêm chỉ đúng tờ HDSD hoặc dự phòng loét/XHTH do stress ở BN hồi sức tích cực ICU)."
+      },
+      {
+        "type": "coding",
+        "text": "Nếu dùng dự phòng tổn thương niêm mạc dạ dày khi kê kèm NSAID/Corticoid/chống đông, cần bổ sung mã bệnh dạ dày hoặc Z92.2."
+      }
+    ],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "section": "Mục 2 - Nhóm thuốc ức chế bơm proton (PPI)",
+        "startLine": 28,
+        "endLine": 51
+      }
+    ]
+  },
+  {
+    "id": "drug-silymarin-udca",
+    "kind": "thuoc",
+    "category": "Bảo vệ Tế bào Gan & Mật",
+    "name": "Silymarin (Silygamma) / Ursodeoxycholic acid",
+    "aliases": [
+      "Silymarin",
+      "Silygamma",
+      "Ursodeoxycholic",
+      "UDCA",
+      "Thuốc bổ gan",
+      "Bảo vệ tế bào gan"
+    ],
+    "route": "Uống",
+    "reimbursementRate": "Theo điều kiện bệnh lý gan mạn tính",
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "B18.0",
+        "label": "Viêm gan virus B mạn tính có đồng nhiễm viêm gan virus D",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 69
+      },
+      {
+        "code": "B18.1",
+        "label": "Viêm gan virus B mạn tính không có đồng nhiễm viêm gan virus D",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 70
+      },
+      {
+        "code": "B18.2",
+        "label": "Viêm gan virus C mạn tính",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 71
+      },
+      {
+        "code": "B18.9",
+        "label": "Viêm gan virus mạn tính, không xác định",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 72
+      },
+      {
+        "code": "K70.0",
+        "label": "Gan nhiễm mỡ do rượu",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 73
+      },
+      {
+        "code": "K70.1",
+        "label": "Viêm gan do rượu",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 74
+      },
+      {
+        "code": "K70.3",
+        "label": "Xơ gan do rượu",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 75
+      },
+      {
+        "code": "K71.0-K71.9",
+        "label": "Bệnh gan nhiễm độc (do thuốc, hóa chất, độc tố)",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 76
+      },
+      {
+        "code": "K73.0",
+        "label": "Viêm gan mạn tính kéo dài, không phân loại nơi khác",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 77
+      },
+      {
+        "code": "K73.2",
+        "label": "Viêm gan mạn hoạt động, không phân loại nơi khác",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 78
+      },
+      {
+        "code": "K73.9",
+        "label": "Viêm gan mạn tính, không xác định",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 79
+      },
+      {
+        "code": "K74.0",
+        "label": "Xơ hóa gan",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 80
+      },
+      {
+        "code": "K74.6",
+        "label": "Xơ gan khác và không xác định",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 81
+      },
+      {
+        "code": "K75.4",
+        "label": "Viêm gan tự miễn",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 82
+      },
+      {
+        "code": "K76.0",
+        "label": "Gan (biến đổi) nhiễm mỡ, không phân loại nơi khác",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 83
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Silymarin (Silygamma): Thanh toán điều trị hỗ trợ trong viêm gan mạn tính, xơ gan và tổn thương gan do nhiễm độc (không sử dụng cho tổn thương gan cấp tính hoặc nhiễm độc gan cấp).",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "startLine": 61,
+        "endLine": 61
+      },
+      {
+        "text": "Ursodeoxycholic acid: Thanh toán điều trị bệnh gan mật mạn tính (xơ gan ứ mật nguyên phát, sỏi mật cholesterol).",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "startLine": 63,
+        "endLine": 63
+      }
+    ],
+    "checklist": [
+      {
+        "type": "clinical",
+        "text": "Silymarin KHÔNG sử dụng cho tổn thương gan cấp tính hoặc nhiễm độc gan cấp."
+      },
+      {
+        "type": "coding",
+        "text": "Bắt buộc có mã bệnh lý gan (B18.x, K70-K76) trong XML; tránh chỉ ghi mã tim mạch/ĐTĐ đơn thuần."
+      }
+    ],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "section": "Mục 3 - Nhóm thuốc bảo vệ tế bào gan",
+        "startLine": 55,
+        "endLine": 83
+      }
+    ]
+  },
+  {
+    "id": "drug-l-ornithin-l-aspartat",
+    "kind": "thuoc",
+    "category": "Bảo vệ Tế bào Gan & Mật",
+    "name": "L-Ornithin L-Aspartat (Dạng tiêm)",
+    "aliases": [
+      "L-Ornithin",
+      "L-Aspartat",
+      "LOLA",
+      "Hepa-Merz"
+    ],
+    "route": "Tiêm",
+    "reimbursementRate": "Chỉ thanh toán suy gan độ >= 2 / hôn mê gan",
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "K72.0",
+        "label": "Suy gan cấp và bán cấp (phải ghi rõ suy gan độ 2 trở lên)",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 84
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "L-Ornithin L-Aspartat (Dạng tiêm): Quỹ BHYT chỉ thanh toán điều trị suy gan từ độ 2 trở lên, tiền hôn mê gan, hôn mê gan.",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "startLine": 62,
+        "endLine": 62
+      }
+    ],
+    "checklist": [
+      {
+        "type": "criteria",
+        "text": "Hồ sơ bệnh án phải ghi rõ suy gan từ độ 2 trở lên, tiền hôn mê gan hoặc hôn mê gan."
+      }
+    ],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "section": "Mục 3.1 - Điều kiện thanh toán",
+        "startLine": 62,
+        "endLine": 62
+      },
+      {
+        "file": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "section": "Mục 3.2 - Bảng mã ICD-10",
+        "startLine": 84,
+        "endLine": 84
+      }
+    ]
+  },
+  {
+    "id": "drug-cerebrolysin-citicolin",
+    "kind": "thuoc",
+    "category": "Thần kinh, Tuần hoàn Não & Co cứng Cơ",
+    "name": "Peptid (Cerebrolysin concentrate) / Citicolin (Tiêm)",
+    "aliases": [
+      "Cerebrolysin",
+      "Peptid",
+      "Citicolin",
+      "Citicoline",
+      "Bổ não"
+    ],
+    "route": "Tiêm (Citicolin dạng uống KHÔNG được BHYT thanh toán)",
+    "reimbursementRate": "Thanh toán 50% (chỉ trong 04 trường hợp cấp tính)",
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "I63",
+        "label": "Nhồi máu não / Đột quỵ não cấp tính (I63.0 đến I63.9)",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 108
+      },
+      {
+        "code": "I61",
+        "label": "Xuất huyết não (I61.0 đến I61.9)",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 109
+      },
+      {
+        "code": "S06",
+        "label": "Chấn thương nội sọ / Chấn thương sọ não (S06.0 đến S06.9)",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 110
+      },
+      {
+        "code": "Z98.8",
+        "label": "Tình trạng sau phẫu thuật thần kinh sọ não",
+        "role": "secondary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 111
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Cerebrolysin (Tiêm): Thanh toán 50% chỉ trong 04 trường hợp: (1) Đột quỵ cấp tính; (2) Sau chấn thương sọ não; (3) Sau phẫu thuật chấn thương sọ não; (4) Sau phẫu thuật thần kinh sọ não.",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "startLine": 96,
+        "endLine": 96
+      },
+      {
+        "text": "Citicolin (Tiêm): Thanh toán 50% trong 04 trường hợp cấp tính tương tự Cerebrolysin. Dạng uống không được Quỹ BHYT thanh toán.",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "startLine": 97,
+        "endLine": 97
+      }
+    ],
+    "checklist": [
+      {
+        "type": "rate",
+        "text": "Tỷ lệ thanh toán 50%; CHỈ trong 04 trường hợp cấp tính/sau mổ sọ não."
+      },
+      {
+        "type": "route",
+        "text": "Citicolin dạng uống KHÔNG được Quỹ BHYT thanh toán."
+      }
+    ],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "section": "Mục 4.1 - Điều kiện thanh toán",
+        "startLine": 96,
+        "endLine": 97
+      },
+      {
+        "file": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "section": "Mục 4.2 - Bảng mã ICD-10",
+        "startLine": 108,
+        "endLine": 111
+      }
+    ]
+  },
+  {
+    "id": "drug-piracetam",
+    "kind": "thuoc",
+    "category": "Thần kinh, Tuần hoàn Não & Co cứng Cơ",
+    "name": "Piracetam (Tiêm truyền)",
+    "aliases": [
+      "Piracetam",
+      "Nootropil"
+    ],
+    "route": "Tiêm truyền",
+    "reimbursementRate": "Chỉ thanh toán giật rung cơ vỏ não",
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "G25.3",
+        "label": "Giật rung cơ (Myoclonus có nguồn gốc vỏ não)",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 112
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Quỹ BHYT chỉ thanh toán trong điều trị giật rung cơ có nguồn gốc vỏ não (Myoclonus).",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "startLine": 98,
+        "endLine": 98
+      }
+    ],
+    "checklist": [
+      {
+        "type": "criteria",
+        "text": "BHYT chỉ thanh toán Piracetam tiêm truyền cho giật rung cơ vỏ não (G25.3)."
+      }
+    ],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "section": "Mục 4.1 - Điều kiện thanh toán",
+        "startLine": 98,
+        "endLine": 98
+      },
+      {
+        "file": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "section": "Mục 4.2 - Bảng mã ICD-10",
+        "startLine": 112,
+        "endLine": 112
+      }
+    ]
+  },
+  {
+    "id": "drug-vinpocetin",
+    "kind": "thuoc",
+    "category": "Thần kinh, Tuần hoàn Não & Co cứng Cơ",
+    "name": "Vinpocetin (Tiêm / Uống)",
+    "aliases": [
+      "Vinpocetin",
+      "Vinpocetine",
+      "Cavinton"
+    ],
+    "route": "Tiêm / Uống",
+    "reimbursementRate": "Theo điều kiện sa sút trí tuệ mạch máu",
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "F01",
+        "label": "Sa sút trí tuệ do nguyên nhân mạch (F01.0 đến F01.9)",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 113
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Quỹ BHYT thanh toán trong điều trị triệu chứng thần kinh của sa sút trí tuệ do nguyên nhân mạch.",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "startLine": 99,
+        "endLine": 99
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "section": "Mục 4.1 - Điều kiện thanh toán",
+        "startLine": 99,
+        "endLine": 99
+      },
+      {
+        "file": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "section": "Mục 4.2 - Bảng mã ICD-10",
+        "startLine": 113,
+        "endLine": 113
+      }
+    ]
+  },
+  {
+    "id": "drug-tolperison",
+    "kind": "thuoc",
+    "category": "Thần kinh, Tuần hoàn Não & Co cứng Cơ",
+    "name": "Tolperison / Tolperisone (Uống)",
+    "aliases": [
+      "Tolperison",
+      "Tolperisone",
+      "Mydocalm",
+      "Giãn cơ"
+    ],
+    "route": "Uống",
+    "reimbursementRate": "Chỉ thanh toán co cứng cơ sau đột quỵ",
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "I69",
+        "label": "Di chứng của bệnh mạch máu não kèm co cứng cơ (I69.0 đến I69.8)",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 114
+      },
+      {
+        "code": "G81.1",
+        "label": "Liệt nửa người dạng co cứng",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 115
+      },
+      {
+        "code": "I63",
+        "label": "Nhồi máu não",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 110
+      },
+      {
+        "code": "G80",
+        "label": "Bại não",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 110
+      },
+      {
+        "code": "G82",
+        "label": "Liệt hai chân / tứ chi",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 110
+      }
+    ],
+    "excludedIcd": [
+      {
+        "code": "M54.5",
+        "label": "Đau thắt lưng thông thường",
+        "reason": "Không thuộc chỉ định co cứng cơ sau đột quỵ — nguy cơ xuất toán BHYT.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 110
+      }
+    ],
+    "conditions": [
+      {
+        "text": "Quỹ BHYT chỉ thanh toán điều trị co cứng cơ sau đột quỵ.",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "startLine": 100,
+        "endLine": 100
+      },
+      {
+        "text": "Căn cứ Thông tư 20/2022/TT-BYT, BHYT chỉ thanh toán trong điều trị co cứng cơ sau đột quỵ ở người lớn.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 110,
+        "endLine": 110
+      }
+    ],
+    "checklist": [
+      {
+        "type": "criteria",
+        "text": "KHÔNG kê BHYT cho đau thắt lưng thông thường (M54.5); chỉ thanh toán co cứng cơ sau đột quỵ."
+      }
+    ],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "section": "Mục 4.1 - Điều kiện thanh toán",
+        "startLine": 100,
+        "endLine": 100
+      },
+      {
+        "file": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "section": "Mục 4.2 - Bảng mã ICD-10",
+        "startLine": 114,
+        "endLine": 115
+      },
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 3.2 - Thuốc giãn cơ & giảm đau",
+        "startLine": 110,
+        "endLine": 110
+      }
+    ]
+  },
+  {
+    "id": "drug-ginkgo-biloba",
+    "kind": "thuoc",
+    "category": "Thần kinh, Tuần hoàn Não & Co cứng Cơ",
+    "name": "Ginkgo biloba (Uống)",
+    "aliases": [
+      "Ginkgo biloba",
+      "Ginkgo",
+      "Tanakan"
+    ],
+    "route": "Uống",
+    "reimbursementRate": "Theo 05 nhóm chỉ định TT 20/2022",
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "I73.9",
+        "label": "Bệnh mạch máu ngoại vi không xác định",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 116
+      },
+      {
+        "code": "I73.0",
+        "label": "Hội chứng Raynaud",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 116
+      },
+      {
+        "code": "H36.0*",
+        "label": "Bệnh lý võng mạc do đái tháo đường (mã dấu *, chỉ làm mã kèm theo)",
+        "role": "secondary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 117
+      },
+      {
+        "code": "H81.1",
+        "label": "Chóng mặt kịch phát lành tính",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 118
+      },
+      {
+        "code": "H81.3",
+        "label": "Rối loạn tiền đình ngoại biên khác",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 118
+      },
+      {
+        "code": "H93.1",
+        "label": "Ù tai",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 119
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Quỹ BHYT thanh toán điều trị: Đau do viêm động mạch; rối loạn thị giác (bệnh võng mạc tiểu đường); tai mũi họng (chóng mặt, ù tai, giảm thính lực); rối loạn tuần hoàn thần kinh cảm giác do thiếu máu cục bộ; hội chứng Raynaud.",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "startLine": 101,
+        "endLine": 101
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "section": "Mục 4.1 - Điều kiện thanh toán",
+        "startLine": 101,
+        "endLine": 101
+      },
+      {
+        "file": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "section": "Mục 4.2 - Bảng mã ICD-10",
+        "startLine": 116,
+        "endLine": 119
+      }
+    ]
+  },
+  {
+    "id": "drug-galantamin",
+    "kind": "thuoc",
+    "category": "Thần kinh, Tuần hoàn Não & Co cứng Cơ",
+    "name": "Galantamin (Uống / Tiêm)",
+    "aliases": [
+      "Galantamin",
+      "Galantamine",
+      "Nivalin"
+    ],
+    "route": "Uống / Tiêm (phân biệt điều kiện)",
+    "reimbursementRate": "Theo điều kiện đường uống và tiêm",
+    "riskLevel": "high",
+    "recommendedIcd": [],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Uống: Sa sút trí tuệ nhẹ đến trung bình trong Alzheimer. Tiêm: Bệnh lý thần kinh ngoại vi liên quan rối loạn vận động nội trú; liệt vận động sau bệnh tủy; mất vận động sau đột quỵ; liệt ruột/bàng quang sau mổ.",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "startLine": 102,
+        "endLine": 102
+      }
+    ],
+    "checklist": [
+      {
+        "type": "route",
+        "text": "Kiểm tra đúng điều kiện theo đường dùng: Uống (Alzheimer nhẹ-TB) vs Tiêm (bệnh lý TK ngoại vi nội trú, liệt sau bệnh tủy/đột quỵ, liệt ruột/bàng quang sau mổ)."
+      }
+    ],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "section": "Mục 4.1 - Điều kiện thanh toán BHYT",
+        "startLine": 102,
+        "endLine": 102
+      }
+    ]
+  },
+  {
+    "id": "drug-sglt2i",
+    "kind": "thuoc",
+    "category": "Đái tháo đường & Hạ Lipid máu",
+    "name": "Dapagliflozin / Empagliflozin (SGLT2i)",
+    "aliases": [
+      "Dapagliflozin",
+      "Empagliflozin",
+      "SGLT2i",
+      "Forxiga",
+      "Jardiance"
+    ],
+    "route": "Uống",
+    "reimbursementRate": "Thanh toán 70%",
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "E11",
+        "label": "Đái tháo đường týp 2",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 129
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Quỹ BHYT thanh toán 70% cho bệnh nhân đái tháo đường týp 2 (E11).",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "startLine": 129,
+        "endLine": 129
+      }
+    ],
+    "checklist": [
+      {
+        "type": "rate",
+        "text": "Tỷ lệ Quỹ BHYT thanh toán 70% (Đái tháo đường týp 2 - E11)."
+      }
+    ],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "section": "Mục 5.1 - Thuốc Đái tháo đường",
+        "startLine": 129,
+        "endLine": 129
+      }
+    ]
+  },
+  {
+    "id": "drug-liraglutide",
+    "kind": "thuoc",
+    "category": "Đái tháo đường & Hạ Lipid máu",
+    "name": "Liraglutide (GLP-1 receptor agonist)",
+    "aliases": [
+      "Liraglutide",
+      "GLP-1",
+      "Victoza"
+    ],
+    "route": "Tiêm dưới da",
+    "reimbursementRate": "Thanh toán 30% (đủ đồng thời 3 tiêu chuẩn)",
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "E11",
+        "label": "Đái tháo đường týp 2",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 130
+      },
+      {
+        "code": "I25",
+        "label": "Bệnh tim thiếu máu cục bộ mạn",
+        "role": "secondary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 131
+      },
+      {
+        "code": "I50",
+        "label": "Suy tim",
+        "role": "secondary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 131
+      },
+      {
+        "code": "I10",
+        "label": "Tăng huyết áp",
+        "role": "secondary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 131
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Quỹ BHYT thanh toán 30% cho bệnh nhân đái tháo đường týp 2 (E11) đáp ứng đồng thời 3 tiêu chuẩn: (1) Trên 40 tuổi, BMI > 23, mắc ĐTĐ týp 2 có bệnh lý tim mạch (I25, I50) hoặc tăng huyết áp (I10); (2) Không kiểm soát được đường huyết (HbA1c > 9%) trong thời gian dài; (3) Suy thận vừa (CrCl: 30-59 mL/phút) hoặc suy thận nặng (CrCl < 30 mL/phút) không dùng được nhóm SGLT2i.",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "startLine": 130,
+        "endLine": 133
+      }
+    ],
+    "checklist": [
+      {
+        "type": "criteria",
+        "text": "Đáp ứng ĐỒNG THỜI 3 tiêu chuẩn: (1) > 40 tuổi, BMI > 23, có I25/I50/I10; (2) HbA1c > 9% kéo dài; (3) CrCl < 60 mL/phút (30-59 hoặc < 30) không dùng được SGLT2i."
+      },
+      {
+        "type": "rate",
+        "text": "Tỷ lệ thanh toán BHYT: 30%."
+      }
+    ],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "section": "Mục 5.1 - Thuốc Đái tháo đường",
+        "startLine": 130,
+        "endLine": 133
+      }
+    ]
+  },
+  {
+    "id": "drug-statin-fibrate",
+    "kind": "thuoc",
+    "category": "Đái tháo đường & Hạ Lipid máu",
+    "name": "Statin & Fibrat (Atorvastatin, Rosuvastatin, Simvastatin, Fenofibrat, Gemfibrozil)",
+    "aliases": [
+      "Statin",
+      "Fibrat",
+      "Atorvastatin",
+      "Rosuvastatin",
+      "Simvastatin",
+      "Fenofibrat",
+      "Gemfibrozil",
+      "Hạ mỡ máu"
+    ],
+    "route": "Uống",
+    "reimbursementRate": "Theo mã rối loạn lipid máu / phòng ngừa thứ phát",
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "E78.0",
+        "label": "Tăng cholesterol máu thuần túy",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 141
+      },
+      {
+        "code": "E78.1",
+        "label": "Tăng glycerid máu thuần túy",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 142
+      },
+      {
+        "code": "E78.2",
+        "label": "Tăng lipid máu hỗn hợp",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 143
+      },
+      {
+        "code": "E78.5",
+        "label": "Rối loạn lipid máu, không xác định",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 144
+      },
+      {
+        "code": "I25.1",
+        "label": "Bệnh tim thiếu máu cục bộ mạn (phòng ngừa thứ phát)",
+        "role": "secondary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 145
+      },
+      {
+        "code": "I25.9",
+        "label": "Bệnh tim thiếu máu cục bộ mạn không xác định (phòng ngừa thứ phát)",
+        "role": "secondary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 145
+      },
+      {
+        "code": "I69.3",
+        "label": "Di chứng nhồi máu não (phòng ngừa thứ phát)",
+        "role": "secondary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 146
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Các statin và Fibrat thường bị xuất toán khi kê đơn cho bệnh nhân Tăng huyết áp (I10) nhưng dữ liệu XML lại bỏ sót mã Rối loạn lipid máu (E78.x) hoặc bệnh lý phòng ngừa thứ phát (I25.1, I25.9, I69.3) đi kèm.",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "startLine": 137,
+        "endLine": 137
+      }
+    ],
+    "checklist": [
+      {
+        "type": "coding",
+        "text": "Kiểm tra đã bổ sung mã E78.x (hoặc I25.1/I25.9/I69.3) khi kê cho bệnh nhân Tăng huyết áp (I10)."
+      }
+    ],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "section": "Mục 5.2 - Thuốc hạ Lipid máu",
+        "startLine": 135,
+        "endLine": 146
+      }
+    ]
+  },
+  {
+    "id": "drug-restricted-antibiotics",
+    "kind": "thuoc",
+    "category": "Kháng sinh Phổ rộng (Dấu *)",
+    "name": "Kháng sinh Phổ rộng Dấu * (Meropenem, Imipenem+cilastatin, Ertapenem, Doripenem, Colistin, Linezolid, Teicoplanin, Vancomycin)",
+    "aliases": [
+      "Kháng sinh dấu *",
+      "Meropenem",
+      "Imipenem",
+      "Cilastatin",
+      "Ertapenem",
+      "Doripenem",
+      "Colistin",
+      "Linezolid",
+      "Teicoplanin",
+      "Vancomycin",
+      "Carbapenem",
+      "AMS"
+    ],
+    "route": "Tiêm truyền",
+    "reimbursementRate": "Bắt buộc có Biên bản hội chẩn",
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "A41.0-A41.9",
+        "label": "Nhiễm trùng huyết do Tụ cầu, Gram âm, hoặc không xác định",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 165
+      },
+      {
+        "code": "R57.2",
+        "label": "Sốc nhiễm khuẩn",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 166
+      },
+      {
+        "code": "J15.0-J15.9",
+        "label": "Viêm phổi do vi khuẩn (Klebsiella, Pseudomonas, Tụ cầu...)",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 167
+      },
+      {
+        "code": "N39.0",
+        "label": "Nhiễm khuẩn hệ tiết niệu phức tạp, vị trí không xác định",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 168
+      },
+      {
+        "code": "T81.4",
+        "label": "Nhiễm trùng sau thủ thuật / Phẫu thuật",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 169
+      },
+      {
+        "code": "K65.0",
+        "label": "Viêm phúc mạc cấp",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 170
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Căn cứ Khoản 7 Điều 5 Thông tư 20/2022/TT-BYT, các thuốc kháng sinh có ký hiệu dấu * chỉ được Quỹ BHYT thanh toán khi: (1) Có Biên bản hội chẩn phê duyệt trước khi sử dụng (trừ trường hợp cấp cứu khẩn cấp phải hoàn thiện thủ tục hội chẩn trong 24h); (2) Chỉ định phù hợp với tình trạng nhiễm trùng nặng hoặc vi khuẩn kháng thuốc.",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "startLine": 156,
+        "endLine": 159
+      }
+    ],
+    "checklist": [
+      {
+        "type": "consultation",
+        "text": "BẮT BUỘC có Biên bản hội chẩn ký duyệt trước khi dùng (cấp cứu khẩn cấp hoàn thiện trong 24h) theo Khoản 7 Điều 5 TT 20/2022/TT-BYT."
+      }
+    ],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "section": "Mục 6 - Nhóm kháng sinh phổ rộng dấu *",
+        "startLine": 150,
+        "endLine": 170
+      }
+    ]
+  },
+  {
+    "id": "drug-albumin",
+    "kind": "thuoc",
+    "category": "Thuốc Điều kiện Thanh toán Đặc biệt",
+    "name": "Albumin (Dung dịch tiêm truyền)",
+    "aliases": [
+      "Albumin",
+      "Human Albumin",
+      "Albumin 20%",
+      "Albumin 25%"
+    ],
+    "route": "Tiêm truyền",
+    "reimbursementRate": "Thanh toán 70%",
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "E88.0",
+        "label": "Rối loạn chuyển hóa plasma protein",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 179
+      },
+      {
+        "code": "K74.6",
+        "label": "Xơ gan có cổ trướng nặng",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 179
+      },
+      {
+        "code": "N04",
+        "label": "Hội chứng thận hư",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 179
+      },
+      {
+        "code": "R57.0",
+        "label": "Sốc tim",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 179
+      },
+      {
+        "code": "R57.1",
+        "label": "Sốc giảm thể tích",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 179
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Quỹ BHYT thanh toán 70% trong trường hợp: Nồng độ Albumin máu <= 2.5 g/dL HOẶC Sốc HOẶC Hội chứng suy hô hấp tiến triển (ARDS).",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "startLine": 178,
+        "endLine": 178
+      }
+    ],
+    "checklist": [
+      {
+        "type": "lab",
+        "text": "Bắt buộc thỏa 1 trong 3 điều kiện: Albumin máu <= 2.5 g/dL HOẶC Sốc HOẶC ARDS."
+      },
+      {
+        "type": "rate",
+        "text": "Tỷ lệ Quỹ BHYT thanh toán: 70%."
+      }
+    ],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "section": "Mục 7.1 - Albumin",
+        "startLine": 176,
+        "endLine": 179
+      }
+    ]
+  },
+  {
+    "id": "drug-diacerein",
+    "kind": "thuoc",
+    "category": "Gout, Loãng xương & Cơ xương khớp",
+    "name": "Diacerein",
+    "aliases": [
+      "Diacerein",
+      "Artrodar",
+      "Chống viêm khớp"
+    ],
+    "route": "Uống",
+    "reimbursementRate": "Chỉ thanh toán Thoái hóa khớp hông / gối",
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "M16",
+        "label": "Thoái hóa khớp hông (M16.0 đến M16.9)",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 184
+      },
+      {
+        "code": "M17",
+        "label": "Thoái hóa khớp gối (M17.0 đến M17.9)",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 184
+      }
+    ],
+    "excludedIcd": [
+      {
+        "code": "M47",
+        "label": "Thoái hóa cột sống",
+        "reason": "Xuất toán 100% nếu kê cho Thoái hóa cột sống (M47).",
+        "severity": "danger",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 184
+      },
+      {
+        "code": "M15",
+        "label": "Thoái hóa đa khớp không rõ vị trí",
+        "reason": "Nguy cơ xuất toán — BHYT chỉ thanh toán M16 hoặc M17.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 98
+      },
+      {
+        "code": "M51",
+        "label": "Thoái hóa đĩa đệm / cột sống",
+        "reason": "Nguy cơ xuất toán — BHYT chỉ thanh toán thoái hóa khớp hông (M16) hoặc gối (M17).",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 98
+      }
+    ],
+    "conditions": [
+      {
+        "text": "Quỹ BHYT chỉ thanh toán điều trị Thoái hóa khớp hông (M16) hoặc Thoái hóa khớp gối (M17). Xuất toán 100% nếu kê cho Thoái hóa cột sống (M47).",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "startLine": 183,
+        "endLine": 184
+      },
+      {
+        "text": "Căn cứ Thông tư 20/2022/TT-BYT, BHYT chỉ thanh toán trong điều trị thoái hóa khớp hông hoặc khớp gối.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 98,
+        "endLine": 98
+      }
+    ],
+    "checklist": [
+      {
+        "type": "coding",
+        "text": "BẮT BUỘC có mã M16 hoặc M17; xuất toán 100% nếu chỉ có M47, M15, M51."
+      }
+    ],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "section": "Mục 7.2 - Diacerein",
+        "startLine": 181,
+        "endLine": 184
+      },
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 3.1 - Cơ xương khớp",
+        "startLine": 98,
+        "endLine": 98
+      }
+    ]
+  },
+  {
+    "id": "drug-alpha-chymotrypsin",
+    "kind": "thuoc",
+    "category": "Gout, Loãng xương & Cơ xương khớp",
+    "name": "Alpha Chymotrypsin (Dạng uống)",
+    "aliases": [
+      "Alpha Chymotrypsin",
+      "Alphachymotrypsin",
+      "Alpha Choay",
+      "Chymotrypsin"
+    ],
+    "route": "Uống (KHÔNG thanh toán dạng tiêm)",
+    "reimbursementRate": "Chỉ thanh toán dạng uống sau mổ/chấn thương/bỏng",
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "T14.1",
+        "label": "Vết thương hở",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 189
+      },
+      {
+        "code": "T14.2",
+        "label": "Gãy xương",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 189
+      },
+      {
+        "code": "T14.9",
+        "label": "Chấn thương không xác định",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 101
+      },
+      {
+        "code": "T07",
+        "label": "Đa chấn thương",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 101
+      },
+      {
+        "code": "T20-T30",
+        "label": "Bỏng",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 101
+      },
+      {
+        "code": "T30",
+        "label": "Bỏng và ăn mòn vùng cơ thể không xác định",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 189
+      },
+      {
+        "code": "Z98.8",
+        "label": "Tình trạng sau phẫu thuật",
+        "role": "secondary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 189
+      }
+    ],
+    "excludedIcd": [
+      {
+        "code": "J02",
+        "label": "Viêm họng cấp",
+        "reason": "Xuất toán BHYT — không thanh toán cho viêm hô hấp thông thường.",
+        "severity": "danger",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 189
+      },
+      {
+        "code": "J03",
+        "label": "Viêm amidan cấp",
+        "reason": "Không thanh toán BHYT dạng tiêm/uống cho viêm hô hấp thông thường.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 101
+      },
+      {
+        "code": "J40",
+        "label": "Viêm phế quản",
+        "reason": "Xuất toán BHYT nếu kê cho Viêm phế quản (J40).",
+        "severity": "danger",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 189
+      }
+    ],
+    "conditions": [
+      {
+        "text": "Quỹ BHYT thanh toán dạng uống trong điều trị phù nề sau phẫu thuật, chấn thương, bỏng. Không thanh toán dạng tiêm. Xuất toán nếu kê cho Viêm họng (J02) hoặc Viêm phế quản (J40).",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "startLine": 188,
+        "endLine": 189
+      },
+      {
+        "text": "Căn cứ Thông tư 20/2022/TT-BYT, chỉ thanh toán dạng uống trong điều trị phù nề sau phẫu thuật, chấn thương, bỏng. Không thanh toán dạng tiêm.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 101,
+        "endLine": 101
+      }
+    ],
+    "checklist": [
+      {
+        "type": "route",
+        "text": "Chỉ thanh toán DẠNG UỐNG; không thanh toán dạng tiêm."
+      },
+      {
+        "type": "coding",
+        "text": "Không kê cho viêm họng/amidan/phế quản (J02, J03, J40)."
+      }
+    ],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "section": "Mục 7.3 - Alpha Chymotrypsin",
+        "startLine": 186,
+        "endLine": 189
+      },
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 3.1 - Cơ xương khớp",
+        "startLine": 101,
+        "endLine": 101
+      }
+    ]
+  },
+  {
+    "id": "drug-glutathion",
+    "kind": "thuoc",
+    "category": "Thuốc Điều kiện Thanh toán Đặc biệt",
+    "name": "Glutathion (Dạng tiêm)",
+    "aliases": [
+      "Glutathion",
+      "Glutathione",
+      "TAD 600"
+    ],
+    "route": "Tiêm",
+    "reimbursementRate": "Thanh toán 50%",
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "C00-C97",
+        "label": "Các mã U ác tính",
+        "role": "primary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 194
+      },
+      {
+        "code": "Z51.0",
+        "label": "Đợt xạ trị",
+        "role": "secondary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 194
+      },
+      {
+        "code": "Z51.1",
+        "label": "Đợt hóa trị liệu u tân sinh",
+        "role": "secondary",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "line": 194
+      }
+    ],
+    "excludedIcd": [],
+    "conditions": [
+      {
+        "text": "Quỹ BHYT thanh toán 50% cho bệnh nhân sau xạ trị, bệnh nhân điều trị ung thư bằng Cisplatin hoặc Carboplatin.",
+        "sourceFile": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "startLine": 193,
+        "endLine": 193
+      }
+    ],
+    "checklist": [
+      {
+        "type": "rate",
+        "text": "Thanh toán 50% cho BN sau xạ trị hoặc điều trị ung thư bằng Cisplatin / Carboplatin (C00-C97 kết hợp Z51.0/Z51.1)."
+      }
+    ],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+        "section": "Mục 7.4 - Glutathion",
+        "startLine": 191,
+        "endLine": 194
+      }
+    ]
+  },
+  {
+    "id": "drug-allopurinol-febuxostat",
+    "kind": "thuoc",
+    "category": "Gout, Loãng xương & Cơ xương khớp",
+    "name": "Allopurinol / Febuxostat",
+    "aliases": [
+      "Allopurinol",
+      "Febuxostat",
+      "Hạ acid uric",
+      "Gút",
+      "Gout"
+    ],
+    "route": "Uống",
+    "reimbursementRate": "Bắt buộc có mã M10 hoặc E79.0",
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "M10",
+        "label": "Gút",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 96
+      },
+      {
+        "code": "M10.0",
+        "label": "Gút nguyên phát / Gút cấp",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 96
+      },
+      {
+        "code": "M10.9",
+        "label": "Gút không xác định",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 96
+      },
+      {
+        "code": "E79.0",
+        "label": "Tăng acid uric máu không có triệu chứng",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 96
+      }
+    ],
+    "excludedIcd": [
+      {
+        "code": "M13",
+        "label": "Viêm khớp khác không do tăng acid uric",
+        "reason": "Nguy cơ xuất toán — phải có mã M10 hoặc E79.0.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 96
+      },
+      {
+        "code": "R79",
+        "label": "Chỉ có xét nghiệm acid uric tăng nhưng không ghi mã chẩn đoán",
+        "reason": "Nguy cơ xuất toán — bắt buộc ghi mã M10 hoặc E79.0 trên đơn thuốc.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 96
+      }
+    ],
+    "conditions": [
+      {
+        "text": "Thanh toán điều trị gút mạn tính và hạ acid uric máu. Bắt buộc có mã bệnh M10 hoặc E79.0 trên đơn thuốc.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 96,
+        "endLine": 96
+      }
+    ],
+    "checklist": [
+      {
+        "type": "coding",
+        "text": "Bắt buộc ghi mã M10 hoặc E79.0 trên đơn thuốc (không chỉ ghi M13 hoặc R79)."
+      }
+    ],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 3.1 - Thuốc Gout, Loãng xương & Cơ xương khớp",
+        "startLine": 96,
+        "endLine": 96
+      }
+    ]
+  },
+  {
+    "id": "drug-colchicine",
+    "kind": "thuoc",
+    "category": "Gout, Loãng xương & Cơ xương khớp",
+    "name": "Colchicine",
+    "aliases": [
+      "Colchicine",
+      "Colchicin"
+    ],
+    "route": "Uống",
+    "reimbursementRate": "Theo điều kiện cơn gút cấp / Behçet",
+    "riskLevel": "medium",
+    "recommendedIcd": [
+      {
+        "code": "M10.0",
+        "label": "Cơn gút cấp",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 97
+      },
+      {
+        "code": "M10",
+        "label": "Gút",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 97
+      },
+      {
+        "code": "M35.2",
+        "label": "Bệnh Behçet",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 97
+      }
+    ],
+    "excludedIcd": [
+      {
+        "code": "M17",
+        "label": "Thoái hóa khớp gối đơn thuần không có cơn gút",
+        "reason": "Nguy cơ xuất toán khi không có chẩn đoán gút (M10).",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 97
+      }
+    ],
+    "conditions": [
+      {
+        "text": "Thanh toán điều trị cơn gút cấp, phòng ngừa đợt cấp khi bắt đầu thuốc hạ acid uric.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 97,
+        "endLine": 97
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 3.1 - Thuốc Gout, Loãng xương & Cơ xương khớp",
+        "startLine": 97,
+        "endLine": 97
+      }
+    ]
+  },
+  {
+    "id": "drug-zoledronic-acid",
+    "kind": "thuoc",
+    "category": "Gout, Loãng xương & Cơ xương khớp",
+    "name": "Zoledronic Acid",
+    "aliases": [
+      "Zoledronic Acid",
+      "Aclasta",
+      "Zometa",
+      "Loãng xương truyền"
+    ],
+    "route": "Tiêm truyền",
+    "reimbursementRate": "Hạn chế theo phân hạng bệnh viện",
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "M80",
+        "label": "Loãng xương có gãy xương bệnh lý",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 99
+      },
+      {
+        "code": "M81",
+        "label": "Loãng xương không gãy xương",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 99
+      },
+      {
+        "code": "C79.5",
+        "label": "Ung thư di căn xương",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 99
+      },
+      {
+        "code": "E83.5",
+        "label": "Tăng calci máu ác tính",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 99
+      }
+    ],
+    "excludedIcd": [
+      {
+        "code": "M81",
+        "label": "Loãng xương chỉ định tại BV tuyến Huyện/hạng III",
+        "reason": "Cảnh báo phân hạng: điều trị loãng xương chỉ thanh toán tại BV Lão khoa TW và khoa Cơ xương khớp BV hạng đặc biệt, hạng I.",
+        "severity": "warning",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 99
+      }
+    ],
+    "conditions": [
+      {
+        "text": "Thanh toán điều trị ung thư di căn xương tại BV hạng đặc biệt, I, II; điều trị loãng xương tại BV Lão khoa TW và khoa Cơ xương khớp BV hạng đặc biệt, I.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 99,
+        "endLine": 99
+      }
+    ],
+    "checklist": [
+      {
+        "type": "hospital_tier",
+        "text": "Kiểm tra phân hạng BV: Ung thư di căn xương (Hạng ĐB, I, II); Loãng xương (BV Lão khoa TW và khoa CXK BV hạng ĐB, I)."
+      }
+    ],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 3.1 - Thuốc Gout, Loãng xương & Cơ xương khớp",
+        "startLine": 99,
+        "endLine": 99
+      }
+    ]
+  },
+  {
+    "id": "drug-calcitonin",
+    "kind": "thuoc",
+    "category": "Gout, Loãng xương & Cơ xương khớp",
+    "name": "Calcitonin (Dạng tiêm)",
+    "aliases": [
+      "Calcitonin",
+      "Miacalcic"
+    ],
+    "route": "Tiêm",
+    "reimbursementRate": "Theo điều kiện mất xương cấp / Paget / tăng calci máu ác tính",
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "M80.4",
+        "label": "Loãng xương bất động đột ngột",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 100
+      },
+      {
+        "code": "M88",
+        "label": "Bệnh Paget",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 100
+      },
+      {
+        "code": "E83.5",
+        "label": "Tăng calci máu ác tính",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 100
+      }
+    ],
+    "excludedIcd": [
+      {
+        "code": "M81.0",
+        "label": "Loãng xương mạn tính thông thường dùng kéo dài",
+        "reason": "Nguy cơ xuất toán — Calcitonin tiêm không dùng điều trị loãng xương mạn tính thông thường kéo dài.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 100
+      }
+    ],
+    "conditions": [
+      {
+        "text": "Thanh toán phòng ngừa mất xương cấp do bất động đột ngột (gãy xương), điều trị bệnh Paget khi không dung nạp thuốc khác, hoặc tăng calci máu ác tính.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 100,
+        "endLine": 100
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 3.1 - Thuốc Gout, Loãng xương & Cơ xương khớp",
+        "startLine": 100,
+        "endLine": 100
+      }
+    ]
+  },
+  {
+    "id": "drug-nsaids",
+    "kind": "thuoc",
+    "category": "Giảm đau NSAIDs, Giãn cơ & Giảm đau Tầng bậc",
+    "name": "Celecoxib / Meloxicam / Diclofenac (NSAIDs)",
+    "aliases": [
+      "Celecoxib",
+      "Meloxicam",
+      "Diclofenac",
+      "NSAID",
+      "NSAIDs",
+      "Mobic",
+      "Celebrex",
+      "Voltaren"
+    ],
+    "route": "Uống / Tiêm",
+    "reimbursementRate": "Theo chỉ định bệnh lý cơ xương khớp / đau cấp",
+    "riskLevel": "medium",
+    "recommendedIcd": [
+      {
+        "code": "M15-M19",
+        "label": "Thoái hóa khớp",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 109
+      },
+      {
+        "code": "M05",
+        "label": "Viêm khớp dạng thấp có yếu tố dạng thấp",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 109
+      },
+      {
+        "code": "M06",
+        "label": "Viêm khớp dạng thấp khác",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 109
+      },
+      {
+        "code": "M45",
+        "label": "Viêm cột sống dính khớp",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 109
+      },
+      {
+        "code": "M54.5",
+        "label": "Đau lưng dưới",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 109
+      }
+    ],
+    "excludedIcd": [
+      {
+        "code": "K29",
+        "label": "Viêm dạ dày tiến triển",
+        "reason": "Cần thận trọng / cân nhắc kèm PPI bảo vệ niêm mạc dạ dày.",
+        "severity": "warning",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 109
+      },
+      {
+        "code": "N18",
+        "label": "Suy thận mạn",
+        "reason": "Nguy cơ gây độc thận — thận trọng / chống chỉ định ở suy thận mạn.",
+        "severity": "warning",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 109
+      }
+    ],
+    "conditions": [
+      {
+        "text": "Điều trị triệu chứng viêm và đau trong bệnh lý cơ xương khớp mạn tính hoặc đau cấp tính sau chấn thương.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 109,
+        "endLine": 109
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 3.2 - Thuốc giảm đau NSAIDs & Tầng bậc",
+        "startLine": 109,
+        "endLine": 109
+      }
+    ]
+  },
+  {
+    "id": "drug-tramadol",
+    "kind": "thuoc",
+    "category": "Giảm đau NSAIDs, Giãn cơ & Giảm đau Tầng bậc",
+    "name": "Tramadol / Paracetamol + Tramadol",
+    "aliases": [
+      "Tramadol",
+      "Ultracet",
+      "Paracetamol + Tramadol",
+      "Giảm đau bậc 2"
+    ],
+    "route": "Uống / Tiêm",
+    "reimbursementRate": "Theo đau trung bình đến nặng",
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "C00-C97",
+        "label": "Đau do ung thư",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 111
+      },
+      {
+        "code": "M84.4",
+        "label": "Gãy xương bệnh lý",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 111
+      },
+      {
+        "code": "T07",
+        "label": "Chấn thương nặng",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 111
+      },
+      {
+        "code": "Z98",
+        "label": "Đau sau phẫu thuật lớn",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 111
+      }
+    ],
+    "excludedIcd": [
+      {
+        "code": "R51",
+        "label": "Đau đầu nhẹ",
+        "reason": "Nguy cơ xuất toán — chỉ dùng cho đau trung bình đến nặng không đáp ứng giảm đau thường.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 111
+      },
+      {
+        "code": "M79.1",
+        "label": "Đau cơ thông thường",
+        "reason": "Nguy cơ xuất toán — không chỉ định giảm đau bậc 2 cho đau cơ thông thường.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 111
+      }
+    ],
+    "conditions": [
+      {
+        "text": "Chỉ định cho các cơn đau trung bình đến nặng không đáp ứng với giảm đau ngoại vi thông thường.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 111,
+        "endLine": 111
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 3.2 - Thuốc giảm đau NSAIDs & Tầng bậc",
+        "startLine": 111,
+        "endLine": 111
+      }
+    ]
+  },
+  {
+    "id": "drug-opioids-strong",
+    "kind": "thuoc",
+    "category": "Giảm đau NSAIDs, Giãn cơ & Giảm đau Tầng bậc",
+    "name": "Morphine / Fentanyl (Opioids mạnh)",
+    "aliases": [
+      "Morphine",
+      "Morphin",
+      "Fentanyl",
+      "Opioid",
+      "Thuốc gây nghiện"
+    ],
+    "route": "Tiêm / Dán / Uống",
+    "reimbursementRate": "Quản lý chế độ thuốc gây nghiện",
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "C00-C97",
+        "label": "Đau ung thư giai đoạn muộn",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 112
+      },
+      {
+        "code": "I21",
+        "label": "Nhồi máu cơ tim cấp",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 112
+      },
+      {
+        "code": "T31",
+        "label": "Bỏng diện rộng",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 112
+      },
+      {
+        "code": "Z51.5",
+        "label": "Chăm sóc giảm nhẹ",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 112
+      }
+    ],
+    "excludedIcd": [
+      {
+        "code": "M54",
+        "label": "Đau lành tính mạn tính không phải ung thư",
+        "reason": "Nguy cơ xuất toán — Opioids mạnh thanh toán cho đau nặng do ung thư, NMCT cấp, bỏng nặng, hậu phẫu lớn.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 112
+      }
+    ],
+    "conditions": [
+      {
+        "text": "Quản lý theo chế độ thuốc gây nghiện. Thanh toán cho đau nặng do ung thư, nhồi máu cơ tim cấp, bỏng nặng, hậu phẫu lớn.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 112,
+        "endLine": 112
+      }
+    ],
+    "checklist": [
+      {
+        "type": "regulatory",
+        "text": "Tuân thủ chế độ kê đơn, lưu đơn thuốc gây nghiện theo quy định."
+      }
+    ],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT",
+      "TT 26/2025/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 3.2 - Thuốc giảm đau NSAIDs & Tầng bậc",
+        "startLine": 112,
+        "endLine": 112
+      }
+    ]
+  },
+  {
+    "id": "drug-paracetamol-iv",
+    "kind": "thuoc",
+    "category": "Giảm đau NSAIDs, Giãn cơ & Giảm đau Tầng bậc",
+    "name": "Paracetamol (Dạng tiêm truyền IV)",
+    "aliases": [
+      "Paracetamol truyền",
+      "Paracetamol IV",
+      "Perfalgan",
+      "Acetaminophen IV"
+    ],
+    "route": "Tiêm truyền tĩnh mạch",
+    "reimbursementRate": "Hạn chế thanh toán — chỉ khi không dùng được đường uống",
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "R50.8",
+        "label": "Sốt cao sốc / không uống được",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 113
+      },
+      {
+        "code": "Z98",
+        "label": "Ngay sau phẫu thuật chưa ăn uống được",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 113
+      },
+      {
+        "code": "T07",
+        "label": "Đa chấn thương cấp cứu",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 113
+      }
+    ],
+    "excludedIcd": [
+      {
+        "code": "R50.9",
+        "label": "Sốt nhẹ bệnh nhân vẫn uống được thuốc viên",
+        "reason": "Xuất toán cao — chỉ thanh toán Paracetamol IV khi bệnh nhân chống chỉ định/không thể sử dụng đường uống.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 113
+      }
+    ],
+    "conditions": [
+      {
+        "text": "Hạn chế thanh toán dạng tiêm truyền. Chỉ dùng khi bệnh nhân chống chỉ định/không thể sử dụng đường uống.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 113,
+        "endLine": 113
+      }
+    ],
+    "checklist": [
+      {
+        "type": "route",
+        "text": "Hồ sơ bệnh án phải thể hiện rõ lý do bệnh nhân không thể uống được thuốc."
+      }
+    ],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 3.2 - Thuốc giảm đau NSAIDs & Tầng bậc",
+        "startLine": 113,
+        "endLine": 113
+      }
+    ]
+  },
+  {
+    "id": "drug-acei",
+    "kind": "thuoc",
+    "category": "Tim mạch & Mạch máu Chuyên sâu",
+    "name": "Ức chế men chuyển ACEi (Enalapril, Perindopril)",
+    "aliases": [
+      "ACEi",
+      "Enalapril",
+      "Perindopril",
+      "Coversyl",
+      "Ức chế men chuyển"
+    ],
+    "route": "Uống",
+    "reimbursementRate": "Theo chỉ định tim mạch / THA / ĐTĐ đạm niệu",
+    "riskLevel": "medium",
+    "recommendedIcd": [
+      {
+        "code": "I10",
+        "label": "Tăng huyết áp",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 119
+      },
+      {
+        "code": "I11",
+        "label": "Bệnh tim do tăng huyết áp",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 119
+      },
+      {
+        "code": "I50",
+        "label": "Suy tim",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 119
+      },
+      {
+        "code": "I25",
+        "label": "Bệnh tim thiếu máu mạn",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 119
+      },
+      {
+        "code": "N08.3",
+        "label": "Bệnh thận do đái tháo đường",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 119
+      }
+    ],
+    "excludedIcd": [
+      {
+        "code": "O13",
+        "label": "Tăng huyết áp thai kỳ",
+        "reason": "Chống chỉ định cho phụ nữ mang thai.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 119
+      },
+      {
+        "code": "O14",
+        "label": "Tiền sản giật / THA thai kỳ",
+        "reason": "Chống chỉ định cho phụ nữ mang thai.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 119
+      }
+    ],
+    "conditions": [
+      {
+        "text": "Điều trị tăng huyết áp, suy tim, bảo vệ thận ở bệnh nhân đái tháo đường có đạm niệu.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 119,
+        "endLine": 119
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 3.3 - Thuốc Tim mạch & Mạch máu chuyên sâu",
+        "startLine": 119,
+        "endLine": 119
+      }
+    ]
+  },
+  {
+    "id": "drug-arb",
+    "kind": "thuoc",
+    "category": "Tim mạch & Mạch máu Chuyên sâu",
+    "name": "Chẹn thụ thể ARB (Losartan, Valsartan, Telmisartan)",
+    "aliases": [
+      "ARB",
+      "Losartan",
+      "Valsartan",
+      "Telmisartan",
+      "Micardis",
+      "Diovan",
+      "Cozaar"
+    ],
+    "route": "Uống",
+    "reimbursementRate": "Theo chỉ định tim mạch / THA / biến chứng thận",
+    "riskLevel": "medium",
+    "recommendedIcd": [
+      {
+        "code": "I10",
+        "label": "Tăng huyết áp",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 120
+      },
+      {
+        "code": "I11",
+        "label": "Bệnh tim do tăng huyết áp",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 120
+      },
+      {
+        "code": "I50",
+        "label": "Suy tim",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 120
+      },
+      {
+        "code": "E11.2",
+        "label": "ĐTĐ tuýp 2 có biến chứng thận",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 120
+      }
+    ],
+    "excludedIcd": [
+      {
+        "code": "I95",
+        "label": "Hạ huyết áp tư thế",
+        "reason": "Nguy cơ tụt huyết áp / không phù hợp chỉ định.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 120
+      }
+    ],
+    "conditions": [
+      {
+        "text": "Thay thế ACEi khi có tác dụng phụ ho kéo dài hoặc điều trị THA kèm biến chứng thận/suy tim.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 120,
+        "endLine": 120
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 3.3 - Thuốc Tim mạch & Mạch máu chuyên sâu",
+        "startLine": 120,
+        "endLine": 120
+      }
+    ]
+  },
+  {
+    "id": "drug-beta-blocker",
+    "kind": "thuoc",
+    "category": "Tim mạch & Mạch máu Chuyên sâu",
+    "name": "Thuốc chẹn Beta (Bisoprolol, Metoprolol, Carvedilol)",
+    "aliases": [
+      "Chẹn Beta",
+      "Beta blocker",
+      "Bisoprolol",
+      "Metoprolol",
+      "Carvedilol",
+      "Concor",
+      "Betaloc"
+    ],
+    "route": "Uống",
+    "reimbursementRate": "Theo chỉ định tim mạch",
+    "riskLevel": "medium",
+    "recommendedIcd": [
+      {
+        "code": "I20",
+        "label": "Đau thắt ngực",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 121
+      },
+      {
+        "code": "I21",
+        "label": "Sau nhồi máu cơ tim",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 121
+      },
+      {
+        "code": "I50",
+        "label": "Suy tim mạn",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 121
+      },
+      {
+        "code": "I48",
+        "label": "Rung nhĩ / Cuồng nhĩ",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 121
+      },
+      {
+        "code": "I10",
+        "label": "Tăng huyết áp",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 121
+      }
+    ],
+    "excludedIcd": [
+      {
+        "code": "J45",
+        "label": "Hen phế quản nặng",
+        "reason": "Chống chỉ định chẹn beta không chọn lọc.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 121
+      },
+      {
+        "code": "I44",
+        "label": "Block AV độ 2-3",
+        "reason": "Chống chỉ định trong Block nhĩ thất độ 2-3.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 121
+      }
+    ],
+    "conditions": [
+      {
+        "text": "Điều trị suy tim mạn ổn định, bệnh mạch vành, kiểm soát tần số thất trong rung nhĩ và tăng huyết áp.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 121,
+        "endLine": 121
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 3.3 - Thuốc Tim mạch & Mạch máu chuyên sâu",
+        "startLine": 121,
+        "endLine": 121
+      }
+    ]
+  },
+  {
+    "id": "drug-ccb",
+    "kind": "thuoc",
+    "category": "Tim mạch & Mạch máu Chuyên sâu",
+    "name": "Thuốc chẹn kênh Calci CCB (Amlodipine, Felodipine)",
+    "aliases": [
+      "CCB",
+      "Chẹn kênh Calci",
+      "Amlodipine",
+      "Amlodipin",
+      "Felodipine",
+      "Felodipin",
+      "Plendil"
+    ],
+    "route": "Uống",
+    "reimbursementRate": "Theo chỉ định THA / đau thắt ngực / Raynaud",
+    "riskLevel": "low",
+    "recommendedIcd": [
+      {
+        "code": "I10",
+        "label": "Tăng huyết áp",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 122
+      },
+      {
+        "code": "I20",
+        "label": "Đau thắt ngực",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 122
+      },
+      {
+        "code": "I20.1",
+        "label": "Đau thắt ngực Prinzmetal",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 122
+      },
+      {
+        "code": "I73.0",
+        "label": "Hội chứng Raynaud",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 122
+      }
+    ],
+    "excludedIcd": [
+      {
+        "code": "I50.0",
+        "label": "Suy tim ứ huyết cấp tính chưa kiểm soát",
+        "reason": "Thận trọng / loại trừ ở suy tim ứ huyết cấp chưa kiểm soát.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 122
+      }
+    ],
+    "conditions": [
+      {
+        "text": "Thanh toán điều trị tăng huyết áp, đau thắt ngực ổn định và co thắt mạch ngoại vi (Raynaud).",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 122,
+        "endLine": 122
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 3.3 - Thuốc Tim mạch & Mạch máu chuyên sâu",
+        "startLine": 122,
+        "endLine": 122
+      }
+    ]
+  },
+  {
+    "id": "drug-spironolactone",
+    "kind": "thuoc",
+    "category": "Tim mạch & Mạch máu Chuyên sâu",
+    "name": "Spironolactone (Kháng Aldosteron)",
+    "aliases": [
+      "Spironolactone",
+      "Spironolacton",
+      "Aldactone",
+      "Kháng Aldosteron"
+    ],
+    "route": "Uống",
+    "reimbursementRate": "Theo chỉ định suy tim / xơ gan cổ trướng / cường Aldosteron",
+    "riskLevel": "medium",
+    "recommendedIcd": [
+      {
+        "code": "I50",
+        "label": "Suy tim mạn NYHA II-IV",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 123
+      },
+      {
+        "code": "K74",
+        "label": "Xơ gan có cổ trướng",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 123
+      },
+      {
+        "code": "R18",
+        "label": "Cổ trướng",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 123
+      },
+      {
+        "code": "I15",
+        "label": "Tăng huyết áp thứ phát / Cường Aldosteron",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 123
+      }
+    ],
+    "excludedIcd": [
+      {
+        "code": "N17",
+        "label": "Suy thận cấp",
+        "reason": "Chống chỉ định / nguy cơ tăng kali máu ở suy thận cấp.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 123
+      },
+      {
+        "code": "E87.5",
+        "label": "Tăng kali máu > 5.5 mmol/l",
+        "reason": "Chống chỉ định khi tăng kali máu > 5.5 mmol/l.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 123
+      }
+    ],
+    "conditions": [
+      {
+        "text": "Điều trị suy tim mạn giảm tử vong, xơ gan cổ trướng (R18) và tăng huyết áp kháng trị.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 123,
+        "endLine": 123
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 3.3 - Thuốc Tim mạch & Mạch máu chuyên sâu",
+        "startLine": 123,
+        "endLine": 123
+      }
+    ]
+  },
+  {
+    "id": "drug-ivabradine",
+    "kind": "thuoc",
+    "category": "Tim mạch & Mạch máu Chuyên sâu",
+    "name": "Ivabradine",
+    "aliases": [
+      "Ivabradine",
+      "Ivabradin",
+      "Procoralan"
+    ],
+    "route": "Uống",
+    "reimbursementRate": "Bắt buộc nhịp xoang >= 70 lần/phút",
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "I25",
+        "label": "Bệnh tim thiếu máu mạn nhịp xoang >= 70 bpm",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 124
+      },
+      {
+        "code": "I50",
+        "label": "Suy tim mạn NYHA II-IV nhịp xoang >= 70 bpm",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 124
+      }
+    ],
+    "excludedIcd": [
+      {
+        "code": "I48",
+        "label": "Rung nhĩ mạn tính",
+        "reason": "Xuất toán / không có tác dụng khi mất nhịp xoang (rung nhĩ).",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 124
+      }
+    ],
+    "conditions": [
+      {
+        "text": "BHYT thanh toán phối hợp với chẹn beta hoặc khi chống chỉ định chẹn beta ở bệnh nhân có nhịp xoang >= 70 lần/phút.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 124,
+        "endLine": 124
+      }
+    ],
+    "checklist": [
+      {
+        "type": "criteria",
+        "text": "Xác nhận nhịp xoang >= 70 lần/phút (KHÔNG dùng khi bệnh nhân rung nhĩ I48)."
+      }
+    ],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 3.3 - Thuốc Tim mạch & Mạch máu chuyên sâu",
+        "startLine": 124,
+        "endLine": 124
+      }
+    ]
+  },
+  {
+    "id": "drug-pancreatin",
+    "kind": "thuoc",
+    "category": "Tiêu hóa & Tuyến tụy Bổ sung",
+    "name": "Pancreatin / Men tụy (Creon)",
+    "aliases": [
+      "Pancreatin",
+      "Creon",
+      "Men tụy"
+    ],
+    "route": "Uống",
+    "reimbursementRate": "Chỉ thanh toán suy tụy ngoại tiết",
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "K86.0",
+        "label": "Viêm tụy mạn do rượu",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 130
+      },
+      {
+        "code": "K86.1",
+        "label": "Viêm tụy mạn khác",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 130
+      },
+      {
+        "code": "E84",
+        "label": "Xơ nang",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 130
+      },
+      {
+        "code": "K91.5",
+        "label": "Hội chứng sau phẫu thuật cắt tụy / dạ dày",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 130
+      }
+    ],
+    "excludedIcd": [
+      {
+        "code": "K85",
+        "label": "Viêm tụy cấp giai đoạn đầu",
+        "reason": "Nguy cơ xuất toán — viêm tụy cấp giai đoạn đầu cần cho tụy nghỉ ngơi.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 130
+      },
+      {
+        "code": "K29",
+        "label": "Viêm dạ dày thông thường",
+        "reason": "Xuất toán — không phải suy tụy ngoại tiết.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 130
+      }
+    ],
+    "conditions": [
+      {
+        "text": "Thanh toán điều trị suy tụy ngoại tiết do viêm tụy mạn, phẫu thuật cắt tụy hoặc xơ nang.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 130,
+        "endLine": 130
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 3.4 - Thuốc Tiêu hóa & Tuyến tụy bổ sung",
+        "startLine": 130,
+        "endLine": 130
+      }
+    ]
+  },
+  {
+    "id": "drug-trimebutine",
+    "kind": "thuoc",
+    "category": "Tiêu hóa & Tuyến tụy Bổ sung",
+    "name": "Trimebutine",
+    "aliases": [
+      "Trimebutine",
+      "Trimebutin",
+      "Debridat"
+    ],
+    "route": "Uống",
+    "reimbursementRate": "Theo chỉ định rối loạn nhu động ruột",
+    "riskLevel": "medium",
+    "recommendedIcd": [
+      {
+        "code": "K58",
+        "label": "Hội chứng ruột kích thích (IBS)",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 131
+      },
+      {
+        "code": "K59.0",
+        "label": "Táo bón co thắt",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 131
+      },
+      {
+        "code": "K21",
+        "label": "Trào ngược dạ dày - thực quản",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 131
+      }
+    ],
+    "excludedIcd": [
+      {
+        "code": "K56",
+        "label": "Tắc ruột cơ học",
+        "reason": "Chống chỉ định trong tắc ruột cơ học.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 131
+      }
+    ],
+    "conditions": [
+      {
+        "text": "Điều trị rối loạn nhu động ruột, hội chứng ruột kích thích và đầy hơi trướng bụng.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 131,
+        "endLine": 131
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 3.4 - Thuốc Tiêu hóa & Tuyến tụy bổ sung",
+        "startLine": 131,
+        "endLine": 131
+      }
+    ]
+  },
+  {
+    "id": "drug-domperidone-itopride",
+    "kind": "thuoc",
+    "category": "Tiêu hóa & Tuyến tụy Bổ sung",
+    "name": "Domperidone / Itopride",
+    "aliases": [
+      "Domperidone",
+      "Domperidon",
+      "Motilium",
+      "Itopride",
+      "Itoprid",
+      "Ganaton"
+    ],
+    "route": "Uống",
+    "reimbursementRate": "Theo chỉ định nhu động dạ dày-ruột",
+    "riskLevel": "medium",
+    "recommendedIcd": [
+      {
+        "code": "K21",
+        "label": "Trào ngược dạ dày",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 132
+      },
+      {
+        "code": "K31.8",
+        "label": "Liệt dạ dày do đái tháo đường",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 132
+      },
+      {
+        "code": "R11",
+        "label": "Nôn và buồn nôn",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 132
+      }
+    ],
+    "excludedIcd": [
+      {
+        "code": "K92.2",
+        "label": "Xuất huyết tiêu hóa",
+        "reason": "Chống chỉ định khi có nguy cơ thủng hoặc xuất huyết tiêu hóa.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 132
+      },
+      {
+        "code": "K56",
+        "label": "Tắc ruột",
+        "reason": "Chống chỉ định trong tắc ruột cơ học.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 132
+      }
+    ],
+    "conditions": [
+      {
+        "text": "Thuốc điều hòa nhu động dạ dày-ruột. Không dùng khi có nguy cơ thủng hoặc xuất huyết tiêu hóa.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 132,
+        "endLine": 132
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 3.4 - Thuốc Tiêu hóa & Tuyến tụy bổ sung",
+        "startLine": 132,
+        "endLine": 132
+      }
+    ]
+  },
+  {
+    "id": "drug-sucralfate",
+    "kind": "thuoc",
+    "category": "Tiêu hóa & Tuyến tụy Bổ sung",
+    "name": "Sucralfate",
+    "aliases": [
+      "Sucralfate",
+      "Sucralfat"
+    ],
+    "route": "Uống",
+    "reimbursementRate": "Theo chỉ định bảo vệ niêm mạc dạ dày",
+    "riskLevel": "low",
+    "recommendedIcd": [
+      {
+        "code": "K25",
+        "label": "Loét dạ dày",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 133
+      },
+      {
+        "code": "K26",
+        "label": "Loét tá tràng",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 133
+      },
+      {
+        "code": "K20",
+        "label": "Viêm thực quản trào ngược",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 133
+      },
+      {
+        "code": "K29",
+        "label": "Viêm dạ dày cấp / mạn",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 133
+      }
+    ],
+    "excludedIcd": [
+      {
+        "code": "N18",
+        "label": "Suy thận mạn nặng",
+        "reason": "Nguy cơ tích lũy nhôm ở suy thận mạn nặng.",
+        "severity": "warning",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 133
+      }
+    ],
+    "conditions": [
+      {
+        "text": "Điều trị bảo vệ niêm mạc dạ dày, trào ngược thực quản và phòng ngừa loét do căng thẳng.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 133,
+        "endLine": 133
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 3.4 - Thuốc Tiêu hóa & Tuyến tụy bổ sung",
+        "startLine": 133,
+        "endLine": 133
+      }
+    ]
+  },
+  {
+    "id": "drug-lactulose-macrogol",
+    "kind": "thuoc",
+    "category": "Tiêu hóa & Tuyến tụy Bổ sung",
+    "name": "Lactulose / Macrogol",
+    "aliases": [
+      "Lactulose",
+      "Duphalac",
+      "Macrogol",
+      "Forlax",
+      "Nhuận tràng"
+    ],
+    "route": "Uống",
+    "reimbursementRate": "Theo chỉ định táo bón mạn / bệnh não gan",
+    "riskLevel": "low",
+    "recommendedIcd": [
+      {
+        "code": "K59.0",
+        "label": "Táo bón mạn tính",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 134
+      },
+      {
+        "code": "K72",
+        "label": "Bệnh não gan / Tiền hôn mê gan",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 134
+      }
+    ],
+    "excludedIcd": [
+      {
+        "code": "K51",
+        "label": "Viêm đại tràng cấp tính",
+        "reason": "Nguy cơ / chống chỉ định trong viêm đại tràng loét cấp tính.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 134
+      },
+      {
+        "code": "K56",
+        "label": "Tắc ruột",
+        "reason": "Chống chỉ định trong tắc ruột.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 134
+      }
+    ],
+    "conditions": [
+      {
+        "text": "Thanh toán điều trị táo bón mạn tính và phòng ngừa/điều trị bệnh não gan ở bệnh nhân xơ gan.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 134,
+        "endLine": 134
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 3.4 - Thuốc Tiêu hóa & Tuyến tụy bổ sung",
+        "startLine": 134,
+        "endLine": 134
+      }
+    ]
+  },
+  {
+    "id": "drug-hypertonic-glucose",
+    "kind": "thuoc",
+    "category": "Điện giải & Dung dịch Dinh dưỡng Truyền",
+    "name": "Dung dịch Glucose ưu trương (20%, 30%, 50%)",
+    "aliases": [
+      "Glucose ưu trương",
+      "Glucose 20%",
+      "Glucose 30%",
+      "Glucose 50%"
+    ],
+    "route": "Tiêm truyền tĩnh mạch",
+    "reimbursementRate": "Theo cấp cứu hạ đường huyết / tăng kali máu",
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "E16.0",
+        "label": "Hạ đường huyết do thuốc không hôn mê",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 140
+      },
+      {
+        "code": "E16.1",
+        "label": "Hạ đường huyết cấp khác",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 140
+      },
+      {
+        "code": "E10.0",
+        "label": "ĐTĐ týp 1 có hôn mê (hạ đường huyết)",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 140
+      },
+      {
+        "code": "E11.0",
+        "label": "ĐTĐ týp 2 có hôn mê (hạ đường huyết)",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 140
+      },
+      {
+        "code": "E87.5",
+        "label": "Tăng kali máu phối hợp Insulin",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 140
+      }
+    ],
+    "excludedIcd": [
+      {
+        "code": "E11.9",
+        "label": "Đái tháo đường đường huyết đang cao",
+        "reason": "Không phù hợp / nguy cơ xuất toán khi đường huyết đang cao.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 140
+      }
+    ],
+    "conditions": [
+      {
+        "text": "Cấp cứu hạ đường huyết nặng hoặc dùng trong phác đồ cấp cứu tăng kali máu khẩn cấp.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 140,
+        "endLine": 140
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 3.5 - Rối loạn điện giải & Dung dịch dinh dưỡng truyền",
+        "startLine": 140,
+        "endLine": 140
+      }
+    ]
+  },
+  {
+    "id": "drug-kcl-iv",
+    "kind": "thuoc",
+    "category": "Điện giải & Dung dịch Dinh dưỡng Truyền",
+    "name": "Potassium Chloride (KCl tiêm truyền)",
+    "aliases": [
+      "KCl",
+      "Kali clorua",
+      "Potassium Chloride",
+      "Bù kali"
+    ],
+    "route": "Tiêm truyền tĩnh mạch",
+    "reimbursementRate": "Bắt buộc XN Kali máu < 3.5 mmol/l",
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "E87.6",
+        "label": "Hạ kali máu",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 141
+      },
+      {
+        "code": "I49",
+        "label": "Loạn nhịp tim (do hạ kali máu, kèm E87.6)",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 141
+      }
+    ],
+    "excludedIcd": [
+      {
+        "code": "E87.5",
+        "label": "Tăng kali máu",
+        "reason": "Tuyệt đối chống chỉ định.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 141
+      }
+    ],
+    "conditions": [
+      {
+        "text": "Bắt buộc có xét nghiệm điện giải đồ máu ghi nhận Kali < 3.5 mmol/l (hoặc có rối loạn ECG đi kèm).",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 141,
+        "endLine": 141
+      }
+    ],
+    "checklist": [
+      {
+        "type": "lab",
+        "text": "Bắt buộc có xét nghiệm điện giải đồ ghi nhận Kali < 3.5 mmol/l (hoặc rối loạn ECG đi kèm)."
+      }
+    ],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 3.5 - Rối loạn điện giải & Dung dịch dinh dưỡng truyền",
+        "startLine": 141,
+        "endLine": 141
+      }
+    ]
+  },
+  {
+    "id": "drug-calcium-iv",
+    "kind": "thuoc",
+    "category": "Điện giải & Dung dịch Dinh dưỡng Truyền",
+    "name": "Calcium Gluconate / Calcium Chloride (Tiêm IV)",
+    "aliases": [
+      "Calcium Gluconate",
+      "Calcium Chloride",
+      "Calci IV",
+      "Canxi tiêm"
+    ],
+    "route": "Tiêm tĩnh mạch IV",
+    "reimbursementRate": "Theo cấp cứu hạ calci / tăng kali / ngộ độc CCB",
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "E83.5",
+        "label": "Hạ calci máu cấp (Rối loạn chuyển hóa calci)",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 142
+      },
+      {
+        "code": "E87.5",
+        "label": "Tăng kali máu cấp cứu bảo vệ màng tế bào cơ tim",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 142
+      },
+      {
+        "code": "T64",
+        "label": "Ngộ độc thuốc chẹn kênh calci (theo báo cáo 3)",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 142
+      }
+    ],
+    "excludedIcd": [
+      {
+        "code": "E83.5",
+        "label": "Tăng calci máu (cùng mã nhóm E83.5)",
+        "reason": "Cảnh báo lâm sàng: E83.5 bao gồm cả tăng calci máu — chống chỉ định tiêm Calci nếu là tăng calci máu.",
+        "severity": "warning",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 142
+      }
+    ],
+    "conditions": [
+      {
+        "text": "Cấp cứu co quắp tay chân (Tetany) do hạ calci máu hoặc cấp cứu tăng kali máu đe dọa tim mạch.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 142,
+        "endLine": 142
+      }
+    ],
+    "checklist": [
+      {
+        "type": "lab",
+        "text": "Xác nhận tình trạng HẠ calci máu (không phải tăng calci máu) hoặc tăng kali máu cấp cứu."
+      }
+    ],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 3.5 - Rối loạn điện giải & Dung dịch dinh dưỡng truyền",
+        "startLine": 142,
+        "endLine": 142
+      }
+    ]
+  },
+  {
+    "id": "drug-amino-acid-iv",
+    "kind": "thuoc",
+    "category": "Điện giải & Dung dịch Dinh dưỡng Truyền",
+    "name": "Amino Acid tiêm truyền (Aminoplasmal, KabiPlas)",
+    "aliases": [
+      "Amino Acid",
+      "Aminoplasmal",
+      "KabiPlas",
+      "Đạm truyền",
+      "Dinh dưỡng tĩnh mạch"
+    ],
+    "route": "Tiêm truyền tĩnh mạch",
+    "reimbursementRate": "Bắt buộc không ăn tiêu hóa > 3 ngày hoặc Protein < 55 g/l",
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "E43",
+        "label": "Suy dinh dưỡng nặng protein-năng lượng",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 143
+      },
+      {
+        "code": "E44",
+        "label": "Suy dinh dưỡng mức độ vừa và nhẹ",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 143
+      },
+      {
+        "code": "Z98",
+        "label": "Sau phẫu thuật đường tiêu hóa không ăn được",
+        "role": "secondary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 143
+      },
+      {
+        "code": "K91",
+        "label": "Rò tiêu hóa / Biến chứng sau thủ thuật tiêu hóa",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 143
+      }
+    ],
+    "excludedIcd": [
+      {
+        "code": "K72",
+        "label": "Suy gan nặng",
+        "reason": "Phải dùng đạm gan chuyên biệt (Aminosteril N-Hepa), không dùng đạm thường.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 143
+      },
+      {
+        "code": "N18",
+        "label": "Suy thận mạn",
+        "reason": "Nguy cơ xuất toán / cần chọn đạm chuyên biệt cho thận.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 143
+      }
+    ],
+    "conditions": [
+      {
+        "text": "BHYT thanh toán khi bệnh nhân không thể nuôi dưỡng qua đường tiêu hóa > 3 ngày hoặc suy dinh dưỡng nặng có Protein máu < 55 g/l.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 143,
+        "endLine": 143
+      }
+    ],
+    "checklist": [
+      {
+        "type": "lab",
+        "text": "Xác nhận không thể nuôi dưỡng tiêu hóa > 3 ngày HOẶC suy dinh dưỡng nặng có Protein máu < 55 g/l."
+      }
+    ],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 3.5 - Rối loạn điện giải & Dung dịch dinh dưỡng truyền",
+        "startLine": 143,
+        "endLine": 143
+      }
+    ]
+  },
+  {
+    "id": "drug-hes",
+    "kind": "thuoc",
+    "category": "Điện giải & Dung dịch Dinh dưỡng Truyền",
+    "name": "Tinh bột este hóa HES (Hydroxyethyl Starch)",
+    "aliases": [
+      "HES",
+      "Hydroxyethyl Starch",
+      "Voluven",
+      "Cao phân tử"
+    ],
+    "route": "Tiêm truyền tĩnh mạch",
+    "reimbursementRate": "Theo điều kiện sốc giảm thể tích khi dịch thường không hiệu quả",
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "R57.1",
+        "label": "Sốc giảm thể tích",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 144
+      },
+      {
+        "code": "T79.4",
+        "label": "Sốc do chấn thương",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 144
+      },
+      {
+        "code": "T31",
+        "label": "Sốc do bỏng diện rộng",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 144
+      }
+    ],
+    "excludedIcd": [
+      {
+        "code": "N17",
+        "label": "Suy thận cấp",
+        "reason": "Chống chỉ định HES do nguy cơ tổn thương thận.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 144
+      },
+      {
+        "code": "Z94",
+        "label": "Bệnh nhân ghép tạng",
+        "reason": "Chống chỉ định HES do nguy cơ tổn thương thận.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 144
+      }
+    ],
+    "conditions": [
+      {
+        "text": "Căn cứ Thông tư 20/2022/TT-BYT, thanh toán điều trị giảm thể tích tuần hoàn do mất máu/dịch cấp khi dịch truyền đơn thuần không mang lại hiệu quả.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 144,
+        "endLine": 144
+      }
+    ],
+    "checklist": [
+      {
+        "type": "criteria",
+        "text": "Chỉ dùng khi dịch truyền đơn thuần không hiệu quả; kiểm tra không có suy thận cấp (N17) / ghép tạng (Z94)."
+      }
+    ],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 3.5 - Rối loạn điện giải & Dung dịch dinh dưỡng truyền",
+        "startLine": 144,
+        "endLine": 144
+      }
+    ]
+  },
+  {
+    "id": "drug-montelukast",
+    "kind": "thuoc",
+    "category": "Kháng Histamin, Dị ứng & Hô hấp",
+    "name": "Montelukast",
+    "aliases": [
+      "Montelukast",
+      "Singulair"
+    ],
+    "route": "Uống",
+    "reimbursementRate": "Theo chỉ định hen phế quản / viêm mũi dị ứng",
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "J45",
+        "label": "Hen phế quản",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 150
+      },
+      {
+        "code": "J45.0",
+        "label": "Hen dị ứng",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 150
+      },
+      {
+        "code": "J30.1",
+        "label": "Viêm mũi dị ứng do phấn hoa",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 150
+      },
+      {
+        "code": "J30.2",
+        "label": "Viêm mũi dị ứng khác",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 150
+      }
+    ],
+    "excludedIcd": [
+      {
+        "code": "J20",
+        "label": "Viêm phế quản cấp thông thường không có yếu tố co thắt/dị ứng",
+        "reason": "Nguy cơ xuất toán khi kê cho viêm phế quản cấp thông thường.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 150
+      }
+    ],
+    "conditions": [
+      {
+        "text": "Điều trị dự phòng và điều trị hen phế quản mạn tính, viêm mũi dị ứng đồng mắc.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 150,
+        "endLine": 150
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 3.6 - Kháng Histamin, Dị ứng & Hô hấp",
+        "startLine": 150,
+        "endLine": 150
+      }
+    ]
+  },
+  {
+    "id": "drug-antihistamines",
+    "kind": "thuoc",
+    "category": "Kháng Histamin, Dị ứng & Hô hấp",
+    "name": "Loratadine / Cetirizine / Fexofenadine",
+    "aliases": [
+      "Loratadine",
+      "Loratadin",
+      "Cetirizine",
+      "Cetirizin",
+      "Fexofenadine",
+      "Fexofenadin",
+      "Telfast",
+      "Clarityne",
+      "Zyrtec",
+      "Kháng histamin"
+    ],
+    "route": "Uống",
+    "reimbursementRate": "Bắt buộc có mã bệnh dị ứng tương ứng",
+    "riskLevel": "medium",
+    "recommendedIcd": [
+      {
+        "code": "L50",
+        "label": "Mày đay",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 151
+      },
+      {
+        "code": "L50.0",
+        "label": "Mày đay dị ứng",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 151
+      },
+      {
+        "code": "J30",
+        "label": "Viêm mũi dị ứng",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 151
+      },
+      {
+        "code": "L20",
+        "label": "Viêm da cơ địa",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 151
+      }
+    ],
+    "excludedIcd": [
+      {
+        "code": "L03",
+        "label": "Viêm mô bào nhiễm trùng đơn thuần không dị ứng",
+        "reason": "Nguy cơ xuất toán — bắt buộc có mã bệnh dị ứng tương ứng.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 151
+      }
+    ],
+    "conditions": [
+      {
+        "text": "Điều trị triệu chứng dị ứng da, mày đay, viêm mũi dị ứng. Bắt buộc có mã bệnh dị ứng tương ứng.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 151,
+        "endLine": 151
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 3.6 - Kháng Histamin, Dị ứng & Hô hấp",
+        "startLine": 151,
+        "endLine": 151
+      }
+    ]
+  },
+  {
+    "id": "drug-ics-laba",
+    "kind": "thuoc",
+    "category": "Kháng Histamin, Dị ứng & Hô hấp",
+    "name": "Thuốc xịt hít phối hợp ICS/LABA (Symbicort, Seretide)",
+    "aliases": [
+      "ICS/LABA",
+      "Symbicort",
+      "Seretide",
+      "Budesonide Formoterol",
+      "Fluticasone Salmeterol",
+      "Xịt hen"
+    ],
+    "route": "Xịt hít",
+    "reimbursementRate": "Theo điều trị duy trì hen / COPD đợt cấp tái diễn",
+    "riskLevel": "high",
+    "recommendedIcd": [
+      {
+        "code": "J45",
+        "label": "Hen phế quản",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 152
+      },
+      {
+        "code": "J44",
+        "label": "Bệnh phổi tắc nghẽn mạn tính (COPD)",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 152
+      },
+      {
+        "code": "J44.1",
+        "label": "Đợt cấp COPD",
+        "role": "primary",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 152
+      }
+    ],
+    "excludedIcd": [
+      {
+        "code": "J06",
+        "label": "Nhiễm trùng đường hô hấp trên cấp tính",
+        "reason": "Xuất toán — ICS/LABA chỉ thanh toán cho hen phế quản trung bình-nặng và COPD.",
+        "severity": "danger",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "line": 152
+      }
+    ],
+    "conditions": [
+      {
+        "text": "Thanh toán điều trị duy trì hen phế quản từ trung bình đến nặng và COPD có đợt cấp tái diễn.",
+        "sourceFile": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "startLine": 152,
+        "endLine": 152
+      }
+    ],
+    "checklist": [],
+    "legalRefs": [
+      "TT 20/2022/TT-BYT"
+    ],
+    "sources": [
+      {
+        "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+        "section": "Mục 3.6 - Kháng Histamin, Dị ứng & Hô hấp",
+        "startLine": 152,
+        "endLine": 152
+      }
+    ]
+  }
+]

@@ -10,7 +10,8 @@ export type CDSSCategory =
   | 'pharmacology' 
   | 'endocrinology' 
   | 'internal'
-  | 'neurology';
+  | 'neurology'
+  | 'insurance';
 
 export interface CDSSModuleMeta {
   id: string;

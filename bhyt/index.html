@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tra cứu ICD-10 & Tiền kiểm BHYT — Đối chiếu Tài liệu Gốc | CliniPortal CDSS</title>
+  <meta name="description" content="Công cụ tra cứu 2 chiều mã ICD-10 và tiền kiểm chỉ định Thuốc/CLS BHYT đối chiếu 100% tài liệu gốc, phát hiện thiếu mã bảo vệ, mã loại trừ và xung đột chỉ định." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="icon" type="image/svg+xml" href="../shared/cdss-logo.svg" />
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var urlTheme = params.get('theme');
+        var saved = urlTheme || localStorage.getItem('cliniportal_theme') || localStorage.getItem('clinical_theme') || localStorage.getItem('theme');
+        var theme = (saved === 'dark' || saved === 'light') ? saved : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        if (theme === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../shared/cdss-shell.css" />
+  <script src="../shared/cdss-shell.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="cdss-embedded">
+    <!-- CliniPortal Master Navigation Bar -->
+  <header class="cdss-portal-navbar">
+    <div class="cdss-portal-nav-breadcrumbs">
+      <a href="../index.html" class="cdss-brand-link flex items-center gap-2">
+        <img src="../shared/cdss-logo.svg" alt="CDSS Logo" class="cdss-brand-logo-img" style="width:22px; height:22px; display:inline-block;" />
+        <span class="font-bold">CDSS Platform Suite</span>
+      </a>
+      <i class="fa-solid fa-chevron-right separator"></i>
+      <span class="active"><i class="fa-solid fa-file-shield text-teal-600"></i> Tra cứu ICD-10 &amp; Tiền kiểm BHYT</span>
+    </div>
+
+    <div class="cdss-portal-nav-right">
+      <a href="../index.html" class="cdss-portal-nav-btn cdss-portal-icon-btn" title="Trở về Danh Mục CDSS" aria-label="Trở về Danh Mục CDSS">
+        <i class="fa-solid fa-th-large"></i>
+      </a>
+      <button id="theme-toggle" class="cdss-portal-theme-btn" title="Chuyển chế độ Sáng/Tối" aria-label="Toggle Theme">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+    </div>
+  </header>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 5v6c0 5.25 3.4 10.1 8 11.5 4.6-1.4 8-6.25 8-11.5V5l-8-3z"/>
+            <path d="M9 12h6M12 9v6"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">ICD-10 & Tiền kiểm BHYT</div>
+          <div class="brand-sub" id="brand-stats">Đối chiếu 100% tài liệu gốc · Offline</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Chức năng chính">
+        <button class="nav-tab active" data-tab="lookup" role="tab" aria-selected="true">
+          <span>Tra cứu 2 chiều</span>
+        </button>
+        <button class="nav-tab" data-tab="checker" role="tab" aria-selected="false">
+          <span>Tiền kiểm BHYT</span>
+          <span class="tab-badge hidden" id="checker-tab-badge">0</span>
+        </button>
+        <button class="nav-tab" data-tab="sources" role="tab" aria-selected="false">
+          <span>Tài liệu gốc</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="main-container">
+      <!-- TAB 1: LOOKUP -->
+      <section id="tab-lookup" class="tab-panel active" role="tabpanel"></section>
+
+      <!-- TAB 2: PRE-FLIGHT CHECKER -->
+      <section id="tab-checker" class="tab-panel" role="tabpanel"></section>
+
+      <!-- TAB 3: SOURCES & PRINCIPLES -->
+      <section id="tab-sources" class="tab-panel" role="tabpanel"></section>
+    </main>
+
+    <!-- VERBATIM SOURCE DRAWER -->
+    <div id="source-drawer-backdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+    <aside id="source-drawer" class="source-drawer hidden" aria-label="Xem nguyên văn tài liệu gốc">
+      <div class="drawer-header">
+        <div>
+          <div class="drawer-eyebrow">ĐỐI CHIẾU TÀI LIỆU GỐC</div>
+          <h2 id="drawer-title" class="drawer-title">Tài liệu chuẩn hóa</h2>
+          <div id="drawer-meta" class="drawer-meta"></div>
+        </div>
+        <button id="drawer-close" class="icon-btn" title="Đóng (Esc)" aria-label="Đóng">✕</button>
+      </div>
+      <div class="drawer-toolbar">
+        <select id="drawer-file-select" class="input-select compact" aria-label="Chọn tài liệu gốc"></select>
+        <input id="drawer-search-input" type="search" class="input-text compact" placeholder="Tìm trong văn bản gốc..." />
+      </div>
+      <div id="drawer-content" class="drawer-content"></div>
+    </aside>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="bundle-data.js"></script>
+  <script src="app.bundle.js"></script>
+</body>
+</html>

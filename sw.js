@@ -1,5 +1,5 @@
 // CliniPortal CDSS Service Worker
-const CACHE_NAME = 'cliniportal-cdss-v5.0';
+const CACHE_NAME = 'cliniportal-cdss-v6.0';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

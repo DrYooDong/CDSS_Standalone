@@ -18,10 +18,10 @@
   var THEME_KEY = 'cliniportal_theme';
 
   // Determine relative prefix depending on current page depth
-  var isSubModule = /[\/\\](dengue|ecg|abg|hepa|infectosepsis|vancomycin|diacare|inpatient|csf)[\/\\]/i.test(window.location.pathname);
+  var isSubModule = /[\/\\](dengue|ecg|abg|hepa|infectosepsis|vancomycin|diacare|inpatient|csf|bhyt)[\/\\]/i.test(window.location.pathname);
   var rootPrefix = isSubModule ? '../' : './';
 
-  // Master Registry of 9 CDSS Modules
+  // Master Registry of 10 CDSS Modules
   var MODULES = [
     {
       id: 'dengue',
@@ -130,6 +130,18 @@
       icon: 'fa-solid fa-brain',
       color: '#4f46e5',
       badge: 'EFNS + LP Guide'
+    },
+    {
+      id: 'bhyt',
+      num: 0,
+      title: 'Tra Cứu ICD-10 & Tiền Kiểm BHYT (Thuốc & CLS)',
+      short: 'ICD-10 & BHYT',
+      desc: 'Tra cứu 2 chiều 44 nhóm Thuốc & 50 CLS, tiền kiểm MA_BENH_KT chuẩn XML & đối chiếu tài liệu gốc',
+      slug: 'bhyt',
+      url: rootPrefix + 'bhyt/index.html',
+      icon: 'fa-solid fa-file-shield',
+      color: '#047857',
+      badge: '94 Nhóm · 501 ICD-10'
     }
   ];
 
@@ -197,6 +209,13 @@
       targetUrl: rootPrefix + 'csf/index.html',
       icon: 'fa-solid fa-brain',
       tag: 'Thần Kinh'
+    },
+    {
+      title: 'Tiền Kiểm Y Lệnh BHYT & Tra Cứu Mã ICD-10 (Tránh Xuất Toán)',
+      desc: 'Kiểm tra MA_BENH_CHINH, MA_BENH_KT, thiếu mã bảo vệ, mã loại trừ & xung đột PCT/CRP',
+      targetUrl: rootPrefix + 'bhyt/index.html',
+      icon: 'fa-solid fa-file-shield',
+      tag: 'BHYT'
     }
   ];
 
@@ -334,7 +353,7 @@
       '<div class="cdss-cmd-modal" role="dialog" aria-modal="true" aria-label="Tra cứu và chuyển nhanh CDSS">',
       '  <div class="cdss-cmd-search-wrap">',
       '    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>',
-      '    <input type="text" class="cdss-cmd-input" aria-label="Tìm công cụ CDSS hoặc phác đồ lâm sàng" placeholder="Tìm CDSS, thuốc, phác đồ, sốc, ECG, ABG, men gan... (nhấn 1-9 để nhảy nhanh)" autocomplete="off" />',
+      '    <input type="text" class="cdss-cmd-input" aria-label="Tìm công cụ CDSS hoặc phác đồ lâm sàng" placeholder="Tìm CDSS, thuốc, BHYT, ICD-10, sốc, ECG, ABG, men gan... (nhấn 1-9, 0 để nhảy nhanh)" autocomplete="off" />',
       '    <span class="cdss-cmd-badge" aria-hidden="true">ESC</span>',
       '  </div>',
       '  <div class="cdss-cmd-body" role="listbox" aria-label="Kết quả tra cứu nhanh"></div>',
@@ -342,9 +361,9 @@
       '    <div class="cdss-cmd-hints">',
       '      <span><span class="cdss-cmd-kbd">↑</span> <span class="cdss-cmd-kbd">↓</span> Di chuyển</span>',
       '      <span><span class="cdss-cmd-kbd">↵</span> Mở ngay</span>',
-      '      <span><span class="cdss-cmd-kbd">1-9</span> Phím tắt</span>',
+      '      <span><span class="cdss-cmd-kbd">1-9, 0</span> Phím tắt</span>',
       '    </div>',
-      '    <span>9 Chuyên Khoa CDSS</span>',
+      '    <span>10 Chuyên Khoa CDSS</span>',
       '  </div>',
       '</div>'
     ].join('');
@@ -379,9 +398,9 @@
       } else if (e.key === 'Escape') {
         e.preventDefault();
         closeCommandPalette();
-      } else if (e.key >= '1' && e.key <= '9' && !cmdInput.value) {
-        var num = parseInt(e.key, 10);
-        var mod = MODULES[num - 1];
+      } else if (e.key >= '0' && e.key <= '9' && !cmdInput.value) {
+        var idx = e.key === '0' ? 9 : parseInt(e.key, 10) - 1;
+        var mod = MODULES[idx];
         if (mod) {
           e.preventDefault();
           window.location.href = mod.url;
@@ -412,8 +431,30 @@
     }
   }
 
+  function escapeHtmlShell(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  var bhytIndexRequested = false;
+  function ensureBhytSearchIndex() {
+    if (window.CDSS_BHYT_INDEX || bhytIndexRequested) return;
+    bhytIndexRequested = true;
+    try {
+      var script = document.createElement('script');
+      script.src = rootPrefix + 'shared/bhyt-search-index.js';
+      script.async = true;
+      document.head.appendChild(script);
+    } catch (e) {}
+  }
+
   function renderCommandList(query) {
     if (!cmdBody) return;
+    ensureBhytSearchIndex();
 
     var filteredMods = MODULES.filter(function (m) {
       if (!query) return true;
@@ -430,9 +471,66 @@
              a.tag.toLowerCase().indexOf(query) !== -1;
     });
 
+    var bhytEntries = [];
+    var bhytGroupMeta = '';
+    if (query && query.length >= 2 && window.CDSS_BHYT_INDEX && typeof window.CDSS_BHYT_INDEX.search === 'function') {
+      var bhytRes = window.CDSS_BHYT_INDEX.search(query, 6);
+      if (bhytRes && bhytRes.isIcdQuery && bhytRes.reverse) {
+        var rev = bhytRes.reverse;
+        var totalRev = rev.recommendedDrugs.length + rev.recommendedCls.length + rev.excludedItems.length;
+        bhytGroupMeta = 'Tra ngược ICD-10 · ' + totalRev + ' mục';
+        bhytEntries.push({
+          title: 'Tra ngược mã ICD-10 ' + rev.code + ' trong BHYT',
+          desc: rev.recommendedDrugs.length + ' Thuốc phù hợp · ' + rev.recommendedCls.length + ' CLS phù hợp' + (rev.excludedItems.length > 0 ? ' · ⚠ ' + rev.excludedItems.length + ' cảnh báo loại trừ' : ''),
+          url: rootPrefix + 'bhyt/index.html?q=' + encodeURIComponent(rev.code) + '&mode=icd',
+          icon: 'fa-solid fa-file-shield',
+          color: '#047857',
+          tag: 'ICD-10'
+        });
+        rev.excludedItems.slice(0, 3).forEach(function (ex) {
+          bhytEntries.push({
+            title: '⚠ Loại trừ: ' + ex.item.name,
+            desc: (ex.matches[0] && ex.matches[0].r) ? ex.matches[0].r : ('Nguy cơ xuất toán BHYT khi dùng mã ' + rev.code),
+            url: rootPrefix + 'bhyt/index.html?item=' + encodeURIComponent(ex.item.id),
+            icon: 'fa-solid fa-triangle-exclamation',
+            color: '#e11d48',
+            tag: 'Loại trừ'
+          });
+        });
+        rev.recommendedDrugs.concat(rev.recommendedCls).slice(0, 4).forEach(function (ok) {
+          bhytEntries.push({
+            title: ok.item.name,
+            desc: 'Phù hợp mã ' + rev.code + (ok.item.rate ? ' · BHYT: ' + ok.item.rate : '') + ' · ' + ok.item.category,
+            url: rootPrefix + 'bhyt/index.html?item=' + encodeURIComponent(ok.item.id),
+            icon: ok.item.kind === 'thuoc' ? 'fa-solid fa-capsules' : 'fa-solid fa-vial',
+            color: ok.item.kind === 'thuoc' ? '#0d9488' : '#0284c7',
+            tag: ok.item.kind === 'thuoc' ? 'Thuốc BHYT' : 'CLS BHYT'
+          });
+        });
+      } else if (bhytRes && bhytRes.items && bhytRes.items.length > 0) {
+        bhytGroupMeta = bhytRes.totalMatched + ' mục khớp';
+        bhytRes.items.forEach(function (hit) {
+          var it = hit.item;
+          var topCodes = it.rec.slice(0, 4).map(function (r) { return r.c; }).join(', ');
+          var exclNote = it.excl.length > 0 ? (' · ⚠ Loại trừ: ' + it.excl.slice(0, 2).map(function (e) { return e.c; }).join(', ')) : '';
+          bhytEntries.push({
+            title: it.name,
+            desc: (topCodes ? 'ICD-10: ' + topCodes : it.category) + (it.rate ? ' · BHYT ' + it.rate : '') + exclNote,
+            url: rootPrefix + 'bhyt/index.html?item=' + encodeURIComponent(it.id),
+            icon: it.kind === 'thuoc' ? 'fa-solid fa-capsules' : 'fa-solid fa-vial',
+            color: it.kind === 'thuoc' ? '#047857' : '#0284c7',
+            tag: it.kind === 'thuoc' ? 'Thuốc BHYT' : 'CLS BHYT'
+          });
+        });
+      }
+    }
+
     currentFilteredItems = [];
     filteredMods.forEach(function (m) {
       currentFilteredItems.push({ type: 'module', url: m.url });
+    });
+    bhytEntries.forEach(function (b) {
+      currentFilteredItems.push({ type: 'bhyt', url: b.url });
     });
     filteredActions.forEach(function (a) {
       currentFilteredItems.push({ type: 'action', url: a.targetUrl });
@@ -441,22 +539,24 @@
     selectedIndex = 0;
 
     if (currentFilteredItems.length === 0) {
-      cmdBody.innerHTML = '<div class="cdss-cmd-empty"><i class="fa-solid fa-search" style="font-size:1.5rem; margin-bottom:0.5rem; opacity:0.5;"></i><br>Không tìm thấy module hoặc phác đồ khớp với từ khóa "' + query + '".</div>';
+      cmdBody.innerHTML = '<div class="cdss-cmd-empty"><i class="fa-solid fa-search" style="font-size:1.5rem; margin-bottom:0.5rem; opacity:0.5;"></i><br>Không tìm thấy module, phác đồ hoặc dữ liệu BHYT/ICD-10 khớp với từ khóa "' + escapeHtmlShell(query) + '".</div>';
       return;
     }
 
     var html = [];
+    var runningIndex = 0;
 
     if (filteredMods.length > 0) {
-      html.push('<div class="cdss-cmd-group-title"><span>Hệ Thống 9 Module CDSS</span><span>Phím 1-9</span></div>');
-      filteredMods.forEach(function (m, idx) {
+      html.push('<div class="cdss-cmd-group-title"><span>Hệ Thống 10 Module CDSS</span><span>Phím 1-9, 0</span></div>');
+      filteredMods.forEach(function (m) {
+        var idx = runningIndex++;
         var isCurrentPage = window.location.pathname.indexOf('/' + m.slug + '/') !== -1;
         html.push([
           '<a href="' + m.url + '" class="cdss-cmd-item ' + (idx === 0 ? 'selected' : '') + '" data-index="' + idx + '">',
           '  <div class="cdss-cmd-item-icon" style="color:' + m.color + ';"><i class="' + m.icon + '"></i></div>',
           '  <div class="cdss-cmd-item-content">',
-          '    <div class="cdss-cmd-item-title">' + m.title + (isCurrentPage ? ' <small style="color:var(--color-primary); font-weight:600;">(Đang mở)</small>' : '') + '</div>',
-          '    <div class="cdss-cmd-item-desc">' + m.desc + '</div>',
+          '    <div class="cdss-cmd-item-title">' + escapeHtmlShell(m.title) + (isCurrentPage ? ' <small style="color:var(--color-primary); font-weight:600;">(Đang mở)</small>' : '') + '</div>',
+          '    <div class="cdss-cmd-item-desc">' + escapeHtmlShell(m.desc) + '</div>',
           '  </div>',
           '  <span class="cdss-cmd-item-shortcut">' + m.num + '</span>',
           '</a>'
@@ -464,19 +564,35 @@
       });
     }
 
+    if (bhytEntries.length > 0) {
+      html.push('<div class="cdss-cmd-group-title" style="margin-top:0.6rem;"><span>Kho Dữ Liệu BHYT &amp; ICD-10 (44 Thuốc · 50 CLS)</span><span>' + escapeHtmlShell(bhytGroupMeta) + '</span></div>');
+      bhytEntries.forEach(function (b) {
+        var overallIdx = runningIndex++;
+        html.push([
+          '<a href="' + b.url + '" class="cdss-cmd-item ' + (overallIdx === selectedIndex ? 'selected' : '') + '" data-index="' + overallIdx + '">',
+          '  <div class="cdss-cmd-item-icon" style="color:' + b.color + ';"><i class="' + b.icon + '"></i></div>',
+          '  <div class="cdss-cmd-item-content">',
+          '    <div class="cdss-cmd-item-title">' + escapeHtmlShell(b.title) + '</div>',
+          '    <div class="cdss-cmd-item-desc">' + escapeHtmlShell(b.desc) + '</div>',
+          '  </div>',
+          '  <span class="cdss-cmd-item-shortcut">' + escapeHtmlShell(b.tag) + '</span>',
+          '</a>'
+        ].join(''));
+      });
+    }
+
     if (filteredActions.length > 0) {
-      var startIndex = filteredMods.length;
       html.push('<div class="cdss-cmd-group-title" style="margin-top:0.6rem;"><span>Tình Huống Cấp Cứu &amp; Phác Đồ Nhanh</span><span>' + filteredActions.length + ' tình huống</span></div>');
-      filteredActions.forEach(function (a, aIdx) {
-        var overallIdx = startIndex + aIdx;
+      filteredActions.forEach(function (a) {
+        var overallIdx = runningIndex++;
         html.push([
           '<a href="' + a.targetUrl + '" class="cdss-cmd-item ' + (overallIdx === selectedIndex ? 'selected' : '') + '" data-index="' + overallIdx + '">',
           '  <div class="cdss-cmd-item-icon" style="color:var(--color-primary);"><i class="' + a.icon + '"></i></div>',
           '  <div class="cdss-cmd-item-content">',
-          '    <div class="cdss-cmd-item-title">' + a.title + '</div>',
-          '    <div class="cdss-cmd-item-desc">' + a.desc + '</div>',
+          '    <div class="cdss-cmd-item-title">' + escapeHtmlShell(a.title) + '</div>',
+          '    <div class="cdss-cmd-item-desc">' + escapeHtmlShell(a.desc) + '</div>',
           '  </div>',
-          '  <span class="cdss-cmd-item-shortcut">' + a.tag + '</span>',
+          '  <span class="cdss-cmd-item-shortcut">' + escapeHtmlShell(a.tag) + '</span>',
           '</a>'
         ].join(''));
       });
@@ -516,7 +632,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     4. MOBILE BOTTOM SHEET (Chạm Đổi Nhanh 9 CDSS)
+     4. MOBILE BOTTOM SHEET (Chạm Đổi Nhanh 10 CDSS)
      -------------------------------------------------------------------------- */
   var sheetOverlay = null;
 
@@ -601,7 +717,7 @@
       '  <i class="fa-solid fa-microchip"></i>',
       '  <span>Cổng CDSS</span>',
       '</a>',
-      '<button type="button" class="cdss-dock-btn cdss-dock-btn--accent" id="btn-dock-switcher" title="Đổi Chuyên Khoa CDSS (9 Modules)" aria-label="Đổi Chuyên Khoa CDSS">',
+      '<button type="button" class="cdss-dock-btn cdss-dock-btn--accent" id="btn-dock-switcher" title="Đổi Chuyên Khoa CDSS (10 Modules)" aria-label="Đổi Chuyên Khoa CDSS">',
       '  <i class="fa-solid fa-shapes"></i>',
       '  <span>Đổi CDSS</span>',
       '</button>',
@@ -711,6 +827,13 @@
     buildBackToTopDOM();
     injectNavbarQuickSwitch();
     registerPwa();
+    ensureBhytSearchIndex();
+
+    window.addEventListener('cdss-bhyt-index-ready', function () {
+      if (cmdOverlay && cmdOverlay.classList.contains('open') && cmdInput && cmdInput.value.trim().length >= 2) {
+        renderCommandList(cmdInput.value.trim().toLowerCase());
+      }
+    });
 
     // Universal Global Hotkey Listener
     window.addEventListener('keydown', function (e) {
@@ -732,11 +855,11 @@
         }
       }
       // Press '/' to search when focus is not inside an input/textarea
-      if (e.key === '/' && !cmdOverlay?.classList.contains('open')) {
+      if (e.key === '/' && !e.defaultPrevented && !cmdOverlay?.classList.contains('open')) {
         var activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
         if (activeTag !== 'input' && activeTag !== 'textarea' && activeTag !== 'select') {
           e.preventDefault();
-          var localSearch = document.getElementById('cdss-search-input');
+          var localSearch = document.getElementById('cdss-search-input') || document.getElementById('lookup-search-input');
           if (localSearch) {
             localSearch.focus();
           } else {

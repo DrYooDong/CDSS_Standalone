@@ -1,10 +1,10 @@
 # CDSS Standalone Suite — Hệ Thống Hỗ Trợ Quyết Định Lâm Sàng Độc Lập
 
-Dự án CDSS độc lập tích hợp **9 công cụ Hỗ Trợ Quyết Định Lâm Sàng (Clinical Decision Support Systems - CDSS)** chuyên sâu, chuẩn hóa theo các hướng dẫn điều trị y học chứng cứ (EBM) mới nhất của **Bộ Y Tế Việt Nam, AHA/ACC, NICE 2024, Surviving Sepsis Campaign, ASHP/IDSA 2020, ADA 2026, Bates & Macleod**.
+Dự án CDSS độc lập tích hợp **10 công cụ Hỗ Trợ Quyết Định Lâm Sàng (Clinical Decision Support Systems - CDSS)** chuyên sâu, chuẩn hóa theo các hướng dẫn điều trị y học chứng cứ (EBM) mới nhất của **Bộ Y Tế Việt Nam, AHA/ACC, NICE 2024, Surviving Sepsis Campaign, ASHP/IDSA 2020, ADA 2026, EFNS, Bates & Macleod và Quy định Giám định BHYT**.
 
 ---
 
-## 🏛️ Danh Mục 9 Module CDSS Tích Hợp
+## 🏛️ Danh Mục 10 Module CDSS Tích Hợp
 
 | STT | Tên Module CDSS | Thư mục | Chuyên khoa | Tiêu Chuẩn & Nguồn Y Văn |
 |:---:|---|---|---|---|
@@ -12,11 +12,12 @@ Dự án CDSS độc lập tích hợp **9 công cụ Hỗ Trợ Quyết Định
 | **2** | **Phân Tích Điện Tâm Đồ 12 Chuyển Đạo (ECG Master)** | `ecg/` | Tim mạch | AHA/ACC/HRS, BS Nguyễn Tôn Kinh Thi, ECG Made Easy, 21 ca lâm sàng |
 | **3** | **Phân Tích Khí Máu Động Mạch & Toan Kiềm (ABG Pro)** | `abg/` | Hô hấp & Cấp cứu | Hennessey & Japp, Siggaard-Andersen Nomogram, 24 ca lâm sàng |
 | **4** | **Phân Tích Sinh Hóa Gan & Quyết Định Lâm Sàng (HepaCDSS)** | `hepa/` | Tiêu hóa & Gan mật | Hướng dẫn ACG & WHO, R-ratio, FIB-4, APRI, Child-Pugh, MELD-Na |
-| **5** | **Phân Tầng Nguy Cơ Nhiễm Trùng & Sốc (SepsisCDSS)** | `sepsis/` | Hồi sức Cấp cứu | NICE NG253 (2024/2026), Sepsis-3 (SOFA/qSOFA), Phoenix 2024 |
-| **6** | **Đánh Giá Nhiễm Trùng & Liều Kháng Sinh (InfectoDose)** | `antibiotic/` | Truyền nhiễm & Kháng sinh | BV Bệnh Nhiệt Đới (eMed 2026), QĐ 5631/QĐ-BYT, NHSN-CDC, 43 KS |
-| **7** | **Quản Lý Liều & Dược Động Học Vancomycin (ASHP 2020)** | `vancomycin/` | Dược lâm sàng & Kháng sinh | ASHP/IDSA 2020, TDM AUC24/MIC (400-600), Zhang 2024, BVĐK Cà Mau |
-| **8** | **Quản Lý Insulin & Đường Huyết Nội Viện (DiaCare)** | `diacare/` | Nội tiết & Chuyển hóa | ADA Standards of Care 2026, JBDS-IP, Basal-Bolus, SSI, DKA/HHS |
+| **5** | **Sàng Lọc Sepsis Giờ Vàng, VKĐK & 43 Kháng Sinh (InfectoSepsis)** | `infectosepsis/` | Hồi sức & Kháng sinh | NICE NG253 (2024/2026), Sepsis-3, Phoenix 2024, BVBND 2026, 43 KS |
+| **6** | **Quản Lý Liều & Dược Động Học Vancomycin (ASHP 2020)** | `vancomycin/` | Dược lâm sàng & Kháng sinh | ASHP/IDSA 2020, TDM AUC24/MIC (400-600), Zhang 2024, BVĐK Cà Mau |
+| **7** | **Quản Lý Insulin & Đường Huyết Nội Viện (DiaCare)** | `diacare/` | Nội tiết & Chuyển hóa | ADA Standards of Care 2026, JBDS-IP, Basal-Bolus, SSI, DKA/HHS |
+| **8** | **Phân Tích Dịch Não Tủy & Viêm Màng Não (CSF CDSS)** | `csf/` | Thần kinh & Truyền nhiễm | EFNS Guidelines, phân tầng Vi khuẩn/Virus/Lao/Nấm, SAH vs chạm mạch |
 | **9** | **Tiếp Cận Lâm Sàng & Khám Bệnh Nội Trú** | `inpatient/` | Nội khoa & Lâm sàng | Bates' Pocket Guide to Physical Examination & Macleod's Examination |
+| **10** | **Tra Cứu Mã ICD-10 & Tiền Kiểm Y Lệnh BHYT (Thuốc & CLS)** | `bhyt/` | BHYT • Dược & Giám định | TT 20/2022/TT-BYT, TT 39/2024/TT-BYT, 94 nhóm Thuốc/CLS, 501 liên kết ICD-10 |
 
 ---
 
@@ -72,7 +73,7 @@ Nhờ file bundle độc lập `cdss-hub-bundle.js` và cấu hình đường d�
 1. Vào **Settings** ➔ **Pages** trên GitHub.
 2. Tại mục **Source**, chọn **Deploy from a branch**.
 3. Chọn nhánh **main** (hoặc master) và thư mục **/ (root)** ➔ Bấm **Save**.
-4. Toàn bộ 9 module CDSS và Trung tâm tra cứu sẽ hoạt động hoàn hảo ngay lập tức.
+4. Toàn bộ 10 module CDSS và Trung tâm tra cứu sẽ hoạt động hoàn hảo ngay lập tức.
 
 ## 🎨 Điểm Nổi Bật Về Giao Diện & Trải Nghiệm (UX)
 - **100% Dark Mode & Light Mode**: Tự động nhận diện theme hệ thống và đồng bộ trạng thái qua `localStorage`.

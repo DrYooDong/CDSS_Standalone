@@ -1,7 +1,7 @@
 {
   "name": "CliniPortal CDSS — Hệ Thống Hỗ Trợ Quyết Định Lâm Sàng",
   "short_name": "CliniPortal CDSS",
-  "description": "Nền tảng Hỗ trợ Quyết định Lâm sàng Y khoa (CDSS) Độc lập — 9 Chuyên khoa Hồi sức Cấp cứu, Tim mạch, Hô hấp, Gan mật, Kháng sinh, Nội tiết",
+  "description": "Nền tảng Hỗ trợ Quyết định Lâm sàng Y khoa (CDSS) Độc lập — 10 Chuyên khoa Hồi sức Cấp cứu, Tim mạch, Hô hấp, Gan mật, Kháng sinh, Nội tiết, Thần kinh & Tiền kiểm BHYT ICD-10",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "any",

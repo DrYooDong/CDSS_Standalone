@@ -1,0 +1,95 @@
+{
+  "codingPrinciples": [
+    {
+      "id": "rule-clinical-basis",
+      "title": "Nguyên tắc 1: Căn cứ lâm sàng & chẩn đoán nghi ngờ/theo dõi",
+      "summary": "Mã bệnh chính (MA_BENH_CHINH) và mã bệnh kèm theo (MA_BENH_KT) là căn cứ duy nhất để Hệ thống giám định BHYT kiểm tra tính hợp lý chỉ định CLS. Chẩn đoán nghi ngờ, theo dõi hoặc phân biệt dù bị loại trừ khi ra viện vẫn hợp lệ nếu ghi tại CHAN_DOAN_VAO hoặc CHAN_DOAN_RV.",
+      "legalRefs": ["QĐ 1849/2026/QĐ-BYT (Mục 4.1 Phụ lục 2)", "QĐ 3176/QĐ-BYT"],
+      "source": { "file": "01-icd10-can-lam-sang-thuong-gap.md", "section": "Mục 1 - Nguyên tắc 1", "startLine": 15, "endLine": 17 }
+    },
+    {
+      "id": "rule-primary-vs-secondary",
+      "title": "Nguyên tắc 2: Phân định Bệnh chính (01 mã) & Bệnh kèm theo (tối đa 12 mã)",
+      "summary": "Chỉ ghi duy nhất 01 mã bệnh chính (MA_BENH_CHINH). Tuyệt đối không dùng mã dấu sao (*), dải mã nguyên nhân bên ngoài (V01-Y98), mã tác nhân vi khuẩn (B95-B98) hoặc mã kháng thuốc (U82-U85) làm bệnh chính. Bệnh kèm theo (MA_BENH_KT) tối đa 12 mã, phân cách bằng dấu chấm phẩy (;).",
+      "legalRefs": ["QĐ 1849/2026/QĐ-BYT", "TT 06/2026/TT-BYT"],
+      "source": { "file": "01-icd10-can-lam-sang-thuong-gap.md", "section": "Mục 1 - Nguyên tắc 2", "startLine": 19, "endLine": 22 }
+    },
+    {
+      "id": "rule-symptom-z-codes",
+      "title": "Nguyên tắc 3: Sử dụng dải mã triệu chứng (R00-R99) & yếu tố tiếp cận y tế (Z00-Z99)",
+      "summary": "Khi bệnh nhân mới vào viện hoặc chưa có chẩn đoán xác định cụ thể, sử dụng mã Chương XVIII (R00-R99) hoặc Chương XXI (Z00-Z99) làm mã kèm theo/triệu chứng chỉ định (VD: R50, R72 bảo vệ CTM, CRP, Procalcitonin).",
+      "legalRefs": ["TT 06/2026/TT-BYT"],
+      "source": { "file": "01-icd10-can-lam-sang-thuong-gap.md", "section": "Mục 1 - Nguyên tắc 3", "startLine": 24, "endLine": 28 }
+    },
+    {
+      "id": "rule-4-drug-bases",
+      "title": "Bốn căn cứ hợp pháp thanh toán chi phí thuốc BHYT",
+      "summary": "Chỉ định thuốc được Quỹ BHYT thanh toán khi phù hợp 1 trong 4 tài liệu: (1) Tờ HDSD thuốc kèm hồ sơ đăng ký đã được BYT cấp phép; (2) Tờ HDSD thuốc biệt dược gốc/sinh phẩm tham chiếu; (3) Hướng dẫn chẩn đoán và điều trị của BYT; (4) Dược thư Quốc gia Việt Nam phiên bản mới nhất.",
+      "legalRefs": ["TT 20/2022/TT-BYT (Khoản 2 Điều 3)"],
+      "source": { "file": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md", "section": "Mục 1.1", "startLine": 11, "endLine": 18 }
+    },
+    {
+      "id": "rule-specificity-his",
+      "title": "Chuẩn hóa độ chi tiết mã ICD-10 (4-5 ký tự) & mã loại hình KCB",
+      "summary": "Không ghi mã bệnh lý chung chung (3 ký tự) khi đã có mã chi tiết (4 hoặc 5 ký tự) theo Phụ lục TT 06/2026/TT-BYT. Bệnh mạn tính ngoại trú dài ngày (Phụ lục I TT 25/2025/TT-BYT) chọn đúng MA_LOAI_KCB = 05 hoặc 08 theo QĐ 1804/QĐ-BYT năm 2026.",
+      "legalRefs": ["TT 06/2026/TT-BYT", "TT 25/2025/TT-BYT", "QĐ 1804/QĐ-BYT"],
+      "source": { "file": "01-icd10-can-lam-sang-thuong-gap.md", "section": "Mục 6 - Bước 2", "startLine": 102, "endLine": 105 }
+    }
+  ],
+  "forbiddenPrimaryPatterns": [
+    {
+      "id": "asterisk",
+      "label": "Mã dấu sao (*)",
+      "description": "Mã biểu hiện lâm sàng có dấu sao (*) không được dùng làm mã bệnh chính.",
+      "source": { "file": "01-icd10-can-lam-sang-thuong-gap.md", "startLine": 21, "endLine": 21 }
+    },
+    {
+      "id": "V01-Y98",
+      "range": ["V01", "Y98"],
+      "label": "Dải mã nguyên nhân bên ngoài (V01-Y98)",
+      "description": "Dải mã V01-Y98 không bao giờ được phép sử dụng làm mã bệnh chính.",
+      "source": { "file": "01-icd10-can-lam-sang-thuong-gap.md", "startLine": 21, "endLine": 21 }
+    },
+    {
+      "id": "B95-B98",
+      "range": ["B95", "B98"],
+      "label": "Mã tác nhân vi khuẩn (B95-B98)",
+      "description": "Mã tác nhân vi khuẩn B95-B98 chỉ làm mã bổ sung, không làm mã bệnh chính.",
+      "source": { "file": "01-icd10-can-lam-sang-thuong-gap.md", "startLine": 21, "endLine": 21 }
+    },
+    {
+      "id": "U82-U85",
+      "range": ["U82", "U85"],
+      "label": "Mã kháng thuốc (U82-U85)",
+      "description": "Mã kháng thuốc U82-U85 chỉ làm mã bổ sung, không làm mã bệnh chính.",
+      "source": { "file": "01-icd10-can-lam-sang-thuong-gap.md", "startLine": 21, "endLine": 21 }
+    }
+  ],
+  "maxSecondaryCodes": 12,
+  "pairConflicts": [
+    {
+      "id": "conflict-pct-crp",
+      "items": ["cls-procalcitonin", "cls-crp"],
+      "severity": "danger",
+      "message": "Không thanh toán đồng thời Procalcitonin (PCT) với CRP trừ trường hợp đặc biệt.",
+      "source": { "file": "01-icd10-can-lam-sang-thuong-gap.md", "section": "Mục 3 & Mục 6 Bước 3", "startLine": 52, "endLine": 52 }
+    },
+    {
+      "id": "conflict-pacemaker-ecg",
+      "items": ["cls-pacemaker-programming", "cls-ecg"],
+      "severity": "danger",
+      "message": "Lập trình máy tạo nhịp tim không được thanh toán thêm dịch vụ Điện tâm đồ (ECG) trong cùng thời điểm.",
+      "source": { "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md", "section": "Mục 2.1", "startLine": 32, "endLine": 32 }
+    }
+  ],
+  "legalDocuments": [
+    { "code": "TT 06/2026/TT-BYT", "desc": "Ngày 02/04/2026 quy định về mã hóa bệnh tật, nguyên nhân tử vong theo ICD-10 (thay thế Tập 1 ICD-10 2012 & QĐ 4469/QĐ-BYT).", "source": { "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md", "startLine": 11, "endLine": 11 } },
+    { "code": "QĐ 1849/2026/QĐ-BYT", "desc": "Ngày 23/06/2026 ban hành Tài liệu hướng dẫn kỹ thuật mã hóa bệnh tật, nguyên nhân tử vong theo ICD-10.", "source": { "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md", "startLine": 12, "endLine": 12 } },
+    { "code": "TT 39/2024/TT-BYT", "desc": "Ngày 17/11/2024 sửa đổi, bổ sung điều kiện, tỷ lệ thanh toán dịch vụ kỹ thuật y tế (sửa đổi TT 35/2016 & TT 50/2017).", "source": { "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md", "startLine": 13, "endLine": 13 } },
+    { "code": "TT 20/2022/TT-BYT", "desc": "Ngày 31/12/2022 ban hành Danh mục và tỷ lệ, điều kiện thanh toán đối với thuốc hóa dược, sinh phẩm thuộc phạm vi BHYT.", "source": { "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md", "startLine": 14, "endLine": 14 } },
+    { "code": "TT 01/2025/TT-BYT", "desc": "Ngày 01/01/2025 quy định danh mục bệnh khám chữa bệnh theo cấp chuyên sâu và cấp cơ bản.", "source": { "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md", "startLine": 15, "endLine": 15 } },
+    { "code": "TT 26/2025/TT-BYT", "desc": "Ngày 30/06/2025 hướng dẫn kê đơn thuốc hóa dược trong điều trị ngoại trú.", "source": { "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md", "startLine": 16, "endLine": 16 } },
+    { "code": "QĐ 3176/QĐ-BYT", "desc": "Chuẩn dữ liệu đầu ra XML trích chuyển Cổng giám định BHYT.", "source": { "file": "01-icd10-can-lam-sang-thuong-gap.md", "startLine": 17, "endLine": 17 } },
+    { "code": "QĐ 1740/QĐ-BYT", "desc": "Năm 2026 hướng dẫn chẩn đoán chuyên môn (ngưỡng ULN ALT chuẩn 30 U/L nam, 19 U/L nữ).", "source": { "file": "01-icd10-can-lam-sang-thuong-gap.md", "startLine": 55, "endLine": 55 } }
+  ]
+}

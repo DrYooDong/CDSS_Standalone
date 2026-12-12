@@ -220,6 +220,30 @@ export const CDSS_MODULES: CDSSModuleMeta[] = [
     features: ['Hỏi bệnh sử 7 thuộc tính (OPQRST)', 'Khám hệ cơ quan toàn diện Bates', 'Tiếp cận 30+ hội chứng & triệu chứng', 'Chẩn đoán phân biệt & Bẫy lâm sàng'],
     isStandalone: true,
     standaloneUrl: 'inpatient/index.html'
+  },
+  {
+    id: 'cdss-bhyt-icd10',
+    slug: 'bhyt',
+    title: 'Tra Cứu Mã ICD-10 & Tiền Kiểm Y Lệnh BHYT (Thuốc & CLS)',
+    titleEn: 'BHYT ICD-10 Two-Way Lookup & Pre-Flight Order Compliance CDSS',
+    shortTitle: 'ICD-10 & BHYT',
+    brandCode: 'BHYT-ICD10',
+    department: 'BHYT • Dược & Giám Định',
+    urgency: 'urgent',
+    statTrigger: 'Tiền Kiểm Y Lệnh Trước Ký XML • 44 Nhóm Thuốc & 50 CLS • Tránh Xuất Toán BHYT',
+    shortDesc: 'Tra cứu 2 chiều Thuốc/DVKT Cận lâm sàng ↔ Mã ICD-10 đối chiếu 100% nguyên văn 03 tài liệu gốc (94 nhóm mục, 501 liên kết mã ICD-10). Tiền kiểm MA_BENH_CHINH, MA_BENH_KT (tối đa 12 mã), phát hiện thiếu mã bảo vệ, mã loại trừ, xung đột chỉ định (PCT+CRP, NSAIDs+K29) và xuất chuỗi XML chuẩn.',
+    category: 'insurance',
+    categoryName: 'BHYT & Pháp Lý Y Tế',
+    version: '1.0.0 (94 Nhóm Thuốc & CLS)',
+    updatedAt: '2026-12-12',
+    author: 'CliniPortal BHYT & Clinical Compliance Squad',
+    guidelineSource: 'TT 20/2022/TT-BYT, TT 39/2024/TT-BYT, QĐ 130/QĐ-BYT & Bộ 03 Tài liệu Chuẩn hóa ICD-10 BHYT',
+    icd10: ['I10', 'E11', 'E78.5', 'K29', 'I50.9', 'M47', 'A41.9', 'K74.6'],
+    icon: 'fa-solid fa-file-shield',
+    badge: '94 Nhóm Thuốc/CLS · 501 ICD-10',
+    features: ['Tra cứu 2 chiều Thuốc/CLS ↔ ICD-10 không dấu', 'Tiền kiểm MA_BENH_CHINH & MA_BENH_KT chuẩn XML', 'Phát hiện mã loại trừ & xung đột chỉ định (PCT+CRP)', 'Đối chiếu nguyên văn tài liệu gốc & nạp thêm gói .md/.json'],
+    isStandalone: true,
+    standaloneUrl: 'bhyt/index.html'
   }
 ];
 

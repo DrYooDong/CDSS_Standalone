@@ -26,7 +26,8 @@ export default defineConfig({
         vancomycin: resolve(__dirname, 'vancomycin/index.html'),
         diacare: resolve(__dirname, 'diacare/index.html'),
         inpatient: resolve(__dirname, 'inpatient/index.html'),
-        csf: resolve(__dirname, 'csf/index.html')
+        csf: resolve(__dirname, 'csf/index.html'),
+        bhyt: resolve(__dirname, 'bhyt/index.html')
       }
     }
   }

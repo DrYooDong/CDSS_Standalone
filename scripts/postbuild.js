@@ -25,11 +25,13 @@ const IGNORE_PATTERNS = [
   '.vscode',
   '.idea',
   '.DS_Store',
-  'src' // Do NOT copy raw TypeScript source directories into production dist
+  'dist-extension',
+  'src' // Do NOT copy raw TypeScript/source directories into production dist
 ];
 
-function shouldIgnore(name) {
+function shouldIgnore(name, extraIgnore = []) {
   if (IGNORE_PATTERNS.includes(name)) return true;
+  if (extraIgnore.includes(name)) return true;
   if (name.endsWith('.pyc')) return true;
   if (name.endsWith('.ts') && !name.endsWith('.d.ts')) return true; // Don't copy unbundled .ts files
   return false;
@@ -38,7 +40,7 @@ function shouldIgnore(name) {
 /**
  * Copies static assets safely WITHOUT overwriting Vite-compiled production HTML/JS bundles
  */
-function copyRecursiveSafe(src, dest, isModuleRoot = false) {
+function copyRecursiveSafe(src, dest, isModuleRoot = false, extraIgnore = []) {
   if (!fs.existsSync(src)) return;
   const stat = fs.statSync(src);
   if (stat.isDirectory()) {
@@ -47,12 +49,12 @@ function copyRecursiveSafe(src, dest, isModuleRoot = false) {
     }
     const entries = fs.readdirSync(src);
     for (const entry of entries) {
-      if (shouldIgnore(entry)) continue;
+      if (shouldIgnore(entry, extraIgnore)) continue;
       // Never overwrite Vite-compiled index.html in dist or module dist
       if (entry === 'index.html' && fs.existsSync(path.join(dest, entry))) {
         continue;
       }
-      copyRecursiveSafe(path.join(src, entry), path.join(dest, entry), false);
+      copyRecursiveSafe(path.join(src, entry), path.join(dest, entry), false, extraIgnore);
     }
   } else {
     // If destination is index.html and already exists in dist (built by Vite), preserve the compiled version!
@@ -101,7 +103,7 @@ console.log('✓ Copied shared/ -> dist/shared/');
 copyRecursiveSafe(path.join(rootDir, 'css'), path.join(distDir, 'css'));
 console.log('✓ Copied css/ -> dist/css/');
 
-// 3. Sync all 9 CDSS Clinical Modules safely
+// 3. Sync all 10 CDSS Clinical Modules safely
 const CDSS_MODULES = [
   'dengue',
   'ecg',
@@ -111,10 +113,23 @@ const CDSS_MODULES = [
   'vancomycin',
   'diacare',
   'inpatient',
-  'csf'
+  'csf',
+  'bhyt'
 ];
 
-console.log('[postbuild] Syncing supplementary assets for 9 CDSS clinical modules...');
+const MODULE_EXTRA_IGNORE = {
+  bhyt: [
+    'data',
+    'scripts',
+    'package.json',
+    'README.md',
+    '01-icd10-can-lam-sang-thuong-gap.md',
+    '02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md',
+    '03-icd10-cls-nang-cao-va-thuoc-dac-thu.md'
+  ]
+};
+
+console.log('[postbuild] Syncing supplementary assets for 10 CDSS clinical modules...');
 
 for (const mod of CDSS_MODULES) {
   const srcModDir = path.join(rootDir, mod);
@@ -126,7 +141,7 @@ for (const mod of CDSS_MODULES) {
   }
 
   // Copy non-compiled assets (images, static css, presets) without overwriting Vite-compiled bundles
-  copyRecursiveSafe(srcModDir, destModDir, true);
+  copyRecursiveSafe(srcModDir, destModDir, true, MODULE_EXTRA_IGNORE[mod] || []);
 
   // If Vite didn't output index.html for this module (e.g. pure static module), fallback copy
   const modIndex = path.join(destModDir, 'index.html');
@@ -156,6 +171,7 @@ const requiredFiles = [
   'cdss-hub-bundle.js',
   'shared/cdss-shell.css',
   'shared/cdss-shell.js',
+  'shared/bhyt-search-index.js',
   'css/cdss-hub.css',
   ...CDSS_MODULES.map(m => `${m}/index.html`)
 ];
@@ -174,4 +190,4 @@ if (!allOk) {
   process.exit(1);
 }
 
-console.log('[postbuild] SUCCESS: All 9 CDSS modules, root hub, and assets verified and production-ready in dist/!');
+console.log('[postbuild] SUCCESS: All 10 CDSS modules, root hub, and assets verified and production-ready in dist/!');

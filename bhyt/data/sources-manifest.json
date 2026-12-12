@@ -1,0 +1,27 @@
+{
+  "version": "1.1.0",
+  "updatedAt": "2026-12-12",
+  "sources": [
+    {
+      "id": "tl-01-cls-thuong-gap",
+      "file": "01-icd10-can-lam-sang-thuong-gap.md",
+      "shortLabel": "TL 01 · Cận lâm sàng Thường gặp",
+      "title": "Danh mục Mã ICD-10 Chỉ định Dịch vụ Kỹ thuật Cận lâm sàng Thường gặp",
+      "scope": "Nguyên tắc mã hóa ICD-10 (TT 06/2026 & QĐ 1849/2026), 26 nhóm DVKT CLS thường gặp (Huyết học, Sinh hóa, Vi sinh, CĐHA/TDCN), quy trình 4 bước và mẫu giải trình CLS."
+    },
+    {
+      "id": "tl-02-thuoc-nguy-co-cao",
+      "file": "02-icd10-thuoc-nguy-co-xuat-toan-bhyt.md",
+      "shortLabel": "TL 02 · Thuốc Nguy cơ Xuất toán",
+      "title": "Danh mục Mã ICD-10 Chỉ định Các Nhóm Thuốc Nguy cơ Xuất toán BHYT",
+      "scope": "4 căn cứ pháp lý TT 20/2022/TT-BYT, các nhóm thuốc nguy cơ xuất toán cao (PPI, bảo vệ gan, thần kinh/bổ não, ĐTĐ/hạ lipid, kháng sinh dấu *, Albumin, Diacerein, Alpha Chymotrypsin, Glutathion) và mẫu giải trình thuốc."
+    },
+    {
+      "id": "tl-03-cls-nang-cao-thuoc-dac-thu",
+      "file": "03-icd10-cls-nang-cao-va-thuoc-dac-thu.md",
+      "shortLabel": "TL 03 · CLS Nâng cao & Thuốc Đặc thù",
+      "title": "Danh mục Bổ sung Mã ICD-10 Cận lâm sàng Nâng cao và Thuốc Đặc thù",
+      "scope": "Khung pháp lý cập nhật 2026, 32 nhóm CLS nâng cao/chuyên sâu và 6 nhóm thuốc đặc thù có bảng Mã ICD-10 khuyên dùng và Mã loại trừ/nguy cơ xuất toán."
+    }
+  ]
+}

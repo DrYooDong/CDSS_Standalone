@@ -216,6 +216,30 @@
       features: ["H\u1ECFi b\u1EC7nh s\u1EED 7 thu\u1ED9c t\xEDnh (OPQRST)", "Kh\xE1m h\u1EC7 c\u01A1 quan to\xE0n di\u1EC7n Bates", "Ti\u1EBFp c\u1EADn 30+ h\u1ED9i ch\u1EE9ng & tri\u1EC7u ch\u1EE9ng", "Ch\u1EA9n \u0111o\xE1n ph\xE2n bi\u1EC7t & B\u1EABy l\xE2m s\xE0ng"],
       isStandalone: true,
       standaloneUrl: "inpatient/index.html"
+    },
+    {
+      id: "cdss-bhyt-icd10",
+      slug: "bhyt",
+      title: "Tra C\u1EE9u M\xE3 ICD-10 & Ti\u1EC1n Ki\u1EC3m Y L\u1EC7nh BHYT (Thu\u1ED1c & CLS)",
+      titleEn: "BHYT ICD-10 Two-Way Lookup & Pre-Flight Order Compliance CDSS",
+      shortTitle: "ICD-10 & BHYT",
+      brandCode: "BHYT-ICD10",
+      department: "BHYT \u2022 D\u01B0\u1EE3c & Gi\xE1m \u0110\u1ECBnh",
+      urgency: "urgent",
+      statTrigger: "Ti\u1EC1n Ki\u1EC3m Y L\u1EC7nh Tr\u01B0\u1EDBc K\xFD XML \u2022 44 Nh\xF3m Thu\u1ED1c & 50 CLS \u2022 Tr\xE1nh Xu\u1EA5t To\xE1n BHYT",
+      shortDesc: "Tra c\u1EE9u 2 chi\u1EC1u Thu\u1ED1c/DVKT C\u1EADn l\xE2m s\xE0ng \u2194 M\xE3 ICD-10 \u0111\u1ED1i chi\u1EBFu 100% nguy\xEAn v\u0103n 03 t\xE0i li\u1EC7u g\u1ED1c (94 nh\xF3m m\u1EE5c, 501 li\xEAn k\u1EBFt m\xE3 ICD-10). Ti\u1EC1n ki\u1EC3m MA_BENH_CHINH, MA_BENH_KT (t\u1ED1i \u0111a 12 m\xE3), ph\xE1t hi\u1EC7n thi\u1EBFu m\xE3 b\u1EA3o v\u1EC7, m\xE3 lo\u1EA1i tr\u1EEB, xung \u0111\u1ED9t ch\u1EC9 \u0111\u1ECBnh (PCT+CRP, NSAIDs+K29) v\xE0 xu\u1EA5t chu\u1ED7i XML chu\u1EA9n.",
+      category: "insurance",
+      categoryName: "BHYT & Ph\xE1p L\xFD Y T\u1EBF",
+      version: "1.0.0 (94 Nh\xF3m Thu\u1ED1c & CLS)",
+      updatedAt: "2026-12-12",
+      author: "CliniPortal BHYT & Clinical Compliance Squad",
+      guidelineSource: "TT 20/2022/TT-BYT, TT 39/2024/TT-BYT, Q\u0110 130/Q\u0110-BYT & B\u1ED9 03 T\xE0i li\u1EC7u Chu\u1EA9n h\xF3a ICD-10 BHYT",
+      icd10: ["I10", "E11", "E78.5", "K29", "I50.9", "M47", "A41.9", "K74.6"],
+      icon: "fa-solid fa-file-shield",
+      badge: "94 Nh\xF3m Thu\u1ED1c/CLS \xB7 501 ICD-10",
+      features: ["Tra c\u1EE9u 2 chi\u1EC1u Thu\u1ED1c/CLS \u2194 ICD-10 kh\xF4ng d\u1EA5u", "Ti\u1EC1n ki\u1EC3m MA_BENH_CHINH & MA_BENH_KT chu\u1EA9n XML", "Ph\xE1t hi\u1EC7n m\xE3 lo\u1EA1i tr\u1EEB & xung \u0111\u1ED9t ch\u1EC9 \u0111\u1ECBnh (PCT+CRP)", "\u0110\u1ED1i chi\u1EBFu nguy\xEAn v\u0103n t\xE0i li\u1EC7u g\u1ED1c & n\u1EA1p th\xEAm g\xF3i .md/.json"],
+      isStandalone: true,
+      standaloneUrl: "bhyt/index.html"
     }
   ];
   function getCDSSModuleById(id) {
@@ -226,6 +250,9 @@
   }
 
   // src/index.ts
+  function getBhytIndex() {
+    return window.CDSS_BHYT_INDEX || null;
+  }
   var STAT_TRIAGE_ITEMS = [
     { slug: "dengue", label: "Dengue S\u1ED1c", trigger: "Hct cao, c\xF4 \u0111\u1EB7c m\xE1u, s\u1ED1c t\u1EE5t HA", icon: "fa-solid fa-droplet", color: "#e11d48" },
     { slug: "infectosepsis", label: "InfectoSepsis", trigger: "Sepsis-3, S\u1ED1c NK, VK\u0110K MDR & 43 Kh\xE1ng Sinh", icon: "fa-solid fa-shield-virus", color: "#dc2626" },
@@ -341,12 +368,13 @@
       // %
     };
     const categories = [
-      { id: "all", label: "T\u1EA5t c\u1EA3 (9)", icon: "fa-solid fa-shapes" },
+      { id: "all", label: `T\u1EA5t c\u1EA3 (${CDSS_MODULES.length})`, icon: "fa-solid fa-shapes" },
       { id: "stat", label: "C\u1EA5p c\u1EE9u STAT (5)", icon: "fa-solid fa-bolt-lightning", isStat: true },
       { id: "resus", label: "H\u1ED3i s\u1EE9c", icon: "fa-solid fa-truck-medical" },
       { id: "cardio-resp", label: "Tim - H\xF4 h\u1EA5p", icon: "fa-solid fa-heart-pulse" },
       { id: "pharma", label: "Kh\xE1ng sinh & D\u01B0\u1EE3c", icon: "fa-solid fa-pills" },
-      { id: "internal", label: "N\u1ED9i khoa & Th\u1EA7n kinh", icon: "fa-solid fa-hospital-user" }
+      { id: "internal", label: "N\u1ED9i khoa & Th\u1EA7n kinh", icon: "fa-solid fa-hospital-user" },
+      { id: "insurance", label: "BHYT & ICD-10", icon: "fa-solid fa-file-shield" }
     ];
     function filterModules(modules) {
       const q = searchQuery.toLowerCase().trim();
@@ -367,7 +395,7 @@
         } else {
           matchCat = m.category === activeCategory;
         }
-        const matchSearch = !q || m.title.toLowerCase().includes(q) || m.titleEn && m.titleEn.toLowerCase().includes(q) || m.shortTitle && m.shortTitle.toLowerCase().includes(q) || m.brandCode && m.brandCode.toLowerCase().includes(q) || m.department && m.department.toLowerCase().includes(q) || m.statTrigger && m.statTrigger.toLowerCase().includes(q) || m.shortDesc.toLowerCase().includes(q) || m.guidelineSource.toLowerCase().includes(q);
+        const matchSearch = !q || m.title.toLowerCase().includes(q) || m.titleEn && m.titleEn.toLowerCase().includes(q) || m.shortTitle && m.shortTitle.toLowerCase().includes(q) || m.brandCode && m.brandCode.toLowerCase().includes(q) || m.department && m.department.toLowerCase().includes(q) || m.statTrigger && m.statTrigger.toLowerCase().includes(q) || m.icd10 && m.icd10.some((code) => code.toLowerCase().includes(q)) || m.shortDesc.toLowerCase().includes(q) || m.guidelineSource.toLowerCase().includes(q);
         return matchCat && matchSearch;
       });
     }
@@ -439,8 +467,117 @@
       }
       return { pf, ards, color };
     }
+    function renderBhytUnifiedResults(bhytRes) {
+      if (!bhytRes) return "";
+      const hasRev = bhytRes.isIcdQuery && bhytRes.reverse;
+      const hasItems = bhytRes.items && bhytRes.items.length > 0;
+      if (!hasRev && !hasItems) return "";
+      if (hasRev && bhytRes.reverse) {
+        const rev = bhytRes.reverse;
+        const revUrl = `bhyt/index.html?q=${encodeURIComponent(rev.code)}&mode=icd`;
+        return `
+        <section class="cdss-bhyt-hub-panel" aria-label="K\u1EBFt qu\u1EA3 tra ng\u01B0\u1EE3c m\xE3 ICD-10 t\u1EEB kho d\u1EEF li\u1EC7u BHYT">
+          <div class="cdss-bhyt-hub-head">
+            <div class="cdss-bhyt-hub-title-wrap">
+              <span class="cdss-bhyt-hub-badge"><i class="fa-solid fa-file-shield" aria-hidden="true"></i> Kho D\u1EEF Li\u1EC7u BHYT \xB7 ICD-10</span>
+              <h2 class="cdss-bhyt-hub-title">Tra ng\u01B0\u1EE3c m\xE3 <code>${escapeHtml(rev.code)}</code></h2>
+            </div>
+            <a href="${revUrl}" class="cdss-bhyt-hub-open-all" data-slug="bhyt">
+              <span>M\u1EDF \u0111\u1EA7y \u0111\u1EE7 trong BHYT</span>
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+          </div>
+          <div class="cdss-bhyt-rev-grid">
+            <div class="cdss-bhyt-rev-col">
+              <div class="cdss-bhyt-rev-col-head is-ok"><i class="fa-solid fa-capsules" aria-hidden="true"></i> Thu\u1ED1c ph\xF9 h\u1EE3p (${rev.recommendedDrugs.length})</div>
+              ${rev.recommendedDrugs.length > 0 ? `
+                <div class="cdss-bhyt-rev-list">
+                  ${rev.recommendedDrugs.slice(0, 6).map((d) => `
+                    <a href="bhyt/index.html?item=${encodeURIComponent(d.item.id)}" class="cdss-bhyt-rev-link" data-slug="bhyt">
+                      <span class="cdss-bhyt-rev-name">${escapeHtml(d.item.name)}</span>
+                      ${d.item.rate ? `<span class="cdss-bhyt-rate-pill">${escapeHtml(d.item.rate)}</span>` : ""}
+                    </a>
+                  `).join("")}
+                </div>
+              ` : '<div class="cdss-bhyt-rev-empty">Kh\xF4ng c\xF3 nh\xF3m thu\u1ED1c \u0111\u1EB7c th\xF9 kh\u1EDBp m\xE3 n\xE0y.</div>'}
+            </div>
+            <div class="cdss-bhyt-rev-col">
+              <div class="cdss-bhyt-rev-col-head is-cls"><i class="fa-solid fa-vial" aria-hidden="true"></i> CLS ph\xF9 h\u1EE3p (${rev.recommendedCls.length})</div>
+              ${rev.recommendedCls.length > 0 ? `
+                <div class="cdss-bhyt-rev-list">
+                  ${rev.recommendedCls.slice(0, 6).map((c) => `
+                    <a href="bhyt/index.html?item=${encodeURIComponent(c.item.id)}" class="cdss-bhyt-rev-link" data-slug="bhyt">
+                      <span class="cdss-bhyt-rev-name">${escapeHtml(c.item.name)}</span>
+                      <span class="cdss-bhyt-cat-pill">${escapeHtml(c.item.category)}</span>
+                    </a>
+                  `).join("")}
+                </div>
+              ` : '<div class="cdss-bhyt-rev-empty">Kh\xF4ng c\xF3 nh\xF3m CLS \u0111\u1EB7c th\xF9 kh\u1EDBp m\xE3 n\xE0y.</div>'}
+            </div>
+            <div class="cdss-bhyt-rev-col">
+              <div class="cdss-bhyt-rev-col-head is-danger"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Lo\u1EA1i tr\u1EEB / Nguy c\u01A1 xu\u1EA5t to\xE1n (${rev.excludedItems.length})</div>
+              ${rev.excludedItems.length > 0 ? `
+                <div class="cdss-bhyt-rev-list">
+                  ${rev.excludedItems.slice(0, 6).map((ex) => `
+                    <a href="bhyt/index.html?item=${encodeURIComponent(ex.item.id)}" class="cdss-bhyt-rev-link is-danger" data-slug="bhyt">
+                      <span class="cdss-bhyt-rev-name">${escapeHtml(ex.item.name)}</span>
+                      ${ex.matches[0]?.r ? `<span class="cdss-bhyt-excl-reason">${escapeHtml(ex.matches[0].r)}</span>` : ""}
+                    </a>
+                  `).join("")}
+                </div>
+              ` : '<div class="cdss-bhyt-rev-empty">Ch\u01B0a ghi nh\u1EADn c\u1EA3nh b\xE1o lo\u1EA1i tr\u1EEB cho m\xE3 n\xE0y.</div>'}
+            </div>
+          </div>
+        </section>
+      `;
+      }
+      const searchUrl = `bhyt/index.html?q=${encodeURIComponent(bhytRes.query)}&mode=items`;
+      return `
+      <section class="cdss-bhyt-hub-panel" aria-label="K\u1EBFt qu\u1EA3 t\xECm ki\u1EBFm t\u1EEB kho d\u1EEF li\u1EC7u BHYT v\xE0 ICD-10">
+        <div class="cdss-bhyt-hub-head">
+          <div class="cdss-bhyt-hub-title-wrap">
+            <span class="cdss-bhyt-hub-badge"><i class="fa-solid fa-file-shield" aria-hidden="true"></i> Kho D\u1EEF Li\u1EC7u BHYT &amp; ICD-10</span>
+            <h2 class="cdss-bhyt-hub-title">T\xECm th\u1EA5y <strong>${bhytRes.totalMatched}</strong> nh\xF3m Thu\u1ED1c / CLS kh\u1EDBp "${escapeHtml(bhytRes.query)}"</h2>
+          </div>
+          <a href="${searchUrl}" class="cdss-bhyt-hub-open-all" data-slug="bhyt">
+            <span>Xem t\u1EA5t c\u1EA3 trong BHYT</span>
+            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="cdss-bhyt-items-grid">
+          ${bhytRes.items.map((hit) => {
+        const it = hit.item;
+        const recCodes = it.rec.slice(0, 5);
+        const exclCodes = it.excl.slice(0, 3);
+        return `
+              <a href="bhyt/index.html?item=${encodeURIComponent(it.id)}" class="cdss-bhyt-item-card" data-slug="bhyt">
+                <div class="cdss-bhyt-item-top">
+                  <span class="cdss-bhyt-kind-pill ${it.kind === "thuoc" ? "is-drug" : "is-cls"}">
+                    <i class="${it.kind === "thuoc" ? "fa-solid fa-capsules" : "fa-solid fa-vial"}" aria-hidden="true"></i>
+                    ${it.kind === "thuoc" ? "Thu\u1ED1c" : "CLS"}
+                  </span>
+                  ${it.riskLevel === "high" ? '<span class="cdss-bhyt-risk-pill">Nguy c\u01A1 cao</span>' : ""}
+                  ${it.rate ? `<span class="cdss-bhyt-rate-pill">BHYT ${escapeHtml(it.rate)}</span>` : ""}
+                </div>
+                <div class="cdss-bhyt-item-name">${escapeHtml(it.name)}</div>
+                <div class="cdss-bhyt-item-cat">${escapeHtml(it.category)}</div>
+                <div class="cdss-bhyt-code-row">
+                  ${recCodes.map((r) => `<span class="cdss-bhyt-code-chip is-rec">${escapeHtml(r.c)}</span>`).join("")}
+                  ${it.rec.length > 5 ? `<span class="cdss-bhyt-code-more">+${it.rec.length - 5}</span>` : ""}
+                  ${exclCodes.map((e) => `<span class="cdss-bhyt-code-chip is-excl">\u2715 ${escapeHtml(e.c)}</span>`).join("")}
+                </div>
+              </a>
+            `;
+      }).join("")}
+        </div>
+      </section>
+    `;
+    }
     function render() {
       const filtered = filterModules(CDSS_MODULES);
+      const bhytApi = getBhytIndex();
+      const bhytRes = searchQuery.trim().length >= 2 && bhytApi ? bhytApi.search(searchQuery, 8) : null;
+      const bhytHitCount = bhytRes ? bhytRes.isIcdQuery && bhytRes.reverse ? bhytRes.reverse.recommendedDrugs.length + bhytRes.reverse.recommendedCls.length + bhytRes.reverse.excludedItems.length : bhytRes.totalMatched : 0;
       const pinnedModules = CDSS_MODULES.filter((m) => pinnedSlugs.includes(m.slug));
       const recentModules = recentSlugs.map((s) => CDSS_MODULES.find((m) => m.slug === s)).filter(Boolean);
       const modalModule = infoModalSlug ? CDSS_MODULES.find((m) => m.slug === infoModalSlug) : null;
@@ -456,7 +593,7 @@
           <div class="cdss-header-left">
             <div class="cdss-title-row">
               <h1 class="cdss-header-title">H\u1EC7 Th\u1ED1ng H\u1ED7 Tr\u1EE3 Quy\u1EBFt \u0110\u1ECBnh L\xE2m S\xE0ng</h1>
-              <span class="cdss-version-tag">9 CDSS \xB7 EBM</span>
+              <span class="cdss-version-tag">${CDSS_MODULES.length} CDSS \xB7 EBM</span>
             </div>
             <div class="cdss-header-meta">
               <span><i class="fa-solid fa-shield-heart" aria-hidden="true"></i> Chu\u1EA9n B\u1ED9 Y T\u1EBF VN &amp; EBM Qu\u1ED1c T\u1EBF</span>
@@ -516,7 +653,7 @@
                 id="cdss-search-input" 
                 type="search" 
                 class="cdss-search-input"
-                placeholder="Tra c\u1EE9u nhanh CDSS, thu\u1ED1c, b\u1EC7nh l\xFD, x\xE9t nghi\u1EC7m (Nh\u1EA5n / \u0111\u1EC3 t\xECm)..." 
+                placeholder="Tra c\u1EE9u CDSS, t\xEAn thu\u1ED1c, CLS, m\xE3 ICD-10 BHYT (VD: Statin, PCT, I50.9, M47)... (Nh\u1EA5n /)" 
                 value="${safeQuery}"
                 autocomplete="off"
                 spellcheck="false"
@@ -627,7 +764,7 @@
         <!-- Active Results / Status Strip -->
         <div class="cdss-results-bar" aria-live="polite">
           <div class="cdss-results-text">
-            <span>Hi\u1EC3n th\u1ECB <strong>${filtered.length}</strong> / ${CDSS_MODULES.length} c\xF4ng c\u1EE5</span>
+            <span>Hi\u1EC3n th\u1ECB <strong>${filtered.length}</strong> / ${CDSS_MODULES.length} c\xF4ng c\u1EE5${bhytHitCount > 0 ? ` \xB7 <strong>${bhytHitCount}</strong> m\u1EE5c BHYT &amp; ICD-10` : ""}</span>
             ${activeCategory !== "all" ? `
               <span class="cdss-active-tag">
                 ${categories.find((c) => c.id === activeCategory)?.label}
@@ -654,15 +791,15 @@
         </div>
 
         <!-- Empty State -->
-        ${filtered.length === 0 ? `
+        ${filtered.length === 0 && bhytHitCount === 0 ? `
           <div class="cdss-empty-box" role="status">
             <i class="fa-solid fa-magnifying-glass cdss-empty-icon" aria-hidden="true"></i>
-            <h2 class="cdss-empty-title">Kh\xF4ng t\xECm th\u1EA5y c\xF4ng c\u1EE5 ph\xF9 h\u1EE3p</h2>
+            <h2 class="cdss-empty-title">Kh\xF4ng t\xECm th\u1EA5y c\xF4ng c\u1EE5 ho\u1EB7c d\u1EEF li\u1EC7u ph\xF9 h\u1EE3p</h2>
             <p class="cdss-empty-desc">
-              Kh\xF4ng c\xF3 c\xF4ng c\u1EE5 n\xE0o kh\u1EDBp v\u1EDBi t\u1EEB kh\xF3a "<strong>${safeQuery}</strong>". Th\u1EED t\xECm ki\u1EBFm v\u1EDBi t\u1EEB kh\xF3a kh\xE1c nh\u01B0 <em>Dengue, Sepsis, ABG, ECG, Vancomycin, Insulin, DNT</em>.
+              Kh\xF4ng c\xF3 c\xF4ng c\u1EE5 CDSS hay d\u1EEF li\u1EC7u BHYT/ICD-10 n\xE0o kh\u1EDBp v\u1EDBi "<strong>${safeQuery}</strong>". Th\u1EED t\xECm v\u1EDBi t\u1EEB kh\xF3a kh\xE1c nh\u01B0 <em>Dengue, Sepsis, ABG, ECG, Vancomycin, Statin, Procalcitonin, I50.9, M47</em>.
             </p>
             <button type="button" id="cdss-empty-reset" class="cdss-empty-btn">
-              <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Xem t\u1EA5t c\u1EA3 9 c\xF4ng c\u1EE5 CDSS
+              <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Xem t\u1EA5t c\u1EA3 ${CDSS_MODULES.length} c\xF4ng c\u1EE5 CDSS
             </button>
           </div>
         ` : ""}
@@ -691,6 +828,9 @@
             ${filtered.map((m) => renderCompactRow(m)).join("")}
           </div>
         ` : ""}
+
+        <!-- UNIFIED BHYT & ICD-10 KNOWLEDGE SEARCH RESULTS -->
+        ${renderBhytUnifiedResults(bhytRes)}
 
         <!-- Minimal Footnote -->
         <footer class="cdss-minimal-footnote">
@@ -1566,6 +1706,11 @@
           searchQuery = "";
           render();
         }
+      }
+    });
+    window.addEventListener("cdss-bhyt-index-ready", () => {
+      if (searchQuery.trim().length >= 2) {
+        render();
       }
     });
     render();

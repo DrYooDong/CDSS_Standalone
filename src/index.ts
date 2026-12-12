@@ -10,6 +10,51 @@ export * from './cdss-registry';
 
 type ViewMode = 'grid' | 'tiles' | 'list';
 
+interface BhytIndexCode {
+  c: string;
+  l: string;
+  r?: string;
+}
+
+interface BhytIndexItem {
+  id: string;
+  kind: 'thuoc' | 'cls';
+  name: string;
+  category: string;
+  riskLevel: string;
+  rate: string;
+  route: string;
+  aliases: string[];
+  legal: string[];
+  rec: BhytIndexCode[];
+  excl: BhytIndexCode[];
+}
+
+interface BhytSearchResult {
+  query: string;
+  isIcdQuery: boolean;
+  icdCode: string;
+  totalMatched: number;
+  items: Array<{ item: BhytIndexItem; score: number; matchedRec: BhytIndexCode[]; matchedExcl: BhytIndexCode[] }>;
+  reverse: {
+    code: string;
+    recommendedDrugs: Array<{ item: BhytIndexItem; matches: BhytIndexCode[] }>;
+    recommendedCls: Array<{ item: BhytIndexItem; matches: BhytIndexCode[] }>;
+    excludedItems: Array<{ item: BhytIndexItem; matches: BhytIndexCode[] }>;
+    labels: string[];
+  } | null;
+}
+
+interface BhytSharedIndexApi {
+  stats: { totalItems: number; drugCount: number; clsCount: number; icdBindings: number };
+  items: BhytIndexItem[];
+  search: (query: string, limit?: number) => BhytSearchResult;
+}
+
+function getBhytIndex(): BhytSharedIndexApi | null {
+  return (window as unknown as { CDSS_BHYT_INDEX?: BhytSharedIndexApi }).CDSS_BHYT_INDEX || null;
+}
+
 interface TriageItem {
   slug: string;
   label: string;
@@ -149,12 +194,13 @@ export function initCDSSHub(containerId: string): void {
   };
 
   const categories = [
-    { id: 'all', label: 'Tất cả (9)', icon: 'fa-solid fa-shapes' },
+    { id: 'all', label: `Tất cả (${CDSS_MODULES.length})`, icon: 'fa-solid fa-shapes' },
     { id: 'stat', label: 'Cấp cứu STAT (5)', icon: 'fa-solid fa-bolt-lightning', isStat: true },
     { id: 'resus', label: 'Hồi sức', icon: 'fa-solid fa-truck-medical' },
     { id: 'cardio-resp', label: 'Tim - Hô hấp', icon: 'fa-solid fa-heart-pulse' },
     { id: 'pharma', label: 'Kháng sinh & Dược', icon: 'fa-solid fa-pills' },
-    { id: 'internal', label: 'Nội khoa & Thần kinh', icon: 'fa-solid fa-hospital-user' }
+    { id: 'internal', label: 'Nội khoa & Thần kinh', icon: 'fa-solid fa-hospital-user' },
+    { id: 'insurance', label: 'BHYT & ICD-10', icon: 'fa-solid fa-file-shield' }
   ];
 
   function filterModules(modules: CDSSModuleMeta[]): CDSSModuleMeta[] {
@@ -184,6 +230,7 @@ export function initCDSSHub(containerId: string): void {
         (m.brandCode && m.brandCode.toLowerCase().includes(q)) ||
         (m.department && m.department.toLowerCase().includes(q)) ||
         (m.statTrigger && m.statTrigger.toLowerCase().includes(q)) ||
+        (m.icd10 && m.icd10.some(code => code.toLowerCase().includes(q))) ||
         m.shortDesc.toLowerCase().includes(q) ||
         m.guidelineSource.toLowerCase().includes(q);
 
@@ -272,8 +319,124 @@ export function initCDSSHub(containerId: string): void {
     return { pf, ards, color };
   }
 
+  function renderBhytUnifiedResults(bhytRes: BhytSearchResult | null): string {
+    if (!bhytRes) return '';
+    const hasRev = bhytRes.isIcdQuery && bhytRes.reverse;
+    const hasItems = bhytRes.items && bhytRes.items.length > 0;
+    if (!hasRev && !hasItems) return '';
+
+    if (hasRev && bhytRes.reverse) {
+      const rev = bhytRes.reverse;
+      const revUrl = `bhyt/index.html?q=${encodeURIComponent(rev.code)}&mode=icd`;
+      return `
+        <section class="cdss-bhyt-hub-panel" aria-label="Kết quả tra ngược mã ICD-10 từ kho dữ liệu BHYT">
+          <div class="cdss-bhyt-hub-head">
+            <div class="cdss-bhyt-hub-title-wrap">
+              <span class="cdss-bhyt-hub-badge"><i class="fa-solid fa-file-shield" aria-hidden="true"></i> Kho Dữ Liệu BHYT · ICD-10</span>
+              <h2 class="cdss-bhyt-hub-title">Tra ngược mã <code>${escapeHtml(rev.code)}</code></h2>
+            </div>
+            <a href="${revUrl}" class="cdss-bhyt-hub-open-all" data-slug="bhyt">
+              <span>Mở đầy đủ trong BHYT</span>
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+          </div>
+          <div class="cdss-bhyt-rev-grid">
+            <div class="cdss-bhyt-rev-col">
+              <div class="cdss-bhyt-rev-col-head is-ok"><i class="fa-solid fa-capsules" aria-hidden="true"></i> Thuốc phù hợp (${rev.recommendedDrugs.length})</div>
+              ${rev.recommendedDrugs.length > 0 ? `
+                <div class="cdss-bhyt-rev-list">
+                  ${rev.recommendedDrugs.slice(0, 6).map(d => `
+                    <a href="bhyt/index.html?item=${encodeURIComponent(d.item.id)}" class="cdss-bhyt-rev-link" data-slug="bhyt">
+                      <span class="cdss-bhyt-rev-name">${escapeHtml(d.item.name)}</span>
+                      ${d.item.rate ? `<span class="cdss-bhyt-rate-pill">${escapeHtml(d.item.rate)}</span>` : ''}
+                    </a>
+                  `).join('')}
+                </div>
+              ` : '<div class="cdss-bhyt-rev-empty">Không có nhóm thuốc đặc thù khớp mã này.</div>'}
+            </div>
+            <div class="cdss-bhyt-rev-col">
+              <div class="cdss-bhyt-rev-col-head is-cls"><i class="fa-solid fa-vial" aria-hidden="true"></i> CLS phù hợp (${rev.recommendedCls.length})</div>
+              ${rev.recommendedCls.length > 0 ? `
+                <div class="cdss-bhyt-rev-list">
+                  ${rev.recommendedCls.slice(0, 6).map(c => `
+                    <a href="bhyt/index.html?item=${encodeURIComponent(c.item.id)}" class="cdss-bhyt-rev-link" data-slug="bhyt">
+                      <span class="cdss-bhyt-rev-name">${escapeHtml(c.item.name)}</span>
+                      <span class="cdss-bhyt-cat-pill">${escapeHtml(c.item.category)}</span>
+                    </a>
+                  `).join('')}
+                </div>
+              ` : '<div class="cdss-bhyt-rev-empty">Không có nhóm CLS đặc thù khớp mã này.</div>'}
+            </div>
+            <div class="cdss-bhyt-rev-col">
+              <div class="cdss-bhyt-rev-col-head is-danger"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Loại trừ / Nguy cơ xuất toán (${rev.excludedItems.length})</div>
+              ${rev.excludedItems.length > 0 ? `
+                <div class="cdss-bhyt-rev-list">
+                  ${rev.excludedItems.slice(0, 6).map(ex => `
+                    <a href="bhyt/index.html?item=${encodeURIComponent(ex.item.id)}" class="cdss-bhyt-rev-link is-danger" data-slug="bhyt">
+                      <span class="cdss-bhyt-rev-name">${escapeHtml(ex.item.name)}</span>
+                      ${ex.matches[0]?.r ? `<span class="cdss-bhyt-excl-reason">${escapeHtml(ex.matches[0].r)}</span>` : ''}
+                    </a>
+                  `).join('')}
+                </div>
+              ` : '<div class="cdss-bhyt-rev-empty">Chưa ghi nhận cảnh báo loại trừ cho mã này.</div>'}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    const searchUrl = `bhyt/index.html?q=${encodeURIComponent(bhytRes.query)}&mode=items`;
+    return `
+      <section class="cdss-bhyt-hub-panel" aria-label="Kết quả tìm kiếm từ kho dữ liệu BHYT và ICD-10">
+        <div class="cdss-bhyt-hub-head">
+          <div class="cdss-bhyt-hub-title-wrap">
+            <span class="cdss-bhyt-hub-badge"><i class="fa-solid fa-file-shield" aria-hidden="true"></i> Kho Dữ Liệu BHYT &amp; ICD-10</span>
+            <h2 class="cdss-bhyt-hub-title">Tìm thấy <strong>${bhytRes.totalMatched}</strong> nhóm Thuốc / CLS khớp "${escapeHtml(bhytRes.query)}"</h2>
+          </div>
+          <a href="${searchUrl}" class="cdss-bhyt-hub-open-all" data-slug="bhyt">
+            <span>Xem tất cả trong BHYT</span>
+            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="cdss-bhyt-items-grid">
+          ${bhytRes.items.map(hit => {
+            const it = hit.item;
+            const recCodes = it.rec.slice(0, 5);
+            const exclCodes = it.excl.slice(0, 3);
+            return `
+              <a href="bhyt/index.html?item=${encodeURIComponent(it.id)}" class="cdss-bhyt-item-card" data-slug="bhyt">
+                <div class="cdss-bhyt-item-top">
+                  <span class="cdss-bhyt-kind-pill ${it.kind === 'thuoc' ? 'is-drug' : 'is-cls'}">
+                    <i class="${it.kind === 'thuoc' ? 'fa-solid fa-capsules' : 'fa-solid fa-vial'}" aria-hidden="true"></i>
+                    ${it.kind === 'thuoc' ? 'Thuốc' : 'CLS'}
+                  </span>
+                  ${it.riskLevel === 'high' ? '<span class="cdss-bhyt-risk-pill">Nguy cơ cao</span>' : ''}
+                  ${it.rate ? `<span class="cdss-bhyt-rate-pill">BHYT ${escapeHtml(it.rate)}</span>` : ''}
+                </div>
+                <div class="cdss-bhyt-item-name">${escapeHtml(it.name)}</div>
+                <div class="cdss-bhyt-item-cat">${escapeHtml(it.category)}</div>
+                <div class="cdss-bhyt-code-row">
+                  ${recCodes.map(r => `<span class="cdss-bhyt-code-chip is-rec">${escapeHtml(r.c)}</span>`).join('')}
+                  ${it.rec.length > 5 ? `<span class="cdss-bhyt-code-more">+${it.rec.length - 5}</span>` : ''}
+                  ${exclCodes.map(e => `<span class="cdss-bhyt-code-chip is-excl">✕ ${escapeHtml(e.c)}</span>`).join('')}
+                </div>
+              </a>
+            `;
+          }).join('')}
+        </div>
+      </section>
+    `;
+  }
+
   function render() {
     const filtered = filterModules(CDSS_MODULES);
+    const bhytApi = getBhytIndex();
+    const bhytRes = searchQuery.trim().length >= 2 && bhytApi ? bhytApi.search(searchQuery, 8) : null;
+    const bhytHitCount = bhytRes
+      ? (bhytRes.isIcdQuery && bhytRes.reverse
+          ? bhytRes.reverse.recommendedDrugs.length + bhytRes.reverse.recommendedCls.length + bhytRes.reverse.excludedItems.length
+          : bhytRes.totalMatched)
+      : 0;
     const pinnedModules = CDSS_MODULES.filter(m => pinnedSlugs.includes(m.slug));
     const recentModules = recentSlugs.map(s => CDSS_MODULES.find(m => m.slug === s)).filter(Boolean) as CDSSModuleMeta[];
     const modalModule = infoModalSlug ? CDSS_MODULES.find(m => m.slug === infoModalSlug) : null;
@@ -291,7 +454,7 @@ export function initCDSSHub(containerId: string): void {
           <div class="cdss-header-left">
             <div class="cdss-title-row">
               <h1 class="cdss-header-title">Hệ Thống Hỗ Trợ Quyết Định Lâm Sàng</h1>
-              <span class="cdss-version-tag">9 CDSS · EBM</span>
+              <span class="cdss-version-tag">${CDSS_MODULES.length} CDSS · EBM</span>
             </div>
             <div class="cdss-header-meta">
               <span><i class="fa-solid fa-shield-heart" aria-hidden="true"></i> Chuẩn Bộ Y Tế VN &amp; EBM Quốc Tế</span>
@@ -351,7 +514,7 @@ export function initCDSSHub(containerId: string): void {
                 id="cdss-search-input" 
                 type="search" 
                 class="cdss-search-input"
-                placeholder="Tra cứu nhanh CDSS, thuốc, bệnh lý, xét nghiệm (Nhấn / để tìm)..." 
+                placeholder="Tra cứu CDSS, tên thuốc, CLS, mã ICD-10 BHYT (VD: Statin, PCT, I50.9, M47)... (Nhấn /)" 
                 value="${safeQuery}"
                 autocomplete="off"
                 spellcheck="false"
@@ -462,7 +625,7 @@ export function initCDSSHub(containerId: string): void {
         <!-- Active Results / Status Strip -->
         <div class="cdss-results-bar" aria-live="polite">
           <div class="cdss-results-text">
-            <span>Hiển thị <strong>${filtered.length}</strong> / ${CDSS_MODULES.length} công cụ</span>
+            <span>Hiển thị <strong>${filtered.length}</strong> / ${CDSS_MODULES.length} công cụ${bhytHitCount > 0 ? ` · <strong>${bhytHitCount}</strong> mục BHYT &amp; ICD-10` : ''}</span>
             ${activeCategory !== 'all' ? `
               <span class="cdss-active-tag">
                 ${categories.find(c => c.id === activeCategory)?.label}
@@ -489,15 +652,15 @@ export function initCDSSHub(containerId: string): void {
         </div>
 
         <!-- Empty State -->
-        ${filtered.length === 0 ? `
+        ${filtered.length === 0 && bhytHitCount === 0 ? `
           <div class="cdss-empty-box" role="status">
             <i class="fa-solid fa-magnifying-glass cdss-empty-icon" aria-hidden="true"></i>
-            <h2 class="cdss-empty-title">Không tìm thấy công cụ phù hợp</h2>
+            <h2 class="cdss-empty-title">Không tìm thấy công cụ hoặc dữ liệu phù hợp</h2>
             <p class="cdss-empty-desc">
-              Không có công cụ nào khớp với từ khóa "<strong>${safeQuery}</strong>". Thử tìm kiếm với từ khóa khác như <em>Dengue, Sepsis, ABG, ECG, Vancomycin, Insulin, DNT</em>.
+              Không có công cụ CDSS hay dữ liệu BHYT/ICD-10 nào khớp với "<strong>${safeQuery}</strong>". Thử tìm với từ khóa khác như <em>Dengue, Sepsis, ABG, ECG, Vancomycin, Statin, Procalcitonin, I50.9, M47</em>.
             </p>
             <button type="button" id="cdss-empty-reset" class="cdss-empty-btn">
-              <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Xem tất cả 9 công cụ CDSS
+              <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Xem tất cả ${CDSS_MODULES.length} công cụ CDSS
             </button>
           </div>
         ` : ''}
@@ -526,6 +689,9 @@ export function initCDSSHub(containerId: string): void {
             ${filtered.map(m => renderCompactRow(m)).join('')}
           </div>
         ` : ''}
+
+        <!-- UNIFIED BHYT & ICD-10 KNOWLEDGE SEARCH RESULTS -->
+        ${renderBhytUnifiedResults(bhytRes)}
 
         <!-- Minimal Footnote -->
         <footer class="cdss-minimal-footnote">
@@ -1484,6 +1650,12 @@ export function initCDSSHub(containerId: string): void {
         searchQuery = '';
         render();
       }
+    }
+  });
+
+  window.addEventListener('cdss-bhyt-index-ready', () => {
+    if (searchQuery.trim().length >= 2) {
+      render();
     }
   });
 

@@ -1,0 +1,14 @@
+{
+  "name": "bhyt-icd10-assistant",
+  "version": "1.0.0",
+  "description": "Ứng dụng Web & Tiện ích mở rộng tra cứu mã ICD-10 và tiền kiểm chỉ định Thuốc/CLS BHYT đối chiếu tài liệu gốc",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "verify": "node scripts/verify-fidelity.mjs",
+    "test": "node scripts/test-engines.mjs",
+    "icons": "node scripts/generate-icons.mjs",
+    "build": "node scripts/verify-fidelity.mjs && node scripts/test-engines.mjs && node scripts/generate-icons.mjs && node scripts/build.mjs",
+    "serve": "node scripts/serve-web.mjs"
+  }
+}
