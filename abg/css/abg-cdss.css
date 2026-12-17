@@ -4,63 +4,63 @@
  */
 
 :root {
-  --abg-bg: #f8fafc;
+  --abg-bg: #f4f7f9;
   --abg-panel: #ffffff;
   --abg-card: #ffffff;
   --abg-ink: #0f172a;
-  --abg-ink2: #475569;
-  --abg-muted: #64748b;
-  --abg-line: #e2e8f0;
-  --abg-line-subtle: #f1f5f9;
+  --abg-ink2: #334155;
+  --abg-muted: #475569;
+  --abg-line: #dce4ec;
+  --abg-line-subtle: #e8eef4;
   
   --abg-primary: #0d9488;
   --abg-primary-hover: #0f766e;
   --abg-primary-bg: #f0fdfa;
   --abg-primary-border: #99f6e4;
   
-  --abg-red: #ef4444;
-  --abg-red-bg: #fef2f2;
-  --abg-red-border: #fecaca;
+  --abg-red: #be123c;
+  --abg-red-bg: #fff1f2;
+  --abg-red-border: #fecdd3;
   
-  --abg-amber: #f59e0b;
+  --abg-amber: #b45309;
   --abg-amber-bg: #fffbeb;
   --abg-amber-border: #fde68a;
   
-  --abg-green: #10b981;
+  --abg-green: #047857;
   --abg-green-bg: #ecfdf5;
   --abg-green-border: #a7f3d0;
   
-  --abg-purple: #8b5cf6;
+  --abg-purple: #6d28d9;
   --abg-purple-bg: #f5f3ff;
   
-  --abg-font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --abg-font-display: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  --abg-font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --abg-font-display: 'Plus Jakarta Sans', 'IBM Plex Sans', sans-serif;
   --abg-font-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
   
   --abg-radius-sm: 6px;
   --abg-radius-md: 10px;
   --abg-radius-lg: 14px;
-  --abg-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
-  --abg-shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.08);
+  --abg-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --abg-shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.08);
 }
 
 [data-theme="dark"] {
   --abg-bg: #0b1120;
-  --abg-panel: #111827;
-  --abg-card: #1e293b;
+  --abg-panel: #111c2e;
+  --abg-card: #172438;
   --abg-ink: #f8fafc;
   --abg-ink2: #cbd5e1;
   --abg-muted: #94a3b8;
-  --abg-line: #334155;
-  --abg-line-subtle: #1e293b;
+  --abg-line: #23324a;
+  --abg-line-subtle: #1b283d;
   
   --abg-primary: #14b8a6;
   --abg-primary-hover: #2dd4bf;
   --abg-primary-bg: rgba(20, 184, 166, 0.15);
   --abg-primary-border: rgba(20, 184, 166, 0.35);
   
-  --abg-red-bg: rgba(239, 68, 68, 0.15);
-  --abg-red-border: rgba(239, 68, 68, 0.3);
+  --abg-red-bg: rgba(244, 63, 94, 0.15);
+  --abg-red-border: rgba(244, 63, 94, 0.3);
   
   --abg-amber-bg: rgba(245, 158, 11, 0.15);
   --abg-amber-border: rgba(245, 158, 11, 0.3);
@@ -71,16 +71,19 @@
   --abg-purple-bg: rgba(139, 92, 246, 0.15);
 }
 
-/* Background canvas */
+/* Clean Clinical Canvas */
 body {
   background-color: var(--abg-bg);
-  background-image: radial-gradient(rgba(148, 163, 184, 0.25) 0.75px, transparent 0.75px);
-  background-size: 16px 16px;
   color: var(--abg-ink);
   font-family: var(--abg-font-sans);
   margin: 0;
   padding: 0;
   line-height: 1.5;
+}
+
+#root table,
+#root input[type="number"] {
+  font-variant-numeric: tabular-nums;
 }
 
 .abg-app-container {

@@ -46,19 +46,19 @@ export class EcgCDSSController {
         <!-- Top Toolbar Card -->
         <header class="ecg-top-card">
           <div class="ecg-header-main">
-            <div class="ecg-badge-group">
-              <span class="ecg-badge ecg-badge--cardio"><i class="fa-solid fa-heart-pulse"></i> Đồ Họa & Độ Chính Xác Thành Phần Sóng ECG 12 Chuyển Đạo</span>
-              <span class="ecg-badge ecg-badge--live" id="live-indicator"><i class="fa-solid fa-circle"></i> Sẵn sàng</span>
-              <span class="ecg-badge ecg-badge--secondary" id="grid-spec-badge">Lưới Y Học 25mm/s • 10mm/mV • Xung 1mV</span>
-            </div>
             <h1 class="ecg-app-title">
-              Hệ Thống Đồ Họa & Phân Tích Độ Chính Xác Thành Phần Điện Tâm Đồ (ECG Precision Inspector)
+              Phân Tích Điện Tâm Đồ 12 Chuyển Đạo
             </h1>
+            <div class="ecg-meta-line">
+              <span class="ecg-meta-status" id="live-indicator">Tĩnh</span>
+              <span aria-hidden="true">·</span>
+              <span id="grid-spec-badge">Lưới chuẩn 25 mm/s · 10 mm/mV · Xung 1 mV</span>
+            </div>
           </div>
 
           <!-- Case Selector -->
           <div class="ecg-case-selector-wrap">
-            <label for="ecg-case-select"><i class="fa-solid fa-folder-open"></i> Thư Viện Ca Điện Tâm Đồ:</label>
+            <label for="ecg-case-select"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Ca lâm sàng:</label>
             <select id="ecg-case-select" class="ecg-select">
               ${ECG_CASES.map(c => `
                 <option value="${c.id}" ${c.id === this.currentCase.id ? 'selected' : ''}>

@@ -15743,20 +15743,8 @@ var __iconNode28 = [
 ];
 var Microscope = createLucideIcon("microscope", __iconNode28);
 
-// node_modules/lucide-react/dist/esm/icons/moon.js
-var __iconNode29 = [
-  [
-    "path",
-    {
-      d: "M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401",
-      key: "kfwtm"
-    }
-  ]
-];
-var Moon = createLucideIcon("moon", __iconNode29);
-
 // node_modules/lucide-react/dist/esm/icons/octagon-alert.js
-var __iconNode30 = [
+var __iconNode29 = [
   ["path", { d: "M12 16h.01", key: "1drbdi" }],
   ["path", { d: "M12 8v4", key: "1got3b" }],
   [
@@ -15767,10 +15755,10 @@ var __iconNode30 = [
     }
   ]
 ];
-var OctagonAlert = createLucideIcon("octagon-alert", __iconNode30);
+var OctagonAlert = createLucideIcon("octagon-alert", __iconNode29);
 
 // node_modules/lucide-react/dist/esm/icons/printer.js
-var __iconNode31 = [
+var __iconNode30 = [
   [
     "path",
     {
@@ -15781,34 +15769,34 @@ var __iconNode31 = [
   ["path", { d: "M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6", key: "1itne7" }],
   ["rect", { x: "6", y: "14", width: "12", height: "8", rx: "1", key: "1ue0tg" }]
 ];
-var Printer = createLucideIcon("printer", __iconNode31);
+var Printer = createLucideIcon("printer", __iconNode30);
 
 // node_modules/lucide-react/dist/esm/icons/rotate-ccw.js
-var __iconNode32 = [
+var __iconNode31 = [
   ["path", { d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8", key: "1357e3" }],
   ["path", { d: "M3 3v5h5", key: "1xhq8a" }]
 ];
-var RotateCcw = createLucideIcon("rotate-ccw", __iconNode32);
+var RotateCcw = createLucideIcon("rotate-ccw", __iconNode31);
 
 // node_modules/lucide-react/dist/esm/icons/scale.js
-var __iconNode33 = [
+var __iconNode32 = [
   ["path", { d: "m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z", key: "7g6ntu" }],
   ["path", { d: "m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z", key: "ijws7r" }],
   ["path", { d: "M7 21h10", key: "1b0cd5" }],
   ["path", { d: "M12 3v18", key: "108xh3" }],
   ["path", { d: "M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2", key: "3gwbw2" }]
 ];
-var Scale = createLucideIcon("scale", __iconNode33);
+var Scale = createLucideIcon("scale", __iconNode32);
 
 // node_modules/lucide-react/dist/esm/icons/search.js
-var __iconNode34 = [
+var __iconNode33 = [
   ["path", { d: "m21 21-4.34-4.34", key: "14j7rj" }],
   ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }]
 ];
-var Search = createLucideIcon("search", __iconNode34);
+var Search = createLucideIcon("search", __iconNode33);
 
 // node_modules/lucide-react/dist/esm/icons/shield-alert.js
-var __iconNode35 = [
+var __iconNode34 = [
   [
     "path",
     {
@@ -15819,10 +15807,10 @@ var __iconNode35 = [
   ["path", { d: "M12 8v4", key: "1got3b" }],
   ["path", { d: "M12 16h.01", key: "1drbdi" }]
 ];
-var ShieldAlert = createLucideIcon("shield-alert", __iconNode35);
+var ShieldAlert = createLucideIcon("shield-alert", __iconNode34);
 
 // node_modules/lucide-react/dist/esm/icons/sliders-horizontal.js
-var __iconNode36 = [
+var __iconNode35 = [
   ["path", { d: "M10 5H3", key: "1qgfaw" }],
   ["path", { d: "M12 19H3", key: "yhmn1j" }],
   ["path", { d: "M14 3v4", key: "1sua03" }],
@@ -15833,10 +15821,10 @@ var __iconNode36 = [
   ["path", { d: "M8 10v4", key: "tgpxqk" }],
   ["path", { d: "M8 12H3", key: "a7s4jb" }]
 ];
-var SlidersHorizontal = createLucideIcon("sliders-horizontal", __iconNode36);
+var SlidersHorizontal = createLucideIcon("sliders-horizontal", __iconNode35);
 
 // node_modules/lucide-react/dist/esm/icons/sparkles.js
-var __iconNode37 = [
+var __iconNode36 = [
   [
     "path",
     {
@@ -15848,34 +15836,20 @@ var __iconNode37 = [
   ["path", { d: "M22 4h-4", key: "gwowj6" }],
   ["circle", { cx: "4", cy: "20", r: "2", key: "6kqj1y" }]
 ];
-var Sparkles = createLucideIcon("sparkles", __iconNode37);
+var Sparkles = createLucideIcon("sparkles", __iconNode36);
 
 // node_modules/lucide-react/dist/esm/icons/stethoscope.js
-var __iconNode38 = [
+var __iconNode37 = [
   ["path", { d: "M11 2v2", key: "1539x4" }],
   ["path", { d: "M5 2v2", key: "1yf1q8" }],
   ["path", { d: "M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1", key: "rb5t3r" }],
   ["path", { d: "M8 15a6 6 0 0 0 12 0v-3", key: "x18d4x" }],
   ["circle", { cx: "20", cy: "10", r: "2", key: "ts1r5v" }]
 ];
-var Stethoscope = createLucideIcon("stethoscope", __iconNode38);
-
-// node_modules/lucide-react/dist/esm/icons/sun.js
-var __iconNode39 = [
-  ["circle", { cx: "12", cy: "12", r: "4", key: "4exip2" }],
-  ["path", { d: "M12 2v2", key: "tus03m" }],
-  ["path", { d: "M12 20v2", key: "1lh1kg" }],
-  ["path", { d: "m4.93 4.93 1.41 1.41", key: "149t6j" }],
-  ["path", { d: "m17.66 17.66 1.41 1.41", key: "ptbguv" }],
-  ["path", { d: "M2 12h2", key: "1t8f8n" }],
-  ["path", { d: "M20 12h2", key: "1q8mjw" }],
-  ["path", { d: "m6.34 17.66-1.41 1.41", key: "1m8zz5" }],
-  ["path", { d: "m19.07 4.93-1.41 1.41", key: "1shlcs" }]
-];
-var Sun = createLucideIcon("sun", __iconNode39);
+var Stethoscope = createLucideIcon("stethoscope", __iconNode37);
 
 // node_modules/lucide-react/dist/esm/icons/syringe.js
-var __iconNode40 = [
+var __iconNode38 = [
   ["path", { d: "m18 2 4 4", key: "22kx64" }],
   ["path", { d: "m17 7 3-3", key: "1w1zoj" }],
   ["path", { d: "M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5", key: "1exhtz" }],
@@ -15883,10 +15857,10 @@ var __iconNode40 = [
   ["path", { d: "m5 19-3 3", key: "59f2uf" }],
   ["path", { d: "m14 4 6 6", key: "yqp9t2" }]
 ];
-var Syringe = createLucideIcon("syringe", __iconNode40);
+var Syringe = createLucideIcon("syringe", __iconNode38);
 
 // node_modules/lucide-react/dist/esm/icons/triangle-alert.js
-var __iconNode41 = [
+var __iconNode39 = [
   [
     "path",
     {
@@ -15897,14 +15871,14 @@ var __iconNode41 = [
   ["path", { d: "M12 9v4", key: "juzpu7" }],
   ["path", { d: "M12 17h.01", key: "p32p05" }]
 ];
-var TriangleAlert = createLucideIcon("triangle-alert", __iconNode41);
+var TriangleAlert = createLucideIcon("triangle-alert", __iconNode39);
 
 // node_modules/lucide-react/dist/esm/icons/x.js
-var __iconNode42 = [
+var __iconNode40 = [
   ["path", { d: "M18 6 6 18", key: "1bl5f8" }],
   ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
 ];
-var X = createLucideIcon("x", __iconNode42);
+var X = createLucideIcon("x", __iconNode40);
 
 // csf/src/components/CSFInputForm.tsx
 var import_jsx_runtime = __toESM(require_jsx_runtime(), 1);
@@ -18491,29 +18465,6 @@ function App() {
   const [desktopTab, setDesktopTab] = (0, import_react8.useState)("workbench");
   const [isPresetsModalOpen, setIsPresetsModalOpen] = (0, import_react8.useState)(false);
   const [currentPresetId, setCurrentPresetId] = (0, import_react8.useState)(PRESET_CASES[0].id);
-  const [isDarkMode, setIsDarkMode] = (0, import_react8.useState)(() => {
-    if (typeof window !== "undefined") {
-      const saved = localStorage.getItem("cliniportal_theme") || localStorage.getItem("csf_dark_mode") || localStorage.getItem("theme");
-      if (saved !== null) {
-        return saved === "dark" || saved === "true";
-      }
-      return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    }
-    return false;
-  });
-  (0, import_react8.useEffect)(() => {
-    if (isDarkMode) {
-      document.documentElement.classList.add("dark");
-      document.documentElement.setAttribute("data-theme", "dark");
-      localStorage.setItem("cliniportal_theme", "dark");
-      localStorage.setItem("csf_dark_mode", "true");
-    } else {
-      document.documentElement.classList.remove("dark");
-      document.documentElement.setAttribute("data-theme", "light");
-      localStorage.setItem("cliniportal_theme", "light");
-      localStorage.setItem("csf_dark_mode", "false");
-    }
-  }, [isDarkMode]);
   const analysisResult = (0, import_react8.useMemo)(() => {
     return analyzeCSF(input);
   }, [input]);
@@ -18529,86 +18480,81 @@ function App() {
     window.print();
   };
   const topDiag = analysisResult.topDiagnosis;
-  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "min-h-screen bg-slate-100/70 dark:bg-slate-950 text-slate-800 dark:text-slate-100 flex flex-col font-sans pb-20 lg:pb-0 transition-colors duration-200", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("header", { className: "bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30 shadow-2xs transition-colors duration-200", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "max-w-7xl mx-auto px-3 sm:px-6 lg:px-8", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex items-center justify-between h-14 sm:h-16 gap-2", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex items-center gap-2.5 min-w-0", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-teal-600 to-indigo-600 flex items-center justify-center text-white shadow-xs shrink-0", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Stethoscope, { className: "w-4 h-4 sm:w-5 h-5" }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "truncate", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex items-center gap-1.5", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h1", { className: "font-extrabold text-sm sm:text-base text-slate-900 dark:text-white tracking-tight truncate", children: "CDSS Ph\xE2n T\xEDch DNT" }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "bg-teal-100 dark:bg-teal-950/80 text-teal-800 dark:text-teal-300 text-[10px] font-bold px-1.5 py-0.2 rounded-md uppercase", children: "v2.5" })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "text-[10px] text-slate-400 dark:text-slate-500 hidden sm:block truncate", children: "H\u1ED7 tr\u1EE3 quy\u1EBFt \u0111\u1ECBnh l\xE2m s\xE0ng CSF & H\u01B0\u1EDBng d\u1EABn y khoa" })
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("nav", { className: "hidden lg:flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-1.5 rounded-xl border border-slate-200/80 dark:border-slate-700", "aria-label": "\u0110i\u1EC1u h\u01B0\u1EDBng ch\xEDnh", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "min-h-screen bg-[#f4f7f9] dark:bg-[#0b1120] text-slate-900 dark:text-slate-100 flex flex-col font-sans pb-16 lg:pb-0 transition-colors duration-200", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("header", { className: "bg-white dark:bg-[#111c2e] border-b border-slate-200/90 dark:border-slate-800 lg:sticky lg:top-[52px] z-30 no-print transition-colors duration-200", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "max-w-7xl mx-auto px-3 sm:px-6 lg:px-8", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex items-center justify-between h-12 sm:h-13 gap-3", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "min-w-0", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex items-baseline gap-2", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("h1", { className: "font-extrabold text-sm sm:text-[15px] text-slate-900 dark:text-slate-100 tracking-tight truncate", children: [
+            "Ph\xE2n T\xEDch D\u1ECBch N\xE3o T\u1EE7y ",
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "text-teal-700 dark:text-teal-400", children: "CSF" })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "hidden xl:inline text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate", children: "\xB7 EFNS \xB7 AAFP \xB7 IDSA \xB7 Quy tr\xECnh ch\u1ECDc d\xF2 LP" })
+        ] }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("nav", { className: "hidden lg:flex items-center gap-1 bg-slate-100 dark:bg-slate-900/90 p-1 rounded-xl border border-slate-200/90 dark:border-slate-800", "aria-label": "\u0110i\u1EC1u h\u01B0\u1EDBng ch\xEDnh", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
             "button",
             {
               type: "button",
               onClick: () => setDesktopTab("workbench"),
-              title: "B\xE0n L\xE0m Vi\u1EC7c CDSS (Nh\u1EADp li\u1EC7u & Ph\xE2n t\xEDch)",
-              "aria-label": "B\xE0n L\xE0m Vi\u1EC7c CDSS",
-              className: `p-2 rounded-lg transition-all cursor-pointer flex items-center justify-center ${desktopTab === "workbench" ? "bg-white dark:bg-slate-700 text-teal-700 dark:text-teal-300 shadow-2xs font-bold" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/50"}`,
-              children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Activity, { className: "w-4 h-4" })
+              className: `px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${desktopTab === "workbench" ? "bg-white dark:bg-slate-800 text-teal-700 dark:text-teal-300 shadow-2xs font-bold" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"}`,
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Activity, { className: "w-3.5 h-3.5" }),
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "Ph\xE2n T\xEDch" })
+              ]
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
             "button",
             {
               type: "button",
               onClick: () => setDesktopTab("charts"),
-              title: "Bi\u1EC3u \u0110\u1ED3 So S\xE1nh C\xE1c D\u1EA3i Tham Chi\u1EBFu",
-              "aria-label": "Bi\u1EC3u \u0110\u1ED3 So S\xE1nh",
-              className: `p-2 rounded-lg transition-all cursor-pointer flex items-center justify-center ${desktopTab === "charts" ? "bg-white dark:bg-slate-700 text-teal-700 dark:text-teal-300 shadow-2xs font-bold" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/50"}`,
-              children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ChartColumn, { className: "w-4 h-4" })
+              className: `px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${desktopTab === "charts" ? "bg-white dark:bg-slate-800 text-teal-700 dark:text-teal-300 shadow-2xs font-bold" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"}`,
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ChartColumn, { className: "w-3.5 h-3.5" }),
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "Bi\u1EC3u \u0110\u1ED3" })
+              ]
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
             "button",
             {
               type: "button",
               onClick: () => setDesktopTab("guide"),
-              title: "H\u01B0\u1EDBng D\u1EABn C\u01A1 B\u1EA3n & Quy Tr\xECnh Ch\u1ECDc D\xF2",
-              "aria-label": "H\u01B0\u1EDBng D\u1EABn C\u01A1 B\u1EA3n",
-              className: `p-2 rounded-lg transition-all cursor-pointer flex items-center justify-center ${desktopTab === "guide" ? "bg-teal-700 text-white shadow-2xs font-bold" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/50"}`,
-              children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(BookOpen, { className: "w-4 h-4" })
+              className: `px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${desktopTab === "guide" ? "bg-teal-600 text-white shadow-2xs font-bold" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"}`,
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(BookOpen, { className: "w-3.5 h-3.5" }),
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "C\u1EA9m Nang LP" })
+              ]
             }
           )
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex items-center gap-1.5 shrink-0", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
-            "button",
-            {
-              type: "button",
-              onClick: () => setIsDarkMode(!isDarkMode),
-              title: isDarkMode ? "Chuy\u1EC3n sang ch\u1EBF \u0111\u1ED9 s\xE1ng" : "Ch\u1EBF \u0111\u1ED9 n\u1EC1n t\u1ED1i (Ca \u0111\xEAm / Ph\xF2ng c\u1EA5p c\u1EE9u)",
-              "aria-label": "Chuy\u1EC3n \u0111\u1ED5i giao di\u1EC7n s\xE1ng t\u1ED1i",
-              className: "p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 active:scale-95 transition-all cursor-pointer flex items-center justify-center shadow-2xs",
-              children: isDarkMode ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Sun, { className: "w-4 h-4 text-amber-400" }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Moon, { className: "w-4 h-4 text-indigo-600 dark:text-indigo-400" })
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
             "button",
             {
               type: "button",
               onClick: () => setIsPresetsModalOpen(true),
               title: "T\u1EA3i ca b\u1EC7nh m\u1EABu l\xE2m s\xE0ng (7 ca kinh \u0111i\u1EC3n)",
               "aria-label": "Ca l\xE2m s\xE0ng m\u1EABu",
-              className: "p-2 bg-teal-50 dark:bg-teal-950/60 hover:bg-teal-100 dark:hover:bg-teal-900 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800/60 rounded-xl transition-all cursor-pointer shadow-2xs flex items-center justify-center",
-              children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ClipboardList, { className: "w-4 h-4 text-teal-600 dark:text-teal-400" })
+              className: "px-2.5 py-1.5 bg-teal-50 dark:bg-teal-950/60 hover:bg-teal-100 dark:hover:bg-teal-900/70 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800/70 rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-semibold",
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ClipboardList, { className: "w-3.5 h-3.5 text-teal-600 dark:text-teal-400" }),
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "hidden sm:inline", children: "Ca m\u1EABu" })
+              ]
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
             "button",
             {
               type: "button",
               onClick: handlePrint,
               title: "In phi\u1EBFu k\u1EBFt qu\u1EA3 CDSS (A4)",
               "aria-label": "In phi\u1EBFu CDSS",
-              className: "p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl border border-slate-200/80 dark:border-slate-800 transition-all cursor-pointer hidden sm:flex items-center justify-center",
-              children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Printer, { className: "w-4 h-4" })
+              className: "px-2.5 py-1.5 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer hidden sm:flex items-center gap-1.5 text-xs font-semibold",
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Printer, { className: "w-3.5 h-3.5" }),
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "In A4" })
+              ]
             }
           ),
           /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
@@ -18618,54 +18564,42 @@ function App() {
               onClick: handleReset,
               title: "\u0110\u1EB7t l\u1EA1i th\xF4ng s\u1ED1 m\u1EB7c \u0111\u1ECBnh",
               "aria-label": "\u0110\u1EB7t l\u1EA1i m\u1EB7c \u0111\u1ECBnh",
-              className: "p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl border border-slate-200/80 dark:border-slate-800 transition-all cursor-pointer flex items-center justify-center",
+              className: "p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg border border-slate-200/90 dark:border-slate-700 transition-colors cursor-pointer flex items-center justify-center",
               children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(RotateCcw, { className: "w-4 h-4" })
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
-            "a",
-            {
-              href: "../index.html",
-              title: "Tr\u1EDF v\u1EC1 Trung t\xE2m Quy\u1EBFt \u0110\u1ECBnh L\xE2m S\xE0ng (Hub CDSS)",
-              "aria-label": "Tr\u1EDF v\u1EC1 Hub CDSS",
-              className: "p-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl border border-slate-200 dark:border-slate-700 transition-all shadow-2xs flex items-center justify-center ml-0.5",
-              children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ArrowLeft, { className: "w-4 h-4 text-slate-500 dark:text-slate-400" })
             }
           )
         ] })
       ] }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "bg-slate-50 dark:bg-slate-900/90 border-t border-slate-200/80 dark:border-slate-800 px-3 sm:px-6 py-1.5 text-[11px] text-slate-600 dark:text-slate-400 overflow-x-auto scrollbar-none transition-colors duration-200", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "max-w-7xl mx-auto flex items-center justify-between gap-3 min-w-[500px] sm:min-w-0", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex items-center gap-2", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "text-slate-400 dark:text-slate-500 font-medium", children: "B\u1EC7nh nh\xE2n:" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "bg-white dark:bg-slate-800 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 font-mono text-slate-800 dark:text-slate-200", children: [
-            "WBC: ",
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("strong", { children: [
-              analysisResult.correctedWbc,
-              "/\xB5L"
-            ] })
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "bg-slate-50/90 dark:bg-[#0e1726] border-t border-slate-200/80 dark:border-slate-800 px-3 sm:px-6 py-1.5 text-[11px] text-slate-600 dark:text-slate-400 overflow-x-auto scrollbar-none transition-colors", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "max-w-7xl mx-auto flex items-center justify-between gap-3 min-w-[480px] sm:min-w-0", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex items-center gap-2 font-mono tabular-nums", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "font-sans text-slate-500 dark:text-slate-400 font-medium", children: "Th\xF4ng s\u1ED1:" }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "bg-white dark:bg-slate-900 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200", children: [
+            "WBC ",
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: analysisResult.correctedWbc }),
+            "/\xB5L"
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "bg-white dark:bg-slate-800 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 font-mono text-slate-800 dark:text-slate-200", children: [
-            "Protein: ",
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "bg-white dark:bg-slate-900 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200", children: [
+            "Protein ",
             /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: input.protein })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "bg-white dark:bg-slate-800 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 font-mono text-slate-800 dark:text-slate-200", children: [
-            "\u0110\u01B0\u1EDDng: ",
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "bg-white dark:bg-slate-900 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200", children: [
+            "\u0110\u01B0\u1EDDng ",
             /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: input.csfGlucose }),
             " ",
             analysisResult.glucoseRatio !== null && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: analysisResult.glucoseRatioPathological ? "text-rose-600 dark:text-rose-400 font-bold" : "text-emerald-600 dark:text-emerald-400 font-bold", children: [
-              "(T\u1EF7 s\u1ED1: ",
+              "(T\u1EF7 s\u1ED1 ",
               analysisResult.glucoseRatio,
               ")"
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "bg-white dark:bg-slate-800 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 font-mono text-slate-800 dark:text-slate-200", children: [
-            "RBC: ",
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "bg-white dark:bg-slate-900 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200", children: [
+            "RBC ",
             /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: input.rbc })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex items-center gap-1.5 shrink-0", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "text-slate-400 dark:text-slate-500", children: "G\u1EE3i \xFD CDSS:" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "bg-teal-100 dark:bg-teal-950/80 text-teal-900 dark:text-teal-200 font-bold px-2 py-0.5 rounded-full text-[10px]", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex items-center gap-1.5 shrink-0 font-sans", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "text-slate-500 dark:text-slate-400", children: "G\u1EE3i \xFD h\xE0ng \u0111\u1EA7u:" }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "font-bold text-teal-800 dark:text-teal-300 tabular-nums", children: [
             topDiag.nameVi,
             " (",
             topDiag.score,
@@ -18692,20 +18626,21 @@ function App() {
           ] })
         ] }),
         desktopTab === "charts" && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "space-y-5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "bg-gradient-to-r from-teal-700 to-indigo-800 dark:from-teal-900 dark:to-indigo-950 text-white rounded-2xl p-6 shadow-xs flex items-center justify-between border border-teal-600/30", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "bg-white dark:bg-[#111c2e] rounded-2xl p-5 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4", children: [
             /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h2", { className: "text-xl font-bold", children: "Bi\u1EC3u \u0110\u1ED3 So S\xE1nh: \u0110\u01B0\u1EDDng, Protein & B\u1EA1ch C\u1EA7u" }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "text-xs text-teal-100 dark:text-teal-200 mt-0.5", children: "T\u1EF1 \u0111\u1ED9ng \u0111\u1ECBnh v\u1ECB th\xF4ng s\u1ED1 b\u1EC7nh nh\xE2n v\xE0 \u0111\u1ED1i chi\u1EBFu v\u1EDBi c\xE1c kho\u1EA3ng b\u1EC7nh c\u1EA3nh kinh \u0111i\u1EC3n" })
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h2", { className: "text-lg font-bold text-slate-900 dark:text-slate-100", children: "Bi\u1EC3u \u0110\u1ED3 So S\xE1nh: \u0110\u01B0\u1EDDng, Protein & B\u1EA1ch C\u1EA7u" }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "text-xs text-slate-500 dark:text-slate-400 mt-0.5", children: "T\u1EF1 \u0111\u1ED9ng \u0111\u1ECBnh v\u1ECB th\xF4ng s\u1ED1 b\u1EC7nh nh\xE2n v\xE0 \u0111\u1ED1i chi\u1EBFu v\u1EDBi c\xE1c kho\u1EA3ng b\u1EC7nh c\u1EA3nh kinh \u0111i\u1EC3n" })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
               "button",
               {
                 type: "button",
                 onClick: () => setDesktopTab("workbench"),
-                title: "V\u1EC1 B\xE0n L\xE0m Vi\u1EC7c CDSS",
-                "aria-label": "V\u1EC1 B\xE0n L\xE0m Vi\u1EC7c CDSS",
-                className: "p-2.5 bg-white/10 hover:bg-white/20 text-white rounded-xl transition-all cursor-pointer flex items-center justify-center shrink-0",
-                children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Activity, { className: "w-5 h-5" })
+                className: "px-3 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5 shrink-0",
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Activity, { className: "w-4 h-4" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "V\u1EC1 B\xE0n Ph\xE2n T\xEDch" })
+                ]
               }
             )
           ] }),
@@ -18714,6 +18649,67 @@ function App() {
         desktopTab === "guide" && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(CSFGuide, {})
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "block lg:hidden space-y-4", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+          "nav",
+          {
+            "aria-label": "\u0110i\u1EC1u h\u01B0\u1EDBng tr\xEAn thi\u1EBFt b\u1ECB di \u0111\u1ED9ng",
+            className: "grid grid-cols-4 gap-1 bg-white dark:bg-[#111c2e] p-1 rounded-xl border border-slate-200 dark:border-slate-800 no-print",
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+                "button",
+                {
+                  type: "button",
+                  onClick: () => setMobileTab("input"),
+                  className: `min-h-[44px] py-1.5 px-1 rounded-lg transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 ${mobileTab === "input" ? "bg-teal-600 text-white font-bold" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium"}`,
+                  children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(SlidersHorizontal, { className: "w-4 h-4" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "text-[10px] leading-tight", children: "Nh\u1EADp li\u1EC7u" })
+                  ]
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+                "button",
+                {
+                  type: "button",
+                  onClick: () => setMobileTab("cdss"),
+                  className: `min-h-[44px] py-1.5 px-1 rounded-lg transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 ${mobileTab === "cdss" ? "bg-teal-600 text-white font-bold" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium"}`,
+                  children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Activity, { className: "w-4 h-4" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "text-[10px] leading-tight tabular-nums", children: [
+                      "Bi\u1EC7n gi\u1EA3i (",
+                      topDiag.score,
+                      "%)"
+                    ] })
+                  ]
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+                "button",
+                {
+                  type: "button",
+                  onClick: () => setMobileTab("charts"),
+                  className: `min-h-[44px] py-1.5 px-1 rounded-lg transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 ${mobileTab === "charts" ? "bg-teal-600 text-white font-bold" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium"}`,
+                  children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ChartColumn, { className: "w-4 h-4" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "text-[10px] leading-tight", children: "Bi\u1EC3u \u0111\u1ED3" })
+                  ]
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+                "button",
+                {
+                  type: "button",
+                  onClick: () => setMobileTab("guide"),
+                  className: `min-h-[44px] py-1.5 px-1 rounded-lg transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 ${mobileTab === "guide" ? "bg-teal-600 text-white font-bold" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium"}`,
+                  children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(BookOpen, { className: "w-4 h-4" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "text-[10px] leading-tight", children: "C\u1EA9m nang" })
+                  ]
+                }
+              )
+            ]
+          }
+        ),
         mobileTab === "input" && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "space-y-4", children: [
           /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
             CSFInputForm,
@@ -18724,80 +18720,82 @@ function App() {
               onOpenPresets: () => setIsPresetsModalOpen(true)
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "sticky bottom-20 z-20", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "sticky bottom-16 z-20 no-print", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
             "button",
             {
               type: "button",
               onClick: () => setMobileTab("cdss"),
-              title: "Xem K\u1EBFt Qu\u1EA3 CDSS",
-              "aria-label": "Xem K\u1EBFt Qu\u1EA3 CDSS",
-              className: "w-full bg-slate-900 dark:bg-slate-800 text-white p-3 rounded-2xl shadow-xl border border-teal-500/60 dark:border-teal-400/50 flex items-center justify-between gap-3 active:scale-[0.98] transition-all cursor-pointer",
+              className: "w-full bg-slate-900 dark:bg-[#172438] text-white p-3 rounded-xl shadow-lg border border-teal-500/50 flex items-center justify-between gap-3 active:scale-[0.99] transition-all cursor-pointer",
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex items-center gap-2.5 truncate", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "w-2.5 h-2.5 rounded-full bg-teal-400 animate-pulse shrink-0" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "text-left truncate", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "text-[10px] text-teal-300 font-bold uppercase tracking-wider", children: [
-                      "CDSS G\u1EE3i \xFD (",
-                      topDiag.score,
-                      "%):"
-                    ] }),
-                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "text-xs sm:text-sm font-bold text-white truncate", children: topDiag.nameVi })
-                  ] })
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "text-left truncate", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "text-[10px] text-teal-300 font-bold uppercase tracking-wider tabular-nums", children: [
+                    "G\u1EE3i \xFD CDSS (",
+                    topDiag.score,
+                    "%)"
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "text-xs sm:text-sm font-bold text-white truncate", children: topDiag.nameVi })
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "p-2 bg-teal-600 hover:bg-teal-700 text-white rounded-xl shrink-0 flex items-center justify-center shadow-2xs", title: "Xem K\u1EBFt Qu\u1EA3 CDSS", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ChevronRight, { className: "w-4 h-4" }) })
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "px-2.5 py-1.5 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-xs font-semibold shrink-0 flex items-center gap-1", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "Xem" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ChevronRight, { className: "w-3.5 h-3.5" })
+                ] })
               ]
             }
           ) })
         ] }),
         mobileTab === "cdss" && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "space-y-4", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex items-center justify-between bg-white dark:bg-slate-900 p-2 rounded-xl border border-slate-200 dark:border-slate-800", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex items-center justify-between bg-white dark:bg-[#111c2e] p-2 rounded-xl border border-slate-200 dark:border-slate-800 no-print", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
               "button",
               {
                 type: "button",
                 onClick: () => setMobileTab("input"),
-                title: "S\u1EEDa th\xF4ng s\u1ED1 x\xE9t nghi\u1EC7m",
-                "aria-label": "S\u1EEDa th\xF4ng s\u1ED1 x\xE9t nghi\u1EC7m",
-                className: "p-2 text-teal-700 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-slate-800 rounded-lg cursor-pointer flex items-center justify-center transition-all",
-                children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ArrowLeft, { className: "w-4 h-4" })
+                className: "px-2.5 py-1.5 text-xs font-semibold text-teal-700 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-slate-800 rounded-lg cursor-pointer flex items-center gap-1.5 transition-colors",
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ArrowLeft, { className: "w-3.5 h-3.5" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "S\u1EEDa th\xF4ng s\u1ED1" })
+                ]
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
               "button",
               {
                 type: "button",
                 onClick: () => setMobileTab("charts"),
-                title: "Xem Bi\u1EC3u \u0110\u1ED3",
-                "aria-label": "Xem Bi\u1EC3u \u0110\u1ED3",
-                className: "p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg cursor-pointer flex items-center justify-center transition-all",
-                children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ChartColumn, { className: "w-4 h-4" })
+                className: "px-2.5 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg cursor-pointer flex items-center gap-1.5 transition-colors",
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ChartColumn, { className: "w-3.5 h-3.5" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "Bi\u1EC3u \u0111\u1ED3" })
+                ]
               }
             )
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(CDSSOutput, { input, result: analysisResult })
         ] }),
         mobileTab === "charts" && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "space-y-4", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex items-center justify-between bg-white dark:bg-slate-900 p-2 rounded-xl border border-slate-200 dark:border-slate-800", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex items-center justify-between bg-white dark:bg-[#111c2e] p-2 rounded-xl border border-slate-200 dark:border-slate-800 no-print", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
               "button",
               {
                 type: "button",
                 onClick: () => setMobileTab("cdss"),
-                title: "V\u1EC1 K\u1EBFt Qu\u1EA3 CDSS",
-                "aria-label": "V\u1EC1 K\u1EBFt Qu\u1EA3 CDSS",
-                className: "p-2 text-teal-700 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-slate-800 rounded-lg cursor-pointer flex items-center justify-center transition-all",
-                children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ArrowLeft, { className: "w-4 h-4" })
+                className: "px-2.5 py-1.5 text-xs font-semibold text-teal-700 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-slate-800 rounded-lg cursor-pointer flex items-center gap-1.5 transition-colors",
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ArrowLeft, { className: "w-3.5 h-3.5" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "Bi\u1EC7n gi\u1EA3i CDSS" })
+                ]
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
               "button",
               {
                 type: "button",
                 onClick: () => setMobileTab("input"),
-                title: "S\u1EEDa th\xF4ng s\u1ED1",
-                "aria-label": "S\u1EEDa th\xF4ng s\u1ED1",
-                className: "p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg cursor-pointer flex items-center justify-center transition-all",
-                children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(SlidersHorizontal, { className: "w-4 h-4" })
+                className: "px-2.5 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg cursor-pointer flex items-center gap-1.5 transition-colors",
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(SlidersHorizontal, { className: "w-3.5 h-3.5" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "Nh\u1EADp li\u1EC7u" })
+                ]
               }
             )
           ] }),
@@ -18806,74 +18804,12 @@ function App() {
         mobileTab === "guide" && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "space-y-4", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(CSFGuide, {}) })
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
-      "nav",
-      {
-        "aria-label": "\u0110i\u1EC1u h\u01B0\u1EDBng tr\xEAn thi\u1EBFt b\u1ECB di \u0111\u1ED9ng",
-        className: "lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200/90 dark:border-slate-800 shadow-lg px-2 py-1.5 flex items-center justify-around transition-colors duration-200",
-        children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
-            "button",
-            {
-              type: "button",
-              onClick: () => setMobileTab("input"),
-              title: "Nh\u1EADp Li\u1EC7u",
-              "aria-label": "Nh\u1EADp Li\u1EC7u",
-              className: `p-2.5 rounded-xl transition-all cursor-pointer flex items-center justify-center ${mobileTab === "input" ? "bg-teal-50 dark:bg-teal-950/70 text-teal-700 dark:text-teal-300 font-extrabold shadow-2xs" : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"}`,
-              children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "relative", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(SlidersHorizontal, { className: "w-5 h-5" }),
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "w-1.5 h-1.5 rounded-full bg-teal-600 dark:bg-teal-400 absolute -top-0.5 -right-0.5" })
-              ] })
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
-            "button",
-            {
-              type: "button",
-              onClick: () => setMobileTab("cdss"),
-              title: "CDSS Bi\u1EC7n Gi\u1EA3i",
-              "aria-label": "CDSS Bi\u1EC7n Gi\u1EA3i",
-              className: `p-2.5 rounded-xl transition-all cursor-pointer flex items-center justify-center ${mobileTab === "cdss" ? "bg-teal-50 dark:bg-teal-950/70 text-teal-700 dark:text-teal-300 font-extrabold shadow-2xs" : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"}`,
-              children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "relative", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Activity, { className: "w-5 h-5" }),
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "absolute -top-1 -right-3.5 bg-rose-500 text-white text-[9px] font-bold px-1 rounded-full", children: [
-                  topDiag.score,
-                  "%"
-                ] })
-              ] })
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
-            "button",
-            {
-              type: "button",
-              onClick: () => setMobileTab("charts"),
-              title: "Bi\u1EC3u \u0110\u1ED3 So S\xE1nh",
-              "aria-label": "Bi\u1EC3u \u0110\u1ED3 So S\xE1nh",
-              className: `p-2.5 rounded-xl transition-all cursor-pointer flex items-center justify-center ${mobileTab === "charts" ? "bg-teal-50 dark:bg-teal-950/70 text-teal-700 dark:text-teal-300 font-extrabold shadow-2xs" : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"}`,
-              children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ChartColumn, { className: "w-5 h-5" })
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
-            "button",
-            {
-              type: "button",
-              onClick: () => setMobileTab("guide"),
-              title: "H\u01B0\u1EDBng D\u1EABn & Quy Tr\xECnh",
-              "aria-label": "H\u01B0\u1EDBng D\u1EABn & Quy Tr\xECnh",
-              className: `p-2.5 rounded-xl transition-all cursor-pointer flex items-center justify-center ${mobileTab === "guide" ? "bg-teal-50 dark:bg-teal-950/70 text-teal-700 dark:text-teal-300 font-extrabold shadow-2xs" : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"}`,
-              children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(BookOpen, { className: "w-5 h-5" })
-            }
-          )
-        ]
-      }
-    ),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("footer", { className: "hidden lg:block bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-5 mt-10 text-slate-500 dark:text-slate-400 text-xs transition-colors duration-200", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("footer", { className: "hidden lg:block bg-white dark:bg-[#111c2e] border-t border-slate-200 dark:border-slate-800 py-5 mt-10 text-slate-500 dark:text-slate-400 text-xs no-print transition-colors duration-200", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3", children: [
       /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "font-bold text-slate-700 dark:text-slate-300", children: "CDSS Ph\xE2n T\xEDch D\u1ECBch N\xE3o T\u1EE7y (CSF Decision Support System)" }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "text-[11px] text-slate-400 dark:text-slate-500 mt-0.5", children: "C\u01A1 s\u1EDF y l\xFD: EFNS Task Force 2006 \u2022 AAFP 2021 \u2022 Nature Sci Rep 2023 \u2022 Univ of Arizona CSF Algorithm." })
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "text-[11px] text-slate-500 dark:text-slate-400 mt-0.5", children: "C\u01A1 s\u1EDF y l\xFD: EFNS Task Force 2006 \xB7 AAFP 2021 \xB7 Nature Sci Rep 2023 \xB7 Univ of Arizona CSF Algorithm." })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "text-[11px] text-slate-400 dark:text-slate-500 text-right", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "D\xE0nh cho nh\xE2n vi\xEAn y t\u1EBF \u2022 Ch\u1EBF \u0111\u1ED9 n\u1EC1n t\u1ED1i h\u1ED7 tr\u1EE3 tr\u1EF1c \u0111\xEAm & c\u1EA5p c\u1EE9u" }) })
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "text-[11px] text-slate-500 dark:text-slate-400 text-right", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "C\xF4ng c\u1EE5 h\u1ED7 tr\u1EE3 tham kh\u1EA3o l\xE2m s\xE0ng \xB7 Quy\u1EBFt \u0111\u1ECBnh \u0111i\u1EC1u tr\u1ECB thu\u1ED9c b\xE1c s\u0129 tr\u1EF1c ti\u1EBFp th\u0103m kh\xE1m" }) })
     ] }) }),
     /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
       PresetsModal,
@@ -18983,7 +18919,6 @@ lucide-react/dist/esm/icons/layers.js:
 lucide-react/dist/esm/icons/layout-list.js:
 lucide-react/dist/esm/icons/maximize-2.js:
 lucide-react/dist/esm/icons/microscope.js:
-lucide-react/dist/esm/icons/moon.js:
 lucide-react/dist/esm/icons/octagon-alert.js:
 lucide-react/dist/esm/icons/printer.js:
 lucide-react/dist/esm/icons/rotate-ccw.js:
@@ -18993,7 +18928,6 @@ lucide-react/dist/esm/icons/shield-alert.js:
 lucide-react/dist/esm/icons/sliders-horizontal.js:
 lucide-react/dist/esm/icons/sparkles.js:
 lucide-react/dist/esm/icons/stethoscope.js:
-lucide-react/dist/esm/icons/sun.js:
 lucide-react/dist/esm/icons/syringe.js:
 lucide-react/dist/esm/icons/triangle-alert.js:
 lucide-react/dist/esm/icons/x.js:

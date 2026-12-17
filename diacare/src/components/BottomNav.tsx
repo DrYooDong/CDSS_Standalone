@@ -15,47 +15,43 @@ export const BottomNav: React.FC<BottomNavProps> = ({
   criticalAlertCount,
 }) => {
   const tabs = [
-    { 
-      id: 'dashboard' as ActiveTab, 
-      label: 'CDSS Điều Trị', 
+    {
+      id: 'dashboard' as ActiveTab,
+      label: 'Điều trị',
       icon: LayoutDashboard,
-      badge: criticalAlertCount > 0 ? criticalAlertCount : undefined 
+      badge: criticalAlertCount > 0 ? criticalAlertCount : undefined
     },
-    { id: 'special' as ActiveTab, label: 'Tình Huống', icon: Sparkles },
-    { id: 'guidelines' as ActiveTab, label: 'Hướng Dẫn', icon: BookOpen },
-    { id: 'report' as ActiveTab, label: 'Báo Cáo', icon: FileText },
+    { id: 'special' as ActiveTab, label: 'Tình huống', icon: Sparkles },
+    { id: 'guidelines' as ActiveTab, label: 'Hướng dẫn', icon: BookOpen },
+    { id: 'report' as ActiveTab, label: 'Báo cáo', icon: FileText },
   ];
 
   return (
-    <nav className="fixed bottom-[58px] left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 md:hidden shadow-lg" aria-label="DiaCare Mobile Tabs">
-      <div className="grid grid-cols-4 h-12 px-2">
+    <nav className="md:hidden bg-white dark:bg-[#111c2e] border-b border-slate-200 dark:border-slate-800 px-2 py-1.5 no-print" aria-label="DiaCare Mobile Tabs">
+      <div className="grid grid-cols-4 gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl border border-slate-200/80 dark:border-slate-800">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
           return (
             <button
+              type="button"
               key={tab.id}
               onClick={() => onChangeTab(tab.id)}
-              title={tab.label}
-              aria-label={tab.label}
-              className={`relative flex items-center justify-center p-2 rounded-xl transition ${
+              className={`min-h-[44px] relative flex flex-col items-center justify-center gap-0.5 py-1 px-1 rounded-lg transition cursor-pointer ${
                 isActive
-                  ? 'text-teal-600 dark:text-teal-400 bg-teal-50/80 dark:bg-teal-950/40 font-bold'
-                  : 'text-slate-500 hover:text-slate-700 dark:text-slate-400'
+                  ? 'bg-teal-600 text-white font-bold'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium'
               }`}
             >
               <div className="relative flex items-center justify-center">
-                <Icon className={`w-5 h-5 ${isActive ? 'scale-110' : ''} transition-transform`} />
+                <Icon className="w-4 h-4" />
                 {tab.badge && (
-                  <span className="absolute -top-1.5 -right-2 w-4 h-4 bg-red-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center animate-bounce">
+                  <span className="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 bg-red-600 text-white text-[9px] font-bold rounded-full flex items-center justify-center tabular-nums">
                     {tab.badge}
                   </span>
                 )}
               </div>
-              <span className="hidden sm:inline ml-1.5 text-[10px] tracking-tight">{tab.label}</span>
-              {isActive && (
-                <span className="absolute bottom-0 w-6 h-1 bg-teal-500 rounded-t-full" />
-              )}
+              <span className="text-[10px] leading-tight truncate max-w-full">{tab.label}</span>
             </button>
           );
         })}

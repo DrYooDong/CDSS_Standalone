@@ -12,11 +12,7 @@
     throw Error('Dynamic require of "' + x + '" is not supported');
   });
   var __commonJS = (cb, mod) => function __require2() {
-    try {
-      return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
-    } catch (e) {
-      throw mod = 0, e;
-    }
+    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
   };
   var __copyProps = (to, from, except, desc) => {
     if (from && typeof from === "object" || typeof from === "function") {
@@ -39,19 +35,19 @@
   var require_react_production = __commonJS({
     "node_modules/react/cjs/react.production.js"(exports) {
       "use strict";
-      var REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element");
-      var REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal");
-      var REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment");
-      var REACT_STRICT_MODE_TYPE = /* @__PURE__ */ Symbol.for("react.strict_mode");
-      var REACT_PROFILER_TYPE = /* @__PURE__ */ Symbol.for("react.profiler");
-      var REACT_CONSUMER_TYPE = /* @__PURE__ */ Symbol.for("react.consumer");
-      var REACT_CONTEXT_TYPE = /* @__PURE__ */ Symbol.for("react.context");
-      var REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref");
-      var REACT_SUSPENSE_TYPE = /* @__PURE__ */ Symbol.for("react.suspense");
-      var REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo");
-      var REACT_LAZY_TYPE = /* @__PURE__ */ Symbol.for("react.lazy");
-      var REACT_ACTIVITY_TYPE = /* @__PURE__ */ Symbol.for("react.activity");
-      var REACT_VIEW_TRANSITION_TYPE = /* @__PURE__ */ Symbol.for("react.view_transition");
+      var REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element");
+      var REACT_PORTAL_TYPE = Symbol.for("react.portal");
+      var REACT_FRAGMENT_TYPE = Symbol.for("react.fragment");
+      var REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode");
+      var REACT_PROFILER_TYPE = Symbol.for("react.profiler");
+      var REACT_CONSUMER_TYPE = Symbol.for("react.consumer");
+      var REACT_CONTEXT_TYPE = Symbol.for("react.context");
+      var REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref");
+      var REACT_SUSPENSE_TYPE = Symbol.for("react.suspense");
+      var REACT_MEMO_TYPE = Symbol.for("react.memo");
+      var REACT_LAZY_TYPE = Symbol.for("react.lazy");
+      var REACT_ACTIVITY_TYPE = Symbol.for("react.activity");
+      var REACT_VIEW_TRANSITION_TYPE = Symbol.for("react.view_transition");
       var MAYBE_ITERATOR_SYMBOL = Symbol.iterator;
       function getIteratorFn(maybeIterable) {
         if (null === maybeIterable || "object" !== typeof maybeIterable) return null;
@@ -817,9 +813,9 @@
         p: 0,
         findDOMNode: null
       };
-      var REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal");
-      var REACT_RECOVERABLE_TYPE = /* @__PURE__ */ Symbol.for("react.recoverable");
-      var REACT_OPTIMISTIC_KEY = /* @__PURE__ */ Symbol.for("react.optimistic_key");
+      var REACT_PORTAL_TYPE = Symbol.for("react.portal");
+      var REACT_RECOVERABLE_TYPE = Symbol.for("react.recoverable");
+      var REACT_OPTIMISTIC_KEY = Symbol.for("react.optimistic_key");
       function createPortal$1(children, containerInfo, implementation) {
         var key = 3 < arguments.length && void 0 !== arguments[3] ? arguments[3] : null;
         return {
@@ -1191,31 +1187,33 @@
         return null;
       }
       var assign = Object.assign;
-      var REACT_LEGACY_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.element");
-      var REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element");
-      var REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal");
-      var REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment");
-      var REACT_STRICT_MODE_TYPE = /* @__PURE__ */ Symbol.for("react.strict_mode");
-      var REACT_PROFILER_TYPE = /* @__PURE__ */ Symbol.for("react.profiler");
-      var REACT_CONSUMER_TYPE = /* @__PURE__ */ Symbol.for("react.consumer");
-      var REACT_CONTEXT_TYPE = /* @__PURE__ */ Symbol.for("react.context");
-      var REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref");
-      var REACT_SUSPENSE_TYPE = /* @__PURE__ */ Symbol.for("react.suspense");
-      var REACT_SUSPENSE_LIST_TYPE = /* @__PURE__ */ Symbol.for("react.suspense_list");
-      var REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo");
-      var REACT_LAZY_TYPE = /* @__PURE__ */ Symbol.for("react.lazy");
-      var REACT_ACTIVITY_TYPE = /* @__PURE__ */ Symbol.for("react.activity");
-      var REACT_LEGACY_HIDDEN_TYPE = /* @__PURE__ */ Symbol.for("react.legacy_hidden");
-      var REACT_MEMO_CACHE_SENTINEL = /* @__PURE__ */ Symbol.for("react.memo_cache_sentinel");
-      var REACT_VIEW_TRANSITION_TYPE = /* @__PURE__ */ Symbol.for("react.view_transition");
-      var REACT_RECOVERABLE_TYPE = /* @__PURE__ */ Symbol.for("react.recoverable");
+      var REACT_LEGACY_ELEMENT_TYPE = Symbol.for("react.element");
+      var REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element");
+      var REACT_PORTAL_TYPE = Symbol.for("react.portal");
+      var REACT_FRAGMENT_TYPE = Symbol.for("react.fragment");
+      var REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode");
+      var REACT_PROFILER_TYPE = Symbol.for("react.profiler");
+      var REACT_CONSUMER_TYPE = Symbol.for("react.consumer");
+      var REACT_CONTEXT_TYPE = Symbol.for("react.context");
+      var REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref");
+      var REACT_SUSPENSE_TYPE = Symbol.for("react.suspense");
+      var REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list");
+      var REACT_MEMO_TYPE = Symbol.for("react.memo");
+      var REACT_LAZY_TYPE = Symbol.for("react.lazy");
+      Symbol.for("react.scope");
+      var REACT_ACTIVITY_TYPE = Symbol.for("react.activity");
+      var REACT_LEGACY_HIDDEN_TYPE = Symbol.for("react.legacy_hidden");
+      Symbol.for("react.tracing_marker");
+      var REACT_MEMO_CACHE_SENTINEL = Symbol.for("react.memo_cache_sentinel");
+      var REACT_VIEW_TRANSITION_TYPE = Symbol.for("react.view_transition");
+      var REACT_RECOVERABLE_TYPE = Symbol.for("react.recoverable");
       var MAYBE_ITERATOR_SYMBOL = Symbol.iterator;
       function getIteratorFn(maybeIterable) {
         if (null === maybeIterable || "object" !== typeof maybeIterable) return null;
         maybeIterable = MAYBE_ITERATOR_SYMBOL && maybeIterable[MAYBE_ITERATOR_SYMBOL] || maybeIterable["@@iterator"];
         return "function" === typeof maybeIterable ? maybeIterable : null;
       }
-      var REACT_CLIENT_REFERENCE = /* @__PURE__ */ Symbol.for("react.client.reference");
+      var REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference");
       function getComponentNameFromType(type) {
         if (null == type) return null;
         if ("function" === typeof type)
@@ -17750,7 +17748,7 @@
       var __iconNode$kA = [["path", { d: "m15 18-6-6 6-6", key: "1wnfg3" }]];
       var ChevronLeft = createLucideIcon("chevron-left", __iconNode$kA);
       var __iconNode$kz = [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]];
-      var ChevronRight2 = createLucideIcon("chevron-right", __iconNode$kz);
+      var ChevronRight = createLucideIcon("chevron-right", __iconNode$kz);
       var __iconNode$ky = [["path", { d: "m18 15-6-6-6 6", key: "153udz" }]];
       var ChevronUp4 = createLucideIcon("chevron-up", __iconNode$ky);
       var __iconNode$kx = [
@@ -21439,7 +21437,7 @@
         ["path", { d: "M22 10v6", key: "1lu8f3" }],
         ["path", { d: "M6 12.5V16a6 3 0 0 0 12 0v-3.5", key: "1r8lef" }]
       ];
-      var GraduationCap3 = createLucideIcon("graduation-cap", __iconNode$ea);
+      var GraduationCap4 = createLucideIcon("graduation-cap", __iconNode$ea);
       var __iconNode$e9 = [
         ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
         ["path", { d: "M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20", key: "13o1zl" }],
@@ -25490,7 +25488,7 @@
         ],
         ["path", { d: "m8.5 8.5 7 7", key: "rvfmvr" }]
       ];
-      var Pill5 = createLucideIcon("pill", __iconNode$83);
+      var Pill4 = createLucideIcon("pill", __iconNode$83);
       var __iconNode$82 = [
         ["path", { d: "M12 17v5", key: "bb1du9" }],
         ["path", { d: "M15 9.34V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H7.89", key: "znwnzq" }],
@@ -26956,7 +26954,7 @@
         ["path", { d: "M12 8v4", key: "1got3b" }],
         ["path", { d: "M12 16h.01", key: "1drbdi" }]
       ];
-      var ShieldAlert7 = createLucideIcon("shield-alert", __iconNode$5K);
+      var ShieldAlert5 = createLucideIcon("shield-alert", __iconNode$5K);
       var __iconNode$5J = [
         [
           "path",
@@ -30746,7 +30744,7 @@
         ChevronFirst,
         ChevronLast,
         ChevronLeft,
-        ChevronRight: ChevronRight2,
+        ChevronRight,
         ChevronUp: ChevronUp4,
         ChevronsDown,
         ChevronsDownUp,
@@ -31156,7 +31154,7 @@
         GlobeLock,
         Goal,
         Gpu,
-        GraduationCap: GraduationCap3,
+        GraduationCap: GraduationCap4,
         Grape,
         Grid2x2,
         Grid2x2Check,
@@ -31545,7 +31543,7 @@
         Pilcrow,
         PilcrowLeft,
         PilcrowRight,
-        Pill: Pill5,
+        Pill: Pill4,
         PillBottle,
         Pin,
         PinOff,
@@ -31696,7 +31694,7 @@
         Sheet,
         Shell,
         Shield,
-        ShieldAlert: ShieldAlert7,
+        ShieldAlert: ShieldAlert5,
         ShieldBan,
         ShieldCheck: ShieldCheck2,
         ShieldEllipsis,
@@ -32825,10 +32823,10 @@
       exports.ChevronLeftIcon = ChevronLeft;
       exports.ChevronLeftSquare = SquareChevronLeft;
       exports.ChevronLeftSquareIcon = SquareChevronLeft;
-      exports.ChevronRight = ChevronRight2;
+      exports.ChevronRight = ChevronRight;
       exports.ChevronRightCircle = CircleChevronRight;
       exports.ChevronRightCircleIcon = CircleChevronRight;
-      exports.ChevronRightIcon = ChevronRight2;
+      exports.ChevronRightIcon = ChevronRight;
       exports.ChevronRightSquare = SquareChevronRight;
       exports.ChevronRightSquareIcon = SquareChevronRight;
       exports.ChevronUp = ChevronUp4;
@@ -33741,8 +33739,8 @@
       exports.GpuIcon = Gpu;
       exports.Grab = HandGrab;
       exports.GrabIcon = HandGrab;
-      exports.GraduationCap = GraduationCap3;
-      exports.GraduationCapIcon = GraduationCap3;
+      exports.GraduationCap = GraduationCap4;
+      exports.GraduationCapIcon = GraduationCap4;
       exports.Grape = Grape;
       exports.GrapeIcon = Grape;
       exports.Grid = Grid3x3;
@@ -34513,7 +34511,7 @@
       exports.LucideChevronLeft = ChevronLeft;
       exports.LucideChevronLeftCircle = CircleChevronLeft;
       exports.LucideChevronLeftSquare = SquareChevronLeft;
-      exports.LucideChevronRight = ChevronRight2;
+      exports.LucideChevronRight = ChevronRight;
       exports.LucideChevronRightCircle = CircleChevronRight;
       exports.LucideChevronRightSquare = SquareChevronRight;
       exports.LucideChevronUp = ChevronUp4;
@@ -34971,7 +34969,7 @@
       exports.LucideGoal = Goal;
       exports.LucideGpu = Gpu;
       exports.LucideGrab = HandGrab;
-      exports.LucideGraduationCap = GraduationCap3;
+      exports.LucideGraduationCap = GraduationCap4;
       exports.LucideGrape = Grape;
       exports.LucideGrid = Grid3x3;
       exports.LucideGrid2X2 = Grid2x2;
@@ -35419,7 +35417,7 @@
       exports.LucidePilcrowLeft = PilcrowLeft;
       exports.LucidePilcrowRight = PilcrowRight;
       exports.LucidePilcrowSquare = SquarePilcrow;
-      exports.LucidePill = Pill5;
+      exports.LucidePill = Pill4;
       exports.LucidePillBottle = PillBottle;
       exports.LucidePin = Pin;
       exports.LucidePinOff = PinOff;
@@ -35585,7 +35583,7 @@
       exports.LucideSheet = Sheet;
       exports.LucideShell = Shell;
       exports.LucideShield = Shield;
-      exports.LucideShieldAlert = ShieldAlert7;
+      exports.LucideShieldAlert = ShieldAlert5;
       exports.LucideShieldBan = ShieldBan;
       exports.LucideShieldCheck = ShieldCheck2;
       exports.LucideShieldClose = ShieldX;
@@ -36501,10 +36499,10 @@
       exports.PilcrowRightIcon = PilcrowRight;
       exports.PilcrowSquare = SquarePilcrow;
       exports.PilcrowSquareIcon = SquarePilcrow;
-      exports.Pill = Pill5;
+      exports.Pill = Pill4;
       exports.PillBottle = PillBottle;
       exports.PillBottleIcon = PillBottle;
-      exports.PillIcon = Pill5;
+      exports.PillIcon = Pill4;
       exports.Pin = Pin;
       exports.PinIcon = Pin;
       exports.PinOff = PinOff;
@@ -36832,8 +36830,8 @@
       exports.Shell = Shell;
       exports.ShellIcon = Shell;
       exports.Shield = Shield;
-      exports.ShieldAlert = ShieldAlert7;
-      exports.ShieldAlertIcon = ShieldAlert7;
+      exports.ShieldAlert = ShieldAlert5;
+      exports.ShieldAlertIcon = ShieldAlert5;
       exports.ShieldBan = ShieldBan;
       exports.ShieldBanIcon = ShieldBan;
       exports.ShieldCheck = ShieldCheck2;
@@ -37662,8 +37660,8 @@
   var require_react_jsx_runtime_production = __commonJS({
     "node_modules/react/cjs/react-jsx-runtime.production.js"(exports) {
       "use strict";
-      var REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element");
-      var REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment");
+      var REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element");
+      var REACT_FRAGMENT_TYPE = Symbol.for("react.fragment");
       function jsxProd(type, config, maybeKey) {
         var key = null;
         void 0 !== maybeKey && (key = "" + maybeKey);
@@ -45497,35 +45495,33 @@
         for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
         return n;
       }
-      function _arrayWithHoles(r) {
-        if (Array.isArray(r)) return r;
-      }
-      function _iterableToArrayLimit(r, l) {
-        var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-        if (null != t) {
-          var e, n, i, u, a = [], f = true, o = false;
+      function _iterableToArrayLimit(r, t) {
+        var e = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+        if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
+        if (null != e) {
+          var l, n, i, a, u = [], o = true, f = false;
           try {
-            if (i = (t = t.call(r)).next, 0 === l) {
-              if (Object(t) !== t) return;
-              f = false;
-            } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = true) ;
+            if (i = (e = e.call(r)).next, 0 === t) {
+              if (Object(e) !== e) return;
+              o = false;
+            } else for (; !(o = (l = i.call(e)).done) && (u.push(l.value), u.length !== t); o = true) ;
           } catch (r2) {
-            o = true, n = r2;
+            f = true, n = r2;
           } finally {
             try {
-              if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return;
+              if (!o && null != e.return && (a = e.return(), Object(a) !== a)) return;
             } finally {
-              if (o) throw n;
+              if (f) throw n;
             }
           }
-          return a;
+          return u;
         }
       }
       function _nonIterableRest() {
         throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
       }
       function _slicedToArray(r, e) {
-        return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
+        return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
       }
       function _unsupportedIterableToArray(r, a) {
         if (r) {
@@ -45582,6 +45578,7 @@
         return this._invoke("return", e);
       };
       var entries = Object.entries;
+      var objectKeys = Object.keys;
       var setPrototypeOf = Object.setPrototypeOf;
       var isFrozen = Object.isFrozen;
       var getPrototypeOf = Object.getPrototypeOf;
@@ -45607,7 +45604,6 @@
         return new Func(...args);
       };
       var arrayForEach = unapply(Array.prototype.forEach);
-      Array.prototype.indexOf;
       var arrayLastIndexOf = unapply(Array.prototype.lastIndexOf);
       var arrayPop = unapply(Array.prototype.pop);
       var arrayPush = unapply(Array.prototype.push);
@@ -45617,6 +45613,10 @@
       var setCreate = unconstruct(Set);
       var setAdd = unapply(Set.prototype.add);
       var setHas = unapply(Set.prototype.has);
+      var setDelete = unapply(Set.prototype.delete);
+      var mapCreate = unconstruct(Map);
+      var mapGet = unapply(Map.prototype.get);
+      var mapSet = unapply(Map.prototype.set);
       var stringToLowerCase = unapply(String.prototype.toLowerCase);
       var stringToString = unapply(String.prototype.toString);
       var stringMatch = unapply(String.prototype.match);
@@ -45629,11 +45629,14 @@
       var symbolToString = typeof Symbol === "undefined" ? null : unapply(Symbol.prototype.toString);
       var objectHasOwnProperty = unapply(Object.prototype.hasOwnProperty);
       var objectToString = unapply(Object.prototype.toString);
-      var regExpTest = unapply(RegExp.prototype.test);
+      var regExpTestRaw = RegExp.prototype.test;
+      var regExpTest = function regExpTest2(regExp, value) {
+        if (regExp instanceof RegExp) regExp.lastIndex = 0;
+        return apply(regExpTestRaw, regExp, [value]);
+      };
       var typeErrorCreate = unconstruct(TypeError);
       function unapply(func) {
         return function(thisArg) {
-          if (thisArg instanceof RegExp) thisArg.lastIndex = 0;
           for (var _len3 = arguments.length, args = new Array(_len3 > 1 ? _len3 - 1 : 0), _key3 = 1; _key3 < _len3; _key3++) args[_key3 - 1] = arguments[_key3];
           return apply(func, thisArg, args);
         };
@@ -45679,6 +45682,13 @@
           }
         }
         return newObject;
+      }
+      function cloneSet(set) {
+        const newSet = create(null);
+        const keys = objectKeys(set);
+        let l = keys.length;
+        while (l--) newSet[keys[l]] = set[keys[l]];
+        return newSet;
       }
       function stringifyValue(value) {
         switch (typeof value) {
@@ -45732,6 +45742,7 @@
         return null;
       }
       function isRegex(value) {
+        if (!value) return false;
         try {
           regExpTest(value, "");
           return true;
@@ -45874,8 +45885,6 @@
         "defs",
         "desc",
         "ellipse",
-        "enterkeyhint",
-        "exportparts",
         "filter",
         "font",
         "g",
@@ -45883,14 +45892,12 @@
         "glyphref",
         "hkern",
         "image",
-        "inputmode",
         "line",
         "lineargradient",
         "marker",
         "mask",
         "metadata",
         "mpath",
-        "part",
         "path",
         "pattern",
         "polygon",
@@ -46390,6 +46397,9 @@
       var MUSTACHE_EXPR = seal(/{{[\w\W]*|^[\w\W]*}}/g);
       var ERB_EXPR = seal(/<%[\w\W]*|^[\w\W]*%>/g);
       var TMPLIT_EXPR = seal(/\${[\w\W]*/g);
+      var TMPL_MARKER = seal(/{{|}}|\${|<%|%>/);
+      var NON_WHITESPACE = seal(/[^\t\n\f\r ]/);
+      var NUL = seal(/\u0000/g);
       var DATA_ATTR = seal(/^data-[\-\w.\u00B7-\uFFFF]+$/);
       var ARIA_ATTR = seal(/^aria-[\-\w]+$/);
       var IS_ALLOWED_URI = seal(/^(?:(?:(?:f|ht)tps?|mailto|tel|callto|sms|cid|xmpp|matrix):|[^a-z]|[a-z+.\-]+(?:[^a-z+.\-:]|$))/i);
@@ -46399,21 +46409,18 @@
       var CUSTOM_ELEMENT = seal(/^[a-z][.\w]*(-[.\w]+)+$/i);
       var ELEMENT_MARKUP_PROBE = seal(/<[/\w!]/g);
       var COMMENT_MARKUP_PROBE = seal(/<[/\w]/g);
+      var COMMENT_UNSAFE = seal(/<[/\w]|^-?>|--!?>|<!-$/g);
       var FALLBACK_TAG_CLOSE = seal(/<\/no(script|embed|frames)/i);
       var SELF_CLOSING_TAG = seal(/\/>/i);
+      var ATTR_VALUE_BREAKOUT = seal(/((--!?|])>)|<\/(style|script|title|xmp|textarea|noscript|iframe|noembed|noframes)/i);
+      var LEADING_WHITESPACE = seal(/^[\r\n\t ]+/);
       var NODE_TYPE = {
         element: 1,
-        attribute: 2,
         text: 3,
-        cdataSection: 4,
-        entityReference: 5,
-        entityNode: 6,
         processingInstruction: 7,
         comment: 8,
         document: 9,
-        documentType: 10,
-        documentFragment: 11,
-        notation: 12
+        documentFragment: 11
       };
       var LITERAL_TEXT_ELEMENTS = freeze(addToSet({}, [
         "style",
@@ -46424,6 +46431,27 @@
         "noframes",
         "plaintext",
         "noscript"
+      ]));
+      var ESCAPABLE_TEXT_ELEMENTS = freeze(addToSet({}, ["textarea", "title"]));
+      var VOID_ELEMENTS = freeze(addToSet({}, [
+        "area",
+        "base",
+        "basefont",
+        "bgsound",
+        "br",
+        "col",
+        "embed",
+        "frame",
+        "hr",
+        "img",
+        "input",
+        "keygen",
+        "link",
+        "meta",
+        "param",
+        "source",
+        "track",
+        "wbr"
       ]));
       var getGlobal = function getGlobal2() {
         return typeof window === "undefined" ? null : window;
@@ -46462,16 +46490,16 @@
         };
       };
       var _resolveSetOption = function _resolveSetOption2(cfg, key, fallback, options) {
-        return objectHasOwnProperty(cfg, key) && arrayIsArray(cfg[key]) ? addToSet(options.base ? clone(options.base) : {}, cfg[key], options.transform) : fallback;
+        return objectHasOwnProperty(cfg, key) && arrayIsArray(cfg[key]) ? addToSet(options.base ? cloneSet(options.base) : {}, cfg[key], options.transform) : fallback;
       };
-      var _resolveObjectOption = function _resolveObjectOption2(cfg, key, makeFallback) {
+      var _resolveObjectOption = function _resolveObjectOption2(cfg, key, fallback) {
         const value = objectHasOwnProperty(cfg, key) ? cfg[key] : void 0;
-        return value && typeof value === "object" ? clone(value) : makeFallback();
+        return value && typeof value === "object" ? clone(value) : fallback;
       };
       function createDOMPurify() {
         let window2 = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : getGlobal();
         const DOMPurify = (root) => createDOMPurify(root);
-        DOMPurify.version = "3.4.17";
+        DOMPurify.version = "3.5.1";
         DOMPurify.removed = [];
         if (!window2 || !window2.document || window2.document.nodeType !== NODE_TYPE.document || !window2.Element) {
           DOMPurify.isSupported = false;
@@ -46480,14 +46508,10 @@
         let document2 = window2.document;
         const originalDocument = document2;
         const currentScript = originalDocument.currentScript;
-        window2.DocumentFragment;
-        const HTMLTemplateElement = window2.HTMLTemplateElement, Node2 = window2.Node, Element = window2.Element, NodeFilter = window2.NodeFilter;
-        window2.NamedNodeMap === void 0 && (window2.NamedNodeMap || window2.MozNamedAttrMap);
-        window2.HTMLFormElement;
-        const DOMParser2 = window2.DOMParser, trustedTypes = window2.trustedTypes;
+        const HTMLTemplateElement = window2.HTMLTemplateElement, Node2 = window2.Node, Element = window2.Element, NodeFilter = window2.NodeFilter, DOMParser2 = window2.DOMParser, MutationObserver = window2.MutationObserver, trustedTypes = window2.trustedTypes;
         const ElementPrototype = Element.prototype;
-        const cloneNode = lookupGetter(ElementPrototype, "cloneNode");
         const remove = lookupGetter(ElementPrototype, "remove");
+        const removeChild = lookupGetter(ElementPrototype, "removeChild");
         const removeAttributeNode = lookupGetter(ElementPrototype, "removeAttributeNode");
         const getNextSibling = lookupGetter(ElementPrototype, "nextSibling");
         const getChildNodes = lookupGetter(ElementPrototype, "childNodes");
@@ -46506,6 +46530,9 @@
         const getNamespaceURI = lookupAccessor(ElementPrototype, "namespaceURI");
         const _readNamespaceURI = function _readNamespaceURI2(element) {
           return getNamespaceURI ? getNamespaceURI(element) : element.namespaceURI;
+        };
+        const _readAttributes = function _readAttributes2(node) {
+          return _readNodeType(node) === NODE_TYPE.element ? getAttributes(node) : null;
         };
         if (typeof HTMLTemplateElement === "function") {
           const template = document2.createElement("template");
@@ -46527,6 +46554,9 @@
           } finally {
             IN_TRUSTED_TYPES_POLICY--;
           }
+        };
+        const _signOutput = function _signOutput2(html2) {
+          return trustedTypesPolicy && RETURN_TRUSTED_TYPE ? _createTrustedHTML(html2) : html2;
         };
         const _createTrustedScriptURL = function _createTrustedScriptURL2(scriptUrl) {
           _assertNotInTrustedTypesPolicy();
@@ -46565,26 +46595,7 @@
           ...mathMl,
           ...xml
         ]);
-        let CUSTOM_ELEMENT_HANDLING = Object.seal(create(null, {
-          tagNameCheck: {
-            writable: true,
-            configurable: false,
-            enumerable: true,
-            value: null
-          },
-          attributeNameCheck: {
-            writable: true,
-            configurable: false,
-            enumerable: true,
-            value: null
-          },
-          allowCustomizedBuiltInElements: {
-            writable: true,
-            configurable: false,
-            enumerable: true,
-            value: false
-          }
-        }));
+        let CUSTOM_ELEMENT_HANDLING = null;
         let FORBID_TAGS = null;
         let FORBID_ATTR = null;
         const EXTRA_ELEMENT_HANDLING = Object.seal(create(null, {
@@ -46621,7 +46632,8 @@
         let KEEP_CONTENT = true;
         let IN_PLACE = false;
         let IN_PLACE_VISITED = null;
-        let USE_PROFILES = {};
+        let IN_PLACE_RETURNS = null;
+        let USE_PROFILES = false;
         let FORBID_CONTENTS = null;
         const DEFAULT_FORBID_CONTENTS = addToSet({}, [
           "annotation-xml",
@@ -46688,16 +46700,17 @@
           SVG_NAMESPACE,
           HTML_NAMESPACE
         ], stringToString);
-        const DEFAULT_MATHML_TEXT_INTEGRATION_POINTS = freeze([
+        const DEFAULT_MATHML_TEXT_INTEGRATION_POINTS = freeze(addToSet({}, [
           "mi",
           "mo",
           "mn",
           "ms",
           "mtext"
-        ]);
-        let MATHML_TEXT_INTEGRATION_POINTS = addToSet({}, DEFAULT_MATHML_TEXT_INTEGRATION_POINTS);
-        const DEFAULT_HTML_INTEGRATION_POINTS = freeze(["annotation-xml"]);
-        let HTML_INTEGRATION_POINTS = addToSet({}, DEFAULT_HTML_INTEGRATION_POINTS);
+        ]));
+        let MATHML_TEXT_INTEGRATION_POINTS = null;
+        const DEFAULT_HTML_INTEGRATION_POINTS = freeze(addToSet({}, ["annotation-xml"]));
+        let HTML_INTEGRATION_POINTS = null;
+        const DEFAULT_CUSTOM_ELEMENT_HANDLING = freeze(create(null));
         const COMMON_SVG_AND_HTML_ELEMENTS = addToSet({}, [
           "title",
           "style",
@@ -46710,13 +46723,13 @@
         const DEFAULT_PARSER_MEDIA_TYPE = "text/html";
         let transformCaseFunc = null;
         let CONFIG = null;
+        let ACTIVE_CONFIG = null;
         const formElement = document2.createElement("form");
         const isRegexOrFunction = function isRegexOrFunction2(testValue) {
           return testValue instanceof RegExp || testValue instanceof Function;
         };
         const _parseConfig = function _parseConfig2() {
           let cfg = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
-          if (CONFIG && CONFIG === cfg) return;
           if (!cfg || typeof cfg !== "object") cfg = {};
           cfg = clone(cfg);
           PARSER_MEDIA_TYPE = SUPPORTED_PARSER_MEDIA_TYPES.indexOf(cfg.PARSER_MEDIA_TYPE) === -1 ? DEFAULT_PARSER_MEDIA_TYPE : cfg.PARSER_MEDIA_TYPE;
@@ -46733,8 +46746,8 @@
             base: DEFAULT_DATA_URI_TAGS
           });
           FORBID_CONTENTS = _resolveSetOption(cfg, "FORBID_CONTENTS", DEFAULT_FORBID_CONTENTS, { transform: transformCaseFunc });
-          FORBID_TAGS = _resolveSetOption(cfg, "FORBID_TAGS", clone({}), { transform: transformCaseFunc });
-          FORBID_ATTR = _resolveSetOption(cfg, "FORBID_ATTR", clone({}), { transform: transformCaseFunc });
+          FORBID_TAGS = _resolveSetOption(cfg, "FORBID_TAGS", create(null), { transform: transformCaseFunc });
+          FORBID_ATTR = _resolveSetOption(cfg, "FORBID_ATTR", create(null), { transform: transformCaseFunc });
           USE_PROFILES = objectHasOwnProperty(cfg, "USE_PROFILES") ? cfg.USE_PROFILES && typeof cfg.USE_PROFILES === "object" ? clone(cfg.USE_PROFILES) : cfg.USE_PROFILES : false;
           ALLOW_ARIA_ATTR = cfg.ALLOW_ARIA_ATTR !== false;
           ALLOW_DATA_ATTR = cfg.ALLOW_DATA_ATTR !== false;
@@ -46753,9 +46766,9 @@
           IN_PLACE = cfg.IN_PLACE || false;
           IS_ALLOWED_URI$1 = isRegex(cfg.ALLOWED_URI_REGEXP) ? cfg.ALLOWED_URI_REGEXP : IS_ALLOWED_URI;
           NAMESPACE = typeof cfg.NAMESPACE === "string" ? cfg.NAMESPACE : HTML_NAMESPACE;
-          MATHML_TEXT_INTEGRATION_POINTS = _resolveObjectOption(cfg, "MATHML_TEXT_INTEGRATION_POINTS", () => addToSet({}, DEFAULT_MATHML_TEXT_INTEGRATION_POINTS));
-          HTML_INTEGRATION_POINTS = _resolveObjectOption(cfg, "HTML_INTEGRATION_POINTS", () => addToSet({}, DEFAULT_HTML_INTEGRATION_POINTS));
-          const customElementHandling = _resolveObjectOption(cfg, "CUSTOM_ELEMENT_HANDLING", () => create(null));
+          MATHML_TEXT_INTEGRATION_POINTS = _resolveObjectOption(cfg, "MATHML_TEXT_INTEGRATION_POINTS", DEFAULT_MATHML_TEXT_INTEGRATION_POINTS);
+          HTML_INTEGRATION_POINTS = _resolveObjectOption(cfg, "HTML_INTEGRATION_POINTS", DEFAULT_HTML_INTEGRATION_POINTS);
+          const customElementHandling = _resolveObjectOption(cfg, "CUSTOM_ELEMENT_HANDLING", DEFAULT_CUSTOM_ELEMENT_HANDLING);
           CUSTOM_ELEMENT_HANDLING = create(null);
           if (objectHasOwnProperty(customElementHandling, "tagNameCheck") && isRegexOrFunction(customElementHandling.tagNameCheck)) CUSTOM_ELEMENT_HANDLING.tagNameCheck = customElementHandling.tagNameCheck;
           if (objectHasOwnProperty(customElementHandling, "attributeNameCheck") && isRegexOrFunction(customElementHandling.attributeNameCheck)) CUSTOM_ELEMENT_HANDLING.attributeNameCheck = customElementHandling.attributeNameCheck;
@@ -46764,6 +46777,7 @@
           if (SAFE_FOR_TEMPLATES) ALLOW_DATA_ATTR = false;
           if (RETURN_DOM_FRAGMENT) RETURN_DOM = true;
           if (USE_PROFILES) {
+            if ((objectHasOwnProperty(cfg, "ALLOWED_TAGS") || objectHasOwnProperty(cfg, "ALLOWED_ATTR")) && typeof console !== "undefined" && typeof console.warn === "function") console.warn("DOMPurify: USE_PROFILES overrides ALLOWED_TAGS and ALLOWED_ATTR. Do not use these options together.");
             ALLOWED_TAGS = addToSet({}, text);
             ALLOWED_ATTR = create(null);
             if (USE_PROFILES.html === true) {
@@ -46791,19 +46805,19 @@
           if (objectHasOwnProperty(cfg, "ADD_TAGS")) {
             if (typeof cfg.ADD_TAGS === "function") EXTRA_ELEMENT_HANDLING.tagCheck = cfg.ADD_TAGS;
             else if (arrayIsArray(cfg.ADD_TAGS)) {
-              if (ALLOWED_TAGS === DEFAULT_ALLOWED_TAGS) ALLOWED_TAGS = clone(ALLOWED_TAGS);
+              if (ALLOWED_TAGS === DEFAULT_ALLOWED_TAGS) ALLOWED_TAGS = cloneSet(ALLOWED_TAGS);
               addToSet(ALLOWED_TAGS, cfg.ADD_TAGS, transformCaseFunc);
             }
           }
           if (objectHasOwnProperty(cfg, "ADD_ATTR")) {
             if (typeof cfg.ADD_ATTR === "function") EXTRA_ELEMENT_HANDLING.attributeCheck = cfg.ADD_ATTR;
             else if (arrayIsArray(cfg.ADD_ATTR)) {
-              if (ALLOWED_ATTR === DEFAULT_ALLOWED_ATTR) ALLOWED_ATTR = clone(ALLOWED_ATTR);
+              if (ALLOWED_ATTR === DEFAULT_ALLOWED_ATTR) ALLOWED_ATTR = cloneSet(ALLOWED_ATTR);
               addToSet(ALLOWED_ATTR, cfg.ADD_ATTR, transformCaseFunc);
             }
           }
           if (objectHasOwnProperty(cfg, "ADD_FORBID_CONTENTS") && arrayIsArray(cfg.ADD_FORBID_CONTENTS)) {
-            if (FORBID_CONTENTS === DEFAULT_FORBID_CONTENTS) FORBID_CONTENTS = clone(FORBID_CONTENTS);
+            if (FORBID_CONTENTS === DEFAULT_FORBID_CONTENTS) FORBID_CONTENTS = cloneSet(FORBID_CONTENTS);
             addToSet(FORBID_CONTENTS, cfg.ADD_FORBID_CONTENTS, transformCaseFunc);
           }
           if (KEEP_CONTENT) ALLOWED_TAGS["#text"] = true;
@@ -46813,7 +46827,7 @@
             "body"
           ]);
           if (ALLOWED_TAGS.table) {
-            addToSet(ALLOWED_TAGS, ["tbody"]);
+            ALLOWED_TAGS.tbody = true;
             delete FORBID_TAGS.tbody;
           }
           if (cfg.TRUSTED_TYPES_POLICY) {
@@ -46834,8 +46848,7 @@
             if (trustedTypesPolicy === void 0) trustedTypesPolicy = _getDefaultTrustedTypesPolicy();
             if (trustedTypesPolicy && typeof emptyHTML === "string") emptyHTML = _createTrustedHTML("");
           }
-          if (freeze) freeze(cfg);
-          CONFIG = cfg;
+          CONFIG = freeze(cfg);
         };
         const ALL_SVG_TAGS = addToSet({}, [
           ...svg$1,
@@ -46843,43 +46856,40 @@
           ...svgDisallowed
         ]);
         const ALL_MATHML_TAGS = addToSet({}, [...mathMl$1, ...mathMlDisallowed]);
-        const _checkSvgNamespace = function _checkSvgNamespace2(tagName, parent, parentTagName) {
-          if (parent.namespaceURI === HTML_NAMESPACE) return tagName === "svg";
-          if (parent.namespaceURI === MATHML_NAMESPACE) return tagName === "svg" && (parentTagName === "annotation-xml" || MATHML_TEXT_INTEGRATION_POINTS[parentTagName]);
+        const _checkSvgNamespace = function _checkSvgNamespace2(tagName, parentNamespace, parentTagName) {
+          if (parentNamespace === HTML_NAMESPACE) return tagName === "svg";
+          if (parentNamespace === MATHML_NAMESPACE) return tagName === "svg" && (parentTagName === "annotation-xml" || MATHML_TEXT_INTEGRATION_POINTS[parentTagName]);
           return Boolean(ALL_SVG_TAGS[tagName]);
         };
-        const _checkMathMlNamespace = function _checkMathMlNamespace2(tagName, parent, parentTagName) {
-          if (parent.namespaceURI === HTML_NAMESPACE) return tagName === "math";
-          if (parent.namespaceURI === SVG_NAMESPACE) return tagName === "math" && HTML_INTEGRATION_POINTS[parentTagName];
+        const _checkMathMlNamespace = function _checkMathMlNamespace2(tagName, parentNamespace, parentTagName) {
+          if (parentNamespace === HTML_NAMESPACE) return tagName === "math";
+          if (parentNamespace === SVG_NAMESPACE) return tagName === "math" && HTML_INTEGRATION_POINTS[parentTagName];
           return Boolean(ALL_MATHML_TAGS[tagName]);
         };
-        const _checkHtmlNamespace = function _checkHtmlNamespace2(tagName, parent, parentTagName) {
-          if (parent.namespaceURI === SVG_NAMESPACE && !HTML_INTEGRATION_POINTS[parentTagName]) return false;
-          if (parent.namespaceURI === MATHML_NAMESPACE && !MATHML_TEXT_INTEGRATION_POINTS[parentTagName]) return false;
+        const _checkHtmlNamespace = function _checkHtmlNamespace2(tagName, parentNamespace, parentTagName) {
+          if (parentNamespace === SVG_NAMESPACE && !HTML_INTEGRATION_POINTS[parentTagName]) return false;
+          if (parentNamespace === MATHML_NAMESPACE && !MATHML_TEXT_INTEGRATION_POINTS[parentTagName]) return false;
           return !ALL_MATHML_TAGS[tagName] && (COMMON_SVG_AND_HTML_ELEMENTS[tagName] || !ALL_SVG_TAGS[tagName]);
         };
         const _checkValidNamespace = function _checkValidNamespace2(element) {
           const elementNamespace = _readNamespaceURI(element);
           const tagName = stringToLowerCase(_readNodeName(element));
           const parentNode = getParentNode(element);
-          let parent;
-          let parentTagName;
+          let parentNamespace = NAMESPACE;
+          let parentTagName = "template";
           if (parentNode && _readNodeType(parentNode) === NODE_TYPE.element) {
-            parent = { namespaceURI: _readNamespaceURI(parentNode) };
+            parentNamespace = _readNamespaceURI(parentNode);
             parentTagName = stringToLowerCase(_readNodeName(parentNode));
-          } else {
-            parent = { namespaceURI: NAMESPACE };
-            parentTagName = "template";
           }
           if (!ALLOWED_NAMESPACES[elementNamespace]) return false;
-          if (elementNamespace === SVG_NAMESPACE) return _checkSvgNamespace(tagName, parent, parentTagName);
-          if (elementNamespace === MATHML_NAMESPACE) return _checkMathMlNamespace(tagName, parent, parentTagName);
-          if (elementNamespace === HTML_NAMESPACE) return _checkHtmlNamespace(tagName, parent, parentTagName);
-          if (PARSER_MEDIA_TYPE === "application/xhtml+xml" && ALLOWED_NAMESPACES[elementNamespace]) return true;
-          return false;
+          if (elementNamespace === SVG_NAMESPACE) return _checkSvgNamespace(tagName, parentNamespace, parentTagName);
+          if (elementNamespace === MATHML_NAMESPACE) return _checkMathMlNamespace(tagName, parentNamespace, parentTagName);
+          if (elementNamespace === HTML_NAMESPACE) return _checkHtmlNamespace(tagName, parentNamespace, parentTagName);
+          return PARSER_MEDIA_TYPE === "application/xhtml+xml";
         };
         const _forceRemove = function _forceRemove2(node) {
           arrayPush(DOMPurify.removed, { element: node });
+          _unmarkVisited(node);
           try {
             getParentNode(node).removeChild(node);
           } catch (_) {
@@ -46902,16 +46912,11 @@
           const childNodes = getChildNodes(root);
           if (childNodes) arrayForEach(arraySlice(childNodes), (child) => {
             try {
-              remove(child);
+              removeChild(root, child);
             } catch (_) {
             }
           });
-          const attributes = _readNodeType(root) === NODE_TYPE.element ? getAttributes(root) : null;
-          if (attributes) for (let i = attributes.length - 1; i >= 0; --i) {
-            const attribute = attributes[i];
-            const name = attribute && attribute.name;
-            if (typeof name === "string") _stripAttributeNode(root, attribute, name);
-          }
+          if (_readNodeType(root) === NODE_TYPE.element) _stripAttributes(root, false);
         };
         const _removeAttribute = function _removeAttribute2(name, element, attr) {
           if (!attr) try {
@@ -46923,14 +46928,10 @@
             attribute: attr || null,
             from: element
           });
-          try {
-            if (attr) removeAttributeNode(element, attr);
-            else element.removeAttribute(name);
+          if (attr) _stripAttributeNode(element, attr, name);
+          else try {
+            element.removeAttribute(name);
           } catch (_) {
-            try {
-              element.removeAttribute(name);
-            } catch (_2) {
-            }
           }
           if (name === "is") {
             if (RETURN_DOM || RETURN_DOM_FRAGMENT) try {
@@ -46943,14 +46944,13 @@
             }
           }
         };
-        const _stripDisallowedAttributes = function _stripDisallowedAttributes2(element) {
+        const _stripAttributes = function _stripAttributes2(element, keepAllowed) {
           const attributes = getAttributes(element);
           if (!attributes) return;
           for (let i = attributes.length - 1; i >= 0; --i) {
             const attribute = attributes[i];
             const name = attribute && attribute.name;
-            if (typeof name !== "string" || ALLOWED_ATTR[transformCaseFunc(name)]) continue;
-            _stripAttributeNode(element, attribute, name);
+            if (typeof name === "string" && !(keepAllowed && ALLOWED_ATTR[transformCaseFunc(name)])) _stripAttributeNode(element, attribute, name);
           }
         };
         const _walkTree = function _walkTree2(root, visit) {
@@ -46969,7 +46969,7 @@
         };
         const _neutralizeSubtree = function _neutralizeSubtree2(root) {
           _walkTree(root, (node) => {
-            if (_readNodeType(node) === NODE_TYPE.element) _stripDisallowedAttributes(node);
+            if (_readNodeType(node) === NODE_TYPE.element) _stripAttributes(node, true);
           });
         };
         const _collectLiveNodes = function _collectLiveNodes2(root) {
@@ -46979,13 +46979,31 @@
           }, true);
           return nodes;
         };
+        const _observeMirrorTargets = function _observeMirrorTargets2(before) {
+          let observer = null;
+          if (!MutationObserver) return observer;
+          arrayForEach(before, (node) => {
+            if (_readNodeType(node) === NODE_TYPE.element && transformCaseFunc(_readNodeName(node)) === "selectedcontent") {
+              observer = observer || new MutationObserver(() => void 0);
+              observer.observe(node, { childList: true });
+            }
+          });
+          return observer;
+        };
+        const _neutralizeMirrorCopies = function _neutralizeMirrorCopies2(observer) {
+          arrayForEach(observer.takeRecords(), (record) => {
+            arrayForEach(record.addedNodes, _neutralizeSubtree);
+            arrayForEach(record.removedNodes, _neutralizeSubtree);
+          });
+          observer.disconnect();
+        };
         const _neutralizeEscapedElements = function _neutralizeEscapedElements2(root, before) {
           const reachable = setCreate();
           arrayForEach(_collectLiveNodes(root), (node) => {
             if (_readNodeType(node) === NODE_TYPE.element) setAdd(reachable, node);
           });
           arrayForEach(before, (node) => {
-            if (_readNodeType(node) === NODE_TYPE.element && !setHas(reachable, node)) _stripDisallowedAttributes(node);
+            if (_readNodeType(node) === NODE_TYPE.element && !setHas(reachable, node)) _stripAttributes(node, true);
           });
         };
         const _neutralizeDiscarded = function _neutralizeDiscarded2(root, before) {
@@ -46998,6 +47016,10 @@
           });
           _neutralizeEscapedElements(root, before);
           return rootRemoved;
+        };
+        const _failClosed = function _failClosed2(root, before) {
+          _neutralizeRoot(root);
+          _neutralizeDiscarded(root, before);
         };
         const MAX_UNVISITED_ROUNDS = 8;
         const _sanitizeUnvisitedNodes = function _sanitizeUnvisitedNodes2(root, before) {
@@ -47033,13 +47055,21 @@
           while (node = iterator.nextNode()) {
             if (!setHas(original, node) || setHas(IN_PLACE_VISITED, node)) continue;
             if (inShadow) _executeHooks(hooks.uponSanitizeShadowNode, node, null);
-            _sanitizeElements(node, root);
-            _sanitizeAttributes(node, root);
-            if (_isDocumentFragment(node.content)) _sanitizeShadowDOM2(node.content);
+            _sanitizeNode(node, root);
           }
         };
         const _markVisited = function _markVisited2(node) {
-          if (IN_PLACE_VISITED) setAdd(IN_PLACE_VISITED, node);
+          if (!IN_PLACE_VISITED) return;
+          setAdd(IN_PLACE_VISITED, node);
+          const returns = mapGet(IN_PLACE_RETURNS, node);
+          if (returns === void 0) return;
+          if (returns >= MAX_UNVISITED_ROUNDS) throw typeErrorCreate("the tree kept changing during in-place sanitization; refusing to return it");
+          mapSet(IN_PLACE_RETURNS, node, returns + 1);
+        };
+        const _unmarkVisited = function _unmarkVisited2(node) {
+          if (!IN_PLACE_VISITED) return;
+          setDelete(IN_PLACE_VISITED, node);
+          if (mapGet(IN_PLACE_RETURNS, node) === void 0) mapSet(IN_PLACE_RETURNS, node, 0);
         };
         const _isPatchLinkageAttribute = function _isPatchLinkageAttribute2(lcName, lcTag) {
           if (!SAFE_FOR_XML) return false;
@@ -47074,7 +47104,7 @@
           let leadingWhitespace = null;
           if (FORCE_BODY) dirty = "<remove></remove>" + dirty;
           else {
-            const matches = stringMatch(dirty, /^[\r\n\t ]+/);
+            const matches = stringMatch(dirty, LEADING_WHITESPACE);
             leadingWhitespace = matches && matches[0];
           }
           if (PARSER_MEDIA_TYPE === "application/xhtml+xml" && NAMESPACE === HTML_NAMESPACE) dirty = '<html xmlns="http://www.w3.org/1999/xhtml"><head></head><body>' + dirty + "</body></html>";
@@ -47096,8 +47126,9 @@
           return WHOLE_DOCUMENT ? doc.documentElement : body;
         };
         const _createNodeIterator = function _createNodeIterator2(root) {
+          let characterDataOnly = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : false;
           const doc = getOwnerDocument ? getOwnerDocument(root) : root.ownerDocument;
-          return createNodeIterator.call(doc || root, root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_COMMENT | NodeFilter.SHOW_TEXT | NodeFilter.SHOW_PROCESSING_INSTRUCTION | NodeFilter.SHOW_CDATA_SECTION, null);
+          return createNodeIterator.call(doc || root, root, (characterDataOnly ? 0 : NodeFilter.SHOW_ELEMENT) | NodeFilter.SHOW_COMMENT | NodeFilter.SHOW_TEXT | NodeFilter.SHOW_PROCESSING_INSTRUCTION | NodeFilter.SHOW_CDATA_SECTION, null);
         };
         const _stripTemplateExpressions = function _stripTemplateExpressions2(value) {
           value = stringReplace(value, MUSTACHE_EXPR$1, " ");
@@ -47113,13 +47144,64 @@
             if (_isDocumentFragment(tmpl.content)) _scrubTemplateExpressions2(tmpl.content);
           });
         };
+        const TABLE_STRUCTURE = "table,tbody,thead,tfoot,tr,colgroup";
+        const TABLE_CONTENT = addToSet({}, [
+          "caption",
+          "colgroup",
+          "col",
+          "thead",
+          "tbody",
+          "tfoot",
+          "tr",
+          "td",
+          "th",
+          "style",
+          "script",
+          "template"
+        ]);
+        const _fosterTableContent = function _fosterTableContent2(root) {
+          var _root$querySelectorAl;
+          if (PARSER_MEDIA_TYPE === "application/xhtml+xml") return;
+          const structures = (_root$querySelectorAl = root.querySelectorAll) === null || _root$querySelectorAl === void 0 ? void 0 : _root$querySelectorAl.call(root, TABLE_STRUCTURE);
+          if (!structures || structures.length === 0) return;
+          arrayForEach(structures, (structure) => {
+            arrayForEach(arraySlice(getChildNodes(structure)), (child) => {
+              const nodeType = _readNodeType(child);
+              if (!(nodeType === NODE_TYPE.text ? regExpTest(NON_WHITESPACE, child.data) : nodeType === NODE_TYPE.element && !TABLE_CONTENT[stringToLowerCase(_readNodeName(child))])) return;
+              let table = structure;
+              while (table && stringToLowerCase(_readNodeName(table)) !== "table") table = table === root ? null : getParentNode(table);
+              const tableParent = table && table !== root ? getParentNode(table) : null;
+              if (tableParent) try {
+                tableParent.insertBefore(child, table);
+              } catch (_) {
+              }
+            });
+          });
+        };
         const _scrubOwnCharacterData = function _scrubOwnCharacterData2(node) {
+          _fosterTableContent(node);
           node.normalize();
-          const doc = getOwnerDocument ? getOwnerDocument(node) : node.ownerDocument;
-          const walker = createNodeIterator.call(doc || node, node, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_COMMENT | NodeFilter.SHOW_CDATA_SECTION | NodeFilter.SHOW_PROCESSING_INSTRUCTION, null);
+          const walker = _createNodeIterator(node, true);
+          let previousText = null;
           let currentNode = walker.nextNode();
           while (currentNode) {
-            currentNode.data = _stripTemplateExpressions(currentNode.data);
+            let data = currentNode.data;
+            if (regExpTest(NUL, data)) {
+              data = stringReplace(data, NUL, "");
+              currentNode.data = data;
+            }
+            if (regExpTest(TMPL_MARKER, data)) {
+              data = _stripTemplateExpressions(data);
+              currentNode.data = data;
+            }
+            if (data && _readNodeType(currentNode) === NODE_TYPE.text) {
+              if (previousText) {
+                const tail = previousText.data;
+                const boundary = tail[tail.length - 1] + data[0];
+                if (regExpTest(TMPL_MARKER, boundary)) previousText.data = _stripTemplateExpressions(tail + data[0]);
+              }
+              previousText = currentNode;
+            }
             currentNode = walker.nextNode();
           }
         };
@@ -47129,21 +47211,20 @@
           if (transformCaseFunc(realTagName) !== "form") return false;
           return typeof element.nodeName !== "string" || typeof element.textContent !== "string" || typeof element.removeChild !== "function" || element.attributes !== getAttributes(element) || typeof element.removeAttribute !== "function" || typeof element.removeAttributeNode !== "function" || typeof element.getAttributeNode !== "function" || typeof element.setAttribute !== "function" || typeof element.namespaceURI !== "string" || typeof element.insertBefore !== "function" || typeof element.hasChildNodes !== "function" || element.nodeType !== getNodeType(element) || element.childNodes !== getChildNodes(element);
         };
-        const _isDocumentFragment = function _isDocumentFragment2(value) {
-          if (!getNodeType || typeof value !== "object" || value === null) return false;
+        const _nodeTypeOf = function _nodeTypeOf2(value) {
+          if (!getNodeType || typeof value !== "object" || value === null) return null;
           try {
-            return getNodeType(value) === NODE_TYPE.documentFragment;
+            const nodeType = getNodeType(value);
+            return typeof nodeType === "number" ? nodeType : null;
           } catch (_) {
-            return false;
+            return null;
           }
         };
+        const _isDocumentFragment = function _isDocumentFragment2(value) {
+          return _nodeTypeOf(value) === NODE_TYPE.documentFragment;
+        };
         const _isNode = function _isNode2(value) {
-          if (!getNodeType || typeof value !== "object" || value === null) return false;
-          try {
-            return typeof getNodeType(value) === "number";
-          } catch (_) {
-            return false;
-          }
+          return _nodeTypeOf(value) !== null;
         };
         function _executeHooks(hooks2, currentNode, data) {
           if (hooks2.length === 0) return;
@@ -47151,11 +47232,20 @@
             hook.call(DOMPurify, currentNode, data, CONFIG);
           });
         }
-        const _isUnsafeNode = function _isUnsafeNode2(currentNode, tagName) {
-          if (SAFE_FOR_XML && currentNode.hasChildNodes() && !_isNode(currentNode.firstElementChild) && regExpTest(ELEMENT_MARKUP_PROBE, currentNode.textContent) && regExpTest(ELEMENT_MARKUP_PROBE, currentNode.innerHTML)) return true;
-          if (SAFE_FOR_XML && LITERAL_TEXT_ELEMENTS[tagName] && _readNodeType(currentNode) === NODE_TYPE.element && _readNamespaceURI(currentNode) === HTML_NAMESPACE && (_isNode(currentNode.firstElementChild) || typeof currentNode.textContent === "string" && regExpTest(ELEMENT_MARKUP_PROBE, currentNode.textContent))) return true;
-          if (currentNode.nodeType === NODE_TYPE.processingInstruction) return true;
-          if (SAFE_FOR_XML && currentNode.nodeType === NODE_TYPE.comment && regExpTest(COMMENT_MARKUP_PROBE, currentNode.data)) return true;
+        const _isMalformedElement = function _isMalformedElement2(currentNode, tagName) {
+          const isVoid = Boolean(VOID_ELEMENTS[tagName]);
+          const literal = Boolean(LITERAL_TEXT_ELEMENTS[tagName]);
+          if (!isVoid && !literal && !ESCAPABLE_TEXT_ELEMENTS[tagName]) return false;
+          if (_readNamespaceURI(currentNode) !== HTML_NAMESPACE) return false;
+          if (isVoid) return currentNode.hasChildNodes();
+          if (_isNode(currentNode.firstElementChild)) return true;
+          return literal && typeof currentNode.textContent === "string" && regExpTest(ELEMENT_MARKUP_PROBE, currentNode.textContent);
+        };
+        const _isUnsafeNode = function _isUnsafeNode2(currentNode, tagName, nodeType, root) {
+          if (SAFE_FOR_XML && nodeType === NODE_TYPE.element && !(tagName === "body" && getParentNode(currentNode) === root) && currentNode.hasChildNodes() && !_isNode(currentNode.firstElementChild) && regExpTest(ELEMENT_MARKUP_PROBE, currentNode.textContent) && regExpTest(ELEMENT_MARKUP_PROBE, currentNode.innerHTML)) return true;
+          if (SAFE_FOR_XML && nodeType === NODE_TYPE.element && _isMalformedElement(currentNode, tagName)) return true;
+          if (nodeType === NODE_TYPE.processingInstruction) return true;
+          if (SAFE_FOR_XML && nodeType === NODE_TYPE.comment && regExpTest(COMMENT_UNSAFE, currentNode.data)) return true;
           return false;
         };
         const _matchesNameCheck = function _matchesNameCheck2(check, name) {
@@ -47171,12 +47261,9 @@
           if (KEEP_CONTENT && !FORBID_CONTENTS[tagName] && !FORBID_CONTENTS[stringToLowerCase(tagName)]) {
             const parentNode = getParentNode(currentNode);
             const childNodes = getChildNodes(currentNode);
-            if (childNodes && parentNode) {
+            if (childNodes && parentNode && currentNode !== root) {
               const childCount = childNodes.length;
-              for (let i = childCount - 1; i >= 0; --i) {
-                const hoisted = currentNode === root ? cloneNode(childNodes[i], true) : childNodes[i];
-                parentNode.insertBefore(hoisted, getNextSibling(currentNode));
-              }
+              for (let i = childCount - 1; i >= 0; --i) parentNode.insertBefore(childNodes[i], getNextSibling(currentNode));
             }
           }
           _forceRemove(currentNode);
@@ -47184,11 +47271,12 @@
         };
         const _forkSharedAllowlist = function _forkSharedAllowlist2(hookList, set, defaultSet, setConfigSet) {
           if (hookList.length === 0) return set;
-          return set === defaultSet || set === setConfigSet ? clone(set) : set;
+          return set === defaultSet || set === setConfigSet ? cloneSet(set) : set;
         };
         const _handleHookDetachedNode = function _handleHookDetachedNode2(currentNode, root) {
           if (currentNode === root || getParentNode(currentNode) !== null) return false;
           if (IN_PLACE) _neutralizeSubtree(currentNode);
+          _unmarkVisited(currentNode);
           return true;
         };
         const _sanitizeElements = function _sanitizeElements2(currentNode, root) {
@@ -47200,25 +47288,19 @@
             return true;
           }
           const tagName = transformCaseFunc(_readNodeName(currentNode));
+          const nodeType = _readNodeType(currentNode);
           ALLOWED_TAGS = _forkSharedAllowlist(hooks.uponSanitizeElement, ALLOWED_TAGS, DEFAULT_ALLOWED_TAGS, SET_CONFIG_ALLOWED_TAGS);
           _executeHooks(hooks.uponSanitizeElement, currentNode, {
             tagName,
             allowedTags: ALLOWED_TAGS
           });
           if (_handleHookDetachedNode(currentNode, root)) return true;
-          if (_isUnsafeNode(currentNode, tagName)) {
+          if (_isUnsafeNode(currentNode, tagName, nodeType, root)) {
             _forceRemove(currentNode);
             return true;
           }
-          if (FORBID_TAGS[tagName] || !(EXTRA_ELEMENT_HANDLING.tagCheck instanceof Function && EXTRA_ELEMENT_HANDLING.tagCheck(tagName)) && !ALLOWED_TAGS[tagName]) {
-            const removed = _sanitizeDisallowedNode(currentNode, tagName, root);
-            if (removed === false) {
-              _executeHooks(hooks.afterSanitizeElements, currentNode, null);
-              if (_handleHookDetachedNode(currentNode, root)) return true;
-            }
-            return removed;
-          }
-          if (_readNodeType(currentNode) === NODE_TYPE.element && !_checkValidNamespace(currentNode)) {
+          if ((FORBID_TAGS[tagName] || !(EXTRA_ELEMENT_HANDLING.tagCheck instanceof Function && EXTRA_ELEMENT_HANDLING.tagCheck(tagName)) && !ALLOWED_TAGS[tagName]) && _sanitizeDisallowedNode(currentNode, tagName, root)) return true;
+          if (nodeType === NODE_TYPE.element && !_checkValidNamespace(currentNode)) {
             _forceRemove(currentNode);
             return true;
           }
@@ -47226,9 +47308,10 @@
             _forceRemove(currentNode);
             return true;
           }
-          if (SAFE_FOR_TEMPLATES && currentNode.nodeType === NODE_TYPE.text) {
-            const content = _stripTemplateExpressions(currentNode.textContent);
-            if (currentNode.textContent !== content) {
+          if (SAFE_FOR_TEMPLATES && nodeType === NODE_TYPE.text) {
+            const text2 = currentNode.textContent;
+            const content = _stripTemplateExpressions(text2);
+            if (text2 !== content) {
               arrayPush(DOMPurify.removed, { element: currentNode.cloneNode() });
               currentNode.textContent = content;
             }
@@ -47245,9 +47328,10 @@
           if (ALLOW_ARIA_ATTR && regExpTest(ARIA_ATTR$1, lcName)) return true;
           if (!nameIsPermitted) return _isBasicCustomElement(lcTag) && _matchesNameCheck(CUSTOM_ELEMENT_HANDLING.tagNameCheck, lcTag) && _matchesNameCheck(CUSTOM_ELEMENT_HANDLING.attributeNameCheck, lcName, lcTag) || lcName === "is" && CUSTOM_ELEMENT_HANDLING.allowCustomizedBuiltInElements && _matchesNameCheck(CUSTOM_ELEMENT_HANDLING.tagNameCheck, value);
           if (URI_SAFE_ATTRIBUTES[lcName]) return true;
-          if (regExpTest(IS_ALLOWED_URI$1, stringReplace(value, ATTR_WHITESPACE$1, ""))) return true;
+          const compactValue = stringReplace(value, ATTR_WHITESPACE$1, "");
+          if (regExpTest(IS_ALLOWED_URI$1, compactValue)) return true;
           if ((lcName === "src" || lcName === "xlink:href" || lcName === "href") && lcTag !== "script" && stringIndexOf(value, "data:") === 0 && DATA_URI_TAGS[lcTag]) return true;
-          if (ALLOW_UNKNOWN_PROTOCOLS && !regExpTest(IS_SCRIPT_OR_DATA$1, stringReplace(value, ATTR_WHITESPACE$1, ""))) return true;
+          if (ALLOW_UNKNOWN_PROTOCOLS && !regExpTest(IS_SCRIPT_OR_DATA$1, compactValue)) return true;
           return !value;
         };
         const RESERVED_CUSTOM_ELEMENT_NAMES = addToSet({}, [
@@ -47287,13 +47371,13 @@
           }
         };
         const _isUnsafeAttributeValue = function _isUnsafeAttributeValue2(name, value) {
-          if (SAFE_FOR_XML && regExpTest(/((--!?|])>)|<\/(style|script|title|xmp|textarea|noscript|iframe|noembed|noframes)/i, value)) return true;
-          return stringToLowerCase(name) === "attributename" && stringMatch(value, "href") !== null;
+          if (SAFE_FOR_XML && regExpTest(ATTR_VALUE_BREAKOUT, value)) return true;
+          return stringToLowerCase(name) === "attributename" && stringIndexOf(value, "href") !== -1;
         };
         const _sanitizeAttributes = function _sanitizeAttributes2(currentNode, root) {
           _executeHooks(hooks.beforeSanitizeAttributes, currentNode, null);
           if (_handleHookDetachedNode(currentNode, root)) return;
-          const attributes = currentNode.attributes;
+          const attributes = _readAttributes(currentNode);
           if (!attributes || _isClobbered(currentNode)) return;
           ALLOWED_ATTR = _forkSharedAllowlist(hooks.uponSanitizeAttribute, ALLOWED_ATTR, DEFAULT_ALLOWED_ATTR, SET_CONFIG_ALLOWED_ATTR);
           const hookEvent = {
@@ -47304,9 +47388,10 @@
             forceKeepAttr: void 0
           };
           let l = attributes.length;
-          const lcTag = transformCaseFunc(currentNode.nodeName);
+          const lcTag = transformCaseFunc(_readNodeName(currentNode));
           while (l--) {
             const attr = attributes[l];
+            if (!attr) continue;
             const name = attr.name, namespaceURI = attr.namespaceURI, attrValue = attr.value;
             const lcName = transformCaseFunc(name);
             const initValue = attrValue;
@@ -47349,15 +47434,18 @@
           _executeHooks(hooks.afterSanitizeAttributes, currentNode, null);
           _handleHookDetachedNode(currentNode, root);
         };
+        const _sanitizeNode = function _sanitizeNode2(node, root) {
+          _sanitizeElements(node, root);
+          _sanitizeAttributes(node, root);
+          if (_isDocumentFragment(node.content)) _sanitizeShadowDOM2(node.content);
+        };
         const _sanitizeShadowDOM2 = function _sanitizeShadowDOM(fragment) {
           let shadowNode = null;
           const shadowIterator = _createNodeIterator(fragment);
           _executeHooks(hooks.beforeSanitizeShadowDOM, fragment, null);
           while (shadowNode = shadowIterator.nextNode()) {
             _executeHooks(hooks.uponSanitizeShadowNode, shadowNode, null);
-            _sanitizeElements(shadowNode, fragment);
-            _sanitizeAttributes(shadowNode, fragment);
-            if (_isDocumentFragment(shadowNode.content)) _sanitizeShadowDOM2(shadowNode.content);
+            _sanitizeNode(shadowNode, fragment);
             if (_readNodeType(shadowNode) === NODE_TYPE.element) {
               const innerSr = getShadowRoot(shadowNode);
               if (_isDocumentFragment(innerSr)) {
@@ -47409,7 +47497,7 @@
             }
           }
         };
-        DOMPurify.sanitize = function(dirty) {
+        const _sanitize = function _sanitize2(dirty) {
           let cfg = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {};
           let body = null;
           let importedNode = null;
@@ -47426,59 +47514,65 @@
             ALLOWED_TAGS = SET_CONFIG_ALLOWED_TAGS;
             ALLOWED_ATTR = SET_CONFIG_ALLOWED_ATTR;
           } else _parseConfig(cfg);
-          if (hooks.uponSanitizeElement.length > 0 || hooks.uponSanitizeAttribute.length > 0) ALLOWED_TAGS = clone(ALLOWED_TAGS);
-          if (hooks.uponSanitizeAttribute.length > 0) ALLOWED_ATTR = clone(ALLOWED_ATTR);
+          ACTIVE_CONFIG = CONFIG;
           DOMPurify.removed = [];
           const inPlace = IN_PLACE && typeof dirty !== "string" && _isNode(dirty);
           let inPlaceNodes = [];
           const outerVisited = IN_PLACE_VISITED;
+          const outerReturns = IN_PLACE_RETURNS;
           if (inPlace) {
             _neutralizePatchLinkage(dirty);
+            inPlaceNodes = _collectLiveNodes(dirty);
             const nn = _readNodeName(dirty);
             if (typeof nn === "string") {
               const tagName = transformCaseFunc(nn);
               if (!ALLOWED_TAGS[tagName] || FORBID_TAGS[tagName]) {
-                _neutralizeRoot(dirty);
+                _failClosed(dirty, inPlaceNodes);
                 throw typeErrorCreate("root node is forbidden and cannot be sanitized in-place");
               }
             }
             if (_isClobbered(dirty)) {
-              _neutralizeRoot(dirty);
+              _failClosed(dirty, inPlaceNodes);
               throw typeErrorCreate("root node is clobbered and cannot be sanitized in-place");
             }
-            inPlaceNodes = _collectLiveNodes(dirty);
             IN_PLACE_VISITED = setCreate();
+            IN_PLACE_RETURNS = mapCreate();
           } else if (_isNode(dirty)) {
             body = _initDocument("<!---->");
-            importedNode = body.ownerDocument.importNode(dirty, true);
-            if (importedNode.nodeType === NODE_TYPE.element && importedNode.nodeName === "BODY") body = importedNode;
-            else if (importedNode.nodeName === "HTML") body = importedNode;
-            else body.appendChild(importedNode);
+            const scratchDocument = body.ownerDocument;
+            importedNode = scratchDocument.importNode(dirty, true);
+            const isHtmlElement = importedNode.nodeType === NODE_TYPE.element && _readNamespaceURI(importedNode) === HTML_NAMESPACE;
+            if (isHtmlElement && scratchDocument.body && importedNode.nodeName === "BODY") {
+              scratchDocument.documentElement.replaceChild(importedNode, scratchDocument.body);
+              body = importedNode;
+            } else if (isHtmlElement && importedNode.nodeName === "HTML") {
+              scratchDocument.replaceChild(importedNode, scratchDocument.documentElement);
+              body = importedNode;
+            } else body.appendChild(importedNode);
             _sanitizeAttachedShadowRoots(body);
           } else {
-            if (!RETURN_DOM && !SAFE_FOR_TEMPLATES && !WHOLE_DOCUMENT && dirty.indexOf("<") === -1) return trustedTypesPolicy && RETURN_TRUSTED_TYPE ? _createTrustedHTML(dirty) : dirty;
+            if (!RETURN_DOM && !SAFE_FOR_TEMPLATES && !WHOLE_DOCUMENT && dirty.indexOf("<") === -1) return _signOutput(dirty);
             body = _initDocument(dirty);
             if (!body) return RETURN_DOM ? null : RETURN_TRUSTED_TYPE ? emptyHTML : "";
           }
           if (body && FORCE_BODY) _forceRemove(body.firstChild);
           const walkRoot = inPlace ? dirty : body;
+          let mirrorObserver = null;
           try {
-            if (inPlace) _sanitizeAttachedShadowRoots(dirty);
-            const nodeIterator = _createNodeIterator(walkRoot);
-            while (currentNode = nodeIterator.nextNode()) {
-              _sanitizeElements(currentNode, walkRoot);
-              _sanitizeAttributes(currentNode, walkRoot);
-              if (_isDocumentFragment(currentNode.content)) _sanitizeShadowDOM2(currentNode.content);
+            if (inPlace) {
+              mirrorObserver = _observeMirrorTargets(inPlaceNodes);
+              _sanitizeAttachedShadowRoots(dirty);
             }
+            const nodeIterator = _createNodeIterator(walkRoot);
+            while (currentNode = nodeIterator.nextNode()) _sanitizeNode(currentNode, walkRoot);
             if (inPlace) _sanitizeUnvisitedNodes(dirty, inPlaceNodes);
           } catch (error) {
-            if (inPlace) {
-              _neutralizeRoot(dirty);
-              _neutralizeDiscarded(dirty, inPlaceNodes);
-            }
+            if (inPlace) _failClosed(dirty, inPlaceNodes);
             throw error;
           } finally {
+            if (mirrorObserver) _neutralizeMirrorCopies(mirrorObserver);
             IN_PLACE_VISITED = outerVisited;
+            IN_PLACE_RETURNS = outerReturns;
           }
           if (inPlace) {
             if (_neutralizeDiscarded(dirty, inPlaceNodes)) throw typeErrorCreate("a node selected for removal could not be safely returned; refusing to sanitize in place");
@@ -47494,10 +47588,29 @@
             if (ALLOWED_ATTR.shadowroot || ALLOWED_ATTR.shadowrootmode) returnNode = importNode.call(originalDocument, returnNode, true);
             return returnNode;
           }
+          if (SAFE_FOR_TEMPLATES) _scrubOwnCharacterData(body);
           let serializedHTML = WHOLE_DOCUMENT ? body.outerHTML : body.innerHTML;
           if (WHOLE_DOCUMENT && ALLOWED_TAGS["!doctype"] && body.ownerDocument && body.ownerDocument.doctype && body.ownerDocument.doctype.name && regExpTest(DOCTYPE_NAME, body.ownerDocument.doctype.name)) serializedHTML = "<!DOCTYPE " + body.ownerDocument.doctype.name + ">\n" + serializedHTML;
-          if (SAFE_FOR_TEMPLATES) serializedHTML = _stripTemplateExpressions(serializedHTML);
-          return trustedTypesPolicy && RETURN_TRUSTED_TYPE ? _createTrustedHTML(serializedHTML) : serializedHTML;
+          return _signOutput(serializedHTML);
+        };
+        DOMPurify.sanitize = function(dirty) {
+          let cfg = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {};
+          const outerConfig = ACTIVE_CONFIG;
+          const outerTags = ALLOWED_TAGS;
+          const outerAttr = ALLOWED_ATTR;
+          const outerRemoved = DOMPurify.removed;
+          ACTIVE_CONFIG = null;
+          try {
+            return _sanitize(dirty, cfg);
+          } finally {
+            ACTIVE_CONFIG = outerConfig;
+            if (outerConfig) {
+              if (!SET_CONFIG) _parseConfig(outerConfig);
+              ALLOWED_TAGS = outerTags;
+              ALLOWED_ATTR = outerAttr;
+              DOMPurify.removed = outerRemoved;
+            }
+          }
         };
         DOMPurify.setConfig = function() {
           let cfg = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
@@ -47772,7 +47885,7 @@
       var globalThis2 = require_global_this();
       var $String = globalThis2.String;
       module.exports = !!Object.getOwnPropertySymbols && !fails(function() {
-        var symbol = /* @__PURE__ */ Symbol("symbol detection");
+        var symbol = Symbol("symbol detection");
         return !$String(symbol) || !(Object(symbol) instanceof Symbol) || // Chrome 38-40 symbols are not inherited from DOM collections prototypes to instances
         !Symbol.sham && V8_VERSION && V8_VERSION < 41;
       });
@@ -51593,38 +51706,29 @@
     }
   });
 
-  // node_modules/@babel/runtime/helpers/arrayWithHoles.js
-  var require_arrayWithHoles = __commonJS({
-    "node_modules/@babel/runtime/helpers/arrayWithHoles.js"(exports, module) {
-      function _arrayWithHoles(r) {
-        if (Array.isArray(r)) return r;
-      }
-      module.exports = _arrayWithHoles, module.exports.__esModule = true, module.exports["default"] = module.exports;
-    }
-  });
-
   // node_modules/@babel/runtime/helpers/iterableToArrayLimit.js
   var require_iterableToArrayLimit = __commonJS({
     "node_modules/@babel/runtime/helpers/iterableToArrayLimit.js"(exports, module) {
       function _iterableToArrayLimit(r, l) {
         var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+        if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r;
         if (null != t) {
-          var e, n, i, u, a = [], f = true, o = false;
+          var e, n, i, a, o = [], u = true, f = false;
           try {
             if (i = (t = t.call(r)).next, 0 === l) {
               if (Object(t) !== t) return;
-              f = false;
-            } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = true) ;
+              u = false;
+            } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = true) ;
           } catch (r2) {
-            o = true, n = r2;
+            f = true, n = r2;
           } finally {
             try {
-              if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return;
+              if (!u && null != (a = t["return"]) && (a = a.call(t), Object(a) !== a)) return;
             } finally {
-              if (o) throw n;
+              if (f) throw n;
             }
           }
-          return a;
+          return o;
         }
       }
       module.exports = _iterableToArrayLimit, module.exports.__esModule = true, module.exports["default"] = module.exports;
@@ -51671,12 +51775,11 @@
   // node_modules/@babel/runtime/helpers/slicedToArray.js
   var require_slicedToArray = __commonJS({
     "node_modules/@babel/runtime/helpers/slicedToArray.js"(exports, module) {
-      var arrayWithHoles = require_arrayWithHoles();
       var iterableToArrayLimit = require_iterableToArrayLimit();
       var unsupportedIterableToArray = require_unsupportedIterableToArray();
       var nonIterableRest = require_nonIterableRest();
       function _slicedToArray(r, e) {
-        return arrayWithHoles(r) || iterableToArrayLimit(r, e) || unsupportedIterableToArray(r, e) || nonIterableRest();
+        return iterableToArrayLimit(r, e) || unsupportedIterableToArray(r, e) || nonIterableRest();
       }
       module.exports = _slicedToArray, module.exports.__esModule = true, module.exports["default"] = module.exports;
     }
@@ -51687,14 +51790,9 @@
     "node_modules/@babel/runtime/helpers/toPrimitive.js"(exports, module) {
       var _typeof = require_typeof()["default"];
       function toPrimitive(t, e) {
-        if ("object" != _typeof(t) || !t) return t;
-        var r;
-        if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
-          var i = r.call(t, e || "default");
-          if ("object" != _typeof(i)) return i;
-          throw new TypeError("@@toPrimitive must return a primitive value.");
-        }
-        return ("string" === e ? String : Number)(t);
+        if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+        for (var i, o, r = toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--; ) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+        throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
       }
       module.exports = toPrimitive, module.exports.__esModule = true, module.exports["default"] = module.exports;
     }
@@ -51732,8 +51830,8 @@
   // node_modules/@babel/runtime/helpers/classCallCheck.js
   var require_classCallCheck = __commonJS({
     "node_modules/@babel/runtime/helpers/classCallCheck.js"(exports, module) {
-      function _classCallCheck(a, n) {
-        if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function");
+      function _classCallCheck(a, o) {
+        if (!{}.isPrototypeOf.call(o.prototype, a)) throw new TypeError("Cannot call a class as a function");
       }
       module.exports = _classCallCheck, module.exports.__esModule = true, module.exports["default"] = module.exports;
     }
@@ -53122,22 +53220,16 @@
     }
   });
 
-  // node_modules/@babel/runtime/helpers/arrayWithoutHoles.js
-  var require_arrayWithoutHoles = __commonJS({
-    "node_modules/@babel/runtime/helpers/arrayWithoutHoles.js"(exports, module) {
-      var arrayLikeToArray = require_arrayLikeToArray();
-      function _arrayWithoutHoles(r) {
-        if (Array.isArray(r)) return arrayLikeToArray(r);
-      }
-      module.exports = _arrayWithoutHoles, module.exports.__esModule = true, module.exports["default"] = module.exports;
-    }
-  });
-
   // node_modules/@babel/runtime/helpers/iterableToArray.js
   var require_iterableToArray = __commonJS({
     "node_modules/@babel/runtime/helpers/iterableToArray.js"(exports, module) {
       function _iterableToArray(r) {
-        if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r);
+        var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+        if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
+        if (null != e) {
+          for (var t, o = [], a = e.call(r); !(t = a.next()).done; ) o.push(t.value);
+          return o;
+        }
       }
       module.exports = _iterableToArray, module.exports.__esModule = true, module.exports["default"] = module.exports;
     }
@@ -53156,12 +53248,13 @@
   // node_modules/@babel/runtime/helpers/toConsumableArray.js
   var require_toConsumableArray = __commonJS({
     "node_modules/@babel/runtime/helpers/toConsumableArray.js"(exports, module) {
-      var arrayWithoutHoles = require_arrayWithoutHoles();
+      var arrayLikeToArray = require_arrayLikeToArray();
       var iterableToArray = require_iterableToArray();
       var unsupportedIterableToArray = require_unsupportedIterableToArray();
       var nonIterableSpread = require_nonIterableSpread();
       function _toConsumableArray(r) {
-        return arrayWithoutHoles(r) || iterableToArray(r) || unsupportedIterableToArray(r) || nonIterableSpread();
+        var a = iterableToArray(r);
+        return a === r ? arrayLikeToArray(r) : a || unsupportedIterableToArray(r) || nonIterableSpread();
       }
       module.exports = _toConsumableArray, module.exports.__esModule = true, module.exports["default"] = module.exports;
     }
@@ -71518,49 +71611,55 @@
     onOpenGuidelines,
     onOpenGuide
   }) => {
-    return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", { className: "sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs", children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2.5", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "flex items-center gap-2.5 min-w-0", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w-10 h-10 rounded-xl bg-teal-600 flex items-center justify-center text-white shadow-sm shrink-0", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_lucide_react.Pill, { className: "w-5 h-5" }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "min-w-0", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "flex items-center gap-2", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", { className: "text-base sm:text-lg font-bold text-slate-900 tracking-tight truncate", children: "CDSS Vancomycin" }),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "hidden sm:inline-flex px-2 py-0.5 text-[11px] font-semibold tracking-wide uppercase bg-teal-50 text-teal-700 rounded-md border border-teal-200", children: "ASHP 2020 & C\xE0 Mau" })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "text-xs text-slate-500 truncate hidden xs:block", children: "H\u1ED7 tr\u1EE3 quy\u1EBFt \u0111\u1ECBnh li\u1EC1u, hi\u1EC7u ch\u1EC9nh suy th\u1EADn, b\xE9o ph\xEC & TDM AUC/MIC" })
-        ] })
-      ] }),
+    return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", { className: "lg:sticky lg:top-[52px] z-30 bg-white/95 dark:bg-[#111c2e]/95 backdrop-blur border-b border-slate-200/90 dark:border-slate-800 no-print transition-colors", children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "max-w-7xl mx-auto px-3 sm:px-6 h-12 sm:h-13 flex items-center justify-between gap-3", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "min-w-0", children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "flex items-baseline gap-2", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h1", { className: "text-sm sm:text-[15px] font-extrabold text-slate-900 dark:text-slate-100 tracking-tight truncate", children: [
+          "Vancomycin ",
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "text-teal-700 dark:text-teal-400", children: "CDSS" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "hidden lg:inline text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate", children: "\xB7 ASHP/IDSA 2020 \xB7 BV\u0110K C\xE0 Mau \xB7 Hi\u1EC7u ch\u1EC9nh suy th\u1EADn, b\xE9o ph\xEC & TDM AUC24/MIC" })
+      ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "flex items-center gap-1.5 shrink-0", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
           "button",
           {
             type: "button",
             onClick: onOpenGuide,
             title: "C\u1EA9m nang h\u01B0\u1EDBng d\u1EABn cho B\xE1c s\u0129 m\u1EDBi",
             "aria-label": "C\u1EA9m nang h\u01B0\u1EDBng d\u1EABn",
-            className: "p-2 text-teal-800 bg-gradient-to-r from-teal-50 to-emerald-50 hover:from-teal-100 hover:to-emerald-100 active:scale-95 rounded-lg border border-teal-300 shadow-2xs transition-all flex items-center justify-center",
-            children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_lucide_react.GraduationCap, { className: "w-4 h-4 text-teal-700" })
+            className: "px-2.5 py-1.5 text-teal-800 dark:text-teal-200 bg-teal-50 dark:bg-teal-950/60 hover:bg-teal-100 dark:hover:bg-teal-900/70 rounded-lg border border-teal-200 dark:border-teal-800/70 transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-semibold",
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_lucide_react.GraduationCap, { className: "w-3.5 h-3.5 text-teal-700 dark:text-teal-400" }),
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "hidden md:inline", children: "C\u1EA9m nang" })
+            ]
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
           "button",
           {
             type: "button",
             onClick: onOpenGuidelines,
             title: "Tra c\u1EE9u B\u1EA3ng li\u1EC1u & T\xE0i li\u1EC7u g\u1ED1c",
             "aria-label": "Tra c\u1EE9u t\xE0i li\u1EC7u",
-            className: "p-2 text-slate-700 bg-slate-100 hover:bg-slate-200 active:scale-95 rounded-lg transition-all flex items-center justify-center",
-            children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_lucide_react.BookOpen, { className: "w-4 h-4 text-slate-600" })
+            className: "px-2.5 py-1.5 text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-semibold",
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_lucide_react.BookOpen, { className: "w-3.5 h-3.5 text-slate-600 dark:text-slate-400" }),
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "hidden lg:inline", children: "T\xE0i li\u1EC7u" })
+            ]
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
           "button",
           {
             type: "button",
             onClick: onLoadSample,
             title: "N\u1EA1p ca l\xE2m s\xE0ng m\u1EABu",
             "aria-label": "Ca l\xE2m s\xE0ng m\u1EABu",
-            className: "p-2 text-slate-700 bg-slate-100 hover:bg-slate-200 active:scale-95 rounded-lg transition-all flex items-center justify-center",
-            children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_lucide_react.Sparkles, { className: "w-4 h-4 text-amber-500" })
+            className: "p-2 md:px-2.5 md:py-1.5 text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-semibold",
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_lucide_react.Sparkles, { className: "w-3.5 h-3.5 text-amber-500" }),
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "hidden xl:inline", children: "Ca m\u1EABu" })
+            ]
           }
         ),
         /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
@@ -71570,30 +71669,36 @@
             onClick: onReset,
             title: "L\xE0m m\u1EDBi th\xF4ng tin / \u0110\u1EB7t l\u1EA1i",
             "aria-label": "L\xE0m m\u1EDBi th\xF4ng tin",
-            className: "p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 active:scale-95 rounded-lg transition-all flex items-center justify-center",
-            children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_lucide_react.RotateCcw, { className: "w-4 h-4" })
+            className: "p-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg border border-slate-200/90 dark:border-slate-700 transition-colors cursor-pointer flex items-center justify-center",
+            children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_lucide_react.RotateCcw, { className: "w-3.5 h-3.5" })
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
           "button",
           {
             type: "button",
             onClick: onPrint,
             title: "In phi\u1EBFu l\xE2m s\xE0ng (A4)",
             "aria-label": "In phi\u1EBFu l\xE2m s\xE0ng",
-            className: "p-2 text-slate-700 bg-slate-100 hover:bg-slate-200 active:scale-95 rounded-lg transition-all flex items-center justify-center",
-            children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_lucide_react.Printer, { className: "w-4 h-4 text-slate-600" })
+            className: "hidden sm:flex px-2.5 py-1.5 text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900/60 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer items-center gap-1.5 text-xs font-semibold",
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_lucide_react.Printer, { className: "w-3.5 h-3.5 text-slate-600 dark:text-slate-400" }),
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "hidden md:inline", children: "In A4" })
+            ]
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
           "button",
           {
             type: "button",
             onClick: onExportPdf,
             title: "Xu\u1EA5t b\xE1o c\xE1o PDF nhanh",
             "aria-label": "Xu\u1EA5t b\xE1o c\xE1o PDF",
-            className: "p-2 text-white bg-teal-600 hover:bg-teal-700 active:scale-95 rounded-lg shadow-xs transition-all flex items-center justify-center",
-            children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_lucide_react.FileDown, { className: "w-4 h-4" })
+            className: "px-2.5 py-1.5 text-white bg-teal-600 hover:bg-teal-700 rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-bold",
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_lucide_react.FileDown, { className: "w-3.5 h-3.5" }),
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "hidden sm:inline", children: "Xu\u1EA5t PDF" })
+            ]
           }
         )
       ] })
@@ -76287,7 +76392,7 @@
         }));
       }
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "min-h-screen bg-slate-50 flex flex-col font-sans pb-16 md:pb-6", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "min-h-screen bg-[#f4f7f9] dark:bg-[#0b1120] text-slate-900 dark:text-slate-100 flex flex-col font-sans pb-24 md:pb-8 transition-colors", children: [
       /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
         Header,
         {
@@ -76299,10 +76404,10 @@
           onOpenGuide: () => setIsGuideOpen(true)
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "bg-slate-100/80 border-b border-slate-200/80 px-4 sm:px-6 py-2", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "max-w-7xl mx-auto flex items-center justify-between gap-2 overflow-x-auto text-xs no-scrollbar", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "flex items-center gap-1.5 shrink-0 text-slate-500 font-medium", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "bg-slate-100/90 dark:bg-[#0e1726] border-b border-slate-200/80 dark:border-slate-800 px-3 sm:px-6 py-2 no-print transition-colors", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "max-w-7xl mx-auto flex items-center justify-between gap-2 overflow-x-auto text-xs no-scrollbar", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "flex items-center gap-1.5 shrink-0 text-slate-500 dark:text-slate-400 font-medium", children: [
           /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_lucide_react10.Sparkles, { className: "w-3.5 h-3.5 text-amber-500" }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "hidden sm:inline", children: "T\xECnh hu\u1ED1ng nhanh:" })
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "hidden sm:inline", children: "Ca l\xE2m s\xE0ng m\u1EABu:" })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "flex items-center gap-1.5 shrink-0", children: [
           /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
@@ -76310,8 +76415,8 @@
             {
               type: "button",
               onClick: () => handleLoadSample("ward_elderly"),
-              className: "px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-[11px] font-medium whitespace-nowrap active:scale-95 transition-all",
-              children: "1. B\u1EC7nh nh\xE2n n\u1ED9i khoa (CrCl ~50)"
+              className: "px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer",
+              children: "1. N\u1ED9i khoa (CrCl ~50)"
             }
           ),
           /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
@@ -76319,7 +76424,7 @@
             {
               type: "button",
               onClick: () => handleLoadSample("obese_icu"),
-              className: "px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-[11px] font-medium whitespace-nowrap active:scale-95 transition-all",
+              className: "px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer",
               children: "2. B\xE9o ph\xEC 108kg ICU (Zhang 2024)"
             }
           ),
@@ -76328,7 +76433,7 @@
             {
               type: "button",
               onClick: () => handleLoadSample("ckd_camau"),
-              className: "px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-[11px] font-medium whitespace-nowrap active:scale-95 transition-all",
+              className: "px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer",
               children: "3. Suy th\u1EADn CrCl 32 (B\u1EA3ng C\xE0 Mau)"
             }
           ),
@@ -76337,23 +76442,26 @@
             {
               type: "button",
               onClick: () => handleLoadSample("ihd"),
-              className: "px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-[11px] font-medium whitespace-nowrap active:scale-95 transition-all",
+              className: "px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer",
               children: "4. Ch\u1EA1y th\u1EADn chu k\u1EF3 (IHD)"
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
             "button",
             {
               type: "button",
               onClick: () => setIsGuideOpen(true),
-              className: "px-2.5 py-1 rounded-md bg-teal-50 border border-teal-200 text-teal-800 hover:bg-teal-100 text-[11px] font-semibold whitespace-nowrap active:scale-95 transition-all flex items-center gap-1",
-              children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: "\u{1F393} C\u1EA9m nang B\xE1c s\u0129 m\u1EDBi" })
+              className: "px-2.5 py-1 rounded-md bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800/70 text-teal-800 dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-teal-900/70 text-[11px] font-semibold whitespace-nowrap transition-colors flex items-center gap-1 cursor-pointer",
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_lucide_react10.GraduationCap, { className: "w-3.5 h-3.5" }),
+                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: "C\u1EA9m nang B\xE1c s\u0129 m\u1EDBi" })
+              ]
             }
           )
         ] })
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("main", { className: "max-w-7xl mx-auto w-full px-3 sm:px-6 py-4 flex-1", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "flex bg-slate-200/90 p-1 rounded-2xl max-w-xl mx-auto mb-4 font-bold text-xs shadow-2xs border border-slate-300/60", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "flex bg-slate-200/80 dark:bg-slate-900 p-1 rounded-xl max-w-xl mx-auto mb-4 font-bold text-xs border border-slate-300/60 dark:border-slate-800 no-print", children: [
           /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
             "button",
             {
@@ -76362,9 +76470,9 @@
                 setClinicalTask("initial_dosing");
                 setMobileTab("dosing");
               },
-              className: `flex-1 py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer ${clinicalTask === "initial_dosing" ? "bg-white text-teal-950 shadow-xs font-extrabold ring-1 ring-slate-200" : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/50"}`,
+              className: `flex-1 py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer ${clinicalTask === "initial_dosing" ? "bg-white dark:bg-slate-800 text-teal-900 dark:text-teal-300 shadow-2xs font-bold ring-1 ring-slate-200 dark:ring-slate-700" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"}`,
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_lucide_react10.Pill, { className: `w-4 h-4 ${clinicalTask === "initial_dosing" ? "text-teal-600" : "text-slate-400"}` }),
+                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_lucide_react10.Pill, { className: `w-4 h-4 ${clinicalTask === "initial_dosing" ? "text-teal-600 dark:text-teal-400" : "text-slate-400"}` }),
                 /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: "1. T\xEDnh Li\u1EC1u Kh\u1EDFi \u0110\u1EA7u" })
               ]
             }
@@ -76377,21 +76485,21 @@
                 setClinicalTask("tdm_adjustment");
                 setMobileTab("tdm");
               },
-              className: `flex-1 py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer ${clinicalTask === "tdm_adjustment" ? "bg-white text-indigo-950 shadow-xs font-extrabold ring-1 ring-indigo-200/80" : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/50"}`,
+              className: `flex-1 py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer ${clinicalTask === "tdm_adjustment" ? "bg-white dark:bg-slate-800 text-teal-900 dark:text-teal-300 shadow-2xs font-bold ring-1 ring-slate-200 dark:ring-slate-700" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"}`,
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_lucide_react10.Activity, { className: `w-4 h-4 ${clinicalTask === "tdm_adjustment" ? "text-indigo-600" : "text-slate-400"}` }),
+                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_lucide_react10.Activity, { className: `w-4 h-4 ${clinicalTask === "tdm_adjustment" ? "text-teal-600 dark:text-teal-400" : "text-slate-400"}` }),
                 /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: "2. Ch\u1EC9nh Li\u1EC1u TDM (AUC24)" })
               ]
             }
           )
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "md:hidden grid grid-cols-3 gap-1 bg-slate-200/80 p-1 rounded-xl mb-4 text-xs font-semibold", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "md:hidden grid grid-cols-3 gap-1 bg-white dark:bg-[#111c2e] p-1 rounded-xl border border-slate-200 dark:border-slate-800 mb-4 text-xs font-semibold no-print", children: [
           /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
             "button",
             {
               type: "button",
               onClick: () => setMobileTab("input"),
-              className: `py-2 px-1 rounded-lg flex flex-col items-center gap-1 transition-all ${mobileTab === "input" ? "bg-white text-teal-700 shadow-xs" : "text-slate-600"}`,
+              className: `min-h-[44px] py-1.5 px-1 rounded-lg flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer ${mobileTab === "input" ? "bg-teal-600 text-white font-bold" : "text-slate-600 dark:text-slate-400"}`,
               children: [
                 /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_lucide_react10.User, { className: "w-4 h-4" }),
                 /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "text-[10px] truncate", children: "B\u1EC7nh nh\xE2n" })
@@ -76406,7 +76514,7 @@
                 setMobileTab("dosing");
                 setClinicalTask("initial_dosing");
               },
-              className: `py-2 px-1 rounded-lg flex flex-col items-center gap-1 transition-all ${mobileTab === "dosing" ? "bg-white text-teal-700 shadow-xs" : "text-slate-600"}`,
+              className: `min-h-[44px] py-1.5 px-1 rounded-lg flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer ${mobileTab === "dosing" ? "bg-teal-600 text-white font-bold" : "text-slate-600 dark:text-slate-400"}`,
               children: [
                 /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_lucide_react10.Pill, { className: "w-4 h-4" }),
                 /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "text-[10px] truncate", children: "T\xEDnh li\u1EC1u" })
@@ -76421,7 +76529,7 @@
                 setMobileTab("tdm");
                 setClinicalTask("tdm_adjustment");
               },
-              className: `py-2 px-1 rounded-lg flex flex-col items-center gap-1 transition-all ${mobileTab === "tdm" ? "bg-white text-teal-700 shadow-xs" : "text-slate-600"}`,
+              className: `min-h-[44px] py-1.5 px-1 rounded-lg flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer ${mobileTab === "tdm" ? "bg-teal-600 text-white font-bold" : "text-slate-600 dark:text-slate-400"}`,
               children: [
                 /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_lucide_react10.Activity, { className: "w-4 h-4" }),
                 /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "text-[10px] truncate", children: "Ch\u1EC9nh li\u1EC1u TDM" })
@@ -76430,7 +76538,7 @@
           )
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-start", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: `lg:col-span-4 xl:col-span-4 space-y-3.5 lg:sticky lg:top-18 ${mobileTab === "input" ? "block" : "hidden md:block"}`, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: `lg:col-span-4 xl:col-span-4 space-y-3.5 lg:sticky lg:top-[116px] ${mobileTab === "input" ? "block" : "hidden md:block"}`, children: [
             /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
               PatientInputCard,
               {
@@ -76471,15 +76579,16 @@
           ) })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "md:hidden fixed bottom-3 right-3 z-30 flex items-center gap-2", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "md:hidden fixed bottom-[64px] right-3 z-30 flex items-center gap-2 no-print", children: [
         /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
           "button",
           {
             type: "button",
             onClick: () => setIsPrintOpen(true),
-            className: "p-3 bg-white text-slate-800 rounded-full shadow-lg border border-slate-200 active:scale-90 transition-all flex items-center justify-center",
+            className: "p-2.5 bg-white dark:bg-[#172438] text-slate-800 dark:text-slate-100 rounded-full shadow-lg border border-slate-200 dark:border-slate-700 active:scale-95 transition-all flex items-center justify-center",
             title: "In phi\u1EBFu A4",
-            children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_lucide_react10.Printer, { className: "w-5 h-5" })
+            "aria-label": "In phi\u1EBFu A4",
+            children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_lucide_react10.Printer, { className: "w-4 h-4" })
           }
         ),
         /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
@@ -76487,10 +76596,10 @@
           {
             type: "button",
             onClick: handleExportPdf,
-            className: "px-4 py-3 bg-teal-600 text-white rounded-full shadow-lg font-semibold active:scale-90 transition-all flex items-center gap-2",
+            className: "px-3.5 py-2.5 bg-teal-600 text-white rounded-full shadow-lg font-semibold active:scale-95 transition-all flex items-center gap-1.5",
             title: "T\u1EA3i PDF",
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_lucide_react10.FileDown, { className: "w-5 h-5" }),
+              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_lucide_react10.FileDown, { className: "w-4 h-4" }),
               /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "text-xs", children: "Xu\u1EA5t PDF" })
             ]
           }
@@ -76618,7 +76727,7 @@ html2canvas/dist/html2canvas.js:
       ***************************************************************************** *)
 
 dompurify/dist/purify.cjs.js:
-  (*! @license DOMPurify 3.4.17 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.4.17/LICENSE *)
+  (*! @license DOMPurify 3.5.1 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.5.1/LICENSE *)
   (*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE *)
 
 @babel/runtime/helpers/regenerator.js:

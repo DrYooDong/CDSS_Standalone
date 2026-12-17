@@ -2319,21 +2319,24 @@ var DengueBundle = (() => {
           </div>
 
           <div class="cdss-toolbar-actions">
-            <button id="btn-copy-soap" class="cdss-action-btn cdss-action-btn--primary cdss-action-btn--icon-only" title="Sao ch\xE9p K\u1EBF ho\u1EA1ch SOAP v\xE0o B\u1EC7nh \xE1n / DocSpace" aria-label="Sao ch\xE9p SOAP">
-              <i class="fa-solid fa-notes-medical"></i>
+            <button id="btn-copy-soap" class="cdss-action-btn cdss-action-btn--primary" title="Sao ch\xE9p K\u1EBF ho\u1EA1ch SOAP v\xE0o B\u1EC7nh \xE1n" aria-label="Sao ch\xE9p SOAP">
+              <i class="fa-solid fa-notes-medical" aria-hidden="true"></i>
+              <span class="cdss-action-btn-text">SOAP</span>
             </button>
-            <button id="btn-copy-handover" class="cdss-action-btn cdss-action-btn--icon-only" title="Sao ch\xE9p b\xE1o c\xE1o giao ban c\u1ECDc d\u1ECBch" aria-label="B\xE0n Giao Ca">
-              <i class="fa-solid fa-clipboard-check"></i>
+            <button id="btn-copy-handover" class="cdss-action-btn" title="Sao ch\xE9p b\xE1o c\xE1o giao ban c\u1ECDc d\u1ECBch" aria-label="B\xE0n Giao Ca">
+              <i class="fa-solid fa-clipboard-check" aria-hidden="true"></i>
+              <span class="cdss-action-btn-text">B\xE0n giao</span>
             </button>
             <label class="cdss-print-vaso-checkbox" title="T\xF9y ch\u1ECDn in k\xE8m ph\xE1c \u0111\u1ED3 thu\u1ED1c v\u1EADn m\u1EA1ch b\u01A1m ti\xEAm \u0111i\u1EC7n (khi c\xF3 s\u1ED1c tr\u01A1)">
               <input type="checkbox" id="chk-include-vaso" />
               <span>In k\xE8m V\u1EADn m\u1EA1ch</span>
             </label>
-            <button id="btn-print" class="cdss-action-btn cdss-action-btn--icon-only" title="In phi\u1EBFu y l\u1EC7nh c\u1ECDc d\u1ECBch chu\u1EA9n A4">
-              <i class="fa-solid fa-print"></i>
+            <button id="btn-print" class="cdss-action-btn" title="In phi\u1EBFu y l\u1EC7nh c\u1ECDc d\u1ECBch chu\u1EA9n A4" aria-label="In phi\u1EBFu A4">
+              <i class="fa-solid fa-print" aria-hidden="true"></i>
+              <span class="cdss-action-btn-text">In A4</span>
             </button>
-            <button id="btn-reset-durations" class="cdss-action-btn cdss-action-btn--icon-only" title="Kh\xF4i ph\u1EE5c th\u1EDDi l\u01B0\u1EE3ng chu\u1EA9n B\u1ED9 Y T\u1EBF">
-              <i class="fa-solid fa-clock-rotate-left"></i>
+            <button id="btn-reset-durations" class="cdss-action-btn cdss-action-btn--icon-only" title="Kh\xF4i ph\u1EE5c th\u1EDDi l\u01B0\u1EE3ng chu\u1EA9n B\u1ED9 Y T\u1EBF" aria-label="Kh\xF4i ph\u1EE5c th\u1EDDi l\u01B0\u1EE3ng chu\u1EA9n">
+              <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
             </button>
           </div>
         </header>
@@ -2344,7 +2347,7 @@ var DengueBundle = (() => {
           <header class="cdss-preset-selector-header">
             <div class="cdss-preset-selector-left">
               <div class="cdss-preset-icon-badge">
-                <i class="fa-solid fa-hospital-user"></i>
+                <i class="fa-solid fa-hospital-user" aria-hidden="true"></i>
               </div>
               <div class="cdss-preset-title-wrap">
                 <span class="cdss-preset-bar-title">Ca B\u1EC7nh M\u1EABu B\u1ED9 Y T\u1EBF</span>
@@ -2354,16 +2357,16 @@ var DengueBundle = (() => {
 
             <div class="cdss-preset-dropdown-container">
               <div class="cdss-preset-select-wrapper">
-                <i class="fa-solid fa-stethoscope cdss-select-prefix-icon"></i>
-                <select id="cdss-preset-select" class="cdss-preset-select" aria-label="X\u1ED5 danh s\xE1ch ca l\xE2m s\xE0ng m\u1EABu">
-                  <optgroup label="\u{1F4CB} NH\xD3M 1: B\xD9 D\u1ECACH BAN \u0110\u1EA6U &amp; PH\xC2N T\u1EA6NG TH\u1EC2 TR\u1EA0NG">
+                <i class="fa-solid fa-stethoscope cdss-select-prefix-icon" aria-hidden="true"></i>
+                <select id="cdss-preset-select" class="cdss-preset-select" aria-label="Ch\u1ECDn ca l\xE2m s\xE0ng m\u1EABu">
+                  <optgroup label="NH\xD3M 1: B\xD9 D\u1ECACH BAN \u0110\u1EA6U &amp; PH\xC2N T\u1EA6NG TH\u1EC2 TR\u1EA0NG">
                     ${CLINICAL_SAMPLE_CASES.filter((c) => c.category === "initial").map((c) => `
                       <option value="${c.id}" ${c.id === this.activeCaseId ? "selected" : ""}>
                         ${c.label} \xB7 [${c.tag}]
                       </option>
                     `).join("")}
                   </optgroup>
-                  <optgroup label="\u{1F6A8} NH\xD3M 2: S\u1ED0C TR\u01A0, BI\u1EBEN CH\u1EE8NG &amp; TH\u1EA4T B\u1EA0I B\xD9 D\u1ECACH">
+                  <optgroup label="NH\xD3M 2: S\u1ED0C TR\u01A0, BI\u1EBEN CH\u1EE8NG &amp; TH\u1EA4T B\u1EA0I B\xD9 D\u1ECACH">
                     ${CLINICAL_SAMPLE_CASES.filter((c) => c.category === "refractory").map((c) => `
                       <option value="${c.id}" ${c.id === this.activeCaseId ? "selected" : ""}>
                         ${c.label} \xB7 [${c.tag}]
@@ -2371,7 +2374,7 @@ var DengueBundle = (() => {
                     `).join("")}
                   </optgroup>
                 </select>
-                <i class="fa-solid fa-chevron-down cdss-select-chevron"></i>
+                <i class="fa-solid fa-chevron-down cdss-select-chevron" aria-hidden="true"></i>
               </div>
 
               <button type="button" id="btn-toggle-cases-drawer" class="cdss-toggle-grid-btn" title="M\u1EDF r\u1ED9ng / Thu g\u1ECDn d\u1EA1ng th\u1EBB chi ti\u1EBFt" aria-expanded="false">

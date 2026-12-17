@@ -454,12 +454,13 @@ export function initCDSSHub(containerId: string): void {
           <div class="cdss-header-left">
             <div class="cdss-title-row">
               <h1 class="cdss-header-title">Hệ Thống Hỗ Trợ Quyết Định Lâm Sàng</h1>
-              <span class="cdss-version-tag">${CDSS_MODULES.length} CDSS · EBM</span>
             </div>
             <div class="cdss-header-meta">
+              <span><strong>${CDSS_MODULES.length} chuyên khoa</strong></span>
+              <span aria-hidden="true">·</span>
               <span><i class="fa-solid fa-shield-heart" aria-hidden="true"></i> Chuẩn Bộ Y Tế VN &amp; EBM Quốc Tế</span>
               <span aria-hidden="true">·</span>
-              <span><i class="fa-solid fa-wifi" aria-hidden="true"></i> 100% Client-Side Offline</span>
+              <span><i class="fa-solid fa-wifi" aria-hidden="true"></i> Hoạt động Offline</span>
             </div>
           </div>
 
@@ -793,17 +794,23 @@ export function initCDSSHub(containerId: string): void {
               </div>
 
               <div class="cdss-info-section">
-                <h4 class="cdss-info-head"><i class="fa-solid fa-book-medical"></i> Căn cứ hướng dẫn y khoa (EBM)</h4>
+                <h4 class="cdss-info-head"><i class="fa-solid fa-book-medical" aria-hidden="true"></i> Căn cứ hướng dẫn y khoa (EBM)</h4>
                 <p class="cdss-info-guide-text">${modalModule.guidelineSource}</p>
+                ${modalModule.icd10 && modalModule.icd10.length > 0 ? `
+                  <div class="cdss-info-icd-row">
+                    <span class="cdss-info-icd-label">Phạm vi ICD-10:</span>
+                    <span class="cdss-info-icd-codes">${modalModule.icd10.join(' · ')}</span>
+                  </div>
+                ` : ''}
               </div>
 
               ${modalModule.features && modalModule.features.length > 0 ? `
                 <div class="cdss-info-section">
-                  <h4 class="cdss-info-head"><i class="fa-solid fa-square-check"></i> Tính năng &amp; Phác đồ tích hợp</h4>
+                  <h4 class="cdss-info-head"><i class="fa-solid fa-square-check" aria-hidden="true"></i> Tính năng &amp; Phác đồ tích hợp</h4>
                   <div class="cdss-info-features-grid">
                     ${modalModule.features.map(f => `
                       <div class="cdss-info-feat-item">
-                        <i class="fa-solid fa-check text-teal-600"></i>
+                        <i class="fa-solid fa-check text-teal-600" aria-hidden="true"></i>
                         <span>${f}</span>
                       </div>
                     `).join('')}
@@ -811,10 +818,15 @@ export function initCDSSHub(containerId: string): void {
                 </div>
               ` : ''}
 
+              <p class="cdss-info-safety-note">
+                <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                Công cụ hỗ trợ quyết định lâm sàng — bác sĩ điều trị luôn đối chiếu diễn tiến thực tế của người bệnh và phác đồ nội viện hiện hành.
+              </p>
+
               <div class="cdss-info-actions">
                 <a href="${modalModule.standaloneUrl}" class="cdss-info-launch-btn" data-slug="${modalModule.slug}">
                   <span>Mở Trực Tiếp Công Cụ Này</span>
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                 </a>
               </div>
             </div>
@@ -913,7 +925,7 @@ export function initCDSSHub(containerId: string): void {
 
           ${m.badge ? `
             <div class="cdss-card-meta-row">
-              <span class="cdss-card-ebm-pill"><i class="fa-solid fa-book-medical" aria-hidden="true"></i> ${m.badge}</span>
+              <span class="cdss-card-ebm-line"><i class="fa-solid fa-book-medical" aria-hidden="true"></i> ${m.badge}${m.icd10 && m.icd10.length > 0 ? ` · ${m.icd10[0]}` : ''}</span>
             </div>
           ` : ''}
         </div>
@@ -968,18 +980,19 @@ export function initCDSSHub(containerId: string): void {
     return `
       <div class="cdss-tile-item ${isStat ? 'is-stat-tile' : ''}" data-slug="${m.slug}">
         <div class="cdss-tile-header">
-          <div class="cdss-icon-box-sm cdss-icon--${m.category}">
+          <div class="cdss-icon-box-sm cdss-icon--${m.category}" aria-hidden="true">
             <i class="${m.icon}"></i>
           </div>
           <div class="cdss-tile-badges">
-            ${isStat ? `<span class="cdss-stat-dot" title="STAT Cấp Cứu"></span>` : ''}
+            ${isStat ? `<span class="cdss-tile-stat-label">STAT</span>` : ''}
             <button 
               type="button" 
               class="cdss-tile-pin ${isPinned ? 'is-pinned' : ''}" 
               data-pin-slug="${m.slug}"
               title="${isPinned ? 'Bỏ ghim' : 'Ghim'}"
+              aria-label="${isPinned ? `Bỏ ghim ${m.shortTitle || m.title}` : `Ghim ${m.shortTitle || m.title}`}"
             >
-              <i class="${isPinned ? 'fa-solid' : 'fa-regular'} fa-star"></i>
+              <i class="${isPinned ? 'fa-solid' : 'fa-regular'} fa-star" aria-hidden="true"></i>
             </button>
           </div>
         </div>
@@ -1056,6 +1069,13 @@ export function initCDSSHub(containerId: string): void {
     if (calcTab === 'renal') {
       const crcl = calculateCrCl();
       const egfr = calculateCKDEPI();
+      const kdigoStage =
+        egfr >= 90 ? 'G1 (Bình thường / Cao)' :
+        egfr >= 60 ? 'G2 (Giảm nhẹ)' :
+        egfr >= 45 ? 'G3a (Giảm nhẹ – trung bình)' :
+        egfr >= 30 ? 'G3b (Giảm trung bình – nặng)' :
+        egfr >= 15 ? 'G4 (Giảm nặng — cần chỉnh liều chặt)' :
+        'G5 (Suy thận giai đoạn cuối)';
       return `
         <h5 class="cdss-calc-res-title">Kết Quả Chức Năng Thận</h5>
         <div class="cdss-calc-metrics">
@@ -1064,7 +1084,7 @@ export function initCDSSHub(containerId: string): void {
             <span class="cdss-metric-val ${crcl < 30 ? 'text-red-500' : crcl < 60 ? 'text-amber-500' : 'text-teal-600'}">
               ${crcl} <small>mL/phút</small>
             </span>
-            <span class="cdss-metric-sub">Dùng hiệu chỉnh liều kháng sinh &amp; Vancomycin</span>
+            <span class="cdss-metric-sub">${crcl < 50 ? 'Cần hiệu chỉnh liều kháng sinh &amp; Vancomycin theo CrCl' : 'Dùng làm căn cứ tính liều kháng sinh &amp; Vancomycin'}</span>
           </div>
 
           <div class="cdss-metric-box">
@@ -1072,7 +1092,7 @@ export function initCDSSHub(containerId: string): void {
             <span class="cdss-metric-val ${egfr < 30 ? 'text-red-500' : egfr < 60 ? 'text-amber-500' : 'text-teal-600'}">
               ${egfr} <small>mL/phút/1.73m²</small>
             </span>
-            <span class="cdss-metric-sub">Phân giai đoạn bệnh thận mạn (KDIGO)</span>
+            <span class="cdss-metric-sub">Phân tầng KDIGO: <strong>${kdigoStage}</strong></span>
           </div>
         </div>
 

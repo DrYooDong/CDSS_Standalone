@@ -6,9 +6,15 @@
 .ecg-cdss-app {
   max-width: 1440px;
   margin: 0 auto;
-  padding: 1.5rem;
+  padding: 1.15rem 1.25rem 3.5rem;
   color: var(--vault-text);
-  font-family: var(--font-body, 'Inter', sans-serif);
+  font-family: var(--cdss-font-sans, 'IBM Plex Sans', sans-serif);
+}
+
+.ecg-cdss-app table,
+.ecg-telemetry-strip,
+.ecg-vital-val {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Header Card */
@@ -16,50 +22,70 @@
   background: var(--vault-surface);
   border: 1px solid var(--vault-border);
   border-radius: var(--vault-radius, 12px);
-  padding: 1.5rem;
+  padding: 1rem 1.25rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 1.25rem;
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
-  margin-bottom: 1.25rem;
+  gap: 1rem;
+  margin-bottom: 1rem;
 }
 
 .ecg-header-main {
   flex: 1;
-  min-width: 320px;
+  min-width: 260px;
+}
+
+.ecg-meta-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--vault-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ecg-meta-status {
+  font-weight: 700;
+  color: var(--color-primary-text, #0f766e);
 }
 
 .ecg-badge-group {
   display: flex;
   gap: 0.5rem;
   flex-wrap: wrap;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.45rem;
 }
 
 .ecg-badge {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  padding: 0.25rem 0.65rem;
-  border-radius: 9999px;
+  padding: 0.18rem 0.55rem;
+  border-radius: 6px;
   letter-spacing: 0.02em;
 }
 
 .ecg-badge--cardio {
-  background: rgba(239, 68, 68, 0.12);
-  color: #ef4444;
-  border: 1px solid rgba(239, 68, 68, 0.3);
+  background: rgba(190, 18, 60, 0.1);
+  color: #be123c;
+  border: 1px solid rgba(190, 18, 60, 0.24);
 }
 
 .ecg-badge--live {
   background: rgba(16, 185, 129, 0.12);
-  color: #10b981;
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #047857;
+  border: 1px solid rgba(16, 185, 129, 0.28);
+}
+
+[data-theme="dark"] .ecg-badge--live {
+  color: #34d399;
 }
 
 .ecg-badge--danger {
-  background: #ef4444;
+  background: #be123c;
   color: #ffffff;
 }
 
@@ -70,8 +96,8 @@
 }
 
 .ecg-app-title {
-  font-family: var(--font-display, 'Plus Jakarta Sans', sans-serif);
-  font-size: 1.45rem;
+  font-family: var(--cdss-font-display, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.25rem;
   font-weight: 800;
   margin: 0;
   color: var(--vault-text);

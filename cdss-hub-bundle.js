@@ -8,236 +8,236 @@
       titleEn: "Dengue Fluid Resuscitation & Shock Management CDSS",
       shortTitle: "SXHD Dengue",
       brandCode: "DENGUE-BYT",
-      department: "Truy\u1EC1n Nhi\u1EC5m \u2022 C\u1EA5p C\u1EE9u",
+      department: "Truy\u1EC1n Nhi\u1EC5m \xB7 C\u1EA5p C\u1EE9u",
       urgency: "stat",
-      statTrigger: "SXHD Ng\xE0y 4-6 \u2022 C\xF4 \u0110\u1EB7c Hct \u2022 S\u1ED1c T\u1EE5t Huy\u1EBFt \xC1p",
-      shortDesc: "T\u1EF1 \u0111\u1ED9ng t\xEDnh c\xE2n n\u1EB7ng hi\u1EC7u ch\u1EC9nh CDC 2014, b\u1EA3ng k\u1EBF ho\u1EA1ch c\u1ECDc d\u1ECBch 4 c\u1ED9t \u0111\u1ED9ng h\u1ECDc v\xE0 li\u1EC1u v\u1EADn m\u1EA1ch Dopamin/Noradrenalin b\u01A1m ti\xEAm \u0111i\u1EC7n 50ml.",
+      statTrigger: "SXHD ng\xE0y 4\u20136 \xB7 C\xF4 \u0111\u1EB7c m\xE1u (Hct t\u0103ng) \xB7 S\u1ED1c t\u1EE5t huy\u1EBFt \xE1p",
+      shortDesc: "T\xEDnh c\xE2n n\u1EB7ng hi\u1EC7u ch\u1EC9nh theo CDC 2014, l\u1EADp b\u1EA3ng c\u1ECDc d\u1ECBch 4 c\u1ED9t \u0111\u1ED9ng h\u1ECDc theo gi\u1EDD v\xE0 quy \u0111\u1ED5i t\u1ED1c \u0111\u1ED9 b\u01A1m ti\xEAm \u0111i\u1EC7n 50 mL cho Dopamin / Noradrenalin.",
       category: "resuscitation",
       categoryName: "H\u1ED3i S\u1EE9c C\u1EA5p C\u1EE9u",
-      version: "2.0.0 (BYT 2023)",
+      version: "BYT 2023",
       updatedAt: "2026-09-08",
-      author: "CliniPortal CDSS Squad & BYT Q\u0110 2760/Q\u0110-BYT",
-      guidelineSource: "Quy\u1EBFt \u0111\u1ECBnh 2760/Q\u0110-BYT ng\xE0y 04/07/2023 c\u1EE7a B\u1ED9 Y t\u1EBF Vi\u1EC7t Nam",
+      author: "Q\u0110 2760/Q\u0110-BYT (B\u1ED9 Y t\u1EBF Vi\u1EC7t Nam)",
+      guidelineSource: "Quy\u1EBFt \u0111\u1ECBnh 2760/Q\u0110-BYT ng\xE0y 04/07/2023 c\u1EE7a B\u1ED9 Y t\u1EBF Vi\u1EC7t Nam v\u1EC1 H\u01B0\u1EDBng d\u1EABn ch\u1EA9n \u0111o\xE1n, \u0111i\u1EC1u tr\u1ECB s\u1ED1t xu\u1EA5t huy\u1EBFt Dengue",
       icd10: ["A97", "A97.0", "A97.1", "A97.2"],
       icon: "fa-solid fa-droplet",
       badge: "B\u1ED9 Y T\u1EBF 2023",
-      features: ["C\xE2n n\u1EB7ng hi\u1EC7u ch\u1EC9nh CDC 2014", "C\u1ECDc d\u1ECBch 4 c\u1ED9t \u0111\u1ED9ng h\u1ECDc", "B\u01A1m ti\xEAm \u0111i\u1EC7n Dopamin/Noradrenalin", "S\u1ED1c tr\u01A1 & Dextran 40"],
+      features: ["C\xE2n n\u1EB7ng hi\u1EC7u ch\u1EC9nh CDC 2014", "C\u1ECDc d\u1ECBch 4 c\u1ED9t \u0111\u1ED9ng h\u1ECDc theo gi\u1EDD", "B\u01A1m ti\xEAm \u0111i\u1EC7n Dopamin / Noradrenalin", "Ph\xE1c \u0111\u1ED3 s\u1ED1c tr\u01A1 & Dextran 40"],
       isStandalone: true,
       standaloneUrl: "dengue/index.html"
     },
     {
       id: "cdss-infectosepsis",
       slug: "infectosepsis",
-      title: "S\xE0ng L\u1ECDc Sepsis Gi\u1EDD V\xE0ng, Ph\xE2n T\u1EA7ng VK\u0110K & T\xEDnh Li\u1EC1u 43 Kh\xE1ng Sinh (InfectoSepsis CDSS)",
+      title: "S\xE0ng L\u1ECDc Sepsis Gi\u1EDD V\xE0ng, Ph\xE2n T\u1EA7ng VK\u0110K & 43 Kh\xE1ng Sinh (InfectoSepsis)",
       titleEn: "Unified Sepsis Hour-1 Triage, MDR Stratification & 43-Antibiotic Dosing CDSS",
       shortTitle: "InfectoSepsis",
       brandCode: "INFECTOSEPSIS",
-      department: "H\u1ED3i S\u1EE9c \u2022 Truy\u1EC1n Nhi\u1EC5m \u2022 D\u01B0\u1EE3c L\xE2m S\xE0ng",
+      department: "H\u1ED3i S\u1EE9c \xB7 Truy\u1EC1n Nhi\u1EC5m \xB7 D\u01B0\u1EE3c",
       urgency: "stat",
-      statTrigger: "S\u1ED1t / T\u1EE5t HA / Lactate > 2 / SOFA \u2022 Nguy C\u01A1 VK\u0110K MDR \u2022 Ch\u1EC9nh Li\u1EC1u 43 KS Theo CrCl/HD/CRRT",
-      shortDesc: "Si\xEAu h\u1EC7 th\u1ED1ng h\u1EE3p nh\u1EA5t 1 h\u1ED3 s\u01A1 b\u1EC7nh nh\xE2n & 4 giai \u0111o\u1EA1n li\xEAn ho\xE0n: (1) S\xE0ng l\u1ECDc Sepsis \u0111a thang \u0111i\u1EC3m NICE NG253, Sepsis-3 SOFA, Phoenix 2024, Obstetric SOFA, LP-NEWS, NLR & G\xF3i 1 gi\u1EDD; (2) Ph\xE2n t\u1EA7ng VK\u0110K MDR & ph\xE1c \u0111\u1ED3 BVBND 2026 / WHO AWaRe; (3) T\xEDnh li\u1EC1u c\xE1 th\u1EC3 h\xF3a 43 kh\xE1ng sinh theo CrCl/HD/CRRT & DDI; (4) T\xE1i \u0111\xE1nh gi\xE1 48\u201372h & AMS.",
+      statTrigger: "Nghi ng\u1EDD Sepsis / Lactate > 2 / SOFA \xB7 Nguy c\u01A1 VK\u0110K \xB7 Ch\u1EC9nh li\u1EC1u 43 KS theo CrCl/CRRT",
+      shortDesc: "Quy tr\xECnh h\u1EE3p nh\u1EA5t 4 giai \u0111o\u1EA1n tr\xEAn m\u1ED9t h\u1ED3 s\u01A1 b\u1EC7nh nh\xE2n: s\xE0ng l\u1ECDc Sepsis (NICE NG253, Sepsis-3 SOFA, Phoenix 2024, G\xF3i 1 gi\u1EDD), ph\xE2n t\u1EA7ng VK\u0110K theo BVBND 2026 / WHO AWaRe, t\xEDnh li\u1EC1u 43 kh\xE1ng sinh theo CrCl/HD/CRRT k\xE8m ki\u1EC3m tra t\u01B0\u01A1ng t\xE1c thu\u1ED1c v\xE0 t\xE1i \u0111\xE1nh gi\xE1 48\u201372 gi\u1EDD.",
       category: "resuscitation",
       categoryName: "H\u1ED3i S\u1EE9c & Kh\xE1ng Sinh",
-      version: "5.0.0 (NICE NG253 + BVBND 2026)",
+      version: "NICE NG253 \xB7 BVBND 2026",
       updatedAt: "2026-11-27",
-      author: "CliniPortal Critical Care & Infectious Disease Squad",
-      guidelineSource: "NICE NG253 (2024/2026), Sepsis-3, Phoenix 2024, BV B\u1EC7nh Nhi\u1EC7t \u0110\u1EDBi 2026 & Q\u0110 5631/Q\u0110-BYT",
+      author: "NICE NG253, Sepsis-3 & BV B\u1EC7nh Nhi\u1EC7t \u0110\u1EDBi 2026",
+      guidelineSource: "NICE NG253 (2024/2026), Sepsis-3, Phoenix 2024, Ph\xE1c \u0111\u1ED3 BV B\u1EC7nh Nhi\u1EC7t \u0110\u1EDBi 2026 & Q\u0110 5631/Q\u0110-BYT",
       icd10: ["A41.9", "R65.2", "R65.21", "Z16", "N18"],
       icon: "fa-solid fa-shield-virus",
-      badge: "Sepsis 1h + BVBND 2026 + 43 KS",
-      features: ["S\xE0ng l\u1ECDc Sepsis-3 / Phoenix / NICE NG253 & G\xF3i 1h", "Ph\xE2n t\u1EA7ng VK\u0110K Nh\xF3m 1-2 & Ph\xE1c \u0111\u1ED3 BVBND/WHO", "T\xEDnh li\u1EC1u 43 kh\xE1ng sinh theo CrCl / HD / CRRT & DDI", "T\xE1i \u0111\xE1nh gi\xE1 48-72h, T2MR & Qu\u1EA3n l\xFD AMS"],
+      badge: "Sepsis 1h \xB7 BVBND 2026 \xB7 43 KS",
+      features: ["S\xE0ng l\u1ECDc Sepsis-3 / Phoenix / NICE NG253 & G\xF3i 1h", "Ph\xE2n t\u1EA7ng VK\u0110K Nh\xF3m 1\u20132 & Ph\xE1c \u0111\u1ED3 BVBND / WHO", "T\xEDnh li\u1EC1u 43 kh\xE1ng sinh theo CrCl / HD / CRRT & DDI", "T\xE1i \u0111\xE1nh gi\xE1 48\u201372 gi\u1EDD & Qu\u1EA3n l\xFD kh\xE1ng sinh (AMS)"],
       isStandalone: true,
       standaloneUrl: "infectosepsis/index.html"
     },
     {
       id: "cdss-ecg-analysis",
       slug: "ecg",
-      title: "Ph\xE2n T\xEDch \u0110i\u1EC7n T\xE2m \u0110\u1ED3 12 Chuy\u1EC3n \u0110\u1EA1o & AI Ch\u1EA9n \u0110o\xE1n (ECG Master)",
+      title: "Ph\xE2n T\xEDch \u0110i\u1EC7n T\xE2m \u0110\u1ED3 12 Chuy\u1EC3n \u0110\u1EA1o & STEMI (ECG Master)",
       titleEn: "12-Lead ECG Waveform Analysis & Diagnostic Assistant CDSS",
       shortTitle: "ECG Master",
       brandCode: "ECG-MASTER",
-      department: "Tim M\u1EA1ch \u2022 C\u1EA5p C\u1EE9u",
+      department: "Tim M\u1EA1ch \xB7 C\u1EA5p C\u1EE9u",
       urgency: "stat",
-      statTrigger: "\u0110au Ng\u1EF1c C\u1EA5p \u2022 \u0110\u1ECBnh Khu STEMI \u2022 \u0110o Caliper \u2022 Lo\u1EA1n Nh\u1ECBp",
-      shortDesc: "B\u1ED9 ph\xE2n t\xEDch \u0111i\u1EC7n t\xE2m \u0111\u1ED3 12 \u0111\u1EA1o tr\xECnh tr\u1EF1c quan tr\xEAn canvas \u0111\u1ED9 ph\xE2n gi\u1EA3i cao: 21 ca b\u1EC7nh l\xE2m s\xE0ng \u0111i\u1EC3n h\xECnh, \u0111o \u0111\u1EA1c th\u01B0\u1EDBc Caliper \u0111i\u1EC7n t\u1EED, c\u1EA9m nang 10 b\u01B0\u1EDBc BS Nguy\u1EC5n T\xF4n Kinh Thi, STEMI \u0111\u1ECBnh khu v\xE0 Brugada.",
+      statTrigger: "\u0110au ng\u1EF1c c\u1EA5p \xB7 \u0110\u1ECBnh khu STEMI \xB7 \u0110o Caliper miligi\xE2y \xB7 Lo\u1EA1n nh\u1ECBp",
+      shortDesc: "Ph\xE2n t\xEDch \u0111i\u1EC7n t\xE2m \u0111\u1ED3 12 chuy\u1EC3n \u0111\u1EA1o tr\xEAn l\u01B0\u1EDBi chu\u1EA9n 25 mm/s \u2013 10 mm/mV v\u1EDBi 21 ca l\xE2m s\xE0ng \u0111i\u1EC3n h\xECnh, th\u01B0\u1EDBc \u0111o Caliper miligi\xE2y, quy tr\xECnh 10 b\u01B0\u1EDBc \u0111\u1ECDc ECG, \u0111\u1ECBnh khu nh\u1ED3i m\xE1u STEMI v\xE0 ti\xEAu chu\u1EA9n Brugada.",
       category: "cardiology",
       categoryName: "Tim M\u1EA1ch",
-      version: "2.5.0 (21 Ca L\xE2m S\xE0ng)",
+      version: "AHA/ACC/HRS \xB7 21 Ca",
       updatedAt: "2026-09-09",
-      author: "CliniPortal ECG Master Squad & Dr. Atul Luthra",
-      guidelineSource: "AHA/ACC/HRS Guidelines & BS Nguy\u1EC5n T\xF4n Kinh Thi",
+      author: "AHA/ACC/HRS & BS Nguy\u1EC5n T\xF4n Kinh Thi",
+      guidelineSource: "AHA/ACC/HRS ECG Standardization Guidelines & 10 b\u01B0\u1EDBc \u0111\u1ECDc ECG (BS Nguy\u1EC5n T\xF4n Kinh Thi)",
       icd10: ["I21", "I47", "I48", "I49"],
       icon: "fa-solid fa-heart-pulse",
-      badge: "21 Ca L\xE2m S\xE0ng + Caliper",
-      features: ["21 Ca l\xE2m s\xE0ng m\u1EABu", "Th\u01B0\u1EDBc Caliper \u0111o \u0111\u1EA1c miligi\xE2y", "10 B\u01B0\u1EDBc \u0111\u1ECDc BS Kinh Thi", "\u0110\u1ECBnh khu nh\u1ED3i m\xE1u STEMI"],
+      badge: "21 Ca l\xE2m s\xE0ng \xB7 Caliper",
+      features: ["21 Ca l\xE2m s\xE0ng 12 chuy\u1EC3n \u0111\u1EA1o", "Th\u01B0\u1EDBc Caliper \u0111o PR / QRS / QTc", "Quy tr\xECnh 10 b\u01B0\u1EDBc \u0111\u1ECDc ECG", "\u0110\u1ECBnh khu nh\u1ED3i m\xE1u STEMI & Brugada"],
       isStandalone: true,
       standaloneUrl: "ecg/index.html"
     },
     {
       id: "cdss-abg-pro",
       slug: "abg",
-      title: "Ph\xE2n T\xEDch Kh\xED M\xE1u \u0110\u1ED9ng M\u1EA1ch & X\u1EED Tr\xED L\xE2m S\xE0ng (ABG Pro)",
+      title: "Ph\xE2n T\xEDch Kh\xED M\xE1u \u0110\u1ED9ng M\u1EA1ch & Toan Ki\u1EC1m (ABG Pro)",
       titleEn: "Arterial Blood Gas Analysis & Acid-Base Decision Support",
       shortTitle: "Kh\xED M\xE1u ABG",
       brandCode: "ABG-PRO",
-      department: "H\xF4 H\u1EA5p \u2022 H\u1ED3i S\u1EE9c T\xEDch C\u1EF1c",
+      department: "H\xF4 H\u1EA5p \xB7 H\u1ED3i S\u1EE9c T\xEDch C\u1EF1c",
       urgency: "stat",
-      statTrigger: "Kh\xF3 Th\u1EDF \u2022 R\u1ED1i Lo\u1EA1n Toan Ki\u1EC1m H\u1ED7n H\u1EE3p \u2022 Anion Gap & PaO2",
-      shortDesc: "\u0110\xE1nh gi\xE1 6 b\u01B0\u1EDBc r\u1ED1i lo\u1EA1n toan ki\u1EC1m, 24 ca l\xE2m s\xE0ng chuy\xEAn s\xE2u, Nomogram Siggaard-Andersen t\u01B0\u01A1ng t\xE1c, 3 c\xE2y quy\u1EBFt \u0111\u1ECBnh trao \u0111\u1ED5i kh\xED, GOLDMARK v\xE0 c\u1EA9m nang Test Allen.",
+      statTrigger: "Suy h\xF4 h\u1EA5p \xB7 R\u1ED1i lo\u1EA1n toan ki\u1EC1m h\u1ED7n h\u1EE3p \xB7 Anion Gap & PaO2/FiO2",
+      shortDesc: "Bi\u1EC7n lu\u1EADn 6 b\u01B0\u1EDBc r\u1ED1i lo\u1EA1n toan ki\u1EC1m, hi\u1EC7u ch\u1EC9nh Anion Gap theo Albumin, Delta-Delta, 24 ca l\xE2m s\xE0ng, bi\u1EC3u \u0111\u1ED3 Siggaard-Andersen t\u01B0\u01A1ng t\xE1c, c\xE2y quy\u1EBFt \u0111\u1ECBnh trao \u0111\u1ED5i kh\xED v\xE0 b\u1EA3ng nguy\xEAn nh\xE2n GOLDMARK.",
       category: "respiratory",
       categoryName: "H\xF4 H\u1EA5p & C\u1EA5p C\u1EE9u",
-      version: "2.5.0 (24 Ca + Nomogram)",
+      version: "24 Ca \xB7 Nomogram",
       updatedAt: "2026-09-09",
-      author: "CliniPortal Critical Care Squad & EBM Guidelines",
-      guidelineSource: "Hennessey & Japp / Pierre & Ranson / ABG Made Easy",
+      author: "Hennessey & Japp / EBM Critical Care",
+      guidelineSource: "Hennessey & Japp (Arterial Blood Gases Made Easy) & Pierre & Ranson Acid-Base Guidelines",
       icd10: ["E87.2", "E87.3", "J96", "E10.1"],
       icon: "fa-solid fa-lungs",
-      badge: "24 Ca + Nomogram",
-      features: ["L\u01B0u \u0111\u1ED3 6 b\u01B0\u1EDBc toan ki\u1EC1m", "Nomogram Siggaard-Andersen", "24 Ca b\u1EC7nh k\xE8m gi\u1EA3i th\xEDch", "Anion Gap & GOLDMARK"],
+      badge: "24 Ca \xB7 Nomogram",
+      features: ["L\u01B0u \u0111\u1ED3 6 b\u01B0\u1EDBc bi\u1EC7n lu\u1EADn toan ki\u1EC1m", "Nomogram Siggaard-Andersen t\u01B0\u01A1ng t\xE1c", "24 Ca b\u1EC7nh k\xE8m ph\xE2n t\xEDch chi ti\u1EBFt", "Anion Gap hi\u1EC7u ch\u1EC9nh & GOLDMARK"],
       isStandalone: true,
       standaloneUrl: "abg/index.html"
     },
     {
       id: "cdss-vancomycin-pk",
       slug: "vancomycin",
-      title: "Qu\u1EA3n L\xFD Li\u1EC1u & D\u01B0\u1EE3c \u0110\u1ED9ng H\u1ECDc Vancomycin (ASHP/IDSA 2020)",
+      title: "D\u01B0\u1EE3c \u0110\u1ED9ng H\u1ECDc Vancomycin & Gi\xE1m S\xE1t TDM (ASHP/IDSA 2020)",
       titleEn: "Vancomycin Precision Dosing & TDM AUC/MIC CDSS",
       shortTitle: "Vancomycin PK",
       brandCode: "VANCO-PK",
-      department: "D\u01B0\u1EE3c L\xE2m S\xE0ng \u2022 ICU",
+      department: "D\u01B0\u1EE3c L\xE2m S\xE0ng \xB7 ICU",
       urgency: "urgent",
-      statTrigger: "T\xEDnh Li\u1EC1u N\u1EA1p 25-35 mg/kg \u2022 M\u1EE5c Ti\xEAu AUC 400-600 \u2022 L\u1ECDc M\xE1u",
-      shortDesc: "H\u1ED7 tr\u1EE3 ra quy\u1EBFt \u0111\u1ECBnh l\xE2m s\xE0ng t\xEDnh to\xE1n li\u1EC1u n\u1EA1p, li\u1EC1u duy tr\xEC, ch\u1EC9nh li\u1EC1u theo CrCl/eGFR, b\xE9o ph\xEC (Zhang 2024), l\u1ECDc m\xE1u IHD, gi\xE1m s\xE1t n\u1ED3ng \u0111\u1ED9 \u0111\xE1y Trough v\xE0 TDM AUC24/MIC m\u1EE5c ti\xEAu 400-600.",
+      statTrigger: "Li\u1EC1u n\u1EA1p 25\u201335 mg/kg \xB7 \u0110\xEDch AUC24/MIC 400\u2013600 \xB7 L\u1ECDc m\xE1u IHD",
+      shortDesc: "T\xEDnh li\u1EC1u n\u1EA1p, li\u1EC1u duy tr\xEC v\xE0 kho\u1EA3ng \u0111\u01B0a thu\u1ED1c Vancomycin theo CrCl/eGFR, hi\u1EC7u ch\u1EC9nh b\xE9o ph\xEC (Zhang 2024), ph\xE1c \u0111\u1ED3 l\u1ECDc m\xE1u IHD v\xE0 t\xEDnh to\xE1n TDM \u0111\xEDch AUC24/MIC 400\u2013600 mg\xB7h/L.",
       category: "pharmacology",
       categoryName: "Kh\xE1ng Sinh & D\u01B0\u1EE3c L\xFD",
-      version: "2.0.0 (ASHP 2020 & TDM)",
+      version: "ASHP/IDSA 2020",
       updatedAt: "2026-09-22",
-      author: "CliniPortal Pharmacology Squad & H\u01B0\u1EDBng d\u1EABn ASHP/IDSA 2020 & BV\u0110K C\xE0 Mau",
-      guidelineSource: "ASHP/IDSA/PIDS/SIDP 2020 & H\u01B0\u1EDBng D\u1EABn BV\u0110K C\xE0 Mau",
+      author: "ASHP/IDSA/PIDS/SIDP 2020 & BV\u0110K C\xE0 Mau",
+      guidelineSource: "\u0110\u1ED3ng thu\u1EADn ASHP/IDSA/PIDS/SIDP 2020 v\u1EC1 gi\xE1m s\xE1t \u0111i\u1EC1u tr\u1ECB Vancomycin & H\u01B0\u1EDBng d\u1EABn BV\u0110K C\xE0 Mau",
       icd10: ["Z16", "N18", "A41", "B95.6"],
       icon: "fa-solid fa-syringe",
-      badge: "ASHP 2020 + TDM AUC/MIC",
-      features: ["T\xEDnh li\u1EC1u n\u1EA1p 25-35 mg/kg", "Li\u1EC1u duy tr\xEC theo thanh th\u1EA3i CrCl", "M\u1EE5c ti\xEAu AUC24/MIC 400-600 mg\xB7h/L", "Hi\u1EC7u ch\u1EC9nh b\u1EC7nh nh\xE2n b\xE9o ph\xEC (Zhang 2024)"],
+      badge: "ASHP 2020 \xB7 AUC24/MIC",
+      features: ["T\xEDnh li\u1EC1u n\u1EA1p 25\u201335 mg/kg", "Li\u1EC1u duy tr\xEC theo thanh th\u1EA3i CrCl", "Gi\xE1m s\xE1t TDM AUC24/MIC 400\u2013600", "Hi\u1EC7u ch\u1EC9nh b\xE9o ph\xEC (Zhang 2024) & IHD"],
       isStandalone: true,
       standaloneUrl: "vancomycin/index.html"
     },
     {
       id: "cdss-hepa-biochem",
       slug: "hepa",
-      title: "Ph\xE2n T\xEDch Sinh H\xF3a Gan & Quy\u1EBFt \u0110\u1ECBnh L\xE2m S\xE0ng (HepaCDSS)",
+      title: "Ph\xE2n T\xEDch Sinh H\xF3a Gan & R-ratio (HepaCDSS)",
       titleEn: "Liver Biochemistry & Clinical Decision Support System",
       shortTitle: "HepaCDSS",
       brandCode: "HEPACDSS",
-      department: "Ti\xEAu H\xF3a \u2022 Gan M\u1EADt",
+      department: "Ti\xEAu H\xF3a \xB7 Gan M\u1EADt",
       urgency: "routine",
-      statTrigger: "V\xE0ng Da \u1EE8 M\u1EADt \u2022 Men Gan T\u0103ng V\u1ECDt \u2022 T\u1EF7 S\u1ED1 R-ratio \u2022 X\u01A1 H\xF3a",
-      shortDesc: "Ph\xE2n t\xEDch sinh h\xF3a gan chu\u1EA9n ACG, WHO: l\u01B0u \u0111\u1ED3 ti\u1EBFp c\u1EADn, t\xEDnh t\u1EF7 s\u1ED1 R-ratio, De Ritis, FIB-4, APRI, ph\xE2n t\u1EA7ng vi\xEAm gan virus, x\u01A1 gan Child-Pugh, MELD-Na v\xE0 t\u1ED5n th\u01B0\u01A1ng gan do thu\u1ED1c (DILI).",
+      statTrigger: "T\u0103ng men gan \xB7 V\xE0ng da \u1EE9 m\u1EADt \xB7 T\u1EF7 s\u1ED1 R-ratio \xB7 X\u01A1 h\xF3a & DILI",
+      shortDesc: "Ti\u1EBFp c\u1EADn b\u1EA5t th\u01B0\u1EDDng men gan theo chu\u1EA9n ACG v\xE0 WHO: t\xEDnh t\u1EF7 s\u1ED1 R-ratio ph\xE2n \u0111\u1ECBnh ki\u1EC3u t\u1ED5n th\u01B0\u01A1ng, De Ritis (AST/ALT), FIB-4, APRI, thang \u0111i\u1EC3m Child-Pugh, MELD-Na v\xE0 x\u1EED tr\xED t\u1ED5n th\u01B0\u01A1ng gan do thu\u1ED1c (DILI).",
       category: "gastroenterology",
       categoryName: "Ti\xEAu H\xF3a & Gan M\u1EADt",
-      version: "2.0.0 (Chu\u1EA9n ACG & WHO)",
+      version: "ACG 2017 \xB7 WHO",
       updatedAt: "2026-09-08",
-      author: "CliniPortal HepaCDSS Squad & ACG Guidelines",
-      guidelineSource: "ACG Clinical Guideline (Am J Gastroenterol 2017) & WHO",
+      author: "ACG Clinical Guideline & WHO",
+      guidelineSource: "ACG Clinical Guideline: Evaluation of Abnormal Liver Chemistries (Am J Gastroenterol 2017) & WHO",
       icd10: ["K71", "K72", "K73", "K74"],
       icon: "fa-solid fa-virus",
-      badge: "ACG & WHO Standard",
-      features: ["T\u1EF7 s\u1ED1 R (R-ratio) t\u1ED5n th\u01B0\u01A1ng gan", "T\u1EF7 s\u1ED1 De Ritis (AST/ALT)", "X\u01A1 h\xF3a FIB-4 & APRI", "Child-Pugh & MELD-Na"],
+      badge: "ACG 2017 \xB7 WHO",
+      features: ["T\u1EF7 s\u1ED1 R-ratio (t\u1EBF b\xE0o gan / \u1EE9 m\u1EADt)", "T\u1EF7 s\u1ED1 De Ritis (AST/ALT)", "\u0110\xE1nh gi\xE1 x\u01A1 h\xF3a FIB-4 & APRI", "Child-Pugh, MELD-Na & ph\xE1c \u0111\u1ED3 DILI"],
       isStandalone: true,
       standaloneUrl: "hepa/index.html"
     },
     {
       id: "cdss-diacare-insulin",
       slug: "diacare",
-      title: "Qu\u1EA3n L\xFD Insulin & \u0110\u01B0\u1EDDng Huy\u1EBFt N\u1ED9i Vi\u1EC7n (DiaCare CDSS)",
+      title: "Qu\u1EA3n L\xFD Insulin & \u0110\u01B0\u1EDDng Huy\u1EBFt N\u1ED9i Vi\u1EC7n (DiaCare)",
       titleEn: "DiaCare Inpatient Glycemic & Insulin Management CDSS",
       shortTitle: "DiaCare Insulin",
       brandCode: "DIACARE",
-      department: "N\u1ED9i Ti\u1EBFt \u2022 N\u1ED9i T\u1ED5ng Qu\xE1t",
+      department: "N\u1ED9i Ti\u1EBFt \xB7 N\u1ED9i T\u1ED5ng Qu\xE1t",
       urgency: "urgent",
-      statTrigger: "C\u1EA5p C\u1EE9u Toan Ceton DKA / HHS \u2022 Ph\xE1c \u0110\u1ED3 Basal-Bolus & Tr\u01B0\u1EE3t SSI",
-      shortDesc: "H\u1EC7 th\u1ED1ng qu\u1EA3n l\xFD \u0111\xE1i th\xE1o \u0111\u01B0\u1EDDng n\u1ED9i vi\u1EC7n, t\u1EF1 \u0111\u1ED9ng t\xEDnh to\xE1n li\u1EC1u insulin ph\xE1c \u0111\u1ED3 Basal-Bolus, hi\u1EC7u ch\u1EC9nh suy th\u1EADn/suy gan/b\xE9o ph\xEC, ph\xE1c \u0111\u1ED3 tr\u01B0\u1EE3t SSI, x\u1EED tr\xED c\u1EA5p c\u1EE9u DKA/HHS v\xE0 t\xECnh hu\u1ED1ng \u0111\u1EB7c th\xF9 (chu ph\u1EABu, corticoid, l\u1ECDc m\xE1u, sonde).",
+      statTrigger: "T\u0103ng \u0111\u01B0\u1EDDng huy\u1EBFt n\u1ED9i vi\u1EC7n \xB7 C\u1EA5p c\u1EE9u DKA / HHS \xB7 Basal-Bolus & SSI",
+      shortDesc: "T\xEDnh to\xE1n ph\xE1c \u0111\u1ED3 Insulin n\u1ED9i vi\u1EC7n Basal-Bolus c\xE1 th\u1EC3 h\xF3a theo c\xE2n n\u1EB7ng v\xE0 ch\u1EE9c n\u0103ng th\u1EADn/gan, ph\xE1c \u0111\u1ED3 hi\u1EC7u ch\u1EC9nh SSI, x\u1EED tr\xED c\u1EA5p c\u1EE9u DKA/HHS v\xE0 c\xE1c t\xECnh hu\u1ED1ng \u0111\u1EB7c th\xF9 (chu ph\u1EABu, corticoid, nu\xF4i \u0103n sonde).",
       category: "endocrinology",
       categoryName: "N\u1ED9i Ti\u1EBFt & Chuy\u1EC3n H\xF3a",
-      version: "2.0.0 (ADA 2026 & JBDS)",
+      version: "ADA 2026 \xB7 JBDS-IP",
       updatedAt: "2026-09-28",
-      author: "CliniPortal CDSS Squad & ADA 2026 / JBDS-IP",
-      guidelineSource: "ADA Standards of Care 2026 (Hospital Care) & JBDS-IP",
+      author: "ADA Standards of Care 2026 & JBDS-IP",
+      guidelineSource: "ADA Standards of Care in Diabetes 2026 (Diabetes Care in the Hospital) & JBDS-IP Guidelines",
       icd10: ["E10", "E11", "E14", "E87.2"],
       icon: "fa-solid fa-vial-circle-check",
-      badge: "ADA 2026 + Basal-Bolus",
-      features: ["Ph\xE1c \u0111\u1ED3 Basal-Bolus c\xE1 th\u1EC3 h\xF3a", "Ph\xE1c \u0111\u1ED3 tr\u01B0\u1EE3t hi\u1EC7u ch\u1EC9nh SSI", "C\u1EA5p c\u1EE9u toan ceton DKA & HHS", "T\xECnh hu\u1ED1ng chu ph\u1EABu, corticoid, sonde"],
+      badge: "ADA 2026 \xB7 Basal-Bolus",
+      features: ["Ph\xE1c \u0111\u1ED3 Basal-Bolus c\xE1 th\u1EC3 h\xF3a", "Ph\xE1c \u0111\u1ED3 hi\u1EC7u ch\u1EC9nh \u0111\u01B0\u1EDDng huy\u1EBFt SSI", "X\u1EED tr\xED c\u1EA5p c\u1EE9u toan ceton DKA & HHS", "T\xECnh hu\u1ED1ng chu ph\u1EABu, corticoid, sonde"],
       isStandalone: true,
       standaloneUrl: "diacare/index.html"
     },
     {
       id: "cdss-csf-analysis",
       slug: "csf",
-      title: "Ph\xE2n T\xEDch D\u1ECBch N\xE3o T\u1EE7y & H\u1ED7 Tr\u1EE3 Quy\u1EBFt \u0110\u1ECBnh L\xE2m S\xE0ng (CSF CDSS)",
+      title: "Ph\xE2n T\xEDch D\u1ECBch N\xE3o T\u1EE7y & Vi\xEAm M\xE0ng N\xE3o (CSF CDSS)",
       titleEn: "Cerebrospinal Fluid Analysis & Diagnostic Decision Support CDSS",
       shortTitle: "D\u1ECBch N\xE3o T\u1EE7y CSF",
       brandCode: "CSF-CDSS",
-      department: "Th\u1EA7n Kinh \u2022 Truy\u1EC1n Nhi\u1EC5m",
+      department: "Th\u1EA7n Kinh \xB7 Truy\u1EC1n Nhi\u1EC5m",
       urgency: "stat",
-      statTrigger: "S\u1ED1t, \u0110au \u0110\u1EA7u S\xE9t \u0110\xE1nh, C\u1ED5 C\u1EE9ng \u2022 Ph\xE2n T\u1EA7ng Vi\xEAm M\xE0ng N\xE3o",
-      shortDesc: "Bi\u1EC7n gi\u1EA3i d\u1ECBch n\xE3o t\u1EE7y to\xE0n di\u1EC7n: ph\xE2n t\u1EA7ng ch\u1EA9n \u0111o\xE1n vi\xEAm m\xE0ng n\xE3o vi khu\u1EA9n, virus, lao, n\u1EA5m Cryptococcus, xu\u1EA5t huy\u1EBFt d\u01B0\u1EDBi nh\u1EC7n (SAH) vs ch\u1EA1m m\u1EA1ch (3-tube test), t\u1EF7 s\u1ED1 Glucose DNT/m\xE1u v\xE0 c\u1EA9m nang ch\u1ECDc d\xF2 LP.",
+      statTrigger: "S\u1ED1t \xB7 \u0110au \u0111\u1EA7u d\u1EEF d\u1ED9i \xB7 H\u1ED9i ch\u1EE9ng m\xE0ng n\xE3o \xB7 Ph\xE2n bi\u1EC7t SAH vs ch\u1EA1m m\u1EA1ch",
+      shortDesc: "Bi\u1EC7n lu\u1EADn d\u1ECBch n\xE3o t\u1EE7y c\xF3 h\u1EC7 th\u1ED1ng: ph\xE2n t\u1EA7ng vi\xEAm m\xE0ng n\xE3o vi khu\u1EA9n, virus, lao v\xE0 n\u1EA5m Cryptococcus, hi\u1EC7u ch\u1EC9nh b\u1EA1ch c\u1EA7u ch\u1EA1m m\u1EA1ch (3-tube test vs SAH), t\u1EF7 s\u1ED1 Glucose DNT/m\xE1u v\xE0 c\u1EA9m nang ch\u1ECDc d\xF2 th\u1EAFt l\u01B0ng LP.",
       category: "neurology",
       categoryName: "Th\u1EA7n Kinh & Truy\u1EC1n Nhi\u1EC5m",
-      version: "2.5.0 (EFNS & EBM)",
+      version: "EFNS \xB7 7 Ca m\u1EABu",
       updatedAt: "2026-10-22",
-      author: "CliniPortal Neurology Squad & EFNS Guidelines",
-      guidelineSource: "EFNS Guidelines on routine cerebrospinal fluid analysis & EBM",
+      author: "EFNS Task Force & EBM Neurology",
+      guidelineSource: "EFNS Guidelines on Routine Cerebrospinal Fluid Analysis (Deisenhammer et al.) & ESCMID Meningitis Guidelines",
       icd10: ["G00", "G03", "G04", "A17.0"],
       icon: "fa-solid fa-brain",
-      badge: "EFNS 2006 + 7 Ca M\u1EABu",
-      features: ["Ph\xE2n t\u1EA7ng Vi khu\u1EA9n / Virus / Lao / N\u1EA5m", "Ph\xE2n bi\u1EC7t Ch\u1EA1m m\u1EA1ch vs SAH", "T\u1EF7 s\u1ED1 Glucose & Lactate DNT", "C\u1EA9m nang k\u1EF9 thu\u1EADt ch\u1ECDc d\xF2 DNT (LP)"],
+      badge: "EFNS \xB7 C\u1EA9m nang LP",
+      features: ["Ph\xE2n t\u1EA7ng Vi khu\u1EA9n / Virus / Lao / N\u1EA5m", "Ph\xE2n bi\u1EC7t Ch\u1EA1m m\u1EA1ch vs Xu\u1EA5t huy\u1EBFt d\u01B0\u1EDBi nh\u1EC7n", "T\u1EF7 s\u1ED1 Glucose DNT/m\xE1u & Lactate DNT", "C\u1EA9m nang k\u1EF9 thu\u1EADt ch\u1ECDc d\xF2 d\u1ECBch n\xE3o t\u1EE7y (LP)"],
       isStandalone: true,
       standaloneUrl: "csf/index.html"
     },
     {
       id: "cdss-inpatient-exam",
       slug: "inpatient",
-      title: "Ti\u1EBFp C\u1EADn L\xE2m S\xE0ng & Kh\xE1m B\u1EC7nh N\u1ED9i Tr\xFA (Bates & Macleod)",
+      title: "Kh\xE1m B\u1EC7nh L\xE2m S\xE0ng & Ti\u1EBFp C\u1EADn N\u1ED9i Tr\xFA (Bates & Macleod)",
       titleEn: "Inpatient Clinical Examination & Diagnostic Approach CDSS",
       shortTitle: "Kh\xE1m B\u1EC7nh Bates",
       brandCode: "BATES-CLINIC",
-      department: "N\u1ED9i Khoa & Kh\xE1m B\u1EC7nh",
+      department: "N\u1ED9i Khoa \xB7 Kh\xE1m L\xE2m S\xE0ng",
       urgency: "routine",
-      statTrigger: "H\u1ECFi B\u1EC7nh S\u1EED 7 Thu\u1ED9c T\xEDnh (OPQRST) \u2022 Kh\xE1m H\u1EC7 C\u01A1 Quan Bates",
-      shortDesc: "C\u1EA9m nang kh\xE1m l\xE2m s\xE0ng c\xF3 h\u1EC7 th\u1ED1ng, ti\u1EBFp c\u1EADn c\xE1c h\u1ED9i ch\u1EE9ng v\xE0 tri\u1EC7u ch\u1EE9ng b\u1EC7nh n\u1ED9i tr\xFA kinh \u0111i\u1EC3n, b\u1ED9 c\xF4ng c\u1EE5 h\u1ECFi b\u1EC7nh s\u1EED 7 thu\u1ED9c t\xEDnh, tra c\u1EE9u nhanh v\xE0 ghi ch\xFA m\u1EE5c ti\xEAu l\xE2m s\xE0ng.",
+      statTrigger: "H\u1ECFi b\u1EC7nh s\u1EED 7 thu\u1ED9c t\xEDnh (OPQRST) \xB7 Kh\xE1m h\u1EC7 c\u01A1 quan \xB7 Ti\u1EBFp c\u1EADn tri\u1EC7u ch\u1EE9ng",
+      shortDesc: "C\u1EA9m nang kh\xE1m l\xE2m s\xE0ng c\xF3 h\u1EC7 th\u1ED1ng t\u1EA1i gi\u01B0\u1EDDng b\u1EC7nh: khai th\xE1c b\u1EC7nh s\u1EED 7 thu\u1ED9c t\xEDnh, tr\xECnh t\u1EF1 kh\xE1m t\u1EEBng h\u1EC7 c\u01A1 quan theo Bates & Macleod, ti\u1EBFp c\u1EADn h\u01A1n 30 tri\u1EC7u ch\u1EE9ng n\u1ED9i khoa k\xE8m ch\u1EA9n \u0111o\xE1n ph\xE2n bi\u1EC7t v\xE0 d\u1EA5u hi\u1EC7u c\u1EA3nh b\xE1o \u0111\u1ECF.",
       category: "internal",
       categoryName: "N\u1ED9i Khoa & L\xE2m S\xE0ng",
-      version: "1.0.0 (Bates & Macleod)",
+      version: "Bates & Macleod",
       updatedAt: "2026-09-28",
-      author: "CliniPortal CDSS Squad & Bates / Macleod",
-      guidelineSource: "Bates\u2019 Pocket Guide to Physical Examination & Macleod's Clinical Examination",
+      author: "Bates & Macleod Clinical Examination",
+      guidelineSource: "Bates' Pocket Guide to Physical Examination & Macleod's Clinical Examination",
       icd10: ["R00-R99", "Z00.0"],
       icon: "fa-solid fa-stethoscope",
       badge: "Bates & Macleod",
-      features: ["H\u1ECFi b\u1EC7nh s\u1EED 7 thu\u1ED9c t\xEDnh (OPQRST)", "Kh\xE1m h\u1EC7 c\u01A1 quan to\xE0n di\u1EC7n Bates", "Ti\u1EBFp c\u1EADn 30+ h\u1ED9i ch\u1EE9ng & tri\u1EC7u ch\u1EE9ng", "Ch\u1EA9n \u0111o\xE1n ph\xE2n bi\u1EC7t & B\u1EABy l\xE2m s\xE0ng"],
+      features: ["H\u1ECFi b\u1EC7nh s\u1EED 7 thu\u1ED9c t\xEDnh (OPQRST)", "Kh\xE1m h\u1EC7 c\u01A1 quan theo chu\u1EA9n Bates", "Ti\u1EBFp c\u1EADn 30+ tri\u1EC7u ch\u1EE9ng & h\u1ED9i ch\u1EE9ng", "Ch\u1EA9n \u0111o\xE1n ph\xE2n bi\u1EC7t & C\u1EDD \u0111\u1ECF l\xE2m s\xE0ng"],
       isStandalone: true,
       standaloneUrl: "inpatient/index.html"
     },
     {
       id: "cdss-bhyt-icd10",
       slug: "bhyt",
-      title: "Tra C\u1EE9u M\xE3 ICD-10 & Ti\u1EC1n Ki\u1EC3m Y L\u1EC7nh BHYT (Thu\u1ED1c & CLS)",
+      title: "Tra C\u1EE9u ICD-10 & Ti\u1EC1n Ki\u1EC3m Y L\u1EC7nh BHYT (Thu\u1ED1c & CLS)",
       titleEn: "BHYT ICD-10 Two-Way Lookup & Pre-Flight Order Compliance CDSS",
       shortTitle: "ICD-10 & BHYT",
       brandCode: "BHYT-ICD10",
-      department: "BHYT \u2022 D\u01B0\u1EE3c & Gi\xE1m \u0110\u1ECBnh",
+      department: "BHYT \xB7 D\u01B0\u1EE3c & Gi\xE1m \u0110\u1ECBnh",
       urgency: "urgent",
-      statTrigger: "Ti\u1EC1n Ki\u1EC3m Y L\u1EC7nh Tr\u01B0\u1EDBc K\xFD XML \u2022 44 Nh\xF3m Thu\u1ED1c & 50 CLS \u2022 Tr\xE1nh Xu\u1EA5t To\xE1n BHYT",
-      shortDesc: "Tra c\u1EE9u 2 chi\u1EC1u Thu\u1ED1c/DVKT C\u1EADn l\xE2m s\xE0ng \u2194 M\xE3 ICD-10 \u0111\u1ED1i chi\u1EBFu 100% nguy\xEAn v\u0103n 03 t\xE0i li\u1EC7u g\u1ED1c (94 nh\xF3m m\u1EE5c, 501 li\xEAn k\u1EBFt m\xE3 ICD-10). Ti\u1EC1n ki\u1EC3m MA_BENH_CHINH, MA_BENH_KT (t\u1ED1i \u0111a 12 m\xE3), ph\xE1t hi\u1EC7n thi\u1EBFu m\xE3 b\u1EA3o v\u1EC7, m\xE3 lo\u1EA1i tr\u1EEB, xung \u0111\u1ED9t ch\u1EC9 \u0111\u1ECBnh (PCT+CRP, NSAIDs+K29) v\xE0 xu\u1EA5t chu\u1ED7i XML chu\u1EA9n.",
+      statTrigger: "Ti\u1EC1n ki\u1EC3m y l\u1EC7nh tr\u01B0\u1EDBc k\xFD XML \xB7 44 nh\xF3m Thu\u1ED1c & 50 CLS \xB7 Ph\xF2ng tr\xE1nh xu\u1EA5t to\xE1n",
+      shortDesc: "Tra c\u1EE9u hai chi\u1EC1u Thu\u1ED1c / C\u1EADn l\xE2m s\xE0ng v\xE0 m\xE3 ICD-10 \u0111\u1ED1i chi\u1EBFu 100% nguy\xEAn v\u0103n 03 t\xE0i li\u1EC7u g\u1ED1c (94 nh\xF3m m\u1EE5c, 501 li\xEAn k\u1EBFt m\xE3). Ti\u1EC1n ki\u1EC3m MA_BENH_CHINH, MA_BENH_KT (t\u1ED1i \u0111a 12 m\xE3), c\u1EA3nh b\xE1o m\xE3 lo\u1EA1i tr\u1EEB, xung \u0111\u1ED9t ch\u1EC9 \u0111\u1ECBnh v\xE0 xu\u1EA5t chu\u1ED7i XML chu\u1EA9n.",
       category: "insurance",
       categoryName: "BHYT & Ph\xE1p L\xFD Y T\u1EBF",
-      version: "1.0.0 (94 Nh\xF3m Thu\u1ED1c & CLS)",
+      version: "94 Nh\xF3m \xB7 501 ICD-10",
       updatedAt: "2026-12-12",
-      author: "CliniPortal BHYT & Clinical Compliance Squad",
-      guidelineSource: "TT 20/2022/TT-BYT, TT 39/2024/TT-BYT, Q\u0110 130/Q\u0110-BYT & B\u1ED9 03 T\xE0i li\u1EC7u Chu\u1EA9n h\xF3a ICD-10 BHYT",
+      author: "TT 20/2022/TT-BYT, TT 39/2024 & Q\u0110 130/Q\u0110-BYT",
+      guidelineSource: "TT 20/2022/TT-BYT, TT 39/2024/TT-BYT, Q\u0110 130/Q\u0110-BYT & B\u1ED9 03 T\xE0i li\u1EC7u chu\u1EA9n h\xF3a ICD-10 BHYT",
       icd10: ["I10", "E11", "E78.5", "K29", "I50.9", "M47", "A41.9", "K74.6"],
       icon: "fa-solid fa-file-shield",
-      badge: "94 Nh\xF3m Thu\u1ED1c/CLS \xB7 501 ICD-10",
-      features: ["Tra c\u1EE9u 2 chi\u1EC1u Thu\u1ED1c/CLS \u2194 ICD-10 kh\xF4ng d\u1EA5u", "Ti\u1EC1n ki\u1EC3m MA_BENH_CHINH & MA_BENH_KT chu\u1EA9n XML", "Ph\xE1t hi\u1EC7n m\xE3 lo\u1EA1i tr\u1EEB & xung \u0111\u1ED9t ch\u1EC9 \u0111\u1ECBnh (PCT+CRP)", "\u0110\u1ED1i chi\u1EBFu nguy\xEAn v\u0103n t\xE0i li\u1EC7u g\u1ED1c & n\u1EA1p th\xEAm g\xF3i .md/.json"],
+      badge: "94 Nh\xF3m \xB7 501 ICD-10",
+      features: ["Tra c\u1EE9u 2 chi\u1EC1u Thu\u1ED1c/CLS \u2194 ICD-10 kh\xF4ng d\u1EA5u", "Ti\u1EC1n ki\u1EC3m MA_BENH_CHINH & MA_BENH_KT chu\u1EA9n XML", "C\u1EA3nh b\xE1o m\xE3 lo\u1EA1i tr\u1EEB & xung \u0111\u1ED9t ch\u1EC9 \u0111\u1ECBnh (PCT+CRP)", "\u0110\u1ED1i chi\u1EBFu nguy\xEAn v\u0103n t\xE0i li\u1EC7u g\u1ED1c & n\u1EA1p g\xF3i m\u1EDF r\u1ED9ng"],
       isStandalone: true,
       standaloneUrl: "bhyt/index.html"
     }
@@ -593,12 +593,13 @@
           <div class="cdss-header-left">
             <div class="cdss-title-row">
               <h1 class="cdss-header-title">H\u1EC7 Th\u1ED1ng H\u1ED7 Tr\u1EE3 Quy\u1EBFt \u0110\u1ECBnh L\xE2m S\xE0ng</h1>
-              <span class="cdss-version-tag">${CDSS_MODULES.length} CDSS \xB7 EBM</span>
             </div>
             <div class="cdss-header-meta">
+              <span><strong>${CDSS_MODULES.length} chuy\xEAn khoa</strong></span>
+              <span aria-hidden="true">\xB7</span>
               <span><i class="fa-solid fa-shield-heart" aria-hidden="true"></i> Chu\u1EA9n B\u1ED9 Y T\u1EBF VN &amp; EBM Qu\u1ED1c T\u1EBF</span>
               <span aria-hidden="true">\xB7</span>
-              <span><i class="fa-solid fa-wifi" aria-hidden="true"></i> 100% Client-Side Offline</span>
+              <span><i class="fa-solid fa-wifi" aria-hidden="true"></i> Ho\u1EA1t \u0111\u1ED9ng Offline</span>
             </div>
           </div>
 
@@ -932,17 +933,23 @@
               </div>
 
               <div class="cdss-info-section">
-                <h4 class="cdss-info-head"><i class="fa-solid fa-book-medical"></i> C\u0103n c\u1EE9 h\u01B0\u1EDBng d\u1EABn y khoa (EBM)</h4>
+                <h4 class="cdss-info-head"><i class="fa-solid fa-book-medical" aria-hidden="true"></i> C\u0103n c\u1EE9 h\u01B0\u1EDBng d\u1EABn y khoa (EBM)</h4>
                 <p class="cdss-info-guide-text">${modalModule.guidelineSource}</p>
+                ${modalModule.icd10 && modalModule.icd10.length > 0 ? `
+                  <div class="cdss-info-icd-row">
+                    <span class="cdss-info-icd-label">Ph\u1EA1m vi ICD-10:</span>
+                    <span class="cdss-info-icd-codes">${modalModule.icd10.join(" \xB7 ")}</span>
+                  </div>
+                ` : ""}
               </div>
 
               ${modalModule.features && modalModule.features.length > 0 ? `
                 <div class="cdss-info-section">
-                  <h4 class="cdss-info-head"><i class="fa-solid fa-square-check"></i> T\xEDnh n\u0103ng &amp; Ph\xE1c \u0111\u1ED3 t\xEDch h\u1EE3p</h4>
+                  <h4 class="cdss-info-head"><i class="fa-solid fa-square-check" aria-hidden="true"></i> T\xEDnh n\u0103ng &amp; Ph\xE1c \u0111\u1ED3 t\xEDch h\u1EE3p</h4>
                   <div class="cdss-info-features-grid">
                     ${modalModule.features.map((f) => `
                       <div class="cdss-info-feat-item">
-                        <i class="fa-solid fa-check text-teal-600"></i>
+                        <i class="fa-solid fa-check text-teal-600" aria-hidden="true"></i>
                         <span>${f}</span>
                       </div>
                     `).join("")}
@@ -950,10 +957,15 @@
                 </div>
               ` : ""}
 
+              <p class="cdss-info-safety-note">
+                <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                C\xF4ng c\u1EE5 h\u1ED7 tr\u1EE3 quy\u1EBFt \u0111\u1ECBnh l\xE2m s\xE0ng \u2014 b\xE1c s\u0129 \u0111i\u1EC1u tr\u1ECB lu\xF4n \u0111\u1ED1i chi\u1EBFu di\u1EC5n ti\u1EBFn th\u1EF1c t\u1EBF c\u1EE7a ng\u01B0\u1EDDi b\u1EC7nh v\xE0 ph\xE1c \u0111\u1ED3 n\u1ED9i vi\u1EC7n hi\u1EC7n h\xE0nh.
+              </p>
+
               <div class="cdss-info-actions">
                 <a href="${modalModule.standaloneUrl}" class="cdss-info-launch-btn" data-slug="${modalModule.slug}">
                   <span>M\u1EDF Tr\u1EF1c Ti\u1EBFp C\xF4ng C\u1EE5 N\xE0y</span>
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                 </a>
               </div>
             </div>
@@ -1048,7 +1060,7 @@
 
           ${m.badge ? `
             <div class="cdss-card-meta-row">
-              <span class="cdss-card-ebm-pill"><i class="fa-solid fa-book-medical" aria-hidden="true"></i> ${m.badge}</span>
+              <span class="cdss-card-ebm-line"><i class="fa-solid fa-book-medical" aria-hidden="true"></i> ${m.badge}${m.icd10 && m.icd10.length > 0 ? ` \xB7 ${m.icd10[0]}` : ""}</span>
             </div>
           ` : ""}
         </div>
@@ -1100,18 +1112,19 @@
       return `
       <div class="cdss-tile-item ${isStat ? "is-stat-tile" : ""}" data-slug="${m.slug}">
         <div class="cdss-tile-header">
-          <div class="cdss-icon-box-sm cdss-icon--${m.category}">
+          <div class="cdss-icon-box-sm cdss-icon--${m.category}" aria-hidden="true">
             <i class="${m.icon}"></i>
           </div>
           <div class="cdss-tile-badges">
-            ${isStat ? `<span class="cdss-stat-dot" title="STAT C\u1EA5p C\u1EE9u"></span>` : ""}
+            ${isStat ? `<span class="cdss-tile-stat-label">STAT</span>` : ""}
             <button 
               type="button" 
               class="cdss-tile-pin ${isPinned ? "is-pinned" : ""}" 
               data-pin-slug="${m.slug}"
               title="${isPinned ? "B\u1ECF ghim" : "Ghim"}"
+              aria-label="${isPinned ? `B\u1ECF ghim ${m.shortTitle || m.title}` : `Ghim ${m.shortTitle || m.title}`}"
             >
-              <i class="${isPinned ? "fa-solid" : "fa-regular"} fa-star"></i>
+              <i class="${isPinned ? "fa-solid" : "fa-regular"} fa-star" aria-hidden="true"></i>
             </button>
           </div>
         </div>
@@ -1183,6 +1196,7 @@
       if (calcTab === "renal") {
         const crcl = calculateCrCl();
         const egfr = calculateCKDEPI();
+        const kdigoStage = egfr >= 90 ? "G1 (B\xECnh th\u01B0\u1EDDng / Cao)" : egfr >= 60 ? "G2 (Gi\u1EA3m nh\u1EB9)" : egfr >= 45 ? "G3a (Gi\u1EA3m nh\u1EB9 \u2013 trung b\xECnh)" : egfr >= 30 ? "G3b (Gi\u1EA3m trung b\xECnh \u2013 n\u1EB7ng)" : egfr >= 15 ? "G4 (Gi\u1EA3m n\u1EB7ng \u2014 c\u1EA7n ch\u1EC9nh li\u1EC1u ch\u1EB7t)" : "G5 (Suy th\u1EADn giai \u0111o\u1EA1n cu\u1ED1i)";
         return `
         <h5 class="cdss-calc-res-title">K\u1EBFt Qu\u1EA3 Ch\u1EE9c N\u0103ng Th\u1EADn</h5>
         <div class="cdss-calc-metrics">
@@ -1191,7 +1205,7 @@
             <span class="cdss-metric-val ${crcl < 30 ? "text-red-500" : crcl < 60 ? "text-amber-500" : "text-teal-600"}">
               ${crcl} <small>mL/ph\xFAt</small>
             </span>
-            <span class="cdss-metric-sub">D\xF9ng hi\u1EC7u ch\u1EC9nh li\u1EC1u kh\xE1ng sinh &amp; Vancomycin</span>
+            <span class="cdss-metric-sub">${crcl < 50 ? "C\u1EA7n hi\u1EC7u ch\u1EC9nh li\u1EC1u kh\xE1ng sinh &amp; Vancomycin theo CrCl" : "D\xF9ng l\xE0m c\u0103n c\u1EE9 t\xEDnh li\u1EC1u kh\xE1ng sinh &amp; Vancomycin"}</span>
           </div>
 
           <div class="cdss-metric-box">
@@ -1199,7 +1213,7 @@
             <span class="cdss-metric-val ${egfr < 30 ? "text-red-500" : egfr < 60 ? "text-amber-500" : "text-teal-600"}">
               ${egfr} <small>mL/ph\xFAt/1.73m\xB2</small>
             </span>
-            <span class="cdss-metric-sub">Ph\xE2n giai \u0111o\u1EA1n b\u1EC7nh th\u1EADn m\u1EA1n (KDIGO)</span>
+            <span class="cdss-metric-sub">Ph\xE2n t\u1EA7ng KDIGO: <strong>${kdigoStage}</strong></span>
           </div>
         </div>
 

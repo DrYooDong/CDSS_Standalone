@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ECG Master — Phân Tích Điện Tâm Đồ 12 Chuyển Đạo & AI Chẩn Đoán | CliniPortal CDSS</title>
-  <meta name="description" content="Chuyên khảo và hệ thống phân tích điện tâm đồ 12 chuyển đạo theo trường phái BS Nguyễn Tôn Kinh Thi & ECG Made Easy, AI chẩn đoán, thước Caliper, định khu STEMI và tình huống lâm sàng mẫu.">
+  <title>ECG Master — Phân Tích Điện Tâm Đồ 12 Chuyển Đạo &amp; STEMI | CliniPortal CDSS</title>
+  <meta name="description" content="Hệ thống phân tích điện tâm đồ 12 chuyển đạo theo quy trình 10 bước, thước đo Caliper miligiây, định khu STEMI, Brugada và thư viện 21 ca lâm sàng điển hình.">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="icon" type="image/svg+xml" href="../shared/cdss-logo.svg">
   
@@ -40,12 +40,12 @@
       box-sizing: border-box;
     }
     html, body {
-      background-color: var(--cdss-bg, #f8fafc);
-      color: var(--cdss-text, #1e293b);
+      background-color: var(--cdss-bg, #f4f7f9);
+      color: var(--cdss-text, #0f172a);
       min-height: 100vh;
       margin: 0;
       padding: 0;
-      font-family: var(--font-body, 'Inter', sans-serif);
+      font-family: var(--cdss-font-sans, 'IBM Plex Sans', sans-serif);
       -webkit-font-smoothing: antialiased;
     }
   </style>
@@ -56,10 +56,10 @@
     <div class="cdss-portal-nav-breadcrumbs">
       <a href="../index.html" class="cdss-brand-link flex items-center gap-2">
         <img src="../shared/cdss-logo.svg" alt="CDSS Logo" class="cdss-brand-logo-img" style="width:22px; height:22px; display:inline-block;" />
-        <span class="font-bold">CDSS Platform Suite</span>
+        <span class="font-bold">CDSS Platform</span>
       </a>
-      <i class="fa-solid fa-chevron-right separator"></i>
-      <span class="active"><i class="fa-solid fa-heart-pulse text-teal-600"></i> ECG Master (21 Ca Lâm Sàng &amp; AI)</span>
+      <i class="fa-solid fa-chevron-right separator" aria-hidden="true"></i>
+      <span class="active"><i class="fa-solid fa-heart-pulse text-teal-600" aria-hidden="true"></i> ECG Master (21 Ca &amp; Caliper)</span>
     </div>
 
     <div class="cdss-portal-nav-right">

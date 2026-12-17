@@ -13,7 +13,7 @@ import { Check, ShieldAlert, Sparkles, BookOpen } from 'lucide-react';
 import { useTheme } from './hooks/useTheme';
 
 export default function App() {
-  const { theme, toggleTheme } = useTheme();
+  useTheme();
   const [currentTab, setCurrentTab] = useState<TabType>('examination');
   const [selectedExamId, setSelectedExamId] = useState<string>(EXAMINATION_MODULES[0].id);
   const [selectedTopicId, setSelectedTopicId] = useState<string>(APPROACH_TOPICS[0].id);
@@ -126,14 +126,12 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
-      {/* Top Navigation */}
+    <div className="min-h-screen bg-[#f4f7f9] dark:bg-[#0b1120] text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
+      {/* Contextual Module Toolbar */}
       <Navbar
         currentTab={currentTab}
         onSelectTab={setCurrentTab}
         onOpenSearch={() => setIsSearchOpen(true)}
-        theme={theme}
-        onToggleTheme={toggleTheme}
       />
 
       {/* Main Body Content based on Tab */}
@@ -191,26 +189,25 @@ export default function App() {
 
       {/* Toast Notification Floating */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-slate-900 dark:bg-slate-800 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 dark:border-slate-600 flex items-center space-x-2.5 animate-in fade-in slide-in-from-bottom-5 duration-200">
-          <div className="w-2 h-2 rounded-full bg-teal-400 animate-pulse" />
+        <div className="fixed bottom-16 md:bottom-6 right-4 md:right-6 z-50 bg-slate-900 dark:bg-[#172438] text-white px-4 py-2.5 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2 no-print">
           <span className="text-xs sm:text-sm font-medium">{toastMessage}</span>
         </div>
       )}
 
       {/* Professional Footer */}
-      <footer className="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-6 text-slate-500 dark:text-slate-400 text-xs text-center no-print transition-colors duration-200">
-        <div className="max-w-7xl mx-auto px-4 space-y-2">
-          <div className="flex flex-wrap items-center justify-center gap-4 text-slate-600 dark:text-slate-300 font-medium">
-            <span>© 2026 ClinicalCDSS - Cẩm Nang Khám Lâm Sàng Bác Sĩ Nội Trú</span>
-            <span>•</span>
-            <span>Dựa trên Bates’ Pocket Guide (Wolters Kluwer) & Macleod’s Clinical Examination (Elsevier)</span>
-            <span>•</span>
-            <span className="text-teal-700 dark:text-teal-400 font-semibold cursor-pointer hover:underline" onClick={() => setIsSearchOpen(true)}>
-              Tra cứu nhanh (⌘K)
-            </span>
+      <footer className="bg-white dark:bg-[#111c2e] border-t border-slate-200 dark:border-slate-800 py-5 text-slate-500 dark:text-slate-400 text-xs text-center no-print transition-colors duration-200">
+        <div className="max-w-7xl mx-auto px-4 space-y-1.5">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 text-slate-600 dark:text-slate-300 font-medium">
+            <span>Khám Lâm Sàng &amp; Tiếp Cận Nội Trú</span>
+            <span>·</span>
+            <span>Bates’ Pocket Guide (Wolters Kluwer) &amp; Macleod’s Clinical Examination (Elsevier)</span>
+            <span>·</span>
+            <button type="button" className="text-teal-700 dark:text-teal-400 font-semibold cursor-pointer hover:underline" onClick={() => setIsSearchOpen(true)}>
+              Tra cứu nhanh
+            </button>
           </div>
-          <p className="text-[11px] text-slate-400 dark:text-slate-500 max-w-3xl mx-auto">
-            Hệ thống hỗ trợ ra quyết định lâm sàng và đào tạo sau đại học. Mọi quyết định điều trị cần được cá thể hóa dựa trên đánh giá trực tiếp của bác sĩ và hướng dẫn chuyên môn hiện hành.
+          <p className="text-[11px] text-slate-500 dark:text-slate-400 max-w-3xl mx-auto">
+            Hệ thống hỗ trợ tham khảo lâm sàng và đào tạo sau đại học. Mọi quyết định điều trị cần được cá thể hóa theo đánh giá trực tiếp của bác sĩ.
           </p>
         </div>
       </footer>

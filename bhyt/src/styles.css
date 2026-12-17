@@ -35,8 +35,9 @@
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
   --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
   --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.16);
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: 'IBM Plex Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 * {
@@ -707,7 +708,6 @@ html, body {
 .condition-box {
   background: var(--surface-alt);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--primary);
   border-radius: 8px;
   padding: 10px 12px;
   margin-bottom: 8px;
@@ -1529,20 +1529,52 @@ tr.md-search-hit td {
 }
 
 /* ==========================================================================
-   CDSS STANDALONE SUITE INTEGRATION & DARK MODE SUPPORT
+   CDSS STANDALONE SUITE INTEGRATION, TABULAR NUMS, DARK MODE & A4 PRINT
    ========================================================================== */
+.brand-title,
+.detail-title,
+.drawer-title,
+.md-h1,
+.md-h2,
+.md-h3 {
+  font-family: var(--font-heading);
+}
+
+.stat-num,
+.icd-mini,
+.icd-code-btn,
+.icd-tag,
+.reverse-code-big,
+.md-code {
+  font-variant-numeric: tabular-nums;
+}
+
 body.cdss-embedded .app-shell {
-  min-height: calc(100vh - var(--cdss-nav-height, 56px));
+  min-height: calc(100vh - var(--cdss-nav-height, 52px));
 }
 
 body.cdss-embedded .topbar {
-  top: var(--cdss-nav-height, 56px);
+  top: var(--cdss-nav-height, 52px);
+  padding: 7px 16px;
   z-index: 40;
+  box-shadow: none;
+}
+
+/* Hide duplicated brand icon/title when embedded inside Shell navbar; keep concise stats subtitle */
+body.cdss-embedded .topbar .brand-mark,
+body.cdss-embedded .topbar .brand-title {
+  display: none;
+}
+
+body.cdss-embedded .topbar .brand-sub {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
 }
 
 body.cdss-embedded .detail-pane {
-  top: calc(var(--cdss-nav-height, 56px) + 72px);
-  max-height: calc(100vh - var(--cdss-nav-height, 56px) - 90px);
+  top: calc(var(--cdss-nav-height, 52px) + 60px);
+  max-height: calc(100vh - var(--cdss-nav-height, 52px) - 76px);
 }
 
 body.cdss-embedded .drawer-backdrop {
@@ -1557,6 +1589,13 @@ body.cdss-embedded .toast {
   z-index: 10030;
 }
 
+@media (max-width: 880px) {
+  body.cdss-embedded .topbar {
+    position: static;
+    padding: 8px 12px;
+  }
+}
+
 @media (max-width: 1024px) {
   body.cdss-embedded .main-container {
     padding-bottom: 84px;
@@ -1569,11 +1608,11 @@ body.cdss-embedded .toast {
 [data-theme="dark"],
 html.dark {
   --bg: #0b1120;
-  --surface: #162032;
-  --surface-alt: #1e293b;
-  --border: rgba(148, 163, 184, 0.22);
-  --border-strong: rgba(148, 163, 184, 0.34);
-  --ink: #f8fafc;
+  --surface: #111c2e;
+  --surface-alt: #172438;
+  --border: #23324a;
+  --border-strong: #334155;
+  --ink: #e2e8f0;
   --ink-2: #cbd5e1;
   --ink-3: #94a3b8;
 
@@ -1603,18 +1642,39 @@ html.dark {
   --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.6);
 }
 
-[data-theme="dark"] .nav-tab:hover {
+[data-theme="dark"] .nav-tab:hover,
+html.dark .nav-tab:hover {
   background: rgba(255, 255, 255, 0.07);
 }
 
-[data-theme="dark"] .btn-soft:hover {
+[data-theme="dark"] .btn-soft:hover,
+html.dark .btn-soft:hover {
   background: rgba(20, 184, 166, 0.24);
 }
 
+[data-theme="dark"] .result-card.selected,
+html.dark .result-card.selected,
 [data-theme="dark"] .item-card.selected,
 [data-theme="dark"] .import-box,
 [data-theme="dark"] .his-scan-preview {
-  background: rgba(20, 184, 166, 0.12);
+  background: rgba(20, 184, 166, 0.14);
+}
+
+[data-theme="dark"] .icd-code-btn,
+html.dark .icd-code-btn,
+[data-theme="dark"] .quick-add-btn,
+html.dark .quick-add-btn {
+  background: #0f172a;
+}
+
+[data-theme="dark"] .checklist-item,
+html.dark .checklist-item {
+  color: #fde68a;
+}
+
+[data-theme="dark"] .source-btn:hover,
+html.dark .source-btn:hover {
+  background: rgba(59, 130, 246, 0.28);
 }
 
 [data-theme="dark"] .icd-chip,
@@ -1640,7 +1700,37 @@ html.dark {
   background: rgba(59, 130, 246, 0.26) !important;
 }
 
-[data-theme="dark"] .toast {
-  background: #1e293b;
+[data-theme="dark"] .toast,
+html.dark .toast {
+  background: #172438;
   border: 1px solid var(--border-strong);
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .topbar,
+  .his-bridge-bar,
+  .his-paste-box,
+  .drawer-backdrop,
+  .source-drawer,
+  .toast,
+  .search-panel {
+    display: none !important;
+  }
+  .lookup-grid,
+  .checker-grid {
+    display: block !important;
+  }
+  .detail-pane {
+    position: static !important;
+    max-height: none !important;
+    box-shadow: none !important;
+  }
 }

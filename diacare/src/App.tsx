@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Header } from './components/Header';
 import { BottomNav, ActiveTab } from './components/BottomNav';
 import { UnifiedDashboardTab } from './components/UnifiedDashboardTab';
@@ -59,21 +59,6 @@ export default function App() {
   const [unit, setUnit] = useState<GlucoseUnit>('mg_dl');
   const [activeTab, setActiveTab] = useState<ActiveTab>('dashboard');
   const [isReportOpen, setIsReportOpen] = useState<boolean>(false);
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
-
-  // Handle light/dark mode class on root HTML element
-  useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-  }, [theme]);
-
-  const handleToggleTheme = () => {
-    setTheme(prev => prev === 'light' ? 'dark' : 'light');
-  };
 
   // Toggle glucose unit
   const handleToggleUnit = () => {
@@ -142,12 +127,10 @@ export default function App() {
   const criticalCount = useMemo(() => alerts.filter(a => a.level === 'CRITICAL').length, [alerts]);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors">
-      {/* Top Header with Theme Switcher & Case Presets */}
+    <div className="min-h-screen bg-[#f4f7f9] dark:bg-[#0b1120] text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors">
+      {/* Contextual Module Toolbar (Theme managed globally by Shell Navbar) */}
       <Header
         unit={unit}
-        theme={theme}
-        onToggleTheme={handleToggleTheme}
         onToggleUnit={handleToggleUnit}
         onReset={handleReset}
         onLoadPreset={handleLoadPreset}
@@ -155,14 +138,27 @@ export default function App() {
         criticalAlertCount={criticalCount}
       />
 
+      {/* Mobile / Tablet Inline Segmented Tabs (< md, zero collision with Shell Bedside Dock) */}
+      <BottomNav
+        activeTab={activeTab}
+        onChangeTab={(tab) => {
+          if (tab === 'report') {
+            setIsReportOpen(true);
+          } else {
+            setActiveTab(tab);
+          }
+        }}
+        criticalAlertCount={criticalCount}
+      />
+
       {/* Desktop/Tablet Horizontal Navigation Tabs */}
-      <div className="hidden md:block bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm transition-colors">
+      <div className="hidden md:block bg-white dark:bg-[#111c2e] border-b border-slate-200/90 dark:border-slate-800 no-print transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav className="flex space-x-8" aria-label="Tabs">
             {[
-              { 
-                id: 'dashboard' as ActiveTab, 
-                label: 'CDSS Điều Trị & Quản Lý Liều Insulin', 
+              {
+                id: 'dashboard' as ActiveTab,
+                label: 'Điều Trị & Quản Lý Liều Insulin',
                 icon: LayoutDashboard,
                 badge: `${insulinPlan.tddEstimated} UI`,
                 alertBadge: criticalCount > 0 ? criticalCount : undefined
@@ -176,21 +172,21 @@ export default function App() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex items-center space-x-2 py-3.5 px-1 border-b-2 text-xs sm:text-sm font-bold transition ${
+                  className={`inline-flex items-center space-x-2 py-3 px-1 border-b-2 text-xs sm:text-sm font-semibold transition cursor-pointer ${
                     isActive
-                      ? 'border-teal-500 text-teal-600 dark:text-teal-400'
-                      : 'border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 hover:border-slate-300'
+                      ? 'border-teal-600 dark:border-teal-400 text-teal-700 dark:text-teal-300 font-bold'
+                      : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 hover:border-slate-300'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
                   <span>{tab.label}</span>
                   {tab.badge && (
-                    <span className="ml-1 px-1.5 py-0.2 rounded-md bg-teal-50 dark:bg-teal-900/60 text-teal-700 dark:text-teal-300 text-[10px] font-extrabold border border-teal-200 dark:border-teal-700">
+                    <span className="ml-1 px-1.5 py-0.5 rounded bg-teal-50 dark:bg-teal-950/70 text-teal-700 dark:text-teal-300 text-[10px] font-bold font-mono tabular-nums border border-teal-200 dark:border-teal-800/70">
                       {tab.badge}
                     </span>
                   )}
                   {tab.alertBadge && (
-                    <span className="ml-1 w-5 h-5 rounded-full bg-red-600 text-white text-[10px] font-black flex items-center justify-center animate-pulse">
+                    <span className="ml-1 min-w-[20px] h-5 px-1 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center tabular-nums">
                       {tab.alertBadge}
                     </span>
                   )}
@@ -202,7 +198,7 @@ export default function App() {
       </div>
 
       {/* Main Content Area */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-6 mb-16 md:mb-6">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 pb-20 md:pb-8">
         {activeTab === 'dashboard' && (
           <UnifiedDashboardTab
             patient={patient}
@@ -220,7 +216,7 @@ export default function App() {
               <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
                 Phác Đồ Cho Các Tình Huống Lâm Sàng Đặc Thù
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Chu phẫu, Dùng Corticoid, Lọc máu nhân tạo và Nuôi ăn qua sonde dạ dày
               </p>
             </div>
@@ -237,38 +233,25 @@ export default function App() {
         )}
 
         {activeTab === 'report' && (
-          <div className="text-center py-8 space-y-4 bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700">
+          <div className="text-center py-8 space-y-4 bg-white dark:bg-[#111c2e] rounded-2xl p-6 border border-slate-200 dark:border-slate-800">
             <FileText className="w-12 h-12 text-teal-600 mx-auto" />
             <h3 className="text-lg font-bold text-slate-800 dark:text-white">
-              Báo Cáo Chỉ Định Điều Trị & Xuất PDF
+              Báo Cáo Chỉ Định Điều Trị &amp; Xuất PDF
             </h3>
-            <p className="text-xs text-slate-500 max-w-md mx-auto">
+            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
               Bản tóm tắt chỉ định lâm sàng, phác đồ liều insulin, hướng dẫn theo dõi đường huyết mao mạch và xử trí hạ ĐH cho bác sĩ/điều dưỡng.
             </p>
             <div className="pt-2">
               <button
                 onClick={() => setIsReportOpen(true)}
-                className="px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-sm shadow-md transition"
+                className="px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm transition cursor-pointer"
               >
-                Mở Phiếu Báo Cáo & Tải PDF
+                Mở Phiếu Báo Cáo &amp; Tải PDF
               </button>
             </div>
           </div>
         )}
       </main>
-
-      {/* Mobile / Tablet Bottom Navigation */}
-      <BottomNav
-        activeTab={activeTab}
-        onChangeTab={(tab) => {
-          if (tab === 'report') {
-            setIsReportOpen(true);
-          } else {
-            setActiveTab(tab);
-          }
-        }}
-        criticalAlertCount={criticalCount}
-      />
 
       {/* PDF & Printable Report Modal */}
       <ReportModal

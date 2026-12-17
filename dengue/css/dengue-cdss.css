@@ -35,26 +35,26 @@
   --cdss-surface: #ffffff;
   --cdss-surface-alt: #f8fafc;
   --cdss-surface-elevated: #ffffff;
-  --cdss-bg: #f8fafc;
-  --cdss-border: #e2e8f0;
-  --cdss-border-subtle: #edf2f7;
+  --cdss-bg: #f4f7f9;
+  --cdss-border: #dce4ec;
+  --cdss-border-subtle: #e8eef4;
   --cdss-border-hover: #cbd5e1;
 
   --cdss-text: #0f172a;
-  --cdss-text-muted: #64748b;
-  --cdss-text-subtle: #94a3b8;
+  --cdss-text-muted: #475569;
+  --cdss-text-subtle: #64748b;
 
   --cdss-radius: 12px;
   --cdss-radius-sm: 8px;
-  --cdss-radius-lg: 16px;
+  --cdss-radius-lg: 14px;
   --cdss-radius-full: 9999px;
 
-  --cdss-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
-  --cdss-shadow-sm: 0 2px 6px -1px rgba(0, 0, 0, 0.06), 0 1px 4px -1px rgba(0, 0, 0, 0.04);
-  --cdss-shadow-md: 0 4px 14px -2px rgba(0, 0, 0, 0.08);
-  --cdss-shadow-lg: 0 10px 25px -4px rgba(0, 0, 0, 0.1), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
+  --cdss-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --cdss-shadow-sm: 0 2px 6px -1px rgba(15, 23, 42, 0.06), 0 1px 4px -1px rgba(15, 23, 42, 0.04);
+  --cdss-shadow-md: 0 4px 14px -2px rgba(15, 23, 42, 0.08);
+  --cdss-shadow-lg: 0 10px 25px -4px rgba(15, 23, 42, 0.1), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
 
-  --cdss-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --cdss-font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
   --cdss-font-display: 'Plus Jakarta Sans', var(--cdss-font-sans);
   --cdss-font-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
   
@@ -65,11 +65,11 @@
   --cdss-primary: #14b8a6;
   --cdss-primary-hover: #2dd4bf;
   --cdss-primary-light: rgba(20, 184, 166, 0.14);
-  --cdss-primary-glow: rgba(20, 184, 166, 0.3);
+  --cdss-primary-glow: rgba(20, 184, 166, 0.28);
 
-  --cdss-danger: #f87171;
-  --cdss-danger-hover: #ef4444;
-  --cdss-danger-light: rgba(248, 113, 113, 0.15);
+  --cdss-danger: #fb7185;
+  --cdss-danger-hover: #f43f5e;
+  --cdss-danger-light: rgba(244, 63, 94, 0.15);
 
   --cdss-warning: #fbbf24;
   --cdss-warning-hover: #f59e0b;
@@ -85,13 +85,13 @@
   --cdss-purple: #a78bfa;
   --cdss-purple-light: rgba(167, 139, 250, 0.15);
 
-  --cdss-surface: #1e293b;
-  --cdss-surface-alt: #162032;
-  --cdss-surface-elevated: #24334a;
+  --cdss-surface: #111c2e;
+  --cdss-surface-alt: #172438;
+  --cdss-surface-elevated: #1d2d44;
   --cdss-bg: #0b1120;
-  --cdss-border: #334155;
-  --cdss-border-subtle: #293548;
-  --cdss-border-hover: #475569;
+  --cdss-border: #23324a;
+  --cdss-border-subtle: #1b283d;
+  --cdss-border-hover: #334866;
 
   --cdss-text: #f8fafc;
   --cdss-text-muted: #94a3b8;
@@ -143,17 +143,16 @@
 }
 
 .cdss-icon-badge {
-  width: 42px;
-  height: 42px;
-  min-width: 42px;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
   border-radius: var(--cdss-radius-sm);
-  background: linear-gradient(135deg, #0284c7, #2563eb);
+  background: linear-gradient(135deg, #0d9488, #0f766e);
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.25rem;
-  box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+  font-size: 1.15rem;
 }
 
 .cdss-brand-titles {
@@ -239,16 +238,16 @@
 }
 
 .cdss-action-btn--primary {
-  background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+  background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
   color: #ffffff;
   border-color: transparent;
-  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
+  box-shadow: 0 2px 6px rgba(13, 148, 136, 0.24);
 }
 
 .cdss-action-btn--primary:hover {
-  background: linear-gradient(135deg, #0369a1 0%, #1d4ed8 100%);
+  background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+  box-shadow: 0 4px 10px rgba(13, 148, 136, 0.3);
 }
 
 .cdss-action-btn--icon-only {
@@ -257,6 +256,19 @@
   padding: 0;
   min-width: 38px;
   border-radius: var(--cdss-radius-sm);
+}
+
+.dengue-cdss-app table,
+.dengue-cdss-app td,
+.dengue-cdss-app th,
+.dengue-cdss-app input[type="number"] {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .cdss-action-btn-text {
+    display: none;
+  }
 }
 
 .cdss-print-vaso-checkbox {

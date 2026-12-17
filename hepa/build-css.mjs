@@ -57,7 +57,7 @@ async function run() {
   // 3. Compile Tailwind CSS
   const inputCss = fs.readFileSync(path.resolve(__dirname, 'src/index.css'), 'utf8');
   const compiler = await compile(inputCss, {
-    base: path.resolve(__dirname, '../antibiotic'),
+    base: path.resolve(__dirname, '..'),
     onDependency: () => {}
   });
 

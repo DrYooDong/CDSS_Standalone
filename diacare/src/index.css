@@ -2,11 +2,40 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@layer base {
+  html, body {
+    font-family: 'IBM Plex Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .font-mono, input[type="number"], td {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
 html.dark {
   color-scheme: dark;
 }
 
 html.dark body {
-  background-color: #020617;
-  color: #f8fafc;
+  background-color: #0b1120;
+  color: #e2e8f0;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
 }

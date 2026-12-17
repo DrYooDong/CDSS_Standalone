@@ -345,21 +345,24 @@ export class DengueCDSSController {
           </div>
 
           <div class="cdss-toolbar-actions">
-            <button id="btn-copy-soap" class="cdss-action-btn cdss-action-btn--primary cdss-action-btn--icon-only" title="Sao chép Kế hoạch SOAP vào Bệnh án / DocSpace" aria-label="Sao chép SOAP">
-              <i class="fa-solid fa-notes-medical"></i>
+            <button id="btn-copy-soap" class="cdss-action-btn cdss-action-btn--primary" title="Sao chép Kế hoạch SOAP vào Bệnh án" aria-label="Sao chép SOAP">
+              <i class="fa-solid fa-notes-medical" aria-hidden="true"></i>
+              <span class="cdss-action-btn-text">SOAP</span>
             </button>
-            <button id="btn-copy-handover" class="cdss-action-btn cdss-action-btn--icon-only" title="Sao chép báo cáo giao ban cọc dịch" aria-label="Bàn Giao Ca">
-              <i class="fa-solid fa-clipboard-check"></i>
+            <button id="btn-copy-handover" class="cdss-action-btn" title="Sao chép báo cáo giao ban cọc dịch" aria-label="Bàn Giao Ca">
+              <i class="fa-solid fa-clipboard-check" aria-hidden="true"></i>
+              <span class="cdss-action-btn-text">Bàn giao</span>
             </button>
             <label class="cdss-print-vaso-checkbox" title="Tùy chọn in kèm phác đồ thuốc vận mạch bơm tiêm điện (khi có sốc trơ)">
               <input type="checkbox" id="chk-include-vaso" />
               <span>In kèm Vận mạch</span>
             </label>
-            <button id="btn-print" class="cdss-action-btn cdss-action-btn--icon-only" title="In phiếu y lệnh cọc dịch chuẩn A4">
-              <i class="fa-solid fa-print"></i>
+            <button id="btn-print" class="cdss-action-btn" title="In phiếu y lệnh cọc dịch chuẩn A4" aria-label="In phiếu A4">
+              <i class="fa-solid fa-print" aria-hidden="true"></i>
+              <span class="cdss-action-btn-text">In A4</span>
             </button>
-            <button id="btn-reset-durations" class="cdss-action-btn cdss-action-btn--icon-only" title="Khôi phục thời lượng chuẩn Bộ Y Tế">
-              <i class="fa-solid fa-clock-rotate-left"></i>
+            <button id="btn-reset-durations" class="cdss-action-btn cdss-action-btn--icon-only" title="Khôi phục thời lượng chuẩn Bộ Y Tế" aria-label="Khôi phục thời lượng chuẩn">
+              <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
             </button>
           </div>
         </header>
@@ -370,7 +373,7 @@ export class DengueCDSSController {
           <header class="cdss-preset-selector-header">
             <div class="cdss-preset-selector-left">
               <div class="cdss-preset-icon-badge">
-                <i class="fa-solid fa-hospital-user"></i>
+                <i class="fa-solid fa-hospital-user" aria-hidden="true"></i>
               </div>
               <div class="cdss-preset-title-wrap">
                 <span class="cdss-preset-bar-title">Ca Bệnh Mẫu Bộ Y Tế</span>
@@ -380,16 +383,16 @@ export class DengueCDSSController {
 
             <div class="cdss-preset-dropdown-container">
               <div class="cdss-preset-select-wrapper">
-                <i class="fa-solid fa-stethoscope cdss-select-prefix-icon"></i>
-                <select id="cdss-preset-select" class="cdss-preset-select" aria-label="Xổ danh sách ca lâm sàng mẫu">
-                  <optgroup label="📋 NHÓM 1: BÙ DỊCH BAN ĐẦU &amp; PHÂN TẦNG THỂ TRẠNG">
+                <i class="fa-solid fa-stethoscope cdss-select-prefix-icon" aria-hidden="true"></i>
+                <select id="cdss-preset-select" class="cdss-preset-select" aria-label="Chọn ca lâm sàng mẫu">
+                  <optgroup label="NHÓM 1: BÙ DỊCH BAN ĐẦU &amp; PHÂN TẦNG THỂ TRẠNG">
                     ${CLINICAL_SAMPLE_CASES.filter(c => c.category === 'initial').map(c => `
                       <option value="${c.id}" ${c.id === this.activeCaseId ? 'selected' : ''}>
                         ${c.label} · [${c.tag}]
                       </option>
                     `).join('')}
                   </optgroup>
-                  <optgroup label="🚨 NHÓM 2: SỐC TRƠ, BIẾN CHỨNG &amp; THẤT BẠI BÙ DỊCH">
+                  <optgroup label="NHÓM 2: SỐC TRƠ, BIẾN CHỨNG &amp; THẤT BẠI BÙ DỊCH">
                     ${CLINICAL_SAMPLE_CASES.filter(c => c.category === 'refractory').map(c => `
                       <option value="${c.id}" ${c.id === this.activeCaseId ? 'selected' : ''}>
                         ${c.label} · [${c.tag}]
@@ -397,7 +400,7 @@ export class DengueCDSSController {
                     `).join('')}
                   </optgroup>
                 </select>
-                <i class="fa-solid fa-chevron-down cdss-select-chevron"></i>
+                <i class="fa-solid fa-chevron-down cdss-select-chevron" aria-hidden="true"></i>
               </div>
 
               <button type="button" id="btn-toggle-cases-drawer" class="cdss-toggle-grid-btn" title="Mở rộng / Thu gọn dạng thẻ chi tiết" aria-expanded="false">

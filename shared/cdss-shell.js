@@ -286,8 +286,11 @@
     if (updateToggleBtn) {
       var toggleBtns = document.querySelectorAll('#theme-toggle, .cdss-portal-theme-btn, .cdss-theme-toggle, .cdss-dock-theme-btn');
       toggleBtns.forEach(function (btn) {
-        btn.innerHTML = theme === 'dark' ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+        btn.innerHTML = theme === 'dark'
+          ? '<i class="fa-solid fa-sun" aria-hidden="true"></i>'
+          : '<i class="fa-solid fa-moon" aria-hidden="true"></i>';
         btn.setAttribute('title', theme === 'dark' ? 'Chuyển sang chế độ Sáng' : 'Chuyển sang chế độ Tối');
+        btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
       });
     }
 
@@ -481,7 +484,7 @@
         bhytGroupMeta = 'Tra ngược ICD-10 · ' + totalRev + ' mục';
         bhytEntries.push({
           title: 'Tra ngược mã ICD-10 ' + rev.code + ' trong BHYT',
-          desc: rev.recommendedDrugs.length + ' Thuốc phù hợp · ' + rev.recommendedCls.length + ' CLS phù hợp' + (rev.excludedItems.length > 0 ? ' · ⚠ ' + rev.excludedItems.length + ' cảnh báo loại trừ' : ''),
+          desc: rev.recommendedDrugs.length + ' Thuốc phù hợp · ' + rev.recommendedCls.length + ' CLS phù hợp' + (rev.excludedItems.length > 0 ? ' · Cảnh báo loại trừ: ' + rev.excludedItems.length : ''),
           url: rootPrefix + 'bhyt/index.html?q=' + encodeURIComponent(rev.code) + '&mode=icd',
           icon: 'fa-solid fa-file-shield',
           color: '#047857',
@@ -489,11 +492,11 @@
         });
         rev.excludedItems.slice(0, 3).forEach(function (ex) {
           bhytEntries.push({
-            title: '⚠ Loại trừ: ' + ex.item.name,
+            title: 'Loại trừ: ' + ex.item.name,
             desc: (ex.matches[0] && ex.matches[0].r) ? ex.matches[0].r : ('Nguy cơ xuất toán BHYT khi dùng mã ' + rev.code),
             url: rootPrefix + 'bhyt/index.html?item=' + encodeURIComponent(ex.item.id),
             icon: 'fa-solid fa-triangle-exclamation',
-            color: '#e11d48',
+            color: '#be123c',
             tag: 'Loại trừ'
           });
         });
@@ -512,7 +515,7 @@
         bhytRes.items.forEach(function (hit) {
           var it = hit.item;
           var topCodes = it.rec.slice(0, 4).map(function (r) { return r.c; }).join(', ');
-          var exclNote = it.excl.length > 0 ? (' · ⚠ Loại trừ: ' + it.excl.slice(0, 2).map(function (e) { return e.c; }).join(', ')) : '';
+          var exclNote = it.excl.length > 0 ? (' · Loại trừ: ' + it.excl.slice(0, 2).map(function (e) { return e.c; }).join(', ')) : '';
           bhytEntries.push({
             title: it.name,
             desc: (topCodes ? 'ICD-10: ' + topCodes : it.category) + (it.rate ? ' · BHYT ' + it.rate : '') + exclNote,
@@ -646,12 +649,12 @@
       var isCurrentPage = window.location.pathname.indexOf('/' + m.slug + '/') !== -1;
       return [
         '<a href="' + m.url + '" class="cdss-sheet-item ' + (isCurrentPage ? 'active' : '') + '">',
-        '  <div class="cdss-sheet-item-icon" style="background:' + m.color + ';"><i class="' + m.icon + '"></i></div>',
+        '  <div class="cdss-sheet-item-icon" style="background:' + m.color + ';"><i class="' + m.icon + '" aria-hidden="true"></i></div>',
         '  <div class="cdss-sheet-item-info">',
-        '    <div class="cdss-sheet-item-name">' + m.short + (isCurrentPage ? ' <span style="font-size:0.75rem; color:var(--color-primary); font-weight:700;">● Hiện tại</span>' : '') + '</div>',
+        '    <div class="cdss-sheet-item-name">' + m.short + (isCurrentPage ? ' <span style="font-size:0.74rem; color:var(--color-primary-text); font-weight:700;">(Đang mở)</span>' : '') + '</div>',
         '    <div class="cdss-sheet-item-badge">' + m.badge + '</div>',
         '  </div>',
-        '  <i class="fa-solid fa-chevron-right" style="color:var(--color-text-muted); font-size:0.8rem;"></i>',
+        '  <i class="fa-solid fa-chevron-right" aria-hidden="true" style="color:var(--color-text-muted); font-size:0.78rem;"></i>',
         '</a>'
       ].join('');
     }).join('');

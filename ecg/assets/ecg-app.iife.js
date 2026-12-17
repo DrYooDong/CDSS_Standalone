@@ -2779,19 +2779,19 @@ var EcgApp = (() => {
         <!-- Top Toolbar Card -->
         <header class="ecg-top-card">
           <div class="ecg-header-main">
-            <div class="ecg-badge-group">
-              <span class="ecg-badge ecg-badge--cardio"><i class="fa-solid fa-heart-pulse"></i> \u0110\u1ED3 H\u1ECDa & \u0110\u1ED9 Ch\xEDnh X\xE1c Th\xE0nh Ph\u1EA7n S\xF3ng ECG 12 Chuy\u1EC3n \u0110\u1EA1o</span>
-              <span class="ecg-badge ecg-badge--live" id="live-indicator"><i class="fa-solid fa-circle"></i> S\u1EB5n s\xE0ng</span>
-              <span class="ecg-badge ecg-badge--secondary" id="grid-spec-badge">L\u01B0\u1EDBi Y H\u1ECDc 25mm/s \u2022 10mm/mV \u2022 Xung 1mV</span>
-            </div>
             <h1 class="ecg-app-title">
-              H\u1EC7 Th\u1ED1ng \u0110\u1ED3 H\u1ECDa & Ph\xE2n T\xEDch \u0110\u1ED9 Ch\xEDnh X\xE1c Th\xE0nh Ph\u1EA7n \u0110i\u1EC7n T\xE2m \u0110\u1ED3 (ECG Precision Inspector)
+              Ph\xE2n T\xEDch \u0110i\u1EC7n T\xE2m \u0110\u1ED3 12 Chuy\u1EC3n \u0110\u1EA1o
             </h1>
+            <div class="ecg-meta-line">
+              <span class="ecg-meta-status" id="live-indicator">T\u0129nh</span>
+              <span aria-hidden="true">\xB7</span>
+              <span id="grid-spec-badge">L\u01B0\u1EDBi chu\u1EA9n 25 mm/s \xB7 10 mm/mV \xB7 Xung 1 mV</span>
+            </div>
           </div>
 
           <!-- Case Selector -->
           <div class="ecg-case-selector-wrap">
-            <label for="ecg-case-select"><i class="fa-solid fa-folder-open"></i> Th\u01B0 Vi\u1EC7n Ca \u0110i\u1EC7n T\xE2m \u0110\u1ED3:</label>
+            <label for="ecg-case-select"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Ca l\xE2m s\xE0ng:</label>
             <select id="ecg-case-select" class="ecg-select">
               ${ECG_CASES.map((c) => `
                 <option value="${c.id}" ${c.id === this.currentCase.id ? "selected" : ""}>

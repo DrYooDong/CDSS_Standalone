@@ -1,13 +1,10 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { 
-  Activity, 
-  FileDown, 
-  RotateCcw, 
-  ShieldAlert, 
+import {
+  FileDown,
+  RotateCcw,
+  ShieldAlert,
   SlidersHorizontal,
   FolderOpen,
-  Sun,
-  Moon,
   ChevronDown
 } from 'lucide-react';
 import { GlucoseUnit } from '../types/cdss';
@@ -15,8 +12,6 @@ import { SAMPLE_CASES } from '../utils/sampleCases';
 
 interface HeaderProps {
   unit: GlucoseUnit;
-  theme: 'light' | 'dark';
-  onToggleTheme: () => void;
   onToggleUnit: () => void;
   onReset: () => void;
   onLoadPreset: (caseId: string) => void;
@@ -26,8 +21,6 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({
   unit,
-  theme,
-  onToggleTheme,
   onToggleUnit,
   onReset,
   onLoadPreset,
@@ -48,59 +41,54 @@ export const Header: React.FC<HeaderProps> = ({
   }, []);
 
   return (
-    <header className="sticky top-0 z-30 bg-white dark:bg-slate-900 text-slate-800 dark:text-white border-b border-slate-200 dark:border-slate-800 shadow-sm transition-colors">
+    <header className="md:sticky md:top-[52px] z-30 bg-white/95 dark:bg-[#111c2e]/95 backdrop-blur text-slate-800 dark:text-white border-b border-slate-200/90 dark:border-slate-800 no-print transition-colors">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo & App Title */}
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-teal-50 dark:bg-teal-500/20 border border-teal-500/30 flex items-center justify-center text-teal-600 dark:text-teal-400 shadow-inner">
-              <Activity className="w-6 h-6 animate-pulse" />
-            </div>
-            <div>
-              <div className="flex items-center space-x-2">
-                <span className="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">
-                  DiaCare <span className="text-teal-600 dark:text-teal-400">CDSS</span>
-                </span>
-                <span className="hidden sm:inline-flex text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-teal-100 dark:bg-teal-900/60 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-700/50">
-                  Nội Viện 2026
-                </span>
-              </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 hidden md:block">
-                Quản lý điều trị Insulin & Cảnh báo phác đồ (ADA 2026 • JBDS-IP • VADE)
-              </p>
+        <div className="flex items-center justify-between h-12 sm:h-13 gap-3">
+          {/* Compact Clinical Module Title */}
+          <div className="min-w-0">
+            <div className="flex items-baseline gap-2">
+              <h1 className="font-extrabold text-sm sm:text-[15px] tracking-tight text-slate-900 dark:text-slate-100 truncate">
+                DiaCare <span className="text-teal-700 dark:text-teal-400">CDSS</span>
+              </h1>
+              <span className="hidden lg:inline text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
+                · Quản lý Insulin &amp; Đường huyết Nội viện · ADA 2026 · JBDS-IP · VADE
+              </span>
             </div>
           </div>
 
           {/* Quick Actions & Controls */}
-          <div className="flex items-center space-x-1.5 sm:space-x-2">
+          <div className="flex items-center gap-1.5 shrink-0">
             {/* Case Presets Dropdown */}
             <div className="relative" ref={dropdownRef}>
-              <button 
+              <button
+                type="button"
                 title="Tải ca lâm sàng mẫu thực hành"
                 aria-label="Tải ca lâm sàng mẫu thực hành"
                 onClick={() => setShowPresets(!showPresets)}
-                className="p-2 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition flex items-center space-x-1"
+                className="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition cursor-pointer flex items-center gap-1.5"
               >
-                <FolderOpen className="w-4 h-4 text-amber-500" />
+                <FolderOpen className="w-3.5 h-3.5 text-amber-500" />
+                <span className="hidden sm:inline">Ca mẫu</span>
                 <ChevronDown className="w-3 h-3 text-slate-400" />
               </button>
               {showPresets && (
-                <div className="absolute right-0 mt-1 w-72 sm:w-80 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-2xl py-2 z-50 animate-in fade-in zoom-in-95 duration-100">
-                  <div className="px-3 py-1 text-[11px] font-bold text-slate-400 uppercase tracking-wider border-b border-slate-100 dark:border-slate-700/60">
+                <div className="absolute right-0 mt-1.5 w-72 sm:w-80 bg-white dark:bg-[#111c2e] border border-slate-200 dark:border-slate-700 rounded-xl shadow-2xl py-1.5 z-50">
+                  <div className="px-3 py-1.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider border-b border-slate-100 dark:border-slate-800">
                     Tải ca lâm sàng thực hành
                   </div>
                   {SAMPLE_CASES.map((sc) => (
                     <button
+                      type="button"
                       key={sc.id}
                       onClick={() => {
                         onLoadPreset(sc.id);
                         setShowPresets(false);
                       }}
-                      className="w-full text-left px-3 py-2 text-xs hover:bg-slate-100 dark:hover:bg-slate-700/80 transition flex flex-col space-y-0.5 border-b border-slate-100 dark:border-slate-700/30 last:border-0"
+                      className="w-full text-left px-3 py-2 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 transition flex flex-col space-y-0.5 border-b border-slate-100 dark:border-slate-800/70 last:border-0 cursor-pointer"
                     >
-                      <div className="flex items-center justify-between">
-                        <span className="font-semibold text-slate-900 dark:text-white truncate">{sc.title}</span>
-                        <span className="text-[10px] px-1.5 py-0.2 rounded bg-teal-100 dark:bg-teal-500/20 text-teal-800 dark:text-teal-300 ml-1 whitespace-nowrap">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-semibold text-slate-900 dark:text-slate-100 truncate">{sc.title}</span>
+                        <span className="text-[10px] font-semibold text-teal-700 dark:text-teal-300 whitespace-nowrap">
                           {sc.badge}
                         </span>
                       </div>
@@ -113,8 +101,9 @@ export const Header: React.FC<HeaderProps> = ({
 
             {/* Glucose Unit Toggle */}
             <button
+              type="button"
               onClick={onToggleUnit}
-              className="flex items-center space-x-1 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-teal-700 dark:text-teal-300 border border-slate-200 dark:border-slate-700 transition"
+              className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold font-mono rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 text-teal-700 dark:text-teal-300 border border-slate-200 dark:border-slate-700 transition cursor-pointer"
               title="Đổi đơn vị đường huyết"
               aria-label="Đổi đơn vị đường huyết"
             >
@@ -122,24 +111,10 @@ export const Header: React.FC<HeaderProps> = ({
               <span>{unit === 'mg_dl' ? 'mg/dL' : 'mmol/L'}</span>
             </button>
 
-            {/* Theme Toggle Button (Icon-only) */}
-            <button
-              onClick={onToggleTheme}
-              className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition"
-              title={theme === 'dark' ? 'Chuyển sang giao diện Sáng' : 'Chuyển sang giao diện Tối'}
-              aria-label="Đổi giao diện Sáng / Tối"
-            >
-              {theme === 'dark' ? (
-                <Sun className="w-4 h-4 text-amber-400" />
-              ) : (
-                <Moon className="w-4 h-4 text-indigo-400" />
-              )}
-            </button>
-
-            {/* Critical Alert Badge Button */}
+            {/* Critical Alert Indicator (Static, High-Contrast) */}
             {criticalAlertCount > 0 && (
-              <div 
-                className="hidden lg:flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg bg-red-100 dark:bg-red-950/80 text-red-800 dark:text-red-300 border border-red-300 dark:border-red-800 text-xs font-semibold animate-pulse"
+              <div
+                className="hidden lg:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-red-50 dark:bg-red-950/70 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-800/80 text-xs font-bold tabular-nums"
                 title="Số cảnh báo nghiêm trọng"
               >
                 <ShieldAlert className="w-3.5 h-3.5 text-red-600 dark:text-red-400" />
@@ -147,24 +122,27 @@ export const Header: React.FC<HeaderProps> = ({
               </div>
             )}
 
-            {/* Reset Button (Xóa sạch bộ nhớ tạm) */}
+            {/* Reset Button */}
             <button
+              type="button"
               onClick={onReset}
-              className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-700 transition"
-              title="Xóa dữ liệu / Bệnh nhân mới (Không lưu bộ nhớ)"
+              className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-700 transition cursor-pointer"
+              title="Xóa dữ liệu / Bệnh nhân mới"
               aria-label="Làm mới dữ liệu bệnh nhân"
             >
-              <RotateCcw className="w-4 h-4" />
+              <RotateCcw className="w-3.5 h-3.5" />
             </button>
 
             {/* Report & PDF Button */}
             <button
+              type="button"
               onClick={onOpenReport}
-              className="p-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-white shadow-sm transition active:scale-95 flex items-center justify-center"
+              className="px-2.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white transition flex items-center gap-1.5 text-xs font-bold cursor-pointer"
               title="Xuất Báo Cáo PDF"
               aria-label="Xuất Báo Cáo PDF"
             >
-              <FileDown className="w-4 h-4" />
+              <FileDown className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Xuất PDF</span>
             </button>
           </div>
         </div>

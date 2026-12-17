@@ -12,19 +12,23 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="icon" type="image/svg+xml" href="../shared/cdss-logo.svg">
 
-    <!-- Unified Clinical Light Theme -->
+    <!-- Instant Theme Sync (Universal Light/Dark Synchronization) -->
     <script>
       (function () {
         try {
-          document.documentElement.setAttribute('data-theme', 'light');
-          document.documentElement.classList.remove('dark');
-          if (document.body) {
-            document.body.setAttribute('data-theme', 'light');
-            document.body.classList.remove('dark');
+          var params = new URLSearchParams(window.location.search);
+          var urlTheme = params.get('theme');
+          var saved = urlTheme || localStorage.getItem('cliniportal_theme') || localStorage.getItem('clinical_theme') || localStorage.getItem('theme');
+          var theme = (saved === 'dark' || saved === 'light') ? saved : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
           }
         } catch (e) {}
       })();
@@ -38,10 +42,10 @@
       window.__CDSS_ASSETS_BASE__ = './assets';
     </script>
 
-    <link rel="stylesheet" href="./assets/infectosepsis.css?v=5.0.0">
-    <script type="module" src="./assets/infectosepsis.esm.js?v=5.0.0"></script>
+    <link rel="stylesheet" href="./assets/infectosepsis.css?v=5.1.0">
+    <script type="module" src="./assets/infectosepsis.esm.js?v=5.1.0"></script>
   </head>
-  <body class="bg-[#f4f7f9] text-slate-900 font-sans antialiased selection:bg-teal-600 selection:text-white">
+  <body class="cdss-legacy-dark bg-[#f4f7f9] dark:bg-[#0b1120] text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-teal-600 selection:text-white">
     <!-- CliniPortal Master Navigation Bar -->
     <header class="cdss-portal-navbar">
       <div class="cdss-portal-nav-breadcrumbs">
@@ -50,7 +54,7 @@
           <span class="font-bold">CDSS Platform Suite</span>
         </a>
         <i class="fa-solid fa-chevron-right separator"></i>
-        <span class="active"><i class="fa-solid fa-shield-virus text-teal-600"></i> InfectoSepsis CDSS v5.0 — Sepsis Giờ Vàng &amp; Kháng Sinh</span>
+        <span class="active"><i class="fa-solid fa-shield-virus text-teal-600"></i> InfectoSepsis CDSS · Sepsis Giờ Vàng &amp; Kháng Sinh</span>
       </div>
 
       <div class="cdss-portal-nav-right">

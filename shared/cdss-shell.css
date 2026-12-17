@@ -1,12 +1,12 @@
 /**
  * CliniPortal CDSS — Shared Shell & Navigation Design System
  * Path: /shared/cdss-shell.css
- * 
- * Standard: HepaCDSS Medical Aesthetics
- * - Clean Clinical Light Mode (Default)
- * - Medical Teal (#0d9488) Primary Brand
- * - Plus Jakarta Sans & Inter & JetBrains Mono Typography
- * - Standardized Breadcrumb Bar & Quick-Switch Navigation
+ *
+ * Clinical Precision Standard:
+ * - Synchronized Clinical Light & Deep Slate Dark Themes
+ * - Medical Teal (#0d9488 / #14b8a6) Single Primary Accent
+ * - Plus Jakarta Sans (Display/UI), IBM Plex Sans (Prose), JetBrains Mono (Tabular Numerics)
+ * - Unified Single-Row Topbar, Command Palette, Mobile Dock & A4 Print Engine
  */
 
 *, *::before, *::after {
@@ -16,14 +16,15 @@
 :root,
 [data-theme="light"],
 html:not([data-theme="dark"]) {
+  color-scheme: light;
   --color-primary: #0d9488;
   --color-primary-text: #0f766e;
   --color-primary-hover: #0f766e;
   --color-primary-light: #f0fdfa;
   --color-primary-border: #99f6e4;
-  --color-primary-glow: rgba(13, 148, 136, 0.18);
+  --color-primary-glow: rgba(13, 148, 136, 0.16);
   --color-focus-ring: rgba(13, 148, 136, 0.42);
-  
+
   --color-surface: #ffffff;
   --color-surface-subtle: #f8fafc;
   --color-bg: #f4f7f9;
@@ -40,11 +41,11 @@ html:not([data-theme="dark"]) {
   --color-danger-light: #fff1f2;
   --color-info: #0369a1;
   --color-info-light: #f0f9ff;
-  
-  --cdss-nav-height: 56px;
-  --cdss-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --cdss-font-display: 'Plus Jakarta Sans', var(--cdss-font-sans);
-  --cdss-font-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+
+  --cdss-nav-height: 52px;
+  --cdss-font-sans: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --cdss-font-display: 'Plus Jakarta Sans', 'IBM Plex Sans', system-ui, sans-serif;
+  --cdss-font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace;
 
   /* Structured Z-Index Scale */
   --z-sticky: 990;
@@ -57,7 +58,7 @@ html:not([data-theme="dark"]) {
 
   --cdss-radius-sm: 8px;
   --cdss-radius-md: 12px;
-  --cdss-radius-lg: 16px;
+  --cdss-radius-lg: 14px;
   --cdss-radius-full: 9999px;
 
   --cdss-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
@@ -67,44 +68,44 @@ html:not([data-theme="dark"]) {
 
   /* Unified Knowledge Vault & ECG Master Light Tokens */
   --vault-primary: #0d9488;
-  --vault-primary-glow: rgba(13, 148, 136, 0.2);
+  --vault-primary-glow: rgba(13, 148, 136, 0.18);
   --vault-surface: #ffffff;
   --vault-surface-2: #f8fafc;
-  --vault-bg: #f8fafc;
-  --vault-border: #e2e8f0;
+  --vault-bg: #f4f7f9;
+  --vault-border: #dce4ec;
   --vault-border-hover: #cbd5e1;
   --vault-text: #0f172a;
-  --vault-muted: #64748b;
+  --vault-muted: #475569;
   --vault-radius: 12px;
-  --vault-glass-bg: rgba(255, 255, 255, 0.95);
-  --vault-glass-border: rgba(226, 232, 240, 0.95);
-  --vault-glass-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  --vault-glass-bg: rgba(255, 255, 255, 0.96);
+  --vault-glass-border: rgba(220, 228, 236, 0.96);
+  --vault-glass-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
 
   /* Unified CDSS & Dengue Light Tokens */
-  --cdss-bg: #f8fafc;
+  --cdss-bg: #f4f7f9;
   --cdss-surface: #ffffff;
   --cdss-surface-alt: #f8fafc;
   --cdss-surface-elevated: #ffffff;
-  --cdss-border: #e2e8f0;
-  --cdss-border-subtle: #edf2f7;
+  --cdss-border: #dce4ec;
+  --cdss-border-subtle: #e8eef4;
   --cdss-border-hover: #cbd5e1;
   --cdss-text: #0f172a;
-  --cdss-text-muted: #64748b;
-  --cdss-text-subtle: #94a3b8;
+  --cdss-text-muted: #475569;
+  --cdss-text-subtle: #64748b;
   --cdss-primary: #0d9488;
   --cdss-primary-hover: #0f766e;
-  --cdss-primary-light: rgba(13, 148, 136, 0.1);
-  --cdss-primary-glow: rgba(13, 148, 136, 0.25);
+  --cdss-primary-light: #f0fdfa;
+  --cdss-primary-glow: rgba(13, 148, 136, 0.22);
 
   /* Unified ABG Pro Light Tokens */
-  --abg-bg: #f8fafc;
+  --abg-bg: #f4f7f9;
   --abg-panel: #ffffff;
   --abg-card: #ffffff;
   --abg-ink: #0f172a;
-  --abg-ink2: #475569;
-  --abg-muted: #64748b;
-  --abg-line: #e2e8f0;
-  --abg-line-subtle: #f1f5f9;
+  --abg-ink2: #334155;
+  --abg-muted: #475569;
+  --abg-line: #dce4ec;
+  --abg-line-subtle: #e8eef4;
   --abg-primary: #0d9488;
   --abg-primary-hover: #0f766e;
   --abg-primary-bg: #f0fdfa;
@@ -114,78 +115,79 @@ html:not([data-theme="dark"]) {
 [data-theme="dark"],
 html.dark,
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --color-primary: #14b8a6;
   --color-primary-text: #2dd4bf;
   --color-primary-hover: #2dd4bf;
   --color-primary-light: rgba(20, 184, 166, 0.14);
   --color-primary-border: rgba(20, 184, 166, 0.34);
-  --color-primary-glow: rgba(20, 184, 166, 0.32);
+  --color-primary-glow: rgba(20, 184, 166, 0.28);
   --color-focus-ring: rgba(45, 212, 191, 0.5);
 
-  --color-surface: #162032;
-  --color-surface-subtle: #1e293b;
+  --color-surface: #111c2e;
+  --color-surface-subtle: #172438;
   --color-bg: #0b1120;
   --color-text: #f8fafc;
   --color-text-muted: #94a3b8;
-  --color-border: rgba(148, 163, 184, 0.18);
-  --color-border-hover: rgba(148, 163, 184, 0.32);
+  --color-border: #23324a;
+  --color-border-hover: #334866;
 
-  --color-success: #10b981;
+  --color-success: #34d399;
   --color-success-light: rgba(16, 185, 129, 0.15);
-  --color-warning: #f59e0b;
+  --color-warning: #fbbf24;
   --color-warning-light: rgba(245, 158, 11, 0.15);
-  --color-danger: #f43f5e;
+  --color-danger: #fb7185;
   --color-danger-light: rgba(244, 63, 94, 0.15);
   --color-info: #38bdf8;
   --color-info-light: rgba(56, 189, 248, 0.15);
 
   /* Unified Knowledge Vault & ECG Master Dark Tokens */
   --vault-primary: #14b8a6;
-  --vault-primary-glow: rgba(20, 184, 166, 0.35);
-  --vault-surface: #1e293b;
+  --vault-primary-glow: rgba(20, 184, 166, 0.3);
+  --vault-surface: #111c2e;
   --vault-surface-2: #0f172a;
   --vault-bg: #0b1120;
-  --vault-border: rgba(255, 255, 255, 0.1);
-  --vault-border-hover: rgba(56, 189, 248, 0.45);
+  --vault-border: #23324a;
+  --vault-border-hover: #334866;
   --vault-text: #f8fafc;
   --vault-muted: #94a3b8;
   --vault-radius: 12px;
-  --vault-glass-bg: rgba(15, 23, 42, 0.88);
-  --vault-glass-border: rgba(255, 255, 255, 0.12);
-  --vault-glass-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+  --vault-glass-bg: rgba(15, 23, 42, 0.92);
+  --vault-glass-border: #23324a;
+  --vault-glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 
   /* Unified CDSS & Dengue Dark Tokens */
   --cdss-bg: #0b1120;
-  --cdss-surface: #1e293b;
-  --cdss-surface-alt: #162032;
-  --cdss-surface-elevated: #24334a;
-  --cdss-border: #334155;
-  --cdss-border-subtle: #293548;
-  --cdss-border-hover: #475569;
+  --cdss-surface: #111c2e;
+  --cdss-surface-alt: #172438;
+  --cdss-surface-elevated: #1d2d44;
+  --cdss-border: #23324a;
+  --cdss-border-subtle: #1b283d;
+  --cdss-border-hover: #334866;
   --cdss-text: #f8fafc;
   --cdss-text-muted: #94a3b8;
   --cdss-text-subtle: #64748b;
   --cdss-primary: #14b8a6;
   --cdss-primary-hover: #2dd4bf;
   --cdss-primary-light: rgba(20, 184, 166, 0.14);
-  --cdss-primary-glow: rgba(20, 184, 166, 0.3);
+  --cdss-primary-glow: rgba(20, 184, 166, 0.28);
 
   /* Unified ABG Pro Dark Tokens */
   --abg-bg: #0b1120;
-  --abg-panel: #111827;
-  --abg-card: #1e293b;
+  --abg-panel: #111c2e;
+  --abg-card: #172438;
   --abg-ink: #f8fafc;
   --abg-ink2: #cbd5e1;
   --abg-muted: #94a3b8;
-  --abg-line: #334155;
-  --abg-line-subtle: #1e293b;
+  --abg-line: #23324a;
+  --abg-line-subtle: #1b283d;
   --abg-primary: #14b8a6;
   --abg-primary-hover: #2dd4bf;
   --abg-primary-bg: rgba(20, 184, 166, 0.15);
   --abg-primary-border: rgba(20, 184, 166, 0.35);
 }
 
-/* Base Body Uniformity & Dark Mode Overrides */
+/* Base Body Uniformity & Dark Mode Synchronization */
 body {
   background-color: var(--color-bg);
   color: var(--color-text);
@@ -197,6 +199,11 @@ body {
   padding: 0;
   overflow-x: clip;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cdss-tabular,
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Skip to Content Link (WCAG 2.4.1) */
@@ -236,79 +243,63 @@ textarea:focus-visible,
 
 [data-theme="dark"] body,
 html.dark body {
-  background-color: var(--color-bg) !important;
-  color: var(--color-text) !important;
+  background-color: var(--color-bg);
+  color: var(--color-text);
 }
 
-/* Universal Dark Mode styling for Tailwind cards across CDSS apps */
-[data-theme="dark"] .bg-white,
-html.dark .bg-white {
-  background-color: #1e293b !important;
+/* Scoped Legacy Dark Fallback ONLY for precompiled bundles opting into body.cdss-legacy-dark */
+[data-theme="dark"] body.cdss-legacy-dark .bg-white,
+html.dark body.cdss-legacy-dark .bg-white {
+  background-color: #111c2e !important;
 }
-
-[data-theme="dark"] .bg-white\/95,
-html.dark .bg-white\/95 {
-  background-color: rgba(30, 41, 59, 0.95) !important;
+[data-theme="dark"] body.cdss-legacy-dark .bg-white\/95,
+html.dark body.cdss-legacy-dark .bg-white\/95 {
+  background-color: rgba(17, 28, 46, 0.95) !important;
 }
-
-[data-theme="dark"] .bg-slate-50,
-html.dark .bg-slate-50 {
-  background-color: #0f172a !important;
+[data-theme="dark"] body.cdss-legacy-dark .bg-slate-50,
+html.dark body.cdss-legacy-dark .bg-slate-50 {
+  background-color: #0b1120 !important;
 }
-
-[data-theme="dark"] .bg-slate-50\/70,
-html.dark .bg-slate-50\/70 {
-  background-color: rgba(15, 23, 42, 0.7) !important;
+[data-theme="dark"] body.cdss-legacy-dark .bg-slate-100,
+html.dark body.cdss-legacy-dark .bg-slate-100 {
+  background-color: #172438 !important;
 }
-
-[data-theme="dark"] .bg-slate-100,
-html.dark .bg-slate-100 {
-  background-color: #1e293b !important;
-}
-
-[data-theme="dark"] .text-slate-900,
-html.dark .text-slate-900 {
+[data-theme="dark"] body.cdss-legacy-dark .text-slate-900,
+html.dark body.cdss-legacy-dark .text-slate-900 {
   color: #f8fafc !important;
 }
-
-[data-theme="dark"] .text-slate-800,
-html.dark .text-slate-800 {
+[data-theme="dark"] body.cdss-legacy-dark .text-slate-800,
+html.dark body.cdss-legacy-dark .text-slate-800 {
   color: #f1f5f9 !important;
 }
-
-[data-theme="dark"] .text-slate-700,
-html.dark .text-slate-700 {
+[data-theme="dark"] body.cdss-legacy-dark .text-slate-700,
+html.dark body.cdss-legacy-dark .text-slate-700 {
   color: #e2e8f0 !important;
 }
-
-[data-theme="dark"] .text-slate-600,
-html.dark .text-slate-600 {
+[data-theme="dark"] body.cdss-legacy-dark .text-slate-600,
+html.dark body.cdss-legacy-dark .text-slate-600 {
   color: #cbd5e1 !important;
 }
-
-[data-theme="dark"] .text-slate-500,
-html.dark .text-slate-500 {
+[data-theme="dark"] body.cdss-legacy-dark .text-slate-500,
+html.dark body.cdss-legacy-dark .text-slate-500 {
   color: #94a3b8 !important;
 }
-
-[data-theme="dark"] .border-slate-200,
-html.dark .border-slate-200,
-[data-theme="dark"] .border-slate-100,
-html.dark .border-slate-100 {
-  border-color: rgba(255, 255, 255, 0.1) !important;
+[data-theme="dark"] body.cdss-legacy-dark .border-slate-200,
+html.dark body.cdss-legacy-dark .border-slate-200,
+[data-theme="dark"] body.cdss-legacy-dark .border-slate-100,
+html.dark body.cdss-legacy-dark .border-slate-100 {
+  border-color: #23324a !important;
 }
-
-[data-theme="dark"] .border-slate-300,
-html.dark .border-slate-300 {
-  border-color: rgba(255, 255, 255, 0.16) !important;
+[data-theme="dark"] body.cdss-legacy-dark .border-slate-300,
+html.dark body.cdss-legacy-dark .border-slate-300 {
+  border-color: #334866 !important;
 }
-
-[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),
-[data-theme="dark"] select,
-[data-theme="dark"] textarea {
-  background-color: #1e293b !important;
+[data-theme="dark"] body.cdss-legacy-dark input:not([type="checkbox"]):not([type="radio"]),
+[data-theme="dark"] body.cdss-legacy-dark select,
+[data-theme="dark"] body.cdss-legacy-dark textarea {
+  background-color: #172438 !important;
   color: #f8fafc !important;
-  border-color: rgba(255, 255, 255, 0.15) !important;
+  border-color: #334866 !important;
 }
 
 /* Master Top Navigation Bar */
@@ -319,24 +310,22 @@ html.dark .border-slate-300 {
   height: var(--cdss-nav-height);
   width: 100%;
   max-width: 100vw;
-  padding: 0 1.5rem;
+  padding: 0 1.25rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.94);
   border-bottom: 1px solid var(--color-border);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
   font-family: var(--cdss-font-display);
   box-sizing: border-box;
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 [data-theme="dark"] .cdss-portal-navbar {
-  background: rgba(15, 23, 42, 0.95);
+  background: rgba(11, 17, 32, 0.94);
   border-bottom-color: var(--color-border);
-  box-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
 }
 
 /* Breadcrumbs Area */
@@ -809,7 +798,6 @@ html.dark .border-slate-300 {
 /* ==========================================================================
    MOBILE & TABLET BEDSIDE BOTTOM DOCK (Thanh Điều Hướng Đáy Giường Bệnh)
    ========================================================================== */
-nav:nth-of-type(1).cdss-bedside-dock,
 .cdss-bedside-dock {
   display: none;
   position: fixed;
@@ -817,24 +805,22 @@ nav:nth-of-type(1).cdss-bedside-dock,
   left: 0;
   right: 0;
   z-index: 9998;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-top: 1px solid var(--color-border);
-  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
-  padding: 0.45rem 0.75rem calc(0.45rem + env(safe-area-inset-bottom, 0px)) 0.75rem;
+  box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.06);
+  padding: 0.35rem 0.75rem calc(0.35rem + env(safe-area-inset-bottom, 0px)) 0.75rem;
   box-sizing: border-box;
 }
 
-[data-theme="dark"] nav:nth-of-type(1).cdss-bedside-dock,
 [data-theme="dark"] .cdss-bedside-dock {
-  background: rgba(15, 23, 42, 0.94);
+  background: rgba(11, 17, 32, 0.96);
   border-top-color: var(--color-border);
-  box-shadow: 0 -4px 25px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.45);
 }
 
 @media (max-width: 992px) {
-  nav:nth-of-type(1).cdss-bedside-dock,
   .cdss-bedside-dock {
     display: flex;
     align-items: center;
@@ -843,7 +829,7 @@ nav:nth-of-type(1).cdss-bedside-dock,
 
   /* Add padding bottom to body so content is never cut off by dock */
   body {
-    padding-bottom: 4.8rem !important;
+    padding-bottom: 4.5rem !important;
   }
 }
 
@@ -852,8 +838,8 @@ nav:nth-of-type(1).cdss-bedside-dock,
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.2rem;
-  padding: 0.4rem 0.65rem;
+  gap: 0.18rem;
+  padding: 0.35rem 0.6rem;
   border-radius: 10px;
   border: none;
   background: transparent;
@@ -862,35 +848,31 @@ nav:nth-of-type(1).cdss-bedside-dock,
   font-size: 0.68rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.15s ease;
-  min-width: 58px;
-  min-height: 44px; /* Touch target */
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  min-width: 56px;
+  min-height: 44px;
   -webkit-tap-highlight-color: transparent;
 }
 
 .cdss-dock-btn i {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   transition: transform 0.15s ease;
 }
 
 .cdss-dock-btn:active {
-  transform: scale(0.92);
+  transform: scale(0.94);
 }
 
 .cdss-dock-btn:hover,
 .cdss-dock-btn.active {
-  color: var(--color-primary);
-}
-
-.cdss-dock-btn.active i {
-  transform: translateY(-1px);
+  color: var(--color-primary-text);
 }
 
 .cdss-dock-btn--accent {
   background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
   color: #ffffff !important;
   border-radius: 12px;
-  box-shadow: 0 3px 10px rgba(13, 148, 136, 0.35);
+  box-shadow: 0 2px 8px rgba(13, 148, 136, 0.3);
 }
 
 .cdss-dock-btn--accent:active {
@@ -898,24 +880,25 @@ nav:nth-of-type(1).cdss-bedside-dock,
 }
 
 /* ==========================================================================
-   MOBILE MODE: CHUYỂN TOÀN BỘ NÚT THANH DƯỚI SANG DẠNG ICON
-   Áp dụng cho tất cả CDSS (nav:nth-of-type(1) / .cdss-bedside-dock)
+   MOBILE MODE: COMPACT ICON BEDSIDE DOCK (Scoped strictly to .cdss-bedside-dock)
    ========================================================================== */
 @media (max-width: 768px) {
-  nav:nth-of-type(1),
-  nav:nth-of-type(1).cdss-bedside-dock,
+  :root,
+  [data-theme="light"],
+  [data-theme="dark"] {
+    --cdss-nav-height: 48px;
+  }
+
   .cdss-bedside-dock {
-    height: 58px;
-    padding: 0.35rem 0.65rem calc(0.35rem + env(safe-area-inset-bottom, 0px)) 0.65rem;
+    height: calc(52px + env(safe-area-inset-bottom, 0px));
+    padding: 0.25rem 0.65rem calc(0.25rem + env(safe-area-inset-bottom, 0px)) 0.65rem;
     justify-content: space-evenly;
   }
 
   body {
-    padding-bottom: 4.4rem !important;
+    padding-bottom: 4.15rem !important;
   }
 
-  /* Chuyển các nút thanh dưới sang dạng icon tròn gọn gàng */
-  nav:nth-of-type(1) .cdss-dock-btn,
   .cdss-bedside-dock .cdss-dock-btn {
     width: 44px;
     height: 44px;
@@ -923,7 +906,7 @@ nav:nth-of-type(1).cdss-bedside-dock,
     min-height: 44px;
     padding: 0;
     margin: 0;
-    border-radius: 50%;
+    border-radius: 10px;
     display: inline-flex;
     flex-direction: row;
     align-items: center;
@@ -931,94 +914,57 @@ nav:nth-of-type(1).cdss-bedside-dock,
     gap: 0;
     position: relative;
     color: var(--color-text-muted);
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  /* Ẩn text label ở chế độ mobile để các nút ở dạng icon */
-  nav:nth-of-type(1) .cdss-dock-btn span,
   .cdss-bedside-dock .cdss-dock-btn span {
     display: none !important;
   }
 
-  /* Kích thước icon nổi bật, căn giữa hoàn hảo */
-  nav:nth-of-type(1) .cdss-dock-btn i,
   .cdss-bedside-dock .cdss-dock-btn i {
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     margin: 0;
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
-  /* Nút đang kích hoạt (active): Có nền nhẹ và chấm chỉ báo (indicator dot) */
-  nav:nth-of-type(1) .cdss-dock-btn.active,
   .cdss-bedside-dock .cdss-dock-btn.active {
-    color: var(--color-primary);
-    background: rgba(13, 148, 136, 0.12);
+    color: var(--color-primary-text);
+    background: var(--color-primary-light);
   }
 
-  nav:nth-of-type(1) .cdss-dock-btn.active::after,
-  .cdss-bedside-dock .cdss-dock-btn.active::after {
-    content: '';
-    position: absolute;
-    bottom: 4px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background-color: var(--color-primary);
-  }
-
-  /* Hiệu ứng chạm / hover trên mobile */
-  nav:nth-of-type(1) .cdss-dock-btn:hover,
   .cdss-bedside-dock .cdss-dock-btn:hover {
-    background: rgba(0, 0, 0, 0.04);
+    background: rgba(15, 23, 42, 0.05);
   }
 
-  [data-theme="dark"] nav:nth-of-type(1) .cdss-dock-btn:hover,
   [data-theme="dark"] .cdss-bedside-dock .cdss-dock-btn:hover {
     background: rgba(255, 255, 255, 0.08);
   }
 
-  nav:nth-of-type(1) .cdss-dock-btn:active,
-  .cdss-bedside-dock .cdss-dock-btn:active {
-    transform: scale(0.92);
-  }
-
-  /* Nút trung tâm Đổi CDSS dạng icon nổi bật (Floating Action Icon) */
-  nav:nth-of-type(1) .cdss-dock-btn--accent,
   .cdss-bedside-dock .cdss-dock-btn--accent {
-    width: 48px;
-    height: 48px;
-    min-width: 48px;
-    min-height: 48px;
-    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 12px;
     background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
     color: #ffffff !important;
-    box-shadow: 0 4px 14px rgba(13, 148, 136, 0.42);
-    transform: translateY(-4px);
+    box-shadow: 0 3px 10px rgba(13, 148, 136, 0.35);
   }
 
-  nav:nth-of-type(1) .cdss-dock-btn--accent i,
   .cdss-bedside-dock .cdss-dock-btn--accent i {
-    font-size: 1.35rem;
+    font-size: 1.2rem;
     color: #ffffff !important;
-  }
-
-  nav:nth-of-type(1) .cdss-dock-btn--accent:active,
-  .cdss-bedside-dock .cdss-dock-btn--accent:active {
-    transform: translateY(-2px) scale(0.94);
   }
 }
 
 /* ==========================================================================
-   MOBILE BOTTOM SHEET (Danh Mục 9 CDSS Dễ Chạm Cho Điện Thoại / Tablet)
+   MOBILE BOTTOM SHEET (Danh Mục 10 CDSS Dễ Chạm Cho Điện Thoại / Tablet)
    ========================================================================== */
 .cdss-sheet-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(15, 23, 42, 0.6);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
   z-index: 99999;
@@ -1039,13 +985,13 @@ nav:nth-of-type(1).cdss-bedside-dock,
   right: 0;
   max-height: 85vh;
   background: var(--color-surface);
-  border-top-left-radius: 22px;
-  border-top-right-radius: 22px;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
   border-top: 1px solid var(--color-border);
-  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25);
   z-index: 100000;
   transform: translateY(100%);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -1057,24 +1003,24 @@ nav:nth-of-type(1).cdss-bedside-dock,
 }
 
 .cdss-sheet-handle {
-  width: 44px;
-  height: 5px;
-  border-radius: 3px;
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
   background: var(--color-border-hover);
-  margin: 0.65rem auto 0.4rem auto;
+  margin: 0.6rem auto 0.35rem auto;
 }
 
 .cdss-sheet-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.65rem 1.25rem 0.75rem 1.25rem;
+  padding: 0.6rem 1.15rem 0.7rem 1.15rem;
   border-bottom: 1px solid var(--color-border);
 }
 
 .cdss-sheet-title {
   font-family: var(--cdss-font-display);
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 800;
   color: var(--color-text);
   display: flex;
@@ -1084,9 +1030,9 @@ nav:nth-of-type(1).cdss-bedside-dock,
 }
 
 .cdss-sheet-close {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
   border: 1px solid var(--color-border);
   background: var(--color-surface-subtle);
   color: var(--color-text-muted);
@@ -1099,10 +1045,10 @@ nav:nth-of-type(1).cdss-bedside-dock,
 
 .cdss-sheet-body {
   overflow-y: auto;
-  padding: 0.85rem 1rem 2rem 1rem;
+  padding: 0.85rem 1rem 1.75rem 1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.55rem;
   scrollbar-width: thin;
 }
 
@@ -1110,31 +1056,35 @@ nav:nth-of-type(1).cdss-bedside-dock,
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  padding: 0.75rem 0.95rem;
+  padding: 0.7rem 0.9rem;
   border-radius: 12px;
   background: var(--color-surface-subtle);
   border: 1px solid var(--color-border);
   text-decoration: none;
   color: var(--color-text);
-  min-height: 52px; /* Ergonomic touch target */
-  transition: all 0.15s ease;
+  min-height: 52px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
+.cdss-sheet-item.active {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
 .cdss-sheet-item:active {
-  transform: scale(0.98);
   border-color: var(--color-primary);
   background: var(--color-primary-light);
 }
 
 .cdss-sheet-item-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   color: #ffffff;
   flex-shrink: 0;
 }
@@ -1145,16 +1095,16 @@ nav:nth-of-type(1).cdss-bedside-dock,
 }
 
 .cdss-sheet-item-name {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  margin-bottom: 0.15rem;
+  margin-bottom: 0.12rem;
 }
 
 .cdss-sheet-item-badge {
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   color: var(--color-text-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -1166,31 +1116,31 @@ nav:nth-of-type(1).cdss-bedside-dock,
    ========================================================================== */
 .cdss-back-to-top {
   position: fixed;
-  bottom: 2rem;
-  right: 1.5rem;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
+  bottom: 1.75rem;
+  right: 1.25rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.05rem;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  font-size: 0.95rem;
+  box-shadow: var(--cdss-shadow-md);
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
   transform: translateY(12px);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.15s ease, color 0.15s ease;
   z-index: 999;
 }
 
 @media (max-width: 992px) {
   .cdss-back-to-top {
-    bottom: 5.5rem; /* Above bedside bottom dock */
-    right: 1rem;
+    bottom: 4.8rem;
+    right: 0.85rem;
   }
 }
 
@@ -1204,8 +1154,6 @@ nav:nth-of-type(1).cdss-bedside-dock,
   background: var(--color-primary);
   color: #ffffff;
   border-color: var(--color-primary);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(13, 148, 136, 0.3);
 }
 
 /* ==========================================================================
@@ -1213,24 +1161,24 @@ nav:nth-of-type(1).cdss-bedside-dock,
    ========================================================================== */
 .cdss-shell-toast {
   position: fixed;
-  top: 1.5rem;
+  top: 1.25rem;
   left: 50%;
   transform: translate(-50%, -20px);
   background: var(--color-surface);
   color: var(--color-text);
   border: 1px solid var(--color-border);
-  padding: 0.65rem 1.15rem;
-  border-radius: 9999px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+  padding: 0.6rem 1.05rem;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: var(--cdss-shadow-lg);
   display: flex;
   align-items: center;
   gap: 0.5rem;
   z-index: 999999;
   opacity: 0;
   pointer-events: none;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .cdss-shell-toast.show {
@@ -1240,23 +1188,23 @@ nav:nth-of-type(1).cdss-bedside-dock,
 
 .cdss-shell-toast i {
   color: var(--color-primary);
-  font-size: 1rem;
+  font-size: 0.95rem;
 }
 
 /* Mobile Touch Target Reinforcement (≥ 44x44px, ≥ 8px spacing) */
 @media (max-width: 768px) {
   .cdss-portal-nav-right {
-    gap: 0.5rem;
+    gap: 0.45rem;
   }
 
   .cdss-portal-icon-btn,
   .cdss-portal-nav-btn.cdss-portal-icon-btn,
   .cdss-portal-theme-btn,
   .cdss-sheet-close {
-    width: 42px;
-    height: 42px;
-    min-width: 42px;
-    min-height: 42px;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
   }
 }
 
@@ -1269,6 +1217,68 @@ nav:nth-of-type(1).cdss-bedside-dock,
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   UNIFIED CLINICAL A4 PRINT ENGINE
+   ========================================================================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 12mm 14mm 12mm;
+  }
+
+  html,
+  body,
+  [data-theme="dark"],
+  [data-theme="dark"] body,
+  html.dark,
+  html.dark body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    padding-bottom: 0 !important;
+    font-size: 10.5pt !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .cdss-portal-navbar,
+  .cdss-bedside-dock,
+  .cdss-back-to-top,
+  .cdss-cmd-overlay,
+  .cdss-sheet-overlay,
+  .cdss-shell-toast,
+  .cdss-skip-link,
+  .no-print,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  main,
+  article,
+  section {
+    max-width: 100% !important;
+  }
+
+  table,
+  tr,
+  pre,
+  blockquote,
+  .clinical-card,
+  .cdss-card-clean {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  h1, h2, h3, h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  a {
+    color: #0f172a !important;
+    text-decoration: none !important;
   }
 }
 
