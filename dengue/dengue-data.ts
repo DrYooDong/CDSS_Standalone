@@ -1,12 +1,12 @@
 /**
- * CliniPortal CDSS — Dengue Data & Knowledge Base (Bộ Y Tế 2023)
- * Path: src/content/knowledge-vault/cdss/dengue/dengue-data.ts
+ * CliniPortal CDSS — Dengue Data & Knowledge Base (Bộ Y Tế 2026)
+ * Chuẩn hóa 100% theo Quyết định số 3848/QĐ-BYT ngày 08/12/2026 (thay thế QĐ 2760/QĐ-BYT năm 2023)
  */
 
 import { Gender, DengueAgeGroup, ColloidType } from '../cdss-types';
 
 /**
- * Bảng Cân Nặng Chuẩn CDC 2014 Theo Tuổi & Giới (Phụ lục 9 - QĐ 2760/QĐ-BYT)
+ * Bảng Cân Nặng Chuẩn CDC 2014 Theo Tuổi & Giới (Phụ lục 11 - QĐ 3848/QĐ-BYT ngày 08/12/2026)
  */
 export const CDC_STANDARD_WEIGHT: Record<number, { male: number; female: number }> = {
   2:  { male: 13, female: 12 },
@@ -27,23 +27,22 @@ export const CDC_STANDARD_WEIGHT: Record<number, { male: number; female: number 
 };
 
 /**
- * Lấy cân nặng chuẩn theo tuổi và giới tính
+ * Lấy cân nặng chuẩn theo tuổi và giới tính (Phụ lục 11 - CDC 2014)
  */
 export function getCDCStandardWeight(age: number, gender: Gender): number {
   if (age < 2) {
-    // Trẻ dưới 2 tuổi: xấp xỉ công thức WHO (hoặc nếu trẻ nhũ nhi: 9kg ở 1 tuổi)
     return gender === 'male' ? 10 : 9.5;
   }
   if (age > 16) {
     return gender === 'male' ? 60 : 50;
   }
   const entry = CDC_STANDARD_WEIGHT[Math.round(age)];
-  return entry ? entry[gender] : (gender === 'male' ? 30 : 30);
+  return entry ? entry[gender] : 30;
 }
 
 /**
  * Danh sách Chiều Cao (cm) & Cân Nặng (kg) trong 02 Bảng Tra Nhanh Chống Sốc SXH Người Lớn
- * (Phụ lục 9 - Quyết định 2760/QĐ-BYT)
+ * (Phụ lục 11 - Quyết định 3848/QĐ-BYT ngày 08/12/2026)
  */
 export const ADULT_SHOCK_HEIGHTS = [
   145, 147, 149, 151, 153, 155, 157, 159, 161, 163, 165,
@@ -56,9 +55,9 @@ export const ADULT_SHOCK_WEIGHTS = [
 ];
 
 /**
- * Tính giá trị ô trong Bảng Cân Nặng Chống Sốc SXH Người Lớn (Phụ lục 9 - QĐ 2760/QĐ-BYT)
+ * Tính giá trị ô trong Bảng Cân Nặng Chống Sốc SXH Người Lớn (Phụ lục 11 - QĐ 3848/QĐ-BYT)
  * - BMI < 25 kg/m²: Sử dụng cân nặng thực tế BN
- * - BMI >= 25 kg/m²: Cân nặng hiệu chỉnh = IBW + 0.4 * (CN thực - IBW)
+ * - BMI >= 25 kg/m²: CN hiệu chỉnh = CN lý tưởng + 0.4 x (CN thực - CN lý tưởng)
  */
 export function getAdultShockCell(heightCm: number, weightKg: number, gender: Gender): {
   bmi: number;
@@ -90,94 +89,104 @@ export function getAdultShockCell(heightCm: number, weightKg: number, gender: Ge
 }
 
 /**
- * Định nghĩa template bậc truyền dịch theo Phân độ và Độ tuổi
+ * Định nghĩa template bậc truyền dịch theo Phân độ và Độ tuổi (QĐ 3848/QĐ-BYT 08/12/2026)
  */
 export interface FluidStageTemplate {
   stageName: string;
   fluidKind?: 'crystalloid' | 'colloid';
   defaultRateMlKgH: number;
-  rateOptions: number[]; // Cho phép chọn linh hoạt
+  rateOptions: number[];
   defaultDurationHours: number;
-  durationOptions: number[]; // Số giờ có thể chọn
+  durationOptions: number[];
   hctCheckRequired: boolean;
   notes: string;
 }
 
 export const DENGUE_FLUID_TEMPLATES = {
-  // 1. Dấu hiệu cảnh báo
+  // 1. SXHD có Dấu hiệu cảnh báo (Phụ lục 3, 4, 5 — QĐ 3848/QĐ-BYT 2026)
   warning_signs: {
     child: [
       {
-        stageName: 'Cữ 1: Bù dịch ban đầu (Trẻ em)',
+        stageName: 'Cữ 1: Bù dịch ban đầu (Trẻ em < 16T)',
         fluidKind: 'crystalloid',
         defaultRateMlKgH: 6,
-        rateOptions: [6, 7],
+        rateOptions: [6, 7, 10],
         defaultDurationHours: 2,
         durationOptions: [1, 2, 3],
         hctCheckRequired: true,
-        notes: 'Phụ lục 4 BYT 2023: Truyền RL hoặc NaCl 0.9% 6 - 7 ml/kg/h trong 1 - 3 giờ. Đo lại Hct sau 2 giờ. Nếu Hct giảm và lâm sàng cải thiện -> chuyển Cữ 2.'
+        notes: 'Phụ lục 3 (QĐ 3848/BYT 2026): RL/Ringer acetat/NaCl 0.9% 6 - 7 ml/kg/h x 1 - 3 giờ. Nếu chi mát, CRT ≥ 3s hoặc PI < 0.7, mạch nhanh, HA bình thường: chọn tốc độ 10 ml/kg/h x 1 giờ rồi đánh giá lại (cải thiện → 6-7 ml/kg/h; sốc → 20 ml/kg/h).'
       },
       {
-        stageName: 'Cữ 2: Giảm tốc độ bậc 1',
+        stageName: 'Cữ 2: Giảm tốc độ bậc 1 (5 ml/kg/h)',
         fluidKind: 'crystalloid',
         defaultRateMlKgH: 5,
         rateOptions: [5],
         defaultDurationHours: 3,
         durationOptions: [2, 3, 4],
         hctCheckRequired: true,
-        notes: 'Phụ lục 4 BYT 2023: Truyền 5 ml/kg/h trong 2 - 4 giờ. Đánh giá sinh hiệu, lượng nước tiểu và Hct trước khi quyết định giảm tiếp.'
+        notes: 'Phụ lục 3 (QĐ 3848/BYT 2026): Truyền 5 ml/kg/h trong 2 - 4 giờ. Theo dõi độ ấm chi, CRT hoặc PI, mạch, HA, nước tiểu và Hct mỗi 2 - 4 giờ.'
       },
       {
-        stageName: 'Cữ 3: Giảm tốc độ bậc 2 & Cai dịch',
+        stageName: 'Cữ 3: Giảm tốc độ bậc 2 (3 ml/kg/h)',
         fluidKind: 'crystalloid',
         defaultRateMlKgH: 3,
         rateOptions: [3],
         defaultDurationHours: 3,
         durationOptions: [2, 3, 4],
         hctCheckRequired: true,
-        notes: 'Phụ lục 4 BYT 2023: Nếu mạch, HA ổn định, Hct giảm, nước tiểu ≥ 0.5 - 1 ml/kg/h: giảm xuống 3 ml/kg/h trong 2 - 4 giờ. Sau đó nếu lâm sàng tiếp tục cải thiện, Hct bình thường -> NGƯNG DỊCH sau 24 - 48 giờ (Phụ lục 4 không có bậc 1.5 ml/kg/h ở trẻ em DHCB).'
-      }
-    ],
-    adolescent: [
-      {
-        stageName: 'Cữ 1: Khởi đầu (Thiếu niên 13-16 tuổi)',
-        fluidKind: 'crystalloid',
-        defaultRateMlKgH: 6,
-        rateOptions: [6, 7],
-        defaultDurationHours: 1,
-        durationOptions: [1, 1.5, 2],
-        hctCheckRequired: true,
-        notes: 'Phụ lục 5 BYT 2023: RL hoặc NaCl 0.9% 6 - 7 ml/kg/h trong 1 - 2 giờ. Thời gian mỗi nấc tốc độ ngắn hơn trẻ nhỏ nhằm tránh quá tải dịch.'
+        notes: 'Phụ lục 3 (QĐ 3848/BYT 2026): Nếu mạch, HA ổn định, Hct giảm, nước tiểu ≥ 0.5 ml/kg/h: giảm 3 ml/kg/h trong 2 - 4 giờ.'
       },
       {
-        stageName: 'Cữ 2: Giảm tốc độ nấc 1',
-        fluidKind: 'crystalloid',
-        defaultRateMlKgH: 5,
-        rateOptions: [5],
-        defaultDurationHours: 1.5,
-        durationOptions: [1, 1.5, 2],
-        hctCheckRequired: true,
-        notes: 'Phụ lục 5 BYT 2023: Truyền 5 ml/kg/h trong 1 - 2 giờ. Kiểm tra mạch, HA và SpO2.'
-      },
-      {
-        stageName: 'Cữ 3: Giảm tốc độ nấc 2',
-        fluidKind: 'crystalloid',
-        defaultRateMlKgH: 3,
-        rateOptions: [3],
-        defaultDurationHours: 2,
-        durationOptions: [2, 3, 4],
-        hctCheckRequired: false,
-        notes: 'Phụ lục 5 BYT 2023: Truyền 3 ml/kg/h trong 2 - 4 giờ. Theo dõi nước tiểu, phát hiện sớm dấu hiệu tái sốc.'
-      },
-      {
-        stageName: 'Cữ 4: Duy trì & Ngưng dịch',
+        stageName: 'Cữ 4: Duy trì 1.5 ml/kg/h & Cai dịch (Mới 2026)',
         fluidKind: 'crystalloid',
         defaultRateMlKgH: 1.5,
         rateOptions: [1.5],
         defaultDurationHours: 6,
         durationOptions: [4, 6, 8, 12],
         hctCheckRequired: true,
-        notes: 'Phụ lục 5 BYT 2023: Duy trì 1.5 ml/kg/h trong 4 - 12 giờ. NGƯNG DỊCH Sau 12 - 24 giờ khi lâm sàng ổn định.'
+        notes: 'Cập nhật mới Phụ lục 3 & Mục 3.2.1.4 (QĐ 3848/BYT 2026): Sau nấc 3 ml/kg/h tiếp tục duy trì 1.5 ml/kg/h. Nếu lâm sàng tiếp tục cải thiện, Hct bình thường, nước tiểu ≥ 0.5 ml/kg/h → NGƯNG DỊCH sau 24 - 48 giờ.'
+      }
+    ],
+    adolescent: [
+      {
+        stageName: 'Cữ 1: Khởi đầu (Thiếu niên 13 - 15 tuổi)',
+        fluidKind: 'crystalloid',
+        defaultRateMlKgH: 6,
+        rateOptions: [6, 7, 10],
+        defaultDurationHours: 2,
+        durationOptions: [1, 2, 3],
+        hctCheckRequired: true,
+        notes: 'Phụ lục 4 (QĐ 3848/BYT 2026): RL/Ringer acetat/NaCl 0.9% 6 - 7 ml/kg/h x 1 - 3 giờ (hoặc 10 ml/kg/h x 1h nếu chi mát, CRT ≥ 3s hoặc PI < 1, mạch nhanh, HA bình thường).'
+      },
+      {
+        stageName: 'Cữ 2: Giảm tốc độ nấc 1 (5 ml/kg/h)',
+        fluidKind: 'crystalloid',
+        defaultRateMlKgH: 5,
+        rateOptions: [5],
+        defaultDurationHours: 2,
+        durationOptions: [2, 3, 4],
+        hctCheckRequired: true,
+        notes: 'Phụ lục 4 (QĐ 3848/BYT 2026): Truyền 5 ml/kg/h trong 2 - 4 giờ. Theo dõi lâm sàng, PI/CRT và Hct mỗi 1 - 2 giờ.'
+      },
+      {
+        stageName: 'Cữ 3: Giảm tốc độ nấc 2 (3 ml/kg/h)',
+        fluidKind: 'crystalloid',
+        defaultRateMlKgH: 3,
+        rateOptions: [3],
+        defaultDurationHours: 2,
+        durationOptions: [2, 3, 4],
+        hctCheckRequired: true,
+        notes: 'Phụ lục 4 (QĐ 3848/BYT 2026): Truyền 3 ml/kg/h trong 2 - 4 giờ khi mạch, HA ổn định, Hct giảm, nước tiểu ≥ 0.5 ml/kg/h.'
+      },
+      {
+        stageName: 'Cữ 4: Duy trì 1.5 ml/kg/h & Ngưng dịch',
+        fluidKind: 'crystalloid',
+        defaultRateMlKgH: 1.5,
+        rateOptions: [1.5],
+        defaultDurationHours: 6,
+        durationOptions: [4, 6, 8, 12],
+        hctCheckRequired: true,
+        notes: 'Phụ lục 4 (QĐ 3848/BYT 2026): Duy trì 1.5 ml/kg/h trong 4 - 12 giờ. NGƯNG DỊCH sau 24 - 48 giờ khi lâm sàng cải thiện, Hct bình thường, ăn uống được.'
       }
     ],
     adult: [
@@ -189,63 +198,63 @@ export const DENGUE_FLUID_TEMPLATES = {
         defaultDurationHours: 2,
         durationOptions: [1, 2],
         hctCheckRequired: true,
-        notes: 'Phụ lục 6 & Mục B2.1.5: RL hoặc NaCl 0.9% 6 ml/kg/h trong 1 - 2 giờ. Chú ý: Nếu có biểu hiện sốc, liều chống sốc đầu tiên BẮT BUỘC là CAO PHÂN TỬ 10 - 15 ml/kg/h.'
+        notes: 'Phụ lục 5 & Mục 3.2.2.2 (QĐ 3848/BYT 2026): RL, Ringer acetat (nếu tổn thương gan) hoặc NaCl 0.9% 6 ml/kg/h trong 1 - 2 giờ. Nếu vào sốc → chống sốc theo Phụ lục 9 với liều đầu là CAO PHÂN TỬ 10 - 15 ml/kg/h.'
       },
       {
-        stageName: 'Cữ 2: Giảm tốc độ bậc 1',
+        stageName: 'Cữ 2: Giảm tốc độ bậc 1 (3 ml/kg/h)',
         fluidKind: 'crystalloid',
         defaultRateMlKgH: 3,
         rateOptions: [3],
         defaultDurationHours: 3,
         durationOptions: [2, 3, 4],
         hctCheckRequired: true,
-        notes: 'Phụ lục 6 BYT 2023: Truyền 3 ml/kg/h trong 2 - 4 giờ. Theo dõi đáp ứng tri giác, mạch, HA và nước tiểu.'
+        notes: 'Phụ lục 5 (QĐ 3848/BYT 2026): Truyền 3 ml/kg/h trong 2 - 4 giờ. Theo dõi lâm sàng, CRT hoặc PI và Hct mỗi 2 - 4 giờ.'
       },
       {
-        stageName: 'Cữ 3: Duy trì & Cai dịch',
+        stageName: 'Cữ 3: Duy trì 1.5 ml/kg/h & Cai dịch',
         fluidKind: 'crystalloid',
         defaultRateMlKgH: 1.5,
         rateOptions: [1.5],
-        defaultDurationHours: 6,
+        defaultDurationHours: 8,
         durationOptions: [6, 8, 12, 18],
         hctCheckRequired: true,
-        notes: 'Phụ lục 6 BYT 2023: Duy trì 1.5 ml/kg/h trong 6 - 18 giờ. NGƯNG DỊCH Sau 12 - 24 giờ khi lâm sàng ổn định.'
+        notes: 'Phụ lục 5 (QĐ 3848/BYT 2026): Nếu chi ấm, CRT/PI bình thường, nước tiểu ≥ 0.5 - 1 ml/kg/h → duy trì 1.5 ml/kg/h trong 6 - 18 giờ. NGƯNG DỊCH sau 24 - 48 giờ.'
       }
     ]
   },
 
-  // 2. Sốc SXHD (Còn bù)
+  // 2. Sốc SXHD (Phụ lục 6, 7, 9 — QĐ 3848/QĐ-BYT 2026)
   shock: {
     child: [
       {
-        stageName: 'Cữ 1: Tải dịch chống sốc ban đầu (20 ml/kg/1h hoặc 20 ml/kg/30ph)',
+        stageName: 'Cữ 1: Tải dịch chống sốc giờ đầu (20 ml/kg/1h hoặc 30ph)',
         fluidKind: 'crystalloid',
         defaultRateMlKgH: 20,
         rateOptions: [20, 40],
         defaultDurationHours: 1,
         durationOptions: [0.5, 1],
         hctCheckRequired: true,
-        notes: 'Phụ lục 8 BYT 2023: Dịch tinh thể RL hoặc NaCl 0.9% 20 ml/kg/1h (hoặc Ringer Acetate / NaCl 0.9% nếu có tổn thương gan). Nếu tụt HA nặng: Bơm 20 ml/kg trong 30 phút (tốc độ cài máy 40 ml/kg/h x 0.5h). Đánh giá lại mạch, HA và Hct ngay sau cữ.'
+        notes: 'Phụ lục 6 & Mục 3.3.1.2 (QĐ 3848/BYT 2026): RL hoặc NaCl 0.9% 20 ml/kg/1h. Nếu tụt HA nặng (HATT < 70 + 2×tuổi ở trẻ < 10T; < 90 mmHg ở trẻ ≥ 10T): truyền 20 ml/kg/30 phút (40 ml/kg/h x 0.5h). Đánh giá lại lâm sàng, PI/CRT và Hct.'
       },
       {
-        stageName: 'Cữ 2: Ra sốc - Giảm xuống 10 ml/kg/h',
+        stageName: 'Cữ 2: Cải thiện - Giảm xuống 10 ml/kg/h',
         fluidKind: 'crystalloid',
         defaultRateMlKgH: 10,
         rateOptions: [10],
         defaultDurationHours: 1,
         durationOptions: [1, 2],
         hctCheckRequired: true,
-        notes: 'Phụ lục 8 BYT 2023: Truyền 10 ml/kg/h trong 1 - 2 giờ. Nếu không ra sốc hoặc Hct tăng cao -> hội chẩn đổi Cao phân tử.'
+        notes: 'Phụ lục 6 (QĐ 3848/BYT 2026): Truyền 10 ml/kg/h trong 1 - 2 giờ. Nếu không cải thiện hoặc Hct ≥ 40% → chuyển Cao phân tử 10 - 20 ml/kg/h x 1h.'
       },
       {
-        stageName: 'Cữ 3: Tiếp tục giảm xuống 7.5 ml/kg/h',
+        stageName: 'Cữ 3: Giảm xuống 7 ml/kg/h (Cập nhật 2026)',
         fluidKind: 'crystalloid',
-        defaultRateMlKgH: 7.5,
-        rateOptions: [7.5],
+        defaultRateMlKgH: 7,
+        rateOptions: [7],
         defaultDurationHours: 2,
         durationOptions: [1, 2],
         hctCheckRequired: false,
-        notes: 'Phụ lục 8 BYT 2023: Truyền 7.5 ml/kg/h trong 1 - 2 giờ nếu lâm sàng cải thiện và Hct giảm.'
+        notes: 'Cập nhật mới Phụ lục 6 (QĐ 3848/BYT 2026): Giảm tốc độ xuống 7 ml/kg/h (thay cho mức 7.5 cũ) trong 1 - 2 giờ nếu lâm sàng cải thiện và Hct giảm.'
       },
       {
         stageName: 'Cữ 4: Giảm xuống 5 ml/kg/h',
@@ -255,49 +264,59 @@ export const DENGUE_FLUID_TEMPLATES = {
         defaultDurationHours: 3,
         durationOptions: [3, 4],
         hctCheckRequired: true,
-        notes: 'Phụ lục 8 BYT 2023: Truyền 5 ml/kg/h trong 3 - 4 giờ (options: 3 - 4h). Kiểm tra Hct mỗi 2-4h.'
+        notes: 'Phụ lục 6 (QĐ 3848/BYT 2026): Truyền 5 ml/kg/h trong 3 - 4 giờ. Theo dõi DHST, PI/CRT, nước tiểu và Hct.'
       },
       {
-        stageName: 'Cữ 5: Giảm xuống 3 ml/kg/h & Cai dịch',
+        stageName: 'Cữ 5: Giảm xuống 3 ml/kg/h',
         fluidKind: 'crystalloid',
         defaultRateMlKgH: 3,
         rateOptions: [3],
         defaultDurationHours: 4,
         durationOptions: [4, 5, 6],
         hctCheckRequired: true,
-        notes: 'Phụ lục 8 BYT 2023: Truyền 3 ml/kg/h trong 4 - 6 giờ. Nếu bệnh nhân ra sốc (mạch bình thường, HA bình thường, Hct bình thường, nước tiểu ≥ 0.5 ml/kg/h) -> NGƯNG DỊCH sau 24 - 48 giờ. (Phụ lục 8 không có bậc 1.5 ml/kg/h ở trẻ em).'
+        notes: 'Phụ lục 6 (QĐ 3848/BYT 2026): Truyền 3 ml/kg/h trong 4 - 6 giờ.'
+      },
+      {
+        stageName: 'Cữ 6: Duy trì 1.5 ml/kg/h & Cai dịch (Mới 2026)',
+        fluidKind: 'crystalloid',
+        defaultRateMlKgH: 1.5,
+        rateOptions: [1.5],
+        defaultDurationHours: 6,
+        durationOptions: [4, 6, 8, 12],
+        hctCheckRequired: true,
+        notes: 'Cập nhật mới Phụ lục 6 (QĐ 3848/BYT 2026): Sau nấc 3 ml/kg/h giảm tiếp 1.5 ml/kg/h. Xem xét NGƯNG DỊCH sau 24 - 48 giờ khi lâm sàng ổn định, Hct bình thường, nước tiểu ≥ 0.5 ml/kg/h.'
       }
     ],
     adolescent: [
       {
-        stageName: 'Cữ 1: Tải nhanh chống sốc giờ đầu (20 ml/kg/h)',
+        stageName: 'Cữ 1: Tải nhanh giờ đầu (Thiếu niên 13 - 15T: 20 ml/kg/h)',
         fluidKind: 'crystalloid',
         defaultRateMlKgH: 20,
         rateOptions: [20],
         defaultDurationHours: 1,
         durationOptions: [1],
         hctCheckRequired: true,
-        notes: 'Dịch tinh thể RL hoặc NaCl 0.9% 20 ml/kg/h trong 1 giờ (Phụ lục 11). Đánh giá lại mạch, HA và Hct.'
+        notes: 'Phụ lục 7 & Mục 5.2.2 (QĐ 3848/BYT 2026): RL hoặc NaCl 0.9% 20 ml/kg/h x 1 giờ. Sử dụng cân nặng hiệu chỉnh (Phụ lục 11) nếu thừa cân/béo phì.'
       },
       {
-        stageName: 'Cữ 2: Ra sốc - Giảm xuống 10 ml/kg/h',
+        stageName: 'Cữ 2: Cải thiện - Giảm xuống 10 ml/kg/h',
         fluidKind: 'crystalloid',
         defaultRateMlKgH: 10,
         rateOptions: [10],
         defaultDurationHours: 1,
         durationOptions: [1],
         hctCheckRequired: true,
-        notes: 'Thời gian giảm nấc bằng 1/2 trẻ nhỏ (1 giờ) nhằm tránh quá tải dịch (Phụ lục 11).'
+        notes: 'Phụ lục 7 (QĐ 3848/BYT 2026): Thời gian mỗi mức giảm bằng 1/2 trẻ nhỏ (1 giờ) để phòng quá tải dịch.'
       },
       {
-        stageName: 'Cữ 3: Giảm xuống 7.5 ml/kg/h',
+        stageName: 'Cữ 3: Giảm xuống 7 ml/kg/h (Cập nhật 2026)',
         fluidKind: 'crystalloid',
-        defaultRateMlKgH: 7.5,
-        rateOptions: [7.5],
+        defaultRateMlKgH: 7,
+        rateOptions: [7],
         defaultDurationHours: 1,
         durationOptions: [1],
         hctCheckRequired: false,
-        notes: 'Truyền 7.5 ml/kg/h trong 1 giờ theo Phụ lục 11 QĐ 2760/BYT.'
+        notes: 'Cập nhật mới Phụ lục 7 (QĐ 3848/BYT 2026): Truyền 7 ml/kg/h trong 1 giờ (thay cho mức 7.5 cũ).'
       },
       {
         stageName: 'Cữ 4: Giảm xuống 5 ml/kg/h',
@@ -307,17 +326,27 @@ export const DENGUE_FLUID_TEMPLATES = {
         defaultDurationHours: 1,
         durationOptions: [1],
         hctCheckRequired: true,
-        notes: 'Truyền 5 ml/kg/h trong 1 giờ theo Phụ lục 11. Đo lại Hct và kiểm tra sinh hiệu trước khi chuyển sang duy trì.'
+        notes: 'Phụ lục 7 (QĐ 3848/BYT 2026): Truyền 5 ml/kg/h trong 1 giờ. Đánh giá lâm sàng, PI/CRT và Hct.'
       },
       {
-        stageName: 'Cữ 5: Duy trì 1.5 ml/kg/h & Cai dịch',
+        stageName: 'Cữ 5: Giảm xuống 3 ml/kg/h trong 4 - 6 giờ (Cập nhật 2026)',
+        fluidKind: 'crystalloid',
+        defaultRateMlKgH: 3,
+        rateOptions: [3],
+        defaultDurationHours: 4,
+        durationOptions: [4, 5, 6],
+        hctCheckRequired: true,
+        notes: 'Cập nhật mới Phụ lục 7 (QĐ 3848/BYT 2026): Truyền RL/NaCl 0.9% 3 ml/kg/h trong 4 - 6 giờ trước khi xuống mức 1.5 ml/kg/h.'
+      },
+      {
+        stageName: 'Cữ 6: Duy trì 1.5 ml/kg/h & Cai dịch',
         fluidKind: 'crystalloid',
         defaultRateMlKgH: 1.5,
         rateOptions: [1.5],
         defaultDurationHours: 12,
         durationOptions: [12, 14, 18],
         hctCheckRequired: true,
-        notes: 'Phụ lục 11 BYT 2023: Nhánh điện giải từ 5 ml/kg/h x 1h chuyển thẳng sang duy trì 1.5 ml/kg/h trong 12 - 18 giờ. NGƯNG DỊCH Sau 24 giờ.'
+        notes: 'Phụ lục 7 (QĐ 3848/BYT 2026): Duy trì 1.5 ml/kg/h trong 12 - 18 giờ. NGƯNG DỊCH sau 24 - 48 giờ khi ra sốc và Hct bình thường.'
       }
     ],
     adult: [
@@ -329,17 +358,17 @@ export const DENGUE_FLUID_TEMPLATES = {
         defaultDurationHours: 1,
         durationOptions: [1],
         hctCheckRequired: true,
-        notes: 'Bù dịch tinh thể RL/NaCl 0.9% 15 ml/kg/h x 1h. Đo Hct và sinh hiệu ngay kết thúc 1 giờ (Phụ lục 16.1).'
+        notes: 'Phụ lục 9 & Mục 3.3.2 (QĐ 3848/BYT 2026): RL hoặc NaCl 0.9% 15 ml/kg/h x 1 giờ (ưu tiên Ringer acetat nếu AST/ALT ≥ 1000 U/L). Đánh giá lại lâm sàng, CRT/PI và Hct ngay sau 1 giờ.'
       },
       {
-        stageName: 'Cữ 2: Ra sốc - Tiếp tục 10 ml/kg/h trong 2 giờ',
+        stageName: 'Cữ 2: Cải thiện - Giảm 10 ml/kg/h trong 2 giờ',
         fluidKind: 'crystalloid',
         defaultRateMlKgH: 10,
         rateOptions: [10],
         defaultDurationHours: 2,
         durationOptions: [1, 2],
         hctCheckRequired: true,
-        notes: 'Truyền 10 ml/kg/h trong 2 giờ (Phụ lục 16.1). Nếu không cải thiện hoặc Hct tăng: đổi Cao phân tử 10 - 15 ml/kg/h.'
+        notes: 'Phụ lục 9 (QĐ 3848/BYT 2026): Truyền 10 ml/kg/h trong 2 giờ. Nếu không cải thiện hoặc Hct tăng → chuyển Cao phân tử 10 - 15 ml/kg/h x 1 giờ.'
       },
       {
         stageName: 'Cữ 3: Giảm xuống 6 ml/kg/h trong 2 giờ',
@@ -347,9 +376,9 @@ export const DENGUE_FLUID_TEMPLATES = {
         defaultRateMlKgH: 6,
         rateOptions: [6],
         defaultDurationHours: 2,
-        durationOptions: [2, 3],
+        durationOptions: [2],
         hctCheckRequired: false,
-        notes: 'Chuẩn QĐ 2760/BYT: Bậc giảm ở người lớn là 6 ml/kg/h x 2h (không dùng nấc 5 ml/kg/h). Lắng nghe ran đáy phổi.'
+        notes: 'Phụ lục 9 (QĐ 3848/BYT 2026): Giảm tốc độ còn 6 ml/kg/h trong 2 giờ. Theo dõi ran phổi, SpO2 và nước tiểu.'
       },
       {
         stageName: 'Cữ 4: Giảm xuống 3 ml/kg/h trong 5 - 7 giờ',
@@ -359,7 +388,7 @@ export const DENGUE_FLUID_TEMPLATES = {
         defaultDurationHours: 5,
         durationOptions: [5, 6, 7],
         hctCheckRequired: true,
-        notes: 'Truyền 3 ml/kg/h trong 5 - 7 giờ. Kiểm tra Hct và nước tiểu (đích ≥ 0.5 ml/kg/h).'
+        notes: 'Phụ lục 9 (QĐ 3848/BYT 2026): Truyền 3 ml/kg/h trong 5 - 7 giờ. Theo dõi Hct và lượng bài tiết nước tiểu (≥ 0.5 ml/kg/h).'
       },
       {
         stageName: 'Cữ 5: Duy trì 1.5 ml/kg/h trong 12 giờ & Cai dịch',
@@ -367,107 +396,117 @@ export const DENGUE_FLUID_TEMPLATES = {
         defaultRateMlKgH: 1.5,
         rateOptions: [1.5],
         defaultDurationHours: 12,
-        durationOptions: [6, 12, 18],
+        durationOptions: [6, 12],
         hctCheckRequired: true,
-        notes: 'Duy trì 1.5 ml/kg/h trong 12 giờ. Xem xét ngưng dịch sau 24 - 48 giờ khi lâm sàng ổn định.'
+        notes: 'Phụ lục 9 (QĐ 3848/BYT 2026): Duy trì 1.5 ml/kg/h trong 12 giờ. Xem xét NGƯNG DỊCH truyền sau 24 giờ khi lâm sàng và Hct ổn định.'
       }
     ]
   },
 
-  // 3. Sốc SXHD Nặng / Nguy kịch (Mạch 0, HA 0)
+  // 3. Sốc SXHD Nặng / Nguy kịch (Phụ lục 8 & 10 — QĐ 3848/QĐ-BYT 2026)
   severe_shock: {
     child: [
       {
-        stageName: 'Cữ 1: Bơm trực tiếp tĩnh mạch 20 ml/kg trong 15 phút',
-        fluidKind: 'crystalloid',
-        defaultRateMlKgH: 80, // Tương đương 20ml/kg trong 15 phút (0.25h)
-        rateOptions: [80],
-        defaultDurationHours: 0.25,
-        durationOptions: [0.25],
-        hctCheckRequired: true,
-        notes: 'Mục C1.2 & Phụ lục 12 BYT 2023: Dùng bơm tiêm to bơm trực tiếp TM Ringer Lactate hoặc NaCl 0.9% 20 ml/kg trong vòng 15 phút. Lập ngay 2 đường truyền lớn.'
-      },
-      {
-        stageName: 'Cữ 2: Ra sốc -> Tiếp nối ngay CAO PHÂN TỬ 10 ml/kg/h trong 1 giờ',
-        fluidKind: 'colloid',
-        defaultRateMlKgH: 10,
-        rateOptions: [10, 15, 20],
-        defaultDurationHours: 1,
-        durationOptions: [1],
-        hctCheckRequired: true,
-        notes: 'Chuẩn Phụ lục 12 & Mục C1.2: Nếu mạch rõ, HA bình thường hết kẹt -> BẮT BUỘC cho Cao phân tử (Dextran 40 / 6% HES 200) 10 ml/kg/h x 1h (nếu HA còn kẹt/tụt: CPT 15-20 ml/kg/h).'
-      },
-      {
-        stageName: 'Cữ 3: Giảm Cao Phân Tử xuống 7.5 ml/kg/h',
-        fluidKind: 'colloid',
-        defaultRateMlKgH: 7.5,
-        rateOptions: [7.5],
-        defaultDurationHours: 2,
-        durationOptions: [1, 2],
-        hctCheckRequired: false,
-        notes: 'Phụ lục 12 BYT 2023: Giảm CPT xuống 7.5 ml/kg/h trong 1 - 2 giờ nếu cải thiện lâm sàng và Hct giảm.'
-      },
-      {
-        stageName: 'Cữ 4: Giảm Cao Phân Tử xuống 5 ml/kg/h',
-        fluidKind: 'colloid',
-        defaultRateMlKgH: 5,
-        rateOptions: [5],
-        defaultDurationHours: 2,
-        durationOptions: [1, 2],
-        hctCheckRequired: true,
-        notes: 'Phụ lục 12 BYT 2023: Giảm CPT xuống 5 ml/kg/h trong 1 - 2 giờ. Kiểm tra 7 tiêu chuẩn Phụ lục 10 trước khi chuyển sang điện giải.'
-      },
-      {
-        stageName: 'Cữ 5: Chuyển điện giải RL/NaCl 0.9% 5 ml/kg/h (Phụ lục 12)',
-        fluidKind: 'crystalloid',
-        defaultRateMlKgH: 5,
-        rateOptions: [5],
-        defaultDurationHours: 3,
-        durationOptions: [2, 3, 4],
-        hctCheckRequired: true,
-        notes: 'Phụ lục 12 & Mục C1.2: Ra sốc và Hct bình thường chuyển sang điện giải RL hoặc NaCl 0.9% 5 ml/kg/h trong 2 - 4 giờ.'
-      },
-      {
-        stageName: 'Cữ 6: Duy trì điện giải 2 - 3 ml/kg/h & Cai dịch',
-        fluidKind: 'crystalloid',
-        defaultRateMlKgH: 2.5,
-        rateOptions: [2, 2.5, 3],
-        defaultDurationHours: 24,
-        durationOptions: [24, 28, 36],
-        hctCheckRequired: true,
-        notes: 'Phụ lục 12 & Mục C1.2: Tiếp đến duy trì điện giải 2 - 3 ml/kg/h trong 24 - 36 giờ. Xem xét ngưng dịch sau 24 - 48 giờ nếu mạch, HA, Hct bình thường hoặc nước tiểu ≥ 0.5 ml/kg/h.'
-      }
-    ],
-    adolescent: [
-      {
-        stageName: 'Cữ 1: Bơm trực tiếp tĩnh mạch 20 ml/kg trong 15 phút',
+        stageName: 'Cữ 1: Kiểm tra mạch trung tâm → Bơm TM 20 ml/kg trong 15 phút',
         fluidKind: 'crystalloid',
         defaultRateMlKgH: 80,
         rateOptions: [80],
         defaultDurationHours: 0.25,
         durationOptions: [0.25],
         hctCheckRequired: true,
-        notes: 'Khẩn trương lập đường truyền lớn, bơm trực tiếp 20 ml/kg trong 15 phút theo Mục C1.2 BYT 2023.'
+        notes: 'Phụ lục 8 & Mục 3.4.1 (QĐ 3848/BYT 2026): Đánh giá ngay đường thở, nhịp thở, MẠCH TRUNG TÂM (cảnh/bẹn; cánh tay ở nhũ nhi) — nếu không có mạch trung tâm phải CPR ngay! Còn mạch: bơm trực tiếp TM RL/NaCl 0.9% 20 ml/kg/15 phút.'
       },
       {
-        stageName: 'Cữ 2: Ra sốc -> Tiếp nối ngay CAO PHÂN TỬ 10 ml/kg/h trong 1 giờ',
+        stageName: 'Cữ 2: Tiếp nối Cao Phân Tử 10 ml/kg/h trong 1 giờ',
         fluidKind: 'colloid',
         defaultRateMlKgH: 10,
         rateOptions: [10, 15, 20],
         defaultDurationHours: 1,
         durationOptions: [1],
         hctCheckRequired: true,
-        notes: 'Chuẩn Phụ lục 11 & 12: Chuyển ngay sang Dịch Cao Phân Tử (Dextran 40/HES 200) 10 ml/kg/h trong 1 giờ.'
+        notes: 'Phụ lục 8 (QĐ 3848/BYT 2026): Mạch rõ, HA bình thường hết kẹt → CPT 10 ml/kg/h x 1h. Nếu HA còn kẹt/hạ: CPT 15 - 20 ml/kg/h x 1h. Nếu M = 0, HA = 0: CPT 20 ml/kg/h (hoặc bơm 20 ml/kg/15 phút).'
       },
       {
-        stageName: 'Cữ 3: Giảm Cao Phân Tử xuống 7.5 ml/kg/h',
+        stageName: 'Cữ 3: Giảm Cao Phân Tử xuống 7 ml/kg/h (Cập nhật 2026)',
         fluidKind: 'colloid',
-        defaultRateMlKgH: 7.5,
-        rateOptions: [7.5],
+        defaultRateMlKgH: 7,
+        rateOptions: [7],
+        defaultDurationHours: 2,
+        durationOptions: [1, 2],
+        hctCheckRequired: false,
+        notes: 'Cập nhật mới Phụ lục 8 (QĐ 3848/BYT 2026): Nếu cải thiện lâm sàng và Hct giảm ≤ 10% → giảm CPT xuống 7 ml/kg/h (thay cho 7.5 cũ) trong 1 - 2 giờ.'
+      },
+      {
+        stageName: 'Cữ 4: Giảm Cao Phân Tử xuống 5 ml/kg/h',
+        fluidKind: 'colloid',
+        defaultRateMlKgH: 5,
+        rateOptions: [5],
+        defaultDurationHours: 2,
+        durationOptions: [1, 2],
+        hctCheckRequired: true,
+        notes: 'Phụ lục 8 (QĐ 3848/BYT 2026): Giảm CPT 5 ml/kg/h trong 1 - 2 giờ. Đánh giá tiêu chuẩn ra sốc (chi ấm, CRT < 2s, PI bình thường, Hct bình thường) trước khi chuyển điện giải.'
+      },
+      {
+        stageName: 'Cữ 5: Chuyển điện giải RL/NaCl 0.9% 5 ml/kg/h',
+        fluidKind: 'crystalloid',
+        defaultRateMlKgH: 5,
+        rateOptions: [5],
+        defaultDurationHours: 3,
+        durationOptions: [2, 3, 4],
+        hctCheckRequired: true,
+        notes: 'Phụ lục 8 (QĐ 3848/BYT 2026): Ra sốc và Hct bình thường → chuyển RL/NaCl 0.9% 5 ml/kg/h trong 2 - 4 giờ.'
+      },
+      {
+        stageName: 'Cữ 6: Giảm điện giải 3 ml/kg/h trong 4 - 6 giờ (Cập nhật 2026)',
+        fluidKind: 'crystalloid',
+        defaultRateMlKgH: 3,
+        rateOptions: [3],
+        defaultDurationHours: 4,
+        durationOptions: [4, 5, 6],
+        hctCheckRequired: true,
+        notes: 'Cập nhật mới Phụ lục 8 (QĐ 3848/BYT 2026): Tiếp đến 3 ml/kg/h trong 4 - 6 giờ (thay cho bậc 2-3 ml/kg/h x 24-36h cũ).'
+      },
+      {
+        stageName: 'Cữ 7: Duy trì điện giải 1.5 ml/kg/h & Cai dịch (Mới 2026)',
+        fluidKind: 'crystalloid',
+        defaultRateMlKgH: 1.5,
+        rateOptions: [1.5],
+        defaultDurationHours: 8,
+        durationOptions: [6, 8, 12],
+        hctCheckRequired: true,
+        notes: 'Cập nhật mới Phụ lục 8 (QĐ 3848/BYT 2026): Sau nấc 3 ml/kg/h giảm còn 1.5 ml/kg/h. Xem xét NGƯNG DỊCH sau 24 - 48 giờ nếu mạch, HA, Hct bình thường, nước tiểu ≥ 0.5 ml/kg/h.'
+      }
+    ],
+    adolescent: [
+      {
+        stageName: 'Cữ 1: Kiểm tra mạch trung tâm → Bơm TM 20 ml/kg trong 15 phút',
+        fluidKind: 'crystalloid',
+        defaultRateMlKgH: 80,
+        rateOptions: [80],
+        defaultDurationHours: 0.25,
+        durationOptions: [0.25],
+        hctCheckRequired: true,
+        notes: 'Phụ lục 7 & 8 (QĐ 3848/BYT 2026): Kiểm tra đường thở, mạch trung tâm (CPR nếu mất). Còn mạch: bơm TM RL/NaCl 0.9% 20 ml/kg trong 15 phút (dùng cân nặng hiệu chỉnh nếu thừa cân).'
+      },
+      {
+        stageName: 'Cữ 2: Tiếp nối Cao Phân Tử 10 ml/kg/h trong 1 giờ',
+        fluidKind: 'colloid',
+        defaultRateMlKgH: 10,
+        rateOptions: [10, 15, 20],
+        defaultDurationHours: 1,
+        durationOptions: [1],
+        hctCheckRequired: true,
+        notes: 'Phụ lục 7 & 8 (QĐ 3848/BYT 2026): Tiếp nối CPT 10 ml/kg/h x 1 giờ (15 - 20 ml/kg/h nếu HA còn kẹt/hạ).'
+      },
+      {
+        stageName: 'Cữ 3: Giảm Cao Phân Tử xuống 7 ml/kg/h (Cập nhật 2026)',
+        fluidKind: 'colloid',
+        defaultRateMlKgH: 7,
+        rateOptions: [7],
         defaultDurationHours: 1,
         durationOptions: [1],
         hctCheckRequired: false,
-        notes: 'Thời gian giảm nấc CPT bằng 1/2 trẻ nhỏ (1 giờ) theo Phụ lục 11.'
+        notes: 'Phụ lục 7 & 8 (QĐ 3848/BYT 2026): Thời gian mỗi mức giảm CPT ở thiếu niên bằng 1/2 trẻ nhỏ (1 giờ).'
       },
       {
         stageName: 'Cữ 4: Giảm Cao Phân Tử xuống 5 ml/kg/h',
@@ -477,17 +516,17 @@ export const DENGUE_FLUID_TEMPLATES = {
         defaultDurationHours: 1,
         durationOptions: [1],
         hctCheckRequired: true,
-        notes: 'Truyền CPT 5 ml/kg/h trong 1 giờ. Đánh giá điều kiện chuyển điện giải theo Phụ lục 10.'
+        notes: 'Truyền CPT 5 ml/kg/h trong 1 giờ. Đánh giá tiêu chuẩn ra sốc và chuyển điện giải.'
       },
       {
-        stageName: 'Cữ 5: Chuyển điện giải RL/NaCl 0.9% 5 ml/kg/h trong 1 - 2 giờ',
+        stageName: 'Cữ 5: Chuyển điện giải RL/NaCl 0.9% 5 ml/kg/h',
         fluidKind: 'crystalloid',
         defaultRateMlKgH: 5,
         rateOptions: [5],
-        defaultDurationHours: 1.5,
-        durationOptions: [1, 1.5, 2],
+        defaultDurationHours: 1,
+        durationOptions: [1, 2],
         hctCheckRequired: true,
-        notes: 'Chuyển sang dung dịch điện giải 5 ml/kg/h trong 1 - 2 giờ theo Phụ lục 11.'
+        notes: 'Phụ lục 7 (QĐ 3848/BYT 2026): Chuyển sang điện giải 5 ml/kg/h trong 1 - 2 giờ.'
       },
       {
         stageName: 'Cữ 6: Giảm điện giải 3 ml/kg/h trong 4 - 6 giờ',
@@ -497,7 +536,7 @@ export const DENGUE_FLUID_TEMPLATES = {
         defaultDurationHours: 4,
         durationOptions: [4, 5, 6],
         hctCheckRequired: false,
-        notes: 'Duy trì điện giải 3 ml/kg/h trong 4 - 6 giờ theo Phụ lục 11.'
+        notes: 'Phụ lục 7 (QĐ 3848/BYT 2026): Duy trì điện giải 3 ml/kg/h trong 4 - 6 giờ.'
       },
       {
         stageName: 'Cữ 7: Duy trì 1.5 ml/kg/h trong 12 - 18 giờ & Cai dịch',
@@ -507,96 +546,182 @@ export const DENGUE_FLUID_TEMPLATES = {
         defaultDurationHours: 12,
         durationOptions: [12, 14, 18],
         hctCheckRequired: true,
-        notes: 'Duy trì 1.5 ml/kg/h trong 12 - 18 giờ. NGƯNG DỊCH Sau 24 giờ.'
+        notes: 'Phụ lục 7 (QĐ 3848/BYT 2026): Duy trì 1.5 ml/kg/h trong 12 - 18 giờ. NGƯNG DỊCH sau 24 - 48 giờ.'
       }
     ],
     adult: [
       {
-        stageName: 'Cữ 1: Bơm trực tiếp 15 ml/kg trong 15 phút',
+        stageName: 'Cữ 1: Kiểm tra mạch trung tâm → Bơm TM 15 ml/kg trong 15 phút',
         fluidKind: 'crystalloid',
         defaultRateMlKgH: 60,
         rateOptions: [60],
         defaultDurationHours: 0.25,
         durationOptions: [0.25],
         hctCheckRequired: true,
-        notes: 'Khẩn trương truyền nhanh RL hoặc NaCl 0.9% 15 ml/kg trong 15 phút qua kim lớn 18G hoặc túi ép (Phụ lục 16.2).'
+        notes: 'Phụ lục 10 & Mục 3.4.2 (QĐ 3848/BYT 2026): Kiểm tra ngay đường thở, nhịp thở, MẠCH TRUNG TÂM (cảnh/bẹn) — CPR nếu mất! Còn mạch: truyền nhanh RL/NaCl 0.9% 15 ml/kg trong 15 phút, đánh giá NGAY sau bolus.'
       },
       {
-        stageName: 'Cữ 2: Tiếp nối ngay Cao Phân Tử 15 ml/kg/h trong 1 giờ',
+        stageName: 'Cữ 2: Chưa phục hồi ổn định → Cao Phân Tử 15 ml/kg/h x 1 giờ',
         fluidKind: 'colloid',
         defaultRateMlKgH: 15,
         rateOptions: [15],
         defaultDurationHours: 1,
         durationOptions: [1],
         hctCheckRequired: true,
-        notes: 'Chuẩn QĐ 2760: Bắt buộc chuyển sang CPT (Dextran 40 / HES 200) 15 ml/kg/h x 1h ngay sau cữ bơm. Đo lại Hct và sinh hiệu.'
+        notes: 'Phụ lục 10 (QĐ 3848/BYT 2026): Nếu mạch, HA chưa phục hồi ổn định sau bolus → CPT 15 ml/kg/h x 1 giờ. (Lưu ý mới 2026: Nếu sau bolus 15 phút huyết động phục hồi tốt, có thể đi thẳng sang điện giải 15 ml/kg/h x 1 giờ ở Cữ 3!).'
       },
       {
-        stageName: 'Cữ 3: Ra sốc -> Chuyển điện giải 15 ml/kg/h trong 1 giờ',
+        stageName: 'Cữ 3: Cải thiện → Chuyển điện giải 15 ml/kg/h trong 1 giờ',
+        fluidKind: 'crystalloid',
         defaultRateMlKgH: 15,
         rateOptions: [15],
         defaultDurationHours: 1,
         durationOptions: [1],
         hctCheckRequired: true,
-        notes: 'Nếu cải thiện lâm sàng (mạch rõ, HA bình thường): chuyển RL/NaCl 0.9% 15 ml/kg/h x 1h. Nếu không cải thiện: tiếp tục CPT 15 ml/kg/h x 1h.'
+        notes: 'Phụ lục 10 (QĐ 3848/BYT 2026): Chi ấm, CRT ≤ 2s, PI bình thường, HA bình thường, hiệu áp > 20 mmHg → điện giải RL/NaCl 0.9% 15 ml/kg/h x 1 giờ.'
       },
       {
-        stageName: 'Cữ 4: Giảm xuống điện giải 10 ml/kg/h trong 2 giờ',
+        stageName: 'Cữ 4: Giảm điện giải 10 ml/kg/h trong 1 - 2 giờ',
+        fluidKind: 'crystalloid',
         defaultRateMlKgH: 10,
         rateOptions: [10],
         defaultDurationHours: 2,
         durationOptions: [1, 2],
         hctCheckRequired: true,
-        notes: 'Đánh giá mạch, huyết áp, nước tiểu và ran phổi.'
+        notes: 'Phụ lục 10 (QĐ 3848/BYT 2026): Giảm còn 10 ml/kg/h trong 1 - 2 giờ. Theo dõi sinh hiệu, CRT/PI, Hct và nước tiểu.'
       },
       {
-        stageName: 'Cữ 5: Giảm xuống 6 ml/kg/h trong 2 giờ',
+        stageName: 'Cữ 5: Giảm điện giải 6 ml/kg/h trong 2 giờ',
+        fluidKind: 'crystalloid',
         defaultRateMlKgH: 6,
         rateOptions: [6],
         defaultDurationHours: 2,
         durationOptions: [2],
         hctCheckRequired: false,
-        notes: 'Khám đáy phổi, đề phòng phù phổi cấp.'
+        notes: 'Phụ lục 10 (QĐ 3848/BYT 2026): Truyền 6 ml/kg/h trong 2 giờ. Lắng nghe ran phổi, đánh giá POCUS IVC.'
       },
       {
-        stageName: 'Cữ 6: Giảm xuống 3 ml/kg/h trong 5 - 7 giờ',
+        stageName: 'Cữ 6: Giảm điện giải 3 ml/kg/h trong 5 - 7 giờ',
+        fluidKind: 'crystalloid',
         defaultRateMlKgH: 3,
         rateOptions: [3],
         defaultDurationHours: 5,
         durationOptions: [5, 6, 7],
         hctCheckRequired: true,
-        notes: 'Kiểm tra Hct và bài tiết nước tiểu.'
+        notes: 'Phụ lục 10 (QĐ 3848/BYT 2026): Truyền 3 ml/kg/h trong 5 - 7 giờ.'
       },
       {
-        stageName: 'Cữ 7: Duy trì 1.5 ml/kg/h trong 12 giờ & Cai dịch',
+        stageName: 'Cữ 7: Duy trì 1.5 ml/kg/h trong 12 giờ & Ngưng dịch',
+        fluidKind: 'crystalloid',
         defaultRateMlKgH: 1.5,
         rateOptions: [1.5],
         defaultDurationHours: 12,
-        durationOptions: [6, 12, 18],
+        durationOptions: [6, 12],
         hctCheckRequired: true,
-        notes: 'Duy trì và chuẩn bị ngưng dịch an toàn sau 24 - 48 giờ.'
+        notes: 'Phụ lục 10 (QĐ 3848/BYT 2026): Duy trì 1.5 ml/kg/h trong 12 giờ rồi xem xét ngưng dịch truyền.'
       }
     ]
   }
 };
 
 /**
- * Hướng Dẫn Điều Dưỡng An Toàn (HKKK) & Bảng Kiểm
+ * Hướng Dẫn Điều Dưỡng An Toàn (Phụ lục 16 & 17 — QĐ 3848/QĐ-BYT 2026)
  */
 export const DENGUE_NURSING_CHECKLIST = [
-  'Đo sinh hiệu (Mạch, HA, Nhịp thở, SpO2) và kiểm tra tri giác trước mỗi lần giảm tốc độ truyền.',
-  'Đo Hct tại giường trước và sau mỗi đợt tăng/giảm tốc độ dịch hoặc khi bệnh nhân bứt rứt, vã mồ hôi, chi lạnh.',
-  'Đặt sonde tiểu theo dõi lượng nước tiểu mỗi giờ ở bệnh nhân sốc; báo bác sĩ ngay nếu nước tiểu < 0.5 ml/kg/h.',
-  'Kiểm tra định kỳ dịch dư trong chai trước khi treo thêm chai mới; ghi rõ số ml dịch hiện tại vào hồ sơ.',
-  'Lắng nghe phổi tìm ran ẩm, phát hiện sớm phù phổi cấp (khó thở, bọt hồng, SpO2 tụt, gan to nhanh đau tức).',
-  'Tuyệt đối cấm tiêm bắp, dùng Aspirin, Ibuprofen và các thuốc NSAIDs.',
-  'Bàn giao cữ rõ ràng: Dùng nút "Sao Chép Bảng Bàn Giao Cữ" trên CDSS để dán vào phiếu theo dõi giao ban.'
+  'Đánh giá DHST, độ ấm chi, CRT (< 2s) hoặc chỉ số tưới máu ngoại biên PI (> 1.4), SpO2 và tri giác AVPU mỗi 15–30 phút trong giờ đầu chống sốc và sau mỗi lần đổi tốc độ dịch.',
+  'Đo Hct tại giường mỗi 1 giờ khi đang hồi sức sốc, mỗi 2–4 giờ khi mới ra sốc và mỗi 4–6 giờ khi đã ổn định; theo dõi Lactat máu mỗi 2–4 giờ khi sốc nặng.',
+  'Theo dõi lượng nước tiểu mỗi 1 giờ khi đang sốc (đặt sonde tiểu khi cần, tính theo cân nặng hiệu chỉnh ở người béo phì); báo BS ngay nếu nước tiểu < 0.5 ml/kg/h.',
+  'Cấm tiêm bắp, cấm dùng NSAIDs (Aspirin, Ibuprofen, Diclofenac), không dùng corticoid ở SXHD không biến chứng; tránh lấy máu tĩnh mạch đùi, tĩnh mạch cảnh, tĩnh mạch dưới đòn.',
+  'Khi có y lệnh đặt sonde dạ dày trong xuất huyết tiêu hóa ồ ạt: chỉ đặt qua đường MIỆNG, không đặt qua đường mũi. Không cho người bệnh uống thực phẩm có màu nâu/đỏ.',
+  'Theo dõi sát dấu hiệu quá tải / tái hấp thu (ho đột ngột, khó thở, SpO2 < 92%, ran ẩm, TM cổ nổi, CVP > 12–15 cmH2O) để báo BS ngưng dịch kịp thời.',
+  'Tại cơ sở y tế: cho người bệnh đang trong giai đoạn sốt nằm màn (kể cả ban ngày) để phòng lây truyền qua muỗi; tư vấn tiêm vắc xin phòng SXHD sau hồi phục (Mục 7).'
+];
+
+/**
+ * 9 Dấu Hiệu Nặng Cần Tái Khám Ngay (Mục 3.1.4 & Phụ lục 16 — QĐ 3848/QĐ-BYT 2026)
+ */
+export const DENGUE_RETURN_WARNING_SIGNS = [
+  'Người bệnh thấy khó chịu hơn mặc dù sốt giảm hoặc hết sốt.',
+  'Không ăn, uống được.',
+  'Nôn ói nhiều.',
+  'Đau bụng nhiều.',
+  'Tay chân lạnh, ẩm.',
+  'Mệt lả, bứt rứt.',
+  'Chảy máu mũi, miệng hoặc xuất huyết âm đạo.',
+  'Không tiểu trên 6 giờ.',
+  'Biểu hiện hành vi thay đổi như lú lẫn, tăng kích thích, vật vã hoặc li bì.'
+];
+
+/**
+ * Tiêu Chuẩn Chỉ Định Nhập Viện Dù Chưa Có DHCB (Mục 3.1 & Phụ lục 2 — QĐ 3848/QĐ-BYT 2026)
+ */
+export const DENGUE_ADMISSION_CRITERIA = [
+  'Sống một mình hoặc nhà xa cơ sở y tế, không thể nhập viện kịp thời khi trở nặng.',
+  'Gia đình không có khả năng theo dõi sát.',
+  'Trẻ sơ sinh, nhũ nhi (≤ 12 tháng tuổi).',
+  'Người thừa cân, béo phì.',
+  'Phụ nữ có thai.',
+  'Người cao tuổi (≥ 60 tuổi).',
+  'Bệnh mạn tính đi kèm (thận, tim, gan, hen/COPD kém kiểm soát, đái tháo đường, thiếu máu tan máu...).',
+  'Không uống được hoặc uống không đủ lượng dịch theo hướng dẫn.'
+];
+
+/**
+ * 6 Tiêu Chuẩn Xuất Viện Bắt Buộc (Mục 3.5 — QĐ 3848/QĐ-BYT 2026)
+ */
+export const DENGUE_DISCHARGE_CRITERIA = [
+  'Sau ngày 6 – 7 của bệnh và ít nhất 2 – 3 ngày sau khi ra sốc.',
+  'Mạch, huyết áp, nhịp thở, nhiệt độ bình thường.',
+  'Không sốt trong ít nhất 48 giờ mà không cần dùng thuốc hạ sốt.',
+  'Tổng trạng tốt, ăn uống khá.',
+  'Hematocrit bình thường hoặc ổn định.',
+  'Số lượng tiểu cầu có xu hướng tăng, tốt nhất là > 50 G/L.'
+];
+
+/**
+ * Bảng Phân Tích Chỉ Số Tưới Máu Ngoại Biên (PI — Phụ lục 14 QĐ 3848/QĐ-BYT 2026)
+ */
+export const DENGUE_PI_REFERENCE = [
+  { range: 'PI > 1,4', status: 'normal', label: 'Bình thường', detail: 'Tưới máu ngoại biên tốt (bình thường: trẻ em 1,5–4,5%; người lớn 2–10%). Tiếp tục theo dõi định kỳ.' },
+  { range: 'PI ≤ 1,4', status: 'warning', label: 'Giảm tưới máu, cảnh báo sốc', detail: 'Tưới máu ngoại biên bắt đầu suy giảm. Tăng tần suất theo dõi mạch, HA, CRT, Hct và lượng dịch vào/ra.' },
+  { range: 'PI < 0,7', status: 'shock', label: 'Sốc SXHD', detail: 'Gợi ý mạnh tình trạng sốc. Nếu DHCB + chi lạnh + hiệu áp ≤ 25 mmHg → xử trí ngay như Sốc SXHD.' },
+  { range: 'PI < 0,5', status: 'severe_shock', label: 'Sốc SXHD nặng', detail: 'Giảm tưới máu nặng / co mạch ngoại biên cực mạnh. Khẩn trương hồi sức sốc nặng & đánh giá đáp ứng (PI tăng ≥ 10% sau PLR/test dịch = đáp ứng bù dịch).' }
+];
+
+/**
+ * Bảng Siêu Âm POCUS Tĩnh Mạch Chủ Dưới IVC (Mục 3.3.1.4 & Phụ lục 13 QĐ 3848/QĐ-BYT 2026)
+ */
+export const DENGUE_POCUS_IVC_TABLE = [
+  {
+    status: 'normal',
+    volumeState: '1. Bình thường',
+    adultDiameter: '1,5 – 2,1 cm (IVC/Ao: 1 – 1,5)',
+    childRatio: 'IVC/ĐMC bụng: 0,8 – 1,2',
+    collapsibility: '20% – 50%',
+    action: 'Truyền dịch duy trì hoặc xem xét ngưng dịch.'
+  },
+  {
+    status: 'collapsed',
+    volumeState: '2. Thiếu dịch',
+    adultDiameter: 'Nhỏ < 1,5 cm (IVC/Ao < 1)',
+    childRatio: 'IVC/ĐMC bụng < 0,8',
+    collapsibility: '> 50% (IVC nhỏ và xẹp gần hoàn toàn cả 2 thì hô hấp)',
+    action: 'Bù dịch nhanh RL/NaCl 0.9% hoặc CPT theo phác đồ.'
+  },
+  {
+    status: 'distended',
+    volumeState: '3. Dư dịch / Quá tải',
+    adultDiameter: 'To > 2,1 cm (IVC/Ao > 1,5)',
+    childRatio: 'IVC/ĐMC bụng > 1,2',
+    collapsibility: '< 20% (IVC căng phồng cả 2 thì hô hấp)',
+    action: 'Ngưng dịch ngay. Xem xét thuốc tăng co bóp cơ tim (Dobutamin), vận mạch (Adrenalin/Noradrenalin) hoặc lợi tiểu Furosemid.'
+  }
 ];
 
 /**
  * =========================================================================
- * PHÁC ĐỒ XỬ TRÍ KHI BỆNH NHÂN KHÔNG ĐÁP ỨNG / SỐC TRƠ / BIẾN CHỨNG
- * Chuẩn hóa 100% theo Quyết định số 2760/QĐ-BYT (04/07/2023)
+ * PHÁC ĐỒ XỬ TRÍ KHI BỆNH NHÂN KHÔNG ĐÁP ỨNG / SỐC TRƠ / BIẾN CHỨNG NẶNG
+ * Chuẩn hóa 100% theo Quyết định số 3848/QĐ-BYT ngày 08/12/2026
  * =========================================================================
  */
 
@@ -616,196 +741,271 @@ export interface RefractoryScenarioDef {
 }
 
 export const DENGUE_REFRACTORY_SCENARIOS: Record<string, RefractoryScenarioDef> = {
-  // 1. Không đáp ứng + Hct cao ≥ 40% (Thất thoát huyết tương ồ ạt)
+  // 1. Không đáp ứng + Hct cao ≥ 40%
   hct_high_cpt: {
     id: 'hct_high_cpt',
     code: 'CPT_ESCALATION',
     name: 'Không Đáp Ứng + Hct Còn Cao ≥ 40% (Thất Thoát Huyết Tương Tiến Triển)',
     tag: 'Chuyển Cao Phân Tử',
     badgeClass: 'danger',
-    triggerCriteria: 'Sau bù dịch tinh thể giờ đầu nhưng mạch còn nhanh nhỏ, HA còn kẹt ≤ 20 mmHg hoặc tụt, Hct ≥ 40% hoặc không giảm.',
-    mechanism: 'Thất thoát huyết tương nặng qua hàng rào nội mô mao mạch; dịch tinh thể nhanh chóng thoát ra khoang thứ ba gây ứ dịch màng bụng/màng phổi mà không giữ được thể tích nội mạch.',
-    primaryAction: 'Chuyển sang dung dịch Cao Phân Tử (Dextran 40, Dextran 70 hoặc 6% HES 200). Trẻ em: 10 - 20 ml/kg/h x 1h; Người lớn: 10 - 15 ml/kg/h x 1h.',
+    triggerCriteria: 'Sau bù dịch tinh thể giờ đầu nhưng chi lạnh, CRT > 3s hoặc PI < 0.7, mạch nhanh nhẹ, HA còn kẹt ≤ 20 mmHg hoặc tụt, Hct còn cao ≥ 40% (hoặc ở người lớn giảm < 20% so với lúc vào sốc).',
+    mechanism: 'Thất thoát huyết tương nặng qua nội mô mao mạch; dịch tinh thể thoát nhanh ra khoang thứ ba gây tràn dịch màng phổi/màng bụng mà không duy trì được thể tích lòng mạch.',
+    primaryAction: 'Chuyển sang Cao Phân Tử (ưu tiên Dextran 40, Dextran 70 hoặc Gelatin theo WHO 2025; hạn chế HES). Trẻ em: 10–20 ml/kg/h x 1h; Người lớn: 10–15 ml/kg/h x 1h.',
     keyOrders: [
-      'Trẻ em: Cao phân tử (Dextran 40 / 6% HES 200) 10 - 20 ml/kg/h truyền tĩnh mạch trong 1 giờ. Nếu cải thiện -> giảm dần 10 -> 7.5 -> 5 ml/kg/h.',
-      'Người lớn: Cao phân tử 10 - 15 ml/kg/h truyền tĩnh mạch trong 1 giờ. Nếu cải thiện -> chuyển điện giải RL/NaCl 0.9% 10 -> 6 -> 3 -> 1.5 ml/kg/h.',
-      'Nếu không cải thiện lâm sàng sau CPT lần 1: Lặp lại CPT 10 - 20 ml/kg/h (trẻ em) hoặc 10 ml/kg/h (người lớn) trong 1 giờ.',
-      'Nếu vẫn không ra sốc sau 2 lần CPT: Kích hoạt ngay Lưu đồ Sốc Thất Bại Bù Dịch (Phụ lục 18).'
+      'Trẻ em (PL 6): CPT 10–20 ml/kg/h x 1 giờ. Nếu cải thiện giảm dần: 10 (1h) → 7 (1–2h) → 5 (1–2h) → ra sốc chuyển điện giải 5 (3–4h) → 3 (4–6h) → 1,5 ml/kg/h.',
+      'Thiếu niên 13–15T (PL 7): CPT 10–20 ml/kg/h x 1h → cải thiện giảm 10 (1h) → 7 (1h) → 5 (1h) → điện giải 5 (1h) → 3 (4–6h) → 1,5 ml/kg/h.',
+      'Người lớn (PL 9): CPT 10–15 ml/kg/h x 1h. Nếu cải thiện chuyển điện giải 10 (2h) → 6 (2h) → 3 (5–7h) → 1,5 ml/kg/h (12h). Nếu chưa cải thiện: lặp lại CPT 10 ml/kg/h x 1h + điều trị ABCD.',
+      'Nếu không cải thiện sau CPT hoặc tổng dịch đã bù ≥ 40–60 ml/kg còn sốc → Kích hoạt Lưu đồ Sốc thất bại bù dịch (PL 8 / PL 10).'
     ],
     monitoringSteps: [
       'Đo lại Hct tại giường sau mỗi giờ truyền CPT.',
-      'Theo dõi sinh hiệu (Mạch, HA, SpO2) mỗi 15 - 30 phút.',
-      'Ghi nhận lượng nước tiểu mỗi giờ (đích ≥ 0.5 - 1 ml/kg/h).',
-      'Cảnh báo giới hạn tổng liều CPT: Không vượt quá 60 ml/kg để tránh suy thận cấp và rối loạn đông máu.'
+      'Theo dõi DHST, độ ấm chi, CRT/PI và SpO2 mỗi 15–30 phút.',
+      'Theo dõi nước tiểu mỗi giờ (≥ 0,5–1 ml/kg/h) và Lactat máu mỗi 2–4 giờ.',
+      'Theo dõi chức năng thận và đông máu khi tổng liều CPT cao.'
     ],
     precautions: [
-      'Khi tổng liều CPT ≥ 60 ml/kg mà còn sốc: Hội chẩn chuyển sang truyền Albumin 5% hoặc 10% (trang 20 QĐ 2760).',
-      'Nếu không có Dextran 40/HES 200, có thể thay bằng HES 130 hoặc Gelatin nhưng khả năng giữ thể tích kém hơn, cần theo dõi sát.'
+      'Khuyến cáo WHO (2025) trong QĐ 3848: Ưu tiên dịch tinh thể; khi dùng CPT ưu tiên Dextran hoặc Gelatin; HẠN CHẾ HES (không dùng ở AKI, RLĐM nặng, tổn thương gan nặng, nhiễm khuẩn huyết).',
+      'Khi tổng CPT ≥ 40–60 ml/kg (trẻ em) hoặc ≥ 20–30 ml/kg (người lớn) kèm Albumin ≤ 2,5 g/dL còn sốc: chuyển sang Albumin 10% (trẻ em) hoặc 10–20% 1 g/kg (người lớn), KHÔNG phối hợp Albumin 10% cùng CPT.'
     ],
-    appendixRef: 'Phụ lục 8, 11, 12, 16.1, 16.2 & Trang 15, 28 QĐ 2760'
+    appendixRef: 'Mục 3.3.1.2, 3.3.2 & Phụ lục 6, 7, 9 — QĐ 3848/QĐ-BYT (2026)'
   },
 
-  // 2. Không đáp ứng + Hct giảm nhanh > 20% hoặc Hct ≤ 35% (Xuất huyết nội ẩn)
+  // 2. Xuất huyết nặng & Xuất huyết tiêu hóa trên (Phụ lục 12)
   occult_bleeding: {
     id: 'occult_bleeding',
     code: 'OCCULT_BLEEDING',
-    name: 'Không Đáp Ứng + Hct Giảm Nhanh > 20% hoặc Hct ≤ 35% (Nghi Xuất Huyết Nội Ẩn)',
-    tag: 'Truyền Máu Khẩn Cấp',
+    name: 'Xuất Huyết Nặng / Xuất Huyết Tiêu Hóa Trên & Mất Máu Ẩn (Phụ Lục 12)',
+    tag: 'Truyền Máu & Nội Soi',
     badgeClass: 'danger',
-    triggerCriteria: 'Sốc thất bại bù dịch ≥ 40-60 ml/kg kèm Hct giảm đột ngột > 20% so với ban đầu hoặc Hct ≤ 35% (ở người lớn Hct < 35%), hoặc đang có xuất huyết ồ ạt.',
-    mechanism: 'Mất máu cấp do xuất huyết tiêu hóa ẩn (dạ dày, ruột non), xuất huyết phủ tạng hoặc tụ máu cơ sau mạc treo kết hợp giảm tiểu cầu nặng và rối loạn đông máu tiêu thụ.',
-    primaryAction: 'Thăm khám tìm ổ xuất huyết nội, truyền Hồng Cầu Lắng khẩn cấp, song song duy trì CPT 10 ml/kg/h trong lúc chờ máu.',
+    triggerCriteria: 'Sốc thất bại/đáp ứng kém với bù dịch ≥ 40–60 ml/kg kèm Hct ≤ 35% hoặc giảm nhanh > 20%; HOẶC Hct ≤ 40% kèm đang xuất huyết ồ ạt; toan chuyển hóa kéo dài dù HA tâm thu bình thường.',
+    mechanism: 'Mất máu cấp do xuất huyết tiêu hóa, nội tạng hoặc xuất huyết ẩn kết hợp giảm tiểu cầu nặng, DIC do sốc kéo dài và thiếu Vitamin K.',
+    primaryAction: 'Ngưng ăn uống đường miệng, thiết lập 2 đường truyền TM, bù điện giải/CPT 10 ml/kg/h trong lúc chờ máu, truyền Hồng Cầu Lắng khẩn cấp và điều chỉnh đông máu.',
     keyOrders: [
-      'Hồng cầu lắng 5 - 10 ml/kg (hoặc Máu toàn phần 10 - 20 ml/kg lấy < 7 ngày) truyền tĩnh mạch trong 1 - 2 giờ. Mục tiêu Hct duy trì 35 - 40%.',
-      'Song song: Truyền Cao phân tử 10 ml/kg/h để nâng huyết áp chống sốc trong khi chờ lĩnh máu.',
-      'Huyết tương tươi đông lạnh (HTĐL) 10 - 20 ml/kg/2-4h: Khi PT hoặc aPTT > 1.5 lần chứng kèm xuất huyết nặng hoặc chuẩn bị thủ thuật.',
-      'Kết tủa lạnh 1 túi / 6 kg (chứa 150mg Fibrinogen): Khi xuất huyết nặng kèm Fibrinogen < 1 g/L.',
-      'Tiểu cầu đậm đặc: 1 đơn vị / 5 kg (hoặc 1 đv gạn tách / 10 kg) khi TC < 50.000/mm³ kèm xuất huyết nặng hoặc TC < 5.000/mm³.',
-      'Omeprazole 1 mg/kg IV chậm (người lớn: Bolus 80mg TM, sau đó 40mg mỗi 12h) nếu nghi ngờ loét dạ dày - tá tràng.',
-      'Vitamin K1 1 mg/kg tĩnh mạch chậm (tối đa 20 mg/ngày) nếu có tổn thương gan nặng.'
+      'Hồng cầu lắng (ưu tiên): 5–10 ml/kg (người lớn 250–500 ml) hoặc Máu toàn phần mới (< 7 ngày) 10–20 ml/kg (người lớn 500–1000 ml) truyền trong 1–2 giờ.',
+      'Huyết tương tươi đông lạnh (FFP): 10–20 ml/kg/2–4h (NL 300–500 ml) khi PT > 2 lần bình thường hoặc INR > 1,5 kèm XH nặng / thủ thuật / truyền máu ≥ 1/2 V máu.',
+      'Kết tủa lạnh: 1 túi/6 kg (NL 5–10 túi TTM 2–4h) khi XH nặng kèm Fibrinogen < 1 g/L.',
+      'Tiểu cầu: Chỉ định khi TC < 50 G/L kèm XH nặng/chọc dò, hoặc TC < 5 G/L (cân nhắc theo ca). NL: 1 đv gạn tách 250–300 ml hoặc pool lọc BC 250 ml; TE: 1 đv từ 250 ml MTP/5 kg (truyền 30–60 phút).',
+      'Omeprazol TTM: 1 mg/kg × 2 lần/ngày (trẻ em); 40 mg × 2 lần/ngày TTM (người lớn) hoặc Pantoprazol / Esomeprazol.',
+      'Vitamin K1 tiêm TM chậm: 1 mg/kg/ngày, TỐI ĐA 10 mg/ngày (người lớn 10 mg/ngày) trong 3 ngày khi có RLĐM.',
+      'Hội chẩn nội soi tiêu hóa cầm máu sau khi điều chỉnh RLĐM; nếu thất bại hội chẩn viện/liên viện xem xét chụp mạch số hóa xóa nền (DSA) nút mạch hoặc phẫu thuật.'
     ],
     monitoringSteps: [
-      'Thăm trực tràng tìm phân đen / máu; đặt sonde dạ dày qua đường MIỆNG (không đặt đường mũi do dễ chảy máu cuống mũi).',
-      'Đo lại Hct sau 1 giờ truyền máu và CPT.',
-      'Theo dõi sát dấu hiệu sinh tồn 15 phút/lần cho đến khi huyết áp ổn định.',
-      'Băng ép tại chỗ mọi vị trí chảy máu tiêm chích; nhét bấc mũi tẩm Adrenalin nếu chảy máu mũi nặng.'
+      'Tránh đặt ống thông dạ dày (trừ XHTH ồ ạt → chỉ đặt qua đường MIỆNG).',
+      'Đo lại Hct, đông máu, tiểu cầu sau 1 giờ và/hoặc 24 giờ (tính CCI nếu truyền tiểu cầu).',
+      'Theo dõi sinh hiệu, SpO2, siêu âm POCUS và các dấu hiệu xuất huyết liên tục.'
     ],
     precautions: [
-      'Tuyệt đối không chọc tĩnh mạch cổ hay tĩnh mạch dưới đòn (nguy cơ tụ máu trung thất tử vong).',
-      'Hạn chế tối đa tiêm bắp; lấy máu xét nghiệm tại tĩnh mạch chi và ép chặt điểm tiêm 1-2 phút.'
+      'Mục tiêu truyền tiểu cầu là kiểm soát chảy máu, không nhằm đưa số lượng tiểu cầu về mức bình thường.',
+      'Chảy máu mũi nặng: Hội chẩn Tai Mũi Họng đặt bấc mũi trước/sau.'
     ],
-    appendixRef: 'Phụ lục 17 & Trang 16, 22-23, 29-30 QĐ 2760'
+    appendixRef: 'Mục 4.1 & Phụ lục 12 — QĐ 3848/QĐ-BYT (2026)'
   },
 
-  // 3. Sốc thất bại bù dịch / Sốc kéo dài / Tái sốc ≥ 2 lần (Lưu đồ Phụ lục 18)
+  // 3. Sốc thất bại bù dịch (Phụ lục 8 & 10)
   refractory_shock: {
     id: 'refractory_shock',
     code: 'REFRACTORY_SHOCK',
-    name: 'Sốc Thất Bại Bù Dịch / Sốc Kéo Dài / Tái Sốc ≥ 2 Lần (Lưu Đồ Phụ Lục 18)',
-    tag: 'Đo CVP & Vận Mạch',
+    name: 'Sốc Thất Bại Bù Dịch / Sốc Kéo Dài / Tái Sốc (Phụ Lục 8 & 10)',
+    tag: 'POCUS · CVP · Vận Mạch',
     badgeClass: 'danger',
-    triggerCriteria: 'Bù dịch CPT ≥ 60-100 ml/kg nhưng huyết động vẫn không ổn định, tái sốc nhiều lần, toan chuyển hóa tiến triển.',
-    mechanism: 'Suy tuần hoàn phức tạp kết hợp: sốc giảm thể tích kéo dài, toan máu nặng ức chế cơ tim, suy chức năng co bóp cơ tim do viêm cơ tim Dengue và giảm kháng lực mạch hệ thống.',
-    primaryAction: 'Hội chẩn khẩn cấp chuyên gia SXHD. Đặt catheter đo CVP qua tĩnh mạch nền khuỷu tay (Seldinger cải tiến), đo HAĐMXL, làm khí máu động mạch, điều trị gói ABCS và xử trí theo mức CVP.',
+    triggerCriteria: 'Còn sốc sau khi đã bù tổng lượng dịch điện giải + CPT ≥ 40–60 ml/kg, hoặc tái sốc (sốc trở lại sau khi huyết động ổn định > 6 giờ).',
+    mechanism: 'Phối hợp thất thoát huyết tương kéo dài, giảm Albumin máu, rối loạn toan-kiềm/điện giải (ABCD), giảm sức co bóp cơ tim và giãn mạch kháng trị.',
+    primaryAction: 'Hội chẩn khoa/bệnh viện/tuyến trên, xử trí gói ABCD, xem xét đặt NKQ thở máy, đo CVP (TM nền khuỷu tay) hoặc siêu âm POCUS IVC + phân nhánh 3 mức CVP/POCUS.',
     keyOrders: [
-      'Đo CVP & HAĐMXL: Đặt tĩnh mạch nền khuỷu tay (không dùng TM cảnh/dưới đòn). Siêu âm IVC đánh giá xẹp/căng.',
-      'Test dịch: Truyền Cao phân tử 5 ml/kg trong 30 phút.',
-      'Nếu CVP ≤ 15 cmH2O (hoặc IVC xẹp): Tiếp tục truyền CPT 10 - 20 ml/kg/h. Nếu tổng CPT ≥ 60 ml/kg kèm Albumin < 2.5 g/dL -> Chỉ định bù Albumin 5% hoặc 10%.',
-      'Nếu CVP > 15 cmH2O (hoặc IVC căng to suốt chu kỳ thở):',
-      '  • Co bóp cơ tim bình thường: Ngưng dịch nếu quá tải, dùng Dobutamin 3 - 10 µg/kg/phút.',
-      '  • Co bóp cơ tim giảm: Truyền Dopamin 5 - 10 µg/kg/phút; nếu quá tải ngưng dịch + Dobutamin 3 - 10 µg/kg/phút.',
-      '  • Nếu còn sốc kèm giảm co bóp cơ tim: Phối hợp Adrenalin 0.05 - 0.3 µg/kg/phút.',
-      '  • Nếu giảm kháng lực mạch hệ thống (HA tâm trương tụt, sốc ấm): Phối hợp Noradrenalin 0.05 - 1 µg/kg/phút.',
-      'Gói hồi sức ABCS bắt buộc: A (Bicarbonate 4.2% nếu pH < 7.35), B (Máu & chế phẩm), C (Calci clorua 10% nếu Ca++ < 1.0 mmol/L), S (Dextrose 30% nếu Glucose < 40 mg/dL).'
+      'Nhánh 1 — CVP < 10 cmH2O hoặc POCUS thiếu dịch (IVC xẹp > 50%): Truyền CPT 10–20 ml/kg/h (NL 10–15 ml/kg/h) HOẶC Albumin 10% (trẻ em) / 10–20% liều 1 g/kg trong 4–6h (NL) khi Albumin ≤ 2,5 g/dL, ARDS, hoặc tổng CPT cao. KHÔNG phối hợp Albumin 10% cùng CPT.',
+      'Nhánh 2 — CVP 10–15 cmH2O hoặc POCUS nghi thiếu dịch (không quá tải): Làm nghiệm pháp nâng chân thụ động (PLR) hoặc Test dịch CPT 5 ml/kg/30 phút. Nếu cung lượng tim hoặc PI tăng ≥ 10% → đáp ứng bù dịch, tiếp tục bù dịch.',
+      'Nhánh 3 — CVP > 15 cmH2O hoặc POCUS dư dịch (IVC căng phồng, xẹp < 20%):',
+      '  • Nếu còn sốc: Adrenalin 0,05–1 µg/kg/phút hoặc Noradrenalin 0,05–1 µg/kg/phút (Người lớn Noradrenalin 0,05–2 µg/kg/phút).',
+      '  • Nếu quá tải / phù phổi: Ngưng dịch ngay + Dobutamin 5–10 µg/kg/phút.',
+      'Điều trị đầy đủ gói ABCD theo đúng phác đồ Trẻ em (Mục 4.4.1) hoặc Người lớn (Mục 4.4.2).'
     ],
     monitoringSteps: [
-      'Theo dõi liên tục monitor: ECG, SpO2, HAĐMXL, CVP.',
-      'Đo ScvO2 (khí máu tĩnh mạch trung tâm): Mục tiêu duy trì ScvO2 ≥ 70%.',
-      'Lactate máu động mạch mỗi 2 - 4 giờ (mục tiêu giảm < 2 mmol/L).',
-      'Kiểm tra men tim Troponin I, CK-MB, siêu âm tim tại giường tìm tràn dịch màng tim / viêm cơ tim.'
+      'Đo HA động mạch xâm lấn (động mạch cổ tay), CVP (TM nền khuỷu tay Seldinger dưới siêu âm — cấm TM cảnh/dưới đòn) hoặc POCUS IVC, siêu âm tim.',
+      'Kiểm tra ScvO2 (mục tiêu ≥ 70%), Lactat máu mỗi 2–4 giờ, khí máu, điện giải đồ, đường huyết.',
+      'Đánh giá lại Albumin máu sau truyền mỗi 4–6 giờ.'
     ],
     precautions: [
-      'Công thức tính liều Albumin (g): [Nồng độ Albumin cần đạt (g/dL) - Nồng độ hiện tại (g/dL)] × 0.8 × Cân nặng (kg).',
-      'Cách pha Albumin 5%: 1 lọ 20% 50ml + 150ml NaCl 0.9% = 200ml Albumin 5%.',
-      'Cách pha Albumin 10%: 1 lọ 20% 50ml + 50ml NaCl 0.9% = 100ml Albumin 10%.'
+      'Cách pha Albumin 10% (Trẻ em): 1 lọ Albumin 20% 50ml + 50ml NaCl 0,9% = 100ml Albumin 10%; tốc độ 5–20 ml/kg/h.',
+      'Người lớn dùng Albumin 20% chỉ khi đang sốc nặng và phải theo dõi sát dấu hiệu quá tải.'
     ],
-    appendixRef: 'Phụ lục 12, 13, 15, 18 & Trang 16, 20-21, 28-29 QĐ 2760'
+    appendixRef: 'Mục 3.3.1.4, 3.4.1, 3.4.2 & Phụ lục 8, 10, 13, 14 — QĐ 3848/QĐ-BYT (2026)'
   },
 
-  // 4. Biến chứng Dư dịch / Quá tải tuần hoàn / Phù phổi cấp
+  // 4. Suy hô hấp & Quá tải dịch (Mục 4.2 & 4.3)
   fluid_overload: {
     id: 'fluid_overload',
     code: 'FLUID_OVERLOAD',
-    name: 'Biến Chứng Dư Dịch / Quá Tải Tuần Hoàn / Phù Phổi Cấp',
-    tag: 'Ngưng Dịch & Lợi Tiểu',
+    name: 'Suy Hô Hấp, Dư Dịch, Quá Tải & Phù Phổi Cấp (Mục 4.2 & 4.3)',
+    tag: 'NCPAP · Ketamin · Giải Áp',
     badgeClass: 'warning',
-    triggerCriteria: 'Đột ngột ho, khó thở, thở nhanh, co kéo, SpO2 < 92%, ran ẩm nổ dâng nhanh ở hai đáy phổi, khạc bọt hồng, tĩnh mạch cổ nổi, gan to đau, CVP > 15 cmH2O.',
-    mechanism: 'Quá tải thể tích tuần hoàn do bù dịch tốc độ cao kéo dài kết hợp hiện tượng tái hấp thu dịch từ khoang kẽ vào lòng mạch ở ngày thứ 6 - 7 của bệnh.',
-    primaryAction: 'NGƯNG NGAY DỊCH TRUYỀN TĨNH MẠCH. Cho bệnh nhân nằm đầu cao 30 - 45°, thở oxy gọng kính -> thở NCPAP hoặc thở máy, dùng Furosemide và Dobutamin.',
+    triggerCriteria: 'Thở nhanh, co kéo, SpO2 < 92%, ran ẩm nổ, bọt hồng, TM cổ nổi, CVP > 15 cmH2O / IVC căng phồng, tràn dịch đa màng lượng lớn hoặc ARDS.',
+    mechanism: 'Quá tải tuần hoàn do truyền dịch nhanh/kéo dài, tái hấp thu dịch ngày 6–7, hoặc chèn ép cơ hoành/phổi do tràn dịch màng bụng – màng phổi lượng lớn.',
+    primaryAction: 'Nếu phù phổi: NGƯNG DỊCH NGAY, nằm đầu cao, thở NCPAP/HFNC/thở máy, Dobutamin 5–10 µg/kg/phút và Furosemid 0,5–1 mg/kg TM chậm.',
     keyOrders: [
-      'NGƯNG TRUYỀN DỊCH TĨNH MẠCH NGAY LẬP TỨC.',
-      'Tư thế: Nằm đầu cao 30 - 45°.',
-      'Hỗ trợ hô hấp: Thở oxy qua canulla 2 - 5 L/phút -> Thở NCPAP áp lực 4 - 6 cmH2O, FiO2 40-60%, tăng dần đến 10 cmH2O và FiO2 80-100% nếu không cải thiện.',
-      'Furosemide 0.5 - 1 mg/kg tiêm tĩnh mạch chậm, có thể lặp lại sau 1 giờ nếu tình trạng huyết động cho phép (Huyết áp ổn định).',
-      'Dobutamin 5 - 10 µg/kg/phút truyền tĩnh mạch để tăng co bóp cơ tim, giảm áp lực mao mạch phổi bít.',
-      'Chọc hút - dẫn lưu màng bụng giải áp khi: Suy hô hấp thất bại với NCPAP + tràn dịch màng bụng lượng nhiều chèn ép cơ hoành và áp lực ổ bụng (áp lực bàng quang) > 27 cmH2O.',
-      'Chọc hút màng phổi giải áp: Khi tràn dịch màng phổi lượng nhiều mờ > 1/2 phế trường chèn ép phổi gây suy hô hấp nặng (lưu ý chỉnh đông máu trước chọc).'
+      'Phù phổi cấp: Ngưng dịch + Đầu cao + NCPAP (khởi đầu 4–6 cmH2O, FiO2 40–60%, tăng tới 8–10 cmH2O, FiO2 80–100%) hoặc HFNC (trẻ lớn/NL) + Dobutamin 5–10 µg/kg/phút + Furosemid 0,5–1 mg/kg TM chậm (lặp lại sau 1h nếu huyết động cho phép).',
+      'Quá tải ngày tái hấp thu (N6–N7), không phù phổi, huyết động ổn định: Giảm/ngưng dịch, nằm đầu cao NCPAP, xem xét Furosemid liều thấp 0,5 mg/kg TM chậm vào N7.',
+      'Đặt NKQ thở máy (Mục 4.2.3.5): ƯU TIÊN KETAMIN tiêm tĩnh mạch để an thần/giảm đau (tránh Midazolam, Diazepam, Morphin gây tụt HA). Mode kiểm soát áp lực, Vt 6–8 ml/kg, PEEP 6–8 cmH2O (ARDS: Vt 6 ml/kg, PEEP 8–16 cmH2O).',
+      'Chỉ định chọc hút - dẫn lưu màng bụng (sau khi chỉnh RLĐM): Thất bại NCPAP + dịch ổ bụng nhiều chèn ép + áp lực bàng quang > 27 cmH2O (≈ 20 mmHg); hoặc đang thở máy có IAP > 34 cmH2O (≈ 25 mmHg) + APP < 60 mmHg (PEEP 14–16, IP 28–30, Vt < 6 ml/kg).',
+      'Chọc hút màng phổi (không đặt dẫn lưu): Tràn dịch mờ > 1/2 phế trường gây chèn ép phổi/suy hô hấp sau khi đã điều chỉnh đông máu.'
     ],
     monitoringSteps: [
-      'SpO2 liên tục, khí máu động mạch đánh giá PaO2/FiO2 (ARDS).',
-      'X-quang ngực thẳng tại giường đánh giá phù phổi mờ hình cánh bướm / tràn dịch màng phổi.',
-      'Theo dõi lượng nước tiểu mỗi 30 - 60 phút sau dùng Furosemide.',
-      'Đo áp lực bàng quang qua sonde tiểu gián tiếp đo áp lực ổ bụng.'
+      'SpO2 liên tục, khí máu động mạch, X-quang ngực, siêu âm POCUS phổi (≥ 3 B-line) và IVC.',
+      'Đo áp lực ổ bụng gián tiếp qua bàng quang ở tư thế nằm ngửa, cuối thì thở ra (1 mmHg ≈ 1,36 cmH2O).',
+      'Theo dõi chảy máu nơi chọc hút mỗi 15 phút trong giờ đầu.'
     ],
     precautions: [
-      'Không dùng Furosemide khi huyết áp còn tụt hoặc bệnh nhân còn đang sốc giảm thể tích chưa ra sốc.',
-      'Trong giai đoạn tái hấp thu (N6 - N7), Hct thường bị pha loãng giảm sinh lý; không nhầm lẫn với mất máu nếu chi ấm, mạch chậm rõ, HA bình thường.'
+      'Nếu dư dịch không phù phổi nhưng vẫn đang sốc ngày 4–5: Hct cao → CPT 10 ml/kg trong 1–2h hoặc Albumin 10%; Hct bình thường/thấp → truyền HCL 5 ml/kg/1h.',
+      'Không dùng Furosemid khi còn sốc giảm thể tích chưa ổn định.'
     ],
-    appendixRef: 'Phụ lục 7, 20 & Trang 21, 26-28 QĐ 2760'
+    appendixRef: 'Mục 4.2 & 4.3 — QĐ 3848/QĐ-BYT (2026)'
   },
 
-  // 5. Biến chứng Tổn thương gan nặng & Suy gan cấp (Phụ lục 26)
+  // 5. Tổn thương gan nặng & Suy gan cấp (Mục 4.6)
   acute_liver_failure: {
     id: 'acute_liver_failure',
     code: 'ACUTE_LIVER_FAILURE',
-    name: 'Biến Chứng Tổn Thương Gan Nặng & Suy Gan Cấp (Phụ Lục 26)',
-    tag: 'Phác Đồ NAC & Lọc Máu',
+    name: 'Tổn Thương Gan Nặng & Suy Gan Cấp — Phác Đồ NAC 3 Mức Cân Nặng (Mục 4.6)',
+    tag: 'NAC 3 Bậc · Tránh RL',
     badgeClass: 'danger',
-    triggerCriteria: 'AST hoặc ALT ≥ 1000 U/L, hoặc kèm bệnh não gan độ I-IV, INR ≥ 1.5, hoặc MELD score ≥ 15.',
-    mechanism: 'Vi rút Dengue tấn công trực tiếp tế bào gan và phản ứng miễn dịch viêm cytokine bão hòa gây hoại tử nhu mô gan diện rộng, kèm thiếu máu cục bộ trong sốc kéo dài.',
-    primaryAction: 'TUYỆT ĐỐI TRÁNH DÙNG RINGER LACTATE VÀ PARACETAMOL. Dùng dung dịch NaCl 0.9% hoặc Ringer Acetate. Khởi động phác đồ truyền N-Acetylcysteine (NAC) 4 pha.',
+    triggerCriteria: 'Trung bình: AST/ALT 400–<1000 U/L. Nặng: AST/ALT ≥ 1000 U/L. Suy gan cấp: vàng da, gan to, men gan cao, TC giảm kéo dài, PT > 15s, INR ≥ 1,5.',
+    mechanism: 'Giảm tưới máu gan do sốc, độc lực trực tiếp vi rút Dengue, phản ứng viêm quá mức hoặc thuốc độc gan (Paracetamol).',
+    primaryAction: 'TRÁNH RINGER LACTAT & PARACETAMOL (từ mức trung bình ≥ 400 U/L). Chọn NaCl 0,9% hoặc Ringer acetat, Dextrosaline. Truyền NAC tĩnh mạch theo bảng 3 mốc cân nặng (5–20 / 21–40 / ≥ 41 kg).',
     keyOrders: [
-      'Chống chỉ định tuyệt đối: Ringer Lactate (gan suy không chuyển hóa được lactate gây toan lactic nặng) và Paracetamol.',
-      'Dịch thay thế: NaCl 0.9% hoặc Ringer Acetate, Dextrosaline. Hạn chế tối đa dùng HES.',
-      'Phác đồ N-Acetylcysteine (NAC) truyền tĩnh mạch:',
-      '  • Pha 1 (Tấn công): 150 mg/kg truyền trong 1 giờ (pha Glucose 5% 200ml).',
-      '  • Pha 2: 50 mg/kg truyền trong 4 giờ tiếp theo (pha Glucose 5% 500ml).',
-      '  • Pha 3: 100 mg/kg truyền trong 16 giờ tiếp theo (pha Glucose 5% 1000ml).',
-      '  • Pha 4: Duy trì 6.25 mg/kg/giờ liên tục trong 48 - 72 giờ.',
-      'Điều trị bệnh não gan: Lactulose 15 - 30ml uống hoặc thụt tháo; Kháng sinh Metronidazol 500mg q8h hoặc Rifaximin.',
-      'Vitamin K1 1 mg/kg TM chậm (tối đa 20 mg/ngày). Truyền huyết tương đông lạnh nếu có rối loạn đông máu / chảy máu.',
-      'Xem xét Thay huyết tương (TPE) thể tích cao và Lọc máu liên tục (CVVHDF) khi thất bại điều trị nội sau 24 - 48 giờ hoặc có kèm tổn thương thận cấp, Bilirubin ≥ 200 µmol/L, INR ≥ 2.5, NH3 ≥ 150 mmol/L, Lactate ≥ 5.'
+      'Dịch truyền: NaCl 0,9%, Ringer acetat hoặc Dextrosaline. Hạn chế dịch 2/3–3/4 nhu cầu khi hết sốc. Nếu cần CPT ưu tiên Albumin 5% hoặc 10%.',
+      'N-Acetylcystein (NAC) TTM khi suy gan cấp / bệnh não gan (pha bằng nước cất, NaCl 0,45% hoặc Dextrose 5%):',
+      '  • 5–20 kg: 150 mg/kg (3 ml/kg, 1h) → 50 mg/kg (7 ml/kg, 4h) → 100 mg/kg (14 ml/kg, 16h).',
+      '  • 21–40 kg: 150 mg/kg (100 ml, 1h) → 50 mg/kg (250 ml, 4h) → 100 mg/kg (500 ml, 16h).',
+      '  • ≥ 41 kg: 150 mg/kg (200 ml, 1h) → 50 mg/kg (500 ml, 4h) → 100 mg/kg (1000 ml, 16h).',
+      '  • Duy trì sau đó: 100 mg/kg/ngày TTM trong 48–72 giờ (hoặc dùng phác đồ 100 mg/kg/ngày trực tiếp nếu không do ngộ độc paracetamol).',
+      'Vitamin K1 1 mg/kg/ngày TM chậm (TỐI ĐA 10 mg/ngày; NL 10 mg/ngày) × 3 ngày; FFP nếu RLĐM.',
+      'Bệnh não gan: Lactulose và/hoặc thụt tháo + Kháng sinh Rifaximin; Kháng sinh phổ rộng nếu nghi nhiễm khuẩn.',
+      'Tăng áp lực nội sọ: NaCl 3% 4 ml/kg TTM nhanh 30 phút (cách 6–8h, đích Na+ 145–155 mmol/L); trẻ em có thể xen kẽ Mannitol 20% 0,5 g/kg.',
+      'CVVHDF khi suy đa cơ quan / thất bại nội khoa; Thay huyết tương (ưu tiên thể tích cao) khi thất bại CVVHDF hoặc diễn tiến nhanh.'
     ],
     monitoringSteps: [
-      'Đông máu toàn bộ (PT, INR, aPTT, Fibrinogen), men gan, Bilirubin, Amoniac máu (NH3), Lactate mỗi 6 - 12 giờ.',
-      'Đường huyết mao mạch mỗi 2 - 4 giờ (nguy cơ hạ đường huyết nghiêm trọng do mất dự trữ glycogen).',
-      'Khám tri giác định kỳ phát hiện dấu hiệu phù não và tăng áp lực nội sọ.'
+      'Theo dõi điện giải đồ, đường huyết nhanh, khí máu động mạch, Amoniac (NH3), Lactat máu, đông máu toàn bộ mỗi 4–6 giờ.',
+      'Chống sốc tích cực nếu có, xem xét thở máy sớm nếu sốc không cải thiện.'
     ],
     precautions: [
-      'Lưu ý nguy cơ phản ứng phản vệ khi tiêm truyền N-Acetylcysteine; không dùng cho bệnh nhân thiếu men G6PD.',
-      'Hạn chế dịch truyền 2/3 - 3/4 nhu cầu cơ bản khi không còn sốc để tránh phù não và suy tim.'
+      'Chống chỉ định RL có tính tương đối ở người lớn nhưng ưu tiên tuyệt đối Ringer acetat khi AST/ALT ≥ 1000 U/L và tránh RL/Paracetamol ngay từ ngưỡng ≥ 400 U/L.',
+      'Phòng phản ứng phản vệ khi truyền NAC.'
     ],
-    appendixRef: 'Phụ lục 26 & Trang 24-25, 30-31 QĐ 2760'
+    appendixRef: 'Mục 4.6 — QĐ 3848/QĐ-BYT (2026)'
   },
 
-  // 6. Sốt xuất huyết Thể Não & Tăng Áp Lực Nội Sọ
+  // 6. Tổn thương thần kinh (Mục 4.8)
   encephalopathy_icp: {
     id: 'encephalopathy_icp',
     code: 'ENCEPHALOPATHY_ICP',
-    name: 'Sốt Xuất Huyết Thể Não & Tăng Áp Lực Nội Sọ',
-    tag: 'Chống Phù Não & Co Giật',
+    name: 'Tổn Thương Thần Kinh & Tăng Áp Lực Nội Sọ (Mục 4.8)',
+    tag: 'PaCO2 35–40 · Chống Phù Não',
     badgeClass: 'danger',
-    triggerCriteria: 'Rối loạn tri giác (GCS giảm), co giật, dấu thần kinh khu trú, tam chứng Cushing (mạch chậm, HA cao, thở bất thường), phù gai thị.',
-    mechanism: 'Phù não thứ phát do tăng tính thấm thành mạch não, độc tố thần kinh của suy gan, toan chuyển hóa nặng, xuất huyết vi mạch não hoặc viêm não Dengue.',
-    primaryAction: 'Nằm đầu cao 30°, thở oxy hoặc đặt nội khí quản thở máy tăng thông khí (mục tiêu PaCO2 30-35 mmHg), chống phù não bằng Mannitol 20% và NaCl 3%, cắt cơn co giật.',
+    triggerCriteria: 'Rối loạn hành vi, rối loạn tri giác (GCS ≤ 8), co giật, dấu thần kinh khu trú, hoặc dấu tăng áp lực nội sọ (mất phản xạ mắt búp bê, mất vỏ/mất não, giãn đồng tử, Cheyne-Stokes, tam chứng Cushing).',
+    mechanism: 'Viêm não do vi rút, hạ đường huyết, rối loạn điện giải (hạ Na+), thiếu oxy não do sốc kéo dài, suy gan cấp hoặc xuất huyết não – màng não.',
+    primaryAction: 'Đầu cao 30°, thở oxy, cắt cơn co giật (Diazepam → Phenobarbital), chống phù não (Mannitol 20% ± NaCl 3%), đặt NKQ thở máy khi GCS ≤ 8 duy trì PaCO2 35–40 mmHg.',
     keyOrders: [
-      'Tư thế: Nằm đầu cao 30° chính giữa cổ (không gập hoặc nghiêng cổ làm nghẽn hồi lưu tĩnh mạch cảnh).',
-      'Chống phù não: Mannitol 20% liều 0.5 g/kg truyền tĩnh mạch nhanh trong 30 phút, lặp lại mỗi 8 giờ.',
-      'Có thể phối hợp xen kẽ Natri Clorua 3% liều 4 ml/kg truyền nhanh 30 phút, lặp lại mỗi 8 giờ.',
-      'Cắt cơn co giật: Diazepam 0.2 mg/kg tiêm tĩnh mạch chậm (hoặc bơm hậu môn 0.5 mg/kg). Lặp lại liều 2 sau 10 phút (tối đa 3 liều). Nếu thất bại: Phenobarbital 10 - 20 mg/kg truyền TM trong 15 - 30 phút.',
-      'Đặt nội khí quản bảo vệ đường thở và thở máy kiểm soát áp lực: Tăng thông khí giữ PaCO2 từ 30 - 35 mmHg.',
-      'Điều trị hạ đường huyết khẩn cấp: Dextrose 30% 1 - 2 ml/kg TM chậm (trẻ < 1 tuổi: Dextrose 10% 2 ml/kg).'
+      'Đầu cao 30°, thở oxy; truyền dịch bằng 3/4 nhu cầu cơ bản.',
+      'Chống co giật: Diazepam 0,2 mg/kg (NL 10 mg) TM chậm; lặp lại lần 2 sau 10 phút (tối đa 3 liều). Thất bại → Phenobarbital 10–20 mg/kg (NL 200–400 mg) TTM 15–30 phút.',
+      'Chống phù não (khi có dấu tăng ALNS): Mannitol 20% 0,5 g/kg/lần TTM nhanh 30 phút (cách 6–8h), có thể phối hợp xen kẽ NaCl 3% 4 ml/kg/30 phút.',
+      'Đặt NKQ thở máy khi hôn mê (GCS ≤ 8) hoặc không bảo vệ được đường thở: CẬP NHẬT 2026 duy trì PaCO2 35–40 mmHg (chỉ tăng thông khí tạm thời ngắn hạn khi tụt não/tăng ALNS cấp).',
+      'Hạ đường huyết: Dextrose 30% 1–2 ml/kg (trẻ < 1 tuổi: Dextrose 10% 2 ml/kg).',
+      'Phẫu thuật thần kinh lấy máu tụ (nếu khối máu tụ lớn choán chỗ/nguy cơ thoát vị não): Hội chẩn ngoại thần kinh, truyền tiểu cầu/huyết tương trước mổ đạt Tiểu cầu ≥ 100 G/L và INR ≤ 1,5–1,7.'
     ],
     monitoringSteps: [
-      'Đánh giá phản xạ đồng tử, thang điểm Glasgow (hoặc thang điểm AVPU) mỗi 1 - 2 giờ.',
-      'Khí máu động mạch kiểm soát PaCO2 và thăng bằng kiềm toan.',
-      'Theo dõi điện giải đồ máu (Na+, K+, Cl-) và áp lực thẩm thấu máu (Osmolality).'
+      'Đánh giá GCS/AVPU, đồng tử và dấu thần kinh khu trú mỗi 1–2 giờ.',
+      'Trước mỗi liều Mannitol/NaCl 3%: kiểm tra đáp ứng lâm sàng, Na+ máu, áp lực thẩm thấu máu, chức năng thận, huyết động.',
+      'Chụp CT hoặc MRI não khi nghi xuất huyết não màng não.'
     ],
     precautions: [
-      'Không dùng Mannitol khi bệnh nhân đang tụt huyết áp hoặc sốc chưa ổn định.',
-      'Tránh hạ đường huyết và hạ Natri máu vì làm nặng thêm tình trạng phù não.'
+      'Không áp dụng NCPAP khi có xuất huyết tổn thương thần kinh.',
+      'Cẩn trọng Paracetamol nếu có tổn thương gan kèm theo.'
     ],
-    appendixRef: 'Trang 25-26, 31-32 QĐ 2760'
+    appendixRef: 'Mục 4.8 — QĐ 3848/QĐ-BYT (2026)'
+  },
+
+  // 7. Viêm cơ tim SXHD (Mục 4.5 — MỚI BỔ SUNG)
+  myocarditis: {
+    id: 'myocarditis',
+    code: 'MYOCARDITIS',
+    name: 'Viêm Cơ Tim & Sốc Tim Sốt Xuất Huyết Dengue (Mục 4.5)',
+    tag: 'POCUS Tim · Inotrope · ECMO',
+    badgeClass: 'danger',
+    triggerCriteria: 'Đau ngực, khó thở tăng khi truyền dịch, phù phổi, nhịp ngựa phi (gallop), loạn nhịp tim (ST-T, blốc nhĩ thất, rung nhĩ, nhanh/rung thất), tăng Troponin I / CK-MB / NT-proBNP, tụt HA/sốc.',
+    mechanism: 'Vi rút xâm nhập trực tiếp cơ tim, bão cytokine gây viêm, thiếu oxy mô/toan chuyển hóa hoặc quá tải dịch.',
+    primaryAction: 'Ưu tiên POCUS tim/IVC/phổi để phân biệt sốc tim với sốc giảm thể tích; hỗ trợ hô hấp sớm, đặt NKQ ưu tiên Ketamin, dùng Dobutamin/Noradrenalin/Adrenalin/Milrinon.',
+    keyOrders: [
+      'POCUS tại giường: Đánh giá tiền tải (IVC), sức co bóp thất trái/phải, dịch màng tim, phổi-màng phổi để phân biệt sốc tim với sốc giảm thể tích/tắc nghẽn.',
+      'Hỗ trợ hô hấp sớm; nếu đặt NKQ ưu tiên Ketamin tĩnh mạch.',
+      'Vận mạch & tăng co bóp: Dobutamin, Noradrenalin, Adrenalin, Milrinon.',
+      'Loạn nhịp tim: Amiodaron, Lidocain hoặc tạo nhịp tim tạm thời (qua da/tĩnh mạch) nếu có chỉ định.',
+      'Sốc kháng trị / suy cơ quan tiến triển: Hội chẩn chuyên gia xem xét CRRT, thay huyết tương (TPE), corticoid, IVIG (không dùng thường quy).',
+      'Kém đáp ứng điều trị nội khoa: Xem xét chỉ định ECMO.'
+    ],
+    monitoringSteps: [
+      'ECG liên tục, HA động mạch xâm lấn, CVP, siêu âm POCUS IVC và siêu âm tim theo dõi hồi phục.',
+      'Theo dõi Lactat máu, Troponin I, CK-MB, NT-proBNP, điện giải đồ và dịch xuất nhập.'
+    ],
+    precautions: [
+      'Tránh bù dịch tốc độ cao khi POCUS cho thấy IVC căng to hoặc giảm co bóp thất nặng.'
+    ],
+    appendixRef: 'Mục 4.5 — QĐ 3848/QĐ-BYT (2026)'
+  },
+
+  // 8. Tổn thương thận cấp AKI & CRRT (Mục 4.7 — MỚI BỔ SUNG)
+  aki_crrt: {
+    id: 'aki_crrt',
+    code: 'AKI_CRRT',
+    name: 'Tổn Thương Thận Cấp (KDIGO 2012) & Chỉ Định Lọc Máu Liên Tục (Mục 4.7)',
+    tag: 'KDIGO · Cấm HES · CRRT',
+    badgeClass: 'warning',
+    triggerCriteria: 'Có ≥ 1 tiêu chuẩn KDIGO 2012: Creatinin tăng ≥ 0,3 mg/dL (26,5 µmol/L) trong 48h; HOẶC tăng ≥ 1,5 lần nền trong 7 ngày; HOẶC nước tiểu < 0,5 ml/kg/h trong 6 giờ.',
+    mechanism: 'Giảm tưới máu thận do sốc kéo dài, tiêu cơ vân (myoglobin niệu), tăng áp lực ổ bụng hoặc độc tính dịch cao phân tử (HES)/thuốc.',
+    primaryAction: 'Chống sốc HẠN CHẾ HES/Dextran (xem xét Albumin), cân bằng dịch xuất-nhập chặt chẽ, tránh thuốc độc thận, chọc dẫn lưu ổ bụng nếu IAP > 27 cmH2O, đánh giá chỉ định CRRT.',
+    keyOrders: [
+      'Chống sốc: Hạn chế dùng HES và Dextran; ưu tiên xem xét dung dịch Albumin khi có chỉ định.',
+      'Tránh thuốc độc thận: Aminoglycosid, Amphotericin B, thuốc cản quang; chỉnh liều mọi thuốc theo eGFR.',
+      'Chọc dẫn lưu ổ bụng khi tăng áp lực ổ bụng nặng (áp lực bàng quang > 27 cmH2O ≈ 20 mmHg).',
+      'Chỉ định lọc máu liên tục (CRRT) khi có 1 trong 3 tình huống:',
+      '  1) AKI có biến chứng không đáp ứng điều trị nội khoa (tăng K+ kháng trị, hội chứng urê máu cao, quá tải kháng lợi tiểu).',
+      '  2) Toan chuyển hóa mất bù (pH < 7,35 & HCO3⁻ < 17) kèm Lactat ĐM ≥ 4 mmol/L (hoặc tăng thêm), huyết động không ổn định hoặc suy tạng khác.',
+      '  3) Cần truyền dịch/máu nhưng nguy cơ phù phổi cao (tràn dịch đa màng lớn, PaO2/FiO2 ≤ 300 hoặc SpO2/FiO2 ≤ 315, AaDO2 ≥ 250 hoặc suy tim cấp) thất bại lợi tiểu/giãn mạch.'
+    ],
+    monitoringSteps: [
+      'Theo dõi Creatinin, Urê, điện giải đồ hàng ngày, khí máu động mạch, Lactat và cân bằng dịch vào-ra chính xác.',
+      'Nếu nước tiểu màu nâu sẫm: xét nghiệm CK, myoglobin niệu; tính FeNa (< 1% trước thận, > 2% thực thể).'
+    ],
+    precautions: [
+      'Nếu bệnh nhân đang chạy thận nhân tạo định kỳ: điều chỉnh lịch lọc, theo dõi HA liên tục, TRÁNH HEPARIN khi tiểu cầu < 50 G/L.'
+    ],
+    appendixRef: 'Mục 4.7 & 5.7.3 — QĐ 3848/QĐ-BYT (2026)'
+  },
+
+  // 9. Hội chứng tăng viêm nặng (SHIS) & Thực bào máu (HLH) (Mục 4.9 — MỚI BỔ SUNG)
+  hlh_shis: {
+    id: 'hlh_shis',
+    code: 'HLH_SHIS',
+    name: 'Hội Chứng Tăng Viêm Nặng (SHIS) & Thực Bào Máu (HLH-2004) (Mục 4.9)',
+    tag: 'Dexamethason · IVIG',
+    badgeClass: 'danger',
+    triggerCriteria: 'SHIS: Sốt ≥ 38,5°C kéo dài ≥ 7 ngày + ≥ 4/6 tiêu chuẩn (Ferritin ≥ 5000 µg/L hoặc LDH ≥ 1000 U/L; men gan ≥ 1000 U/L; giảm ≥ 2/3 dòng máu; Fibrinogen < 1,5 g/L; CRP ≥ 30 mg/L; Triglycerid ≥ 265 mg/dL). HLH: ≥ 5/8 tiêu chuẩn HLH-2004.',
+    mechanism: 'Hoạt hóa miễn dịch bất thường và cơn bão cytokine sau nhiễm Dengue gây suy đa cơ quan tiến triển.',
+    primaryAction: 'Hồi sức tạng suy + Corticoid liều cao tĩnh mạch (Dexamethason 10 mg/m²/ngày hoặc Methylprednisolon 30 mg/kg/ngày) trong 2–3 ngày; đánh giá sau 3–5 ngày, nếu không đáp ứng phối hợp IVIG.',
+    keyOrders: [
+      'Tấn công (2–3 ngày): Dexamethason TM 10 mg/m² da/ngày (ƯU TIÊN nếu nghi HLH kèm biến chứng thần kinh vì qua hàng rào máu não tốt hơn) HOẶC Methylprednisolon TM 30 mg/kg/ngày (tối đa 1 g/ngày).',
+      'Đánh giá sau 3–5 ngày — Nếu đáp ứng tốt:',
+      '  • Dexamethason giảm bậc: 5 → 2,5 → 1,25 mg/m² da/ngày trong 1–2 tuần.',
+      '  • Methylprednisolon/Prednisolon giảm bậc: 2 → 1 → 0,5 mg/kg/ngày trong 1–2 tuần.',
+      'Nếu không đáp ứng sau 3–5 ngày: IVIG 0,5–1 g/kg/ngày TTM 1 lần trong 6–8 giờ × 1–2 ngày + tiếp tục corticoid liều cao đủ 3–5 ngày.',
+      'Lọc máu liên tục (CRRT) / Thay huyết tương (TPE) khi suy gan cấp, AKI thất bại nội khoa hoặc không đáp ứng điều hòa miễn dịch.'
+    ],
+    monitoringSteps: [
+      'Theo dõi sốt, kích thước gan lách, công thức máu 3 dòng, Ferritin, LDH, Triglycerid, Fibrinogen, CRP, men gan.',
+      'Loại trừ bội nhiễm vi khuẩn trước và trong quá trình dùng corticoid liều cao.'
+    ],
+    precautions: [
+      'Không sử dụng corticoid cho SXHD không có biến chứng (Mục 3.1.2). Chỉ chỉ định điều hòa miễn dịch khi thỏa tiêu chuẩn SHIS/HLH sau hội chẩn.'
+    ],
+    appendixRef: 'Mục 4.9 — QĐ 3848/QĐ-BYT (2026)'
   }
 };
 
@@ -816,8 +1016,8 @@ export const DENGUE_NON_RESPONSE_SCENARIOS: Record<string, RefractoryScenarioDef
 
 /**
  * =========================================================================
- * PHÁC ĐỒ DỊCH CAO PHÂN TỬ (CPT) CHUẨN THEO QUYẾT ĐỊNH 2760/QĐ-BYT (2023)
- * Phụ lục 8, 10, 11, 16.1, 16.2 & 18
+ * PHÁC ĐỒ DỊCH CAO PHÂN TỬ (CPT) CHUẨN THEO QUYẾT ĐỊNH 3848/QĐ-BYT (08/12/2026)
+ * Tích hợp khuyến cáo WHO (2025): Ưu tiên Dextran / Gelatin, hạn chế HES
  * =========================================================================
  */
 
@@ -830,6 +1030,7 @@ export const DENGUE_COLLOID_METADATA: Record<ColloidType, {
   contraindications: string;
   maxTotalDose: string;
   bytrank: 'priority' | 'alternative';
+  whoCaution?: string;
   notes: string;
 }> = {
   dextran40: {
@@ -838,21 +1039,10 @@ export const DENGUE_COLLOID_METADATA: Record<ColloidType, {
     oncoticPower: 'Rất cao (~40 mmHg, gấp đôi áp lực keo huyết tương)',
     volumeExpansionRatio: '1 : 1.8 - 2.0 (Kéo dịch kẽ vào lòng mạch mạnh nhất)',
     intravascularHalfLife: '3 - 6 giờ (Thải trừ chủ yếu qua thận)',
-    contraindications: 'Dị ứng Dextran, suy thận thiểu niệu không do sốc, suy tim ứ huyết nặng',
-    maxTotalDose: '60 ml/kg (Khuyến cáo trần BYT 2023)',
+    contraindications: 'Dị ứng Dextran, suy thận cấp thiểu/vô niệu, suy tim ứ huyết nặng',
+    maxTotalDose: '40 - 60 ml/kg (Khuyến cáo trần QĐ 3848/BYT 2026)',
     bytrank: 'priority',
-    notes: 'Thuốc chọn lựa ưu tiên hàng đầu theo QĐ 2760/BYT. Cần theo dõi phản ứng quá mẫn mũi đầu.'
-  },
-  hes200: {
-    name: '6% Hydroxyethyl Starch 200/0.5 (HES 200.000 Dalton)',
-    shortName: '6% HES 200',
-    oncoticPower: 'Cao (~30 - 36 mmHg)',
-    volumeExpansionRatio: '1 : 1.0 - 1.3',
-    intravascularHalfLife: '4 - 8 giờ (Lưu giữ lòng mạch lâu nhất)',
-    contraindications: 'Suy thận cấp có vô niệu, rối loạn đông máu nặng (giảm von Willebrand / VIII)',
-    maxTotalDose: '60 ml/kg (Tác dụng phụ tăng khi tổng liều > 60 ml/kg)',
-    bytrank: 'priority',
-    notes: 'Thuốc chọn lựa tương đương Dextran 40 trong QĐ 2760/BYT. Thận trọng với độc tính trên thận khi dùng quá liều.'
+    notes: 'Ưu tiên hàng đầu theo QĐ 3848/BYT & WHO 2025 khi có chỉ định CPT. Theo dõi phản ứng quá mẫn mũi đầu, chức năng thận và đông máu.'
   },
   dextran70: {
     name: 'Dextran 70 6% trong NaCl 0.9%',
@@ -860,32 +1050,45 @@ export const DENGUE_COLLOID_METADATA: Record<ColloidType, {
     oncoticPower: 'Cao (~25 - 30 mmHg)',
     volumeExpansionRatio: '1 : 1.2',
     intravascularHalfLife: '6 - 12 giờ',
-    contraindications: 'Quá mẫn, suy tim nặng, rối loạn đông máu nặng',
-    maxTotalDose: '60 ml/kg',
+    contraindications: 'Quá mẫn, suy tim nặng, rối loạn đông máu nặng, AKI',
+    maxTotalDose: '40 - 60 ml/kg',
     bytrank: 'priority',
-    notes: 'Dung dịch cao phân tử ưu tiên theo QĐ 2760/BYT; phân tử lượng lớn hơn Dextran 40 nên giữ trong mạch lâu hơn.'
-  },
-  hes130: {
-    name: '6% Hydroxyethyl Starch 130/0.4 (HES 130.000 Dalton - Voluven / Tetraspan)',
-    shortName: '6% HES 130',
-    oncoticPower: 'Trung bình (~25 - 28 mmHg)',
-    volumeExpansionRatio: '1 : 1.0',
-    intravascularHalfLife: '2 - 4 giờ (Chuyển hóa và đào thải nhanh hơn HES 200)',
-    contraindications: 'Nhiễm trùng huyết, suy thận cấp, tổn thương gan nặng',
-    maxTotalDose: '50 ml/kg',
-    bytrank: 'alternative',
-    notes: 'Dung dịch thay thế khi không có sẵn Dextran 40 hoặc HES 200. Khả năng tăng thể tích và thời gian lưu ngắn hơn, cần theo dõi sát Hct.'
+    notes: 'Ưu tiên theo QĐ 3848/BYT & WHO 2025; phân tử lượng lớn hơn Dextran 40 nên giữ thể tích nội mạch lâu hơn.'
   },
   gelatin: {
     name: 'Dung dịch Gelatin 4% (Gelafundin / Succinylated Gelatin)',
     shortName: 'Gelatin 4%',
     oncoticPower: 'Trung bình (~24 - 26 mmHg)',
     volumeExpansionRatio: '1 : 1.0',
-    intravascularHalfLife: '1.5 - 3 giờ',
+    intravascularHalfLife: '1.5 - 3 giờ (Ngắn hơn Dextran)',
     contraindications: 'Dị ứng Gelatin, tăng calci máu, tăng kali máu',
-    maxTotalDose: 'không tích lũy trong mô nhưng tối đa ~30 - 40 ml/kg/ngày',
+    maxTotalDose: 'Theo đáp ứng lâm sàng (ít tích lũy mô, ít độc thận hơn HES)',
+    bytrank: 'priority',
+    notes: 'WHO (2025) & QĐ 3848 ưu tiên Dextran hoặc Gelatin trước HES. Ít ảnh hưởng đông máu và thận hơn HES nhưng thời gian lưu ngắn, cần theo dõi sát Hct và huyết động.'
+  },
+  hes200: {
+    name: '6% Hydroxyethyl Starch 200/0.5 (HES 200.000 Dalton)',
+    shortName: '6% HES 200',
+    oncoticPower: 'Cao (~30 - 36 mmHg)',
+    volumeExpansionRatio: '1 : 1.0 - 1.3',
+    intravascularHalfLife: '4 - 8 giờ',
+    contraindications: 'KHÔNG DÙNG ở Tổn thương thận cấp (AKI), Rối loạn đông máu nặng, Tổn thương gan nặng, Nhiễm khuẩn huyết',
+    maxTotalDose: '40 - 60 ml/kg (Tác dụng phụ tăng mạnh > 60 ml/kg)',
     bytrank: 'alternative',
-    notes: 'Dung dịch thay thế. Ít ảnh hưởng chức năng đông máu và chức năng thận hơn HES, nhưng thời gian duy trì thể tích ngắn.'
+    whoCaution: 'Cảnh báo WHO (2025) trong QĐ 3848: HẠN CHẾ DÙNG HES do tăng nguy cơ AKI, rối loạn đông máu và tử vong ở BN nặng — chỉ dùng khi không có Dextran/Gelatin.',
+    notes: 'Có trong phác đồ nhưng WHO 2025 khuyến cáo hạn chế tối đa; bắt buộc giám sát sát creatinin và đông máu nếu bất khả kháng phải dùng.'
+  },
+  hes130: {
+    name: '6% Hydroxyethyl Starch 130/0.4 (HES 130.000 Dalton)',
+    shortName: '6% HES 130',
+    oncoticPower: 'Trung bình (~25 - 28 mmHg)',
+    volumeExpansionRatio: '1 : 1.0',
+    intravascularHalfLife: '2 - 4 giờ',
+    contraindications: 'KHÔNG DÙNG ở AKI, Rối loạn đông máu nặng, Tổn thương gan nặng, Nhiễm khuẩn huyết',
+    maxTotalDose: '50 ml/kg',
+    bytrank: 'alternative',
+    whoCaution: 'Cảnh báo WHO (2025) trong QĐ 3848: HẠN CHẾ DÙNG HES — chỉ thay thế khi không có Dextran/Gelatin và không có chống chỉ định thận/gan/đông máu.',
+    notes: 'Khả năng tăng thể tích ít và thời gian lưu lòng mạch ngắn; cần theo dõi sát đáp ứng lâm sàng, Hct, thận và đông máu.'
   }
 };
 
@@ -903,34 +1106,34 @@ export interface ColloidStageTemplate {
 export const DENGUE_COLLOID_TEMPLATES: Record<DengueAgeGroup, ColloidStageTemplate[]> = {
   child: [
     {
-      stageName: 'Cữ 1: CPT Tải liều nấc 1 (15 ml/kg/h)',
+      stageName: 'Cữ 1: CPT Tải liều nấc 1 (10 - 20 ml/kg/h)',
       fluidKind: 'colloid',
       defaultRateMlKgH: 15,
       rateOptions: [10, 15, 20],
       defaultDurationHours: 1,
       durationOptions: [1],
       hctCheckRequired: true,
-      notes: 'Bù Cao Phân Tử trong 1 giờ. Đánh giá lại mạch, HA và Hct ngay sau 1 giờ. Nếu thất bại lần 1: lặp lại 10-20 ml/kg/h.'
+      notes: 'Phụ lục 6 (QĐ 3848/BYT 2026): Truyền CPT 10–20 ml/kg/h trong 1 giờ. Đánh giá lại mạch, HA, CRT/PI và Hct ngay sau 1 giờ.'
     },
     {
-      stageName: 'Cữ 2: Ra sốc - Giảm CPT xuống 10 ml/kg/h',
+      stageName: 'Cữ 2: Cải thiện - Giảm CPT xuống 10 ml/kg/h',
       fluidKind: 'colloid',
       defaultRateMlKgH: 10,
       rateOptions: [10],
       defaultDurationHours: 1,
-      durationOptions: [1, 2],
+      durationOptions: [1],
       hctCheckRequired: true,
-      notes: 'Đánh giá cải thiện lâm sàng (mạch rõ, HA bình thường, chi ấm).'
+      notes: 'Phụ lục 6 (QĐ 3848/BYT 2026): Giảm CPT 10 ml/kg/h trong 1 giờ.'
     },
     {
-      stageName: 'Cữ 3: Giảm CPT xuống 7.5 ml/kg/h',
+      stageName: 'Cữ 3: Giảm CPT xuống 7 ml/kg/h (Cập nhật 2026)',
       fluidKind: 'colloid',
-      defaultRateMlKgH: 7.5,
-      rateOptions: [7.5],
+      defaultRateMlKgH: 7,
+      rateOptions: [7],
       defaultDurationHours: 2,
       durationOptions: [1, 2],
       hctCheckRequired: false,
-      notes: 'Giám sát dấu hiệu quá tải tuần hoàn.'
+      notes: 'Cập nhật mới Phụ lục 6 (QĐ 3848/BYT 2026): Giảm CPT còn 7 ml/kg/h (thay cho 7.5 cũ) trong 1–2 giờ.'
     },
     {
       stageName: 'Cữ 4: Giảm CPT xuống 5 ml/kg/h',
@@ -940,79 +1143,17 @@ export const DENGUE_COLLOID_TEMPLATES: Record<DengueAgeGroup, ColloidStageTempla
       defaultDurationHours: 2,
       durationOptions: [1, 2],
       hctCheckRequired: true,
-      notes: 'Kiểm tra 7 tiêu chuẩn Phụ lục 10 trước khi chuyển sang dung dịch điện giải.'
+      notes: 'Phụ lục 6 (QĐ 3848/BYT 2026): Giảm CPT 5 ml/kg/h trong 1–2 giờ. Kiểm tra tiêu chuẩn ra sốc trước khi chuyển điện giải.'
     },
     {
-      stageName: 'Cữ 5: Chuyển điện giải RL/NaCl 0.9% 5 ml/kg/h (Phụ lục 10)',
+      stageName: 'Cữ 5: Ra sốc → Chuyển điện giải RL/NaCl 0.9% 5 ml/kg/h',
       fluidKind: 'crystalloid',
       defaultRateMlKgH: 5,
       rateOptions: [5],
       defaultDurationHours: 3,
       durationOptions: [3, 4],
       hctCheckRequired: true,
-      notes: 'Truyền điện giải với tốc độ ít nhất bằng tốc độ CPT trước đó trong 2-4 giờ (Phụ lục 10).'
-    },
-    {
-      stageName: 'Cữ 6: Giảm điện giải xuống 3 ml/kg/h & Cai dịch',
-      fluidKind: 'crystalloid',
-      defaultRateMlKgH: 3,
-      rateOptions: [3],
-      defaultDurationHours: 4,
-      durationOptions: [4, 5, 6],
-      hctCheckRequired: true,
-      notes: 'Duy trì nước tiểu ≥ 0.5 - 1 ml/kg/h. Xem xét ngưng dịch sau 24 - 48 giờ.'
-    }
-  ],
-  adolescent: [
-    {
-      stageName: 'Cữ 1: CPT Tải liều nấc 1 (15 ml/kg/h)',
-      fluidKind: 'colloid',
-      defaultRateMlKgH: 15,
-      rateOptions: [10, 15, 20],
-      defaultDurationHours: 1,
-      durationOptions: [1],
-      hctCheckRequired: true,
-      notes: 'Truyền CPT trong 1 giờ. Theo dõi mạch, HA và Hct.'
-    },
-    {
-      stageName: 'Cữ 2: Ra sốc - Giảm CPT xuống 10 ml/kg/h',
-      fluidKind: 'colloid',
-      defaultRateMlKgH: 10,
-      rateOptions: [10],
-      defaultDurationHours: 1,
-      durationOptions: [1],
-      hctCheckRequired: true,
-      notes: 'Thời gian giảm nấc bằng 1/2 trẻ nhỏ nhằm tránh quá tải dịch (Phụ lục 11).'
-    },
-    {
-      stageName: 'Cữ 3: Giảm CPT xuống 7.5 ml/kg/h',
-      fluidKind: 'colloid',
-      defaultRateMlKgH: 7.5,
-      rateOptions: [7.5],
-      defaultDurationHours: 1,
-      durationOptions: [1],
-      hctCheckRequired: false,
-      notes: 'Truyền 7.5 ml/kg/h trong 1 giờ.'
-    },
-    {
-      stageName: 'Cữ 4: Giảm CPT xuống 5 ml/kg/h',
-      fluidKind: 'colloid',
-      defaultRateMlKgH: 5,
-      rateOptions: [5],
-      defaultDurationHours: 1,
-      durationOptions: [1],
-      hctCheckRequired: true,
-      notes: 'Đánh giá tiêu chuẩn chuyển điện giải Phụ lục 10.'
-    },
-    {
-      stageName: 'Cữ 5: Chuyển điện giải RL/NaCl 0.9% 5 ml/kg/h',
-      fluidKind: 'crystalloid',
-      defaultRateMlKgH: 5,
-      rateOptions: [5],
-      defaultDurationHours: 2,
-      durationOptions: [2, 3],
-      hctCheckRequired: false,
-      notes: 'Chuyển sang dung dịch điện giải an toàn.'
+      notes: 'Phụ lục 6 (QĐ 3848/BYT 2026): Khi ra sốc (tỉnh, chi ấm, CRT < 2s, PI bình thường, nước tiểu ≥ 0.5–1 ml/kg/h, Hct & Lactat bình thường) chuyển RL/NaCl 0.9% 5 ml/kg/h x 3–4 giờ.'
     },
     {
       stageName: 'Cữ 6: Giảm điện giải 3 ml/kg/h trong 4 - 6 giờ',
@@ -1022,7 +1163,79 @@ export const DENGUE_COLLOID_TEMPLATES: Record<DengueAgeGroup, ColloidStageTempla
       defaultDurationHours: 4,
       durationOptions: [4, 5, 6],
       hctCheckRequired: true,
-      notes: 'Phụ lục 11 BYT 2023: Duy trì điện giải 3 ml/kg/h trong 4 - 6 giờ. Đánh giá nước tiểu và tri giác.'
+      notes: 'Phụ lục 6 (QĐ 3848/BYT 2026): Truyền 3 ml/kg/h trong 4–6 giờ.'
+    },
+    {
+      stageName: 'Cữ 7: Duy trì điện giải 1.5 ml/kg/h & Cai dịch (Mới 2026)',
+      fluidKind: 'crystalloid',
+      defaultRateMlKgH: 1.5,
+      rateOptions: [1.5],
+      defaultDurationHours: 6,
+      durationOptions: [4, 6, 8, 12],
+      hctCheckRequired: true,
+      notes: 'Cập nhật mới Phụ lục 6 (QĐ 3848/BYT 2026): Duy trì 1.5 ml/kg/h, xem xét ngưng dịch truyền sau 24–48 giờ.'
+    }
+  ],
+  adolescent: [
+    {
+      stageName: 'Cữ 1: CPT Tải liều nấc 1 (10 - 20 ml/kg/h)',
+      fluidKind: 'colloid',
+      defaultRateMlKgH: 15,
+      rateOptions: [10, 15, 20],
+      defaultDurationHours: 1,
+      durationOptions: [1],
+      hctCheckRequired: true,
+      notes: 'Phụ lục 7 (QĐ 3848/BYT 2026): Truyền CPT 10–20 ml/kg/h trong 1 giờ. Đánh giá lại lâm sàng và Hct.'
+    },
+    {
+      stageName: 'Cữ 2: Cải thiện - Giảm CPT xuống 10 ml/kg/h',
+      fluidKind: 'colloid',
+      defaultRateMlKgH: 10,
+      rateOptions: [10],
+      defaultDurationHours: 1,
+      durationOptions: [1],
+      hctCheckRequired: true,
+      notes: 'Phụ lục 7 (QĐ 3848/BYT 2026): Thời gian mỗi bậc giảm CPT bằng 1/2 trẻ nhỏ (1 giờ).'
+    },
+    {
+      stageName: 'Cữ 3: Giảm CPT xuống 7 ml/kg/h (Cập nhật 2026)',
+      fluidKind: 'colloid',
+      defaultRateMlKgH: 7,
+      rateOptions: [7],
+      defaultDurationHours: 1,
+      durationOptions: [1],
+      hctCheckRequired: false,
+      notes: 'Cập nhật mới Phụ lục 7 (QĐ 3848/BYT 2026): Truyền CPT 7 ml/kg/h trong 1 giờ.'
+    },
+    {
+      stageName: 'Cữ 4: Giảm CPT xuống 5 ml/kg/h',
+      fluidKind: 'colloid',
+      defaultRateMlKgH: 5,
+      rateOptions: [5],
+      defaultDurationHours: 1,
+      durationOptions: [1],
+      hctCheckRequired: true,
+      notes: 'Phụ lục 7 (QĐ 3848/BYT 2026): Truyền CPT 5 ml/kg/h trong 1 giờ, đánh giá tiêu chuẩn ra sốc.'
+    },
+    {
+      stageName: 'Cữ 5: Ra sốc → Chuyển điện giải RL/NaCl 0.9% 5 ml/kg/h',
+      fluidKind: 'crystalloid',
+      defaultRateMlKgH: 5,
+      rateOptions: [5],
+      defaultDurationHours: 1,
+      durationOptions: [1, 2],
+      hctCheckRequired: true,
+      notes: 'Phụ lục 7 (QĐ 3848/BYT 2026): Chuyển sang điện giải 5 ml/kg/h trong 1 giờ.'
+    },
+    {
+      stageName: 'Cữ 6: Giảm điện giải 3 ml/kg/h trong 4 - 6 giờ',
+      fluidKind: 'crystalloid',
+      defaultRateMlKgH: 3,
+      rateOptions: [3],
+      defaultDurationHours: 4,
+      durationOptions: [4, 5, 6],
+      hctCheckRequired: true,
+      notes: 'Phụ lục 7 (QĐ 3848/BYT 2026): Truyền điện giải 3 ml/kg/h trong 4–6 giờ.'
     },
     {
       stageName: 'Cữ 7: Duy trì 1.5 ml/kg/h trong 12 - 18 giờ & Cai dịch',
@@ -1032,7 +1245,7 @@ export const DENGUE_COLLOID_TEMPLATES: Record<DengueAgeGroup, ColloidStageTempla
       defaultDurationHours: 12,
       durationOptions: [12, 14, 18],
       hctCheckRequired: true,
-      notes: 'Phụ lục 11 BYT 2023: Duy trì 1.5 ml/kg/h trong 12 - 18 giờ. NGƯNG DỊCH Sau 24 giờ.'
+      notes: 'Phụ lục 7 (QĐ 3848/BYT 2026): Duy trì 1.5 ml/kg/h trong 12–18 giờ. NGƯNG DỊCH sau 24–48 giờ.'
     }
   ],
   adult: [
@@ -1044,37 +1257,37 @@ export const DENGUE_COLLOID_TEMPLATES: Record<DengueAgeGroup, ColloidStageTempla
       defaultDurationHours: 1,
       durationOptions: [1],
       hctCheckRequired: true,
-      notes: 'Bù CPT 10 - 15 ml/kg/h trong 1 giờ (Phụ lục 16.1). Nếu không cải thiện: lặp lại lần 2 liều 10 ml/kg/h.'
+      notes: 'Phụ lục 9 (QĐ 3848/BYT 2026): Bù CPT 10–15 ml/kg/h trong 1 giờ. Nếu không cải thiện: lặp lại lần 2 CPT 10 ml/kg/h x 1h + điều trị ABCD.'
     },
     {
-      stageName: 'Cữ 2: Ra sốc -> Chuyển điện giải RL/NaCl 10 ml/kg/h trong 2 giờ',
+      stageName: 'Cữ 2: Cải thiện → Chuyển điện giải RL/NaCl 10 ml/kg/h trong 2 giờ',
       fluidKind: 'crystalloid',
       defaultRateMlKgH: 10,
       rateOptions: [10],
       defaultDurationHours: 2,
       durationOptions: [1, 2],
       hctCheckRequired: true,
-      notes: 'Chuẩn Phụ lục 16.1: Ra sốc chuyển ngay điện giải 10 ml/kg/h trong 2 giờ (hạn chế tối đa dùng CPT kéo dài ở người lớn).'
+      notes: 'Phụ lục 9 (QĐ 3848/BYT 2026): Khi cải thiện lâm sàng và Hct → chuyển điện giải 10 ml/kg/h x 2 giờ.'
     },
     {
-      stageName: 'Cữ 3: Giảm điện giải xuống 6 ml/kg/h trong 2 giờ',
+      stageName: 'Cữ 3: Giảm điện giải 6 ml/kg/h trong 2 giờ',
       fluidKind: 'crystalloid',
       defaultRateMlKgH: 6,
       rateOptions: [6],
       defaultDurationHours: 2,
       durationOptions: [2],
       hctCheckRequired: false,
-      notes: 'Lắng nghe ran ẩm đáy phổi.'
+      notes: 'Phụ lục 9 (QĐ 3848/BYT 2026): Nghe ran đáy phổi, đánh giá POCUS IVC.'
     },
     {
-      stageName: 'Cữ 4: Giảm điện giải xuống 3 ml/kg/h trong 5 - 7 giờ',
+      stageName: 'Cữ 4: Giảm điện giải 3 ml/kg/h trong 5 - 7 giờ',
       fluidKind: 'crystalloid',
       defaultRateMlKgH: 3,
       rateOptions: [3],
       defaultDurationHours: 5,
       durationOptions: [5, 6, 7],
       hctCheckRequired: true,
-      notes: 'Kiểm tra Hct và nước tiểu.'
+      notes: 'Phụ lục 9 (QĐ 3848/BYT 2026): Kiểm tra Hct và nước tiểu (≥ 0.5 ml/kg/h).'
     },
     {
       stageName: 'Cữ 5: Duy trì 1.5 ml/kg/h trong 12 giờ & Cai dịch',
@@ -1082,37 +1295,109 @@ export const DENGUE_COLLOID_TEMPLATES: Record<DengueAgeGroup, ColloidStageTempla
       defaultRateMlKgH: 1.5,
       rateOptions: [1.5],
       defaultDurationHours: 12,
-      durationOptions: [6, 12, 18],
+      durationOptions: [6, 12],
       hctCheckRequired: true,
-      notes: 'Ngưng dịch an toàn khi lâm sàng và Hct ổn định.'
+      notes: 'Phụ lục 9 (QĐ 3848/BYT 2026): Xem xét ngưng dịch truyền sau 24 giờ.'
     }
   ]
 };
 
 /**
- * Bảng kiểm 7 tiêu chuẩn chuyển từ Cao Phân Tử sang Điện Giải (Phụ lục 10 - QĐ 2760/BYT)
+ * Tiêu chuẩn ra sốc & chuyển từ Cao Phân Tử sang Điện Giải (Mục 3.3.1.2 & Phụ lục 6, 7, 8 — QĐ 3848/BYT 2026)
  */
 export const DENGUE_DE_ESCALATION_CHECKLIST = [
-  'Bệnh nhân tỉnh táo, tiếp xúc tốt',
-  'Chi ấm, thời gian đổ đầy mao mạch (CRT) bình thường < 2 giây',
-  'Mạch rõ và huyết áp bình thường theo tuổi (MAP: ≤1T ≥50, ≤10T ≥60, >10T ≥65 mmHg)',
-  'Lưu lượng nước tiểu > 0.5 ml/kg/giờ',
-  'Hct giảm về bình thường hoặc hết cô đặc máu',
-  'Áp lực tĩnh mạch trung tâm (CVP) trong khoảng 10 - 15 cmH2O (nếu có đo CVP)',
-  'ScvO2 ≥ 70% hoặc Lactate máu bình thường < 2.0 mmol/L (nếu có xét nghiệm)'
+  'Người bệnh tỉnh táo, tiếp xúc tốt (AVPU = A).',
+  'Tay chân ấm, thời gian đổ đầy mao mạch CRT < 2 giây.',
+  'Chỉ số tưới máu ngoại biên PI bình thường (> 1,4%).',
+  'Mạch rõ và huyết áp bình thường theo tuổi, hiệu áp > 20 mmHg.',
+  'Lưu lượng nước tiểu ≥ 0,5 – 1 ml/kg/giờ.',
+  'Hematocrit giảm về bình thường và Lactat máu bình thường (< 2,0 mmol/L).',
+  'CVP 5–10 cmH2O (hoặc 10–15 cmH2O khi đang hồi sức) / POCUS IVC bình thường (xẹp 20–50%).'
 ];
 
 /**
- * Tiêu Chuẩn Ngưng Truyền Dịch Tĩnh Mạch (Bộ Y Tế 2023 - Mục C1.2 Trang 17 & Phụ lục 4, 6, 8, 11, 16)
+ * Tiêu Chuẩn Ngưng Truyền Dịch Tĩnh Mạch (Mục 3.4.1.4 — QĐ 3848/QĐ-BYT 2026)
  */
 export const DENGUE_DISCONTINUATION_CHECKLIST = [
-  'Lâm sàng ổn định: Bệnh nhân tỉnh táo, tiếp xúc tốt, chi ấm, CRT < 2 giây, mạch rõ, huyết áp bình thường theo tuổi.',
-  'Lưu lượng bài tiết nước tiểu khá: Nước tiểu ≥ 0.5 - 1.0 ml/kg/giờ (ở người lớn và trẻ em).',
-  'Hematocrit (Hct) ổn định và có xu hướng giảm dần về mức giá trị nền bình thường.',
-  'Thời điểm thích hợp: Đã qua 24 giờ kể từ khi hết sốc hoàn toàn (nói chung không cần thiết bù dịch sau khi hết sốc 24 giờ).',
-  'Dấu hiệu bước vào giai đoạn hồi phục: Thường vào ngày thứ 6 - 7 của bệnh (hết sốt ≥ 48h không dùng hạ sốt, thèm ăn, mạch chậm lại, tiểu nhiều).',
-  'CẢNH BÁO NGUY HIỂM: BẮT BUỘC NGƯNG DỊCH NGAY LẬP TỨC nếu có biểu hiện quá tải tuần hoàn, suy hô hấp, ran ẩm dâng ở đáy phổi hoặc dọa phù phổi cấp.'
+  'Lâm sàng ổn định: tỉnh táo, chi ấm, CRT < 2 giây, PI bình thường (> 1,4), mạch rõ, HA ổn định, tiểu khá (≥ 0,5–1 ml/kg/h).',
+  'Hematocrit (Hct) ổn định và giảm dần về mức nền bình thường.',
+  'Thời điểm ngưng: thường 24 giờ sau khi hết sốc và người bệnh có dấu hiệu giai đoạn hồi phục (thường sau ngày 6–7). Tổng dịch truyền thường 120–150 ml/kg trong sốc SXHD.',
+  'Nếu sau hồi phục sốc mà huyết áp kẹt nhưng chi ấm, mạch chậm rõ, tiểu nhiều → KHÔNG truyền dịch, lưu kim tĩnh mạch theo dõi tại phòng cấp cứu.',
+  'CẢNH BÁO BẮT BUỘC: NGƯNG DỊCH TRUYỀN NGAY LẬP TỨC khi có dấu hiệu quá tải tuần hoàn hoặc dọa phù phổi cấp.'
 ];
 
-
-
+/**
+ * Hướng Dẫn Đối Tượng Đặc Biệt & Bệnh Nền (Mục 5.1 – 5.7 — QĐ 3848/QĐ-BYT 2026)
+ */
+export const DENGUE_SPECIAL_POPULATIONS_REF = [
+  {
+    id: 'infant',
+    title: 'Sơ sinh & Nhũ nhi (≤ 12 tháng)',
+    section: 'Mục 5.1',
+    points: [
+      'Triệu chứng ban đầu không đặc hiệu, khó đo HA nên dễ phát hiện sốc muộn.',
+      'Hct bình thường có thể ở mức thấp (30 – 35%) do thiếu máu sinh lý.',
+      'Dễ dư dịch/suy hô hấp; khó đo CVP → ưu tiên siêu âm POCUS IVC thay thế CVP.'
+    ]
+  },
+  {
+    id: 'elderly',
+    title: 'Người cao tuổi (≥ 60 tuổi)',
+    section: 'Mục 5.3',
+    points: [
+      'Tỷ lệ nhập viện và tử vong cao gấp 3 – 5 lần người trẻ; triệu chứng thường không điển hình (sốt nhẹ/không sốt).',
+      'Nhịp tim không tăng bù trừ khi tụt HA → dễ bỏ sót sốc sớm.',
+      'Ngưng toàn bộ NSAID, Aspirin, Clopidogrel ngay khi nghi SXHD; chỉ dùng Paracetamol. Theo dõi phù phổi mỗi 2–4h và chỉnh liều thuốc theo eGFR.'
+    ]
+  },
+  {
+    id: 'pregnant',
+    title: 'Phụ nữ mang thai (PNCT)',
+    section: 'Mục 5.4',
+    points: [
+      'Hct sinh lý thay đổi: 3 tháng đầu 31–41%, 3 tháng giữa 30–39%, 3 tháng cuối 28–40% (tăng khi > 38–40% nếu không có Hct nền N1/N2).',
+      'Chống sốc 3 tháng cuối: dùng Cân nặng hiệu chỉnh (CN thực lúc nhập viện). Phân biệt với HELLP, gan nhiễm mỡ cấp thai kỳ.',
+      'Chấm dứt thai kỳ bắt buộc chỉ cân nhắc ≤ N3 khi TC ≥ 130 G/L. Nếu chuyển dạ: truyền tiểu cầu trong vòng 6h trước sinh, duy trì TC > 50 G/L (sinh thường) và > 75 G/L (mổ lấy thai).'
+    ]
+  },
+  {
+    id: 'thalassemia',
+    title: 'Thiếu máu tan máu (Thalassemia, G6PD...)',
+    section: 'Mục 5.5',
+    points: [
+      'Hct nền thấp → cô đặc máu khi Hct tăng 20% so với Hct nền; tổn thương tim/gan nhiều hơn.',
+      'SXHD / DHCB: truyền máu sớm duy trì Hct 25 – 30%; chọn NaCl 0,9% hoặc Ringer acetat do thường có tổn thương gan.',
+      'Sốc SXHD: truyền máu sớm khi Hct < 30% sau bù dịch chống sốc; sốc nặng tốc độ đầu 15–20 ml/kg/15–30 phút.'
+    ]
+  },
+  {
+    id: 'diabetes',
+    title: 'Đái tháo đường (ĐTĐ)',
+    section: 'Mục 5.7.1',
+    points: [
+      'Nguy cơ SXHD nặng tăng 2–4 lần; dễ nhiễm toan ceton (DKA) đồng thời.',
+      'Nhập viện: TẠM NGƯNG Metformin (toan lactic) và SGLT2i (toan ceton đường huyết bình thường). Chuyển Insulin tác dụng nhanh; đích đường huyết ICU 140–180 mg/dL (ADA 2025), ngoài ICU 140–200 mg/dL.',
+      'Bù dịch: Ưu tiên Ringer lactat hơn NaCl 0,9%; tránh Dextrose 5% trừ khi hạ đường huyết.'
+    ]
+  },
+  {
+    id: 'heart_disease',
+    title: 'Bệnh tim mạch mạn tính',
+    section: 'Mục 5.7.2',
+    points: [
+      'Thuốc chẹn beta che lấp nhịp nhanh bù trừ; Aspirin/Clopidogrel tăng xuất huyết; Spironolacton/ARNI tăng K+ nếu có AKI.',
+      'Bù dịch thận trọng bằng PLR hoặc test dịch ~5 ml/kg đánh giá lại mỗi 15–30 phút dưới hướng dẫn POCUS IVC.',
+      'Xem xét Dobutamin nếu sốc kèm EF giảm nặng (< 30%); tránh Noradrenalin đơn thuần.'
+    ]
+  },
+  {
+    id: 'ckd',
+    title: 'Bệnh thận mạn (CKD)',
+    section: 'Mục 5.7.3',
+    points: [
+      'CKD giai đoạn 3–5 tăng nguy cơ AKI gấp 3–5 lần; lưu ý Creatinin nền để đánh giá KDIGO 2012.',
+      'Bù dịch thận trọng TỐI ĐA 5 – 7 ml/kg/giờ (giảm hơn nữa nếu CKD giai đoạn 4–5); mục tiêu nước tiểu 0,5–1 ml/kg/h.',
+      'Tránh thuốc độc thận (Aminoglycosid, Amphotericin B, cản quang), chỉnh liều thuốc theo eGFR. BN chạy thận: tránh Heparin khi TC < 50 G/L.'
+    ]
+  }
+];

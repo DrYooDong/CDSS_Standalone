@@ -1,6 +1,6 @@
 /**
- * CliniPortal CDSS — Dengue Fluid & Shock Calculation Engine (Bộ Y Tế 2023)
- * Path: src/content/knowledge-vault/cdss/dengue/dengue-engine.ts
+ * CliniPortal CDSS — Dengue Fluid & Shock Calculation Engine (Bộ Y Tế 2026)
+ * Chuẩn hóa 100% theo Quyết định số 3848/QĐ-BYT ngày 08/12/2026 (thay thế QĐ 2760/QĐ-BYT năm 2023)
  */
 
 import {
@@ -14,6 +14,10 @@ import {
   NACProtocolResult,
   BranchDecisionResult,
   ABCSChecklist,
+  PerfusionIndexInterpretation,
+  PocusIvcInterpretation,
+  OutpatientOralPlan,
+  SpecialPopulationDirective,
   CDSSAlertItem,
   DengueCDSSPlan,
   Gender,
@@ -28,15 +32,18 @@ import {
   getCDCStandardWeight,
   DENGUE_FLUID_TEMPLATES,
   DENGUE_NURSING_CHECKLIST,
-  DENGUE_REFRACTORY_SCENARIOS,
   DENGUE_COLLOID_METADATA,
   DENGUE_COLLOID_TEMPLATES,
   DENGUE_DE_ESCALATION_CHECKLIST,
-  DENGUE_DISCONTINUATION_CHECKLIST
+  DENGUE_DISCONTINUATION_CHECKLIST,
+  DENGUE_DISCHARGE_CRITERIA
 } from './dengue-data';
 
 /**
- * Phân tầng lứa tuổi theo sinh lý SXHD
+ * Phân tầng lứa tuổi theo Mục 5.2 QĐ 3848/QĐ-BYT (2026):
+ * - Trẻ em: < 16 tuổi (nhóm < 13 tuổi áp dụng sơ đồ trẻ em PL 3, 6, 8)
+ * - Trẻ thiếu niên: từ đủ 13 đến dưới 16 tuổi (13–15 tuổi: PL 4, 7)
+ * - Người lớn: từ đủ 16 tuổi trở lên (PL 5, 9, 10)
  */
 export function classifyAgeGroup(ageYears: number): DengueAgeGroup {
   if (ageYears >= 16) return 'adult';
@@ -45,16 +52,89 @@ export function classifyAgeGroup(ageYears: number): DengueAgeGroup {
 }
 
 /**
- * Tính toán Cân Nặng Hiệu Chỉnh theo chuẩn CDC 2014 (Trẻ em) & Phụ lục 9 BYT (Người lớn)
- * - Người lớn (>= 16T):
- *   + BMI < 25 kg/m²: Dùng cân nặng thực tế.
- *   + BMI >= 25 kg/m²: Dùng cân nặng hiệu chỉnh:
- *     * IBW (Nữ): 45.5 + 0.91 x (chiều cao(cm) - 152.4)
- *     * IBW (Nam): 50.0 + 0.91 x (chiều cao(cm) - 152.4)
- *     * CN hiệu chỉnh = IBW + 0.4 x (CN thực - IBW)
- * - Trẻ em (< 16T):
- *   + Áp dụng Bảng CDC 2014 cho trẻ dư cân / béo phì (vượt quá 120% chuẩn tuổi CDC 2014).
- *   + Khuyến cáo ước tính cho những giờ đầu và nên đo CVP theo dõi khi bù dịch.
+ * Diễn giải Chỉ số tưới máu ngoại biên (PI — Phụ lục 14 QĐ 3848/QĐ-BYT 2026)
+ */
+export function interpretPerfusionIndex(pi?: number): PerfusionIndexInterpretation | undefined {
+  if (pi === undefined || pi === null || isNaN(pi) || pi < 0) return undefined;
+
+  if (pi < 0.5) {
+    return {
+      value: pi,
+      category: 'severe_shock',
+      label: 'Sốc nặng (PI < 0,5)',
+      action: 'Giảm tưới máu ngoại biên cực nặng. Khẩn trương đánh giá mạch trung tâm, xử trí theo phác đồ Sốc SXHD nặng và kiểm tra dạng sóng mạch SpO2.'
+    };
+  }
+  if (pi < 0.7) {
+    return {
+      value: pi,
+      category: 'shock',
+      label: 'Sốc SXHD (PI < 0,7)',
+      action: 'Tưới máu ngoại biên giảm mức sốc. Nếu đang ở nhóm DHCB kèm chi lạnh/hiệu áp ≤ 25 mmHg → xử trí ngay như Sốc SXHD.'
+    };
+  }
+  if (pi <= 1.4) {
+    return {
+      value: pi,
+      category: 'warning',
+      label: 'Giảm tưới máu, cảnh báo sốc (PI ≤ 1,4)',
+      action: 'Cảnh báo tiền sốc. Theo dõi sát độ ấm chi, CRT, mạch, HA và Hct mỗi 1–2 giờ; đánh giá đáp ứng bù dịch (PI tăng ≥ 10% sau test dịch/PLR).'
+    };
+  }
+  return {
+    value: pi,
+    category: 'normal',
+    label: 'Bình thường (PI > 1,4)',
+    action: 'Tưới máu ngoại biên tốt (bình thường trẻ em 1,5–4,5%; người lớn 2–10%). Tiếp tục theo dõi định kỳ kết hợp lâm sàng.'
+  };
+}
+
+/**
+ * Diễn giải Siêu âm tại giường POCUS Tĩnh mạch chủ dưới (IVC — Mục 3.3.1.4 & Phụ lục 13 QĐ 3848/QĐ-BYT 2026)
+ */
+export function interpretPocusIvc(status: DenguePatientInput['ivcStatus'] = 'unknown'): PocusIvcInterpretation {
+  switch (status) {
+    case 'collapsed':
+      return {
+        status: 'collapsed',
+        label: 'POCUS IVC: Thiếu dịch nội mạch',
+        criteriaAdult: 'Đường kính IVC < 1,5 cm (IVC/ĐMC bụng < 1)',
+        criteriaChild: 'Tỷ lệ IVC/ĐMC bụng < 0,8',
+        collapsibility: 'Chỉ số xẹp > 50% (IVC nhỏ, xẹp gần hoàn toàn cả 2 thì hô hấp)',
+        action: 'Bù dịch nhanh RL/NaCl 0,9% hoặc Cao phân tử theo phác đồ; nếu thất bại bù dịch xem xét Albumin 10%.'
+      };
+    case 'normal':
+      return {
+        status: 'normal',
+        label: 'POCUS IVC: Thể tích tuần hoàn bình thường',
+        criteriaAdult: 'Đường kính IVC 1,5 – 2,1 cm (IVC/ĐMC bụng 1 – 1,5)',
+        criteriaChild: 'Tỷ lệ IVC/ĐMC bụng 0,8 – 1,2',
+        collapsibility: 'Chỉ số xẹp 20% – 50%',
+        action: 'Truyền dịch duy trì theo bậc giảm hoặc xem xét ngưng dịch nếu lâm sàng ổn định. Nếu còn nghi thiếu dịch làm PLR / Test CPT 5 ml/kg/30ph.'
+      };
+    case 'distended':
+      return {
+        status: 'distended',
+        label: 'POCUS IVC: Dư dịch / Quá tải tuần hoàn',
+        criteriaAdult: 'Đường kính IVC > 2,1 cm (IVC/ĐMC bụng > 1,5)',
+        criteriaChild: 'Tỷ lệ IVC/ĐMC bụng > 1,2',
+        collapsibility: 'Chỉ số xẹp < 20% (IVC căng phồng cả 2 thì hô hấp)',
+        action: 'NGƯNG DỊCH ngay lập tức. Nếu còn sốc dùng Adrenalin/Noradrenalin; nếu phù phổi dùng Dobutamin 5–10 µg/kg/phút và Furosemid 0,5–1 mg/kg TM chậm.'
+      };
+    default:
+      return {
+        status: 'unknown',
+        label: 'Chưa khảo sát POCUS IVC',
+        criteriaAdult: 'Bình thường: 1,5–2,1 cm (IVC/Ao 1–1,5)',
+        criteriaChild: 'Bình thường: IVC/Ao 0,8–1,2',
+        collapsibility: 'Bình thường: xẹp 20%–50%',
+        action: 'Khuyến cáo thực hiện siêu âm POCUS IVC, phổi (B-line), tim và dịch ổ bụng (Phụ lục 13) đặc biệt ở trẻ nhũ nhi, béo phì, người cao tuổi hoặc sốc kéo dài.'
+      };
+  }
+}
+
+/**
+ * Tính toán Cân Nặng Hiệu Chỉnh theo Phụ lục 11 & Mục 5.4.2 QĐ 3848/QĐ-BYT (2026)
  */
 export function calculateWeightAdjustment(
   ageYears: number,
@@ -66,7 +146,7 @@ export function calculateWeightAdjustment(
   const isAdult = ageYears >= 16;
   const stdWeight = getCDCStandardWeight(Math.min(16, ageYears), gender);
 
-  // 0. PHỤ NỮ MANG THAI 3 THÁNG CUỐI — Áp dụng Mục C.2.6 (Trang 28 QĐ 2760/QĐ-BYT)
+  // 0. PHỤ NỮ MANG THAI 3 THÁNG CUỐI — Mục 5.4.2 QĐ 3848/QĐ-BYT (2026)
   if (isPregnant3rdTrimester && gender === 'female') {
     const effectiveHeight = heightCm && heightCm >= 100 ? heightCm : 155;
     const ibwRaw = 45.5 + 0.91 * (effectiveHeight - 152.4);
@@ -85,28 +165,24 @@ export function calculateWeightAdjustment(
       idealWeightKg: ibw,
       isAdultMethod: true,
       tableRoundedWeightKg: tableRounded,
-      formulaNote: `Phụ nữ mang thai 3 tháng cuối: Áp dụng Cân Nặng Hiệu Chỉnh theo Mục C.2.6 (Trang 28 QĐ 2760/BYT) với CN thực lúc nhập viện ${actualWeightKg} kg ➜ CN hiệu chỉnh = ${adjustedWeightKg} kg (IBW = ${ibw} kg).`,
-      warningText: `Cảnh báo PNCT 3 tháng cuối: Bắt buộc dùng Cân Nặng Hiệu Chỉnh ${adjustedWeightKg} kg để tính bù dịch chống sốc theo Mục C.2.6 BYT 2023 nhằm phòng ngừa quá tải tuần hoàn, phù phổi cấp và theo dõi sát tim thai.`
+      formulaNote: `PNCT 3 tháng cuối (Mục 5.4.2 QĐ 3848/BYT 2026): Dùng CN hiệu chỉnh từ CN thực lúc nhập viện (${actualWeightKg} kg) ➜ CN hiệu chỉnh = ${adjustedWeightKg} kg (IBW = ${ibw} kg).`,
+      warningText: `Phụ nữ mang thai 3 tháng cuối: Bắt buộc dùng Cân nặng hiệu chỉnh ${adjustedWeightKg} kg (tính từ CN thực lúc nhập viện) để chống sốc, theo dõi sát tim thai và hội chẩn Sản khoa.`
     };
   }
 
-  // 1. NGƯỜI LỚN (>= 16 TUỔI) — Áp dụng Phụ lục 9 QĐ 2760/QĐ-BYT
+  // 1. NGƯỜI LỚN (≥ 16 TUỔI) — Phụ lục 11 QĐ 3848/QĐ-BYT (2026)
   if (isAdult) {
     if (heightCm && heightCm >= 100) {
       const heightM = heightCm / 100;
       const bmi = Math.round((actualWeightKg / (heightM * heightM)) * 10) / 10;
       const isBmiOverweight = bmi >= 25.0;
 
-      // Công thức Phụ lục 9:
-      // Nam: 50.0 + 0.91 x (chiều cao (cm) - 152.4)
-      // Nữ:  45.5 + 0.91 x (chiều cao (cm) - 152.4)
       const ibwRaw = gender === 'male'
         ? 50.0 + 0.91 * (heightCm - 152.4)
         : 45.5 + 0.91 * (heightCm - 152.4);
       const ibw = Math.round(ibwRaw * 10) / 10;
 
       if (!isBmiOverweight) {
-        // a) BMI < 25 kg/m²: sử dụng CN thực
         return {
           actualWeightKg,
           standardWeightKg: ibw,
@@ -117,11 +193,9 @@ export function calculateWeightAdjustment(
           idealWeightKg: ibw,
           isAdultMethod: true,
           tableRoundedWeightKg: actualWeightKg,
-          formulaNote: `Người lớn BMI = ${bmi} kg/m² (< 25): Sử dụng cân nặng thực tế ${actualWeightKg} kg theo Phụ lục 9 QĐ 2760/BYT.`
+          formulaNote: `Người lớn BMI = ${bmi} kg/m² (< 25): Sử dụng cân nặng thực tế ${actualWeightKg} kg theo Phụ lục 11 QĐ 3848/BYT (2026).`
         };
       } else {
-        // b) BMI >= 25 kg/m²: sử dụng CN hiệu chỉnh
-        // CN hiệu chỉnh = CN lý tưởng + 0.4 x (CN thực - CN lý tưởng)
         const adjBwRaw = ibwRaw + 0.4 * (actualWeightKg - ibwRaw);
         const adjBw = Math.round(adjBwRaw * 10) / 10;
         const tableRounded = Math.round(Math.round(adjBwRaw * 10) / 10);
@@ -137,39 +211,37 @@ export function calculateWeightAdjustment(
           idealWeightKg: ibw,
           isAdultMethod: true,
           tableRoundedWeightKg: tableRounded,
-          formulaNote: `Người lớn BMI = ${bmi} kg/m² (≥ 25: Thừa cân/Béo phì) ➜ Dùng CN hiệu chỉnh Phụ lục 9 BYT: IBW = ${ibw} kg; CN hiệu chỉnh = ${adjustedWeightKg} kg (Bảng tra làm tròn: ${tableRounded} kg).`,
-          warningText: `Người lớn thể trọng lớn (BMI ${bmi} kg/m² ≥ 25): Bắt buộc dùng Cân Nặng Hiệu Chỉnh ${adjustedWeightKg} kg (Bảng tra làm tròn: ${tableRounded} kg) để tính dịch bù chống sốc. Phải giám sát chặt chẽ CVP, SpO2 và ran đáy phổi khi bù dịch.`
+          formulaNote: `Người lớn BMI = ${bmi} kg/m² (≥ 25: Thừa cân/Béo phì) ➜ CN hiệu chỉnh Phụ lục 11 QĐ 3848/BYT: IBW = ${ibw} kg; CN hiệu chỉnh = ${adjustedWeightKg} kg (Bảng tra làm tròn: ${tableRounded} kg).`,
+          warningText: `Người thừa cân/béo phì (BMI ${bmi} kg/m² ≥ 25): Dùng CN hiệu chỉnh ${adjustedWeightKg} kg cho dịch truyền, thuốc, chế phẩm máu và tính nước tiểu. Đánh giá lại sau giờ đầu bằng POCUS IVC hoặc CVP (Mục 5.6 & Phụ lục 11).`
         };
       }
     } else {
-      // Người lớn chưa có chiều cao -> nhắc nhở nhập chiều cao để tính BMI
       return {
         actualWeightKg,
         standardWeightKg: stdWeight,
         isObese: false,
         ratioToStandard: Math.round((actualWeightKg / stdWeight) * 100) / 100,
         adjustedWeightKg: actualWeightKg,
-        formulaNote: `Người lớn (≥ 16T): Chưa nhập chiều cao để tính BMI. Tạm dùng Cân nặng thực tế ${actualWeightKg} kg (Khuyến cáo nhập chiều cao để CDSS tính chính xác theo Phụ lục 9).`,
-        warningText: `Khuyến cáo: Người lớn cần nhập Chiều cao (cm) để xác định chỉ số BMI và tính Cân nặng hiệu chỉnh chính xác theo Phụ lục 9 QĐ 2760/BYT.`,
+        formulaNote: `Người lớn (≥ 16T): Chưa nhập chiều cao để tính BMI. Tạm dùng cân nặng thực ${actualWeightKg} kg (nhập chiều cao để tính CN hiệu chỉnh theo Phụ lục 11).`,
+        warningText: 'Khuyến cáo nhập Chiều cao (cm) cho người lớn để xác định BMI và cân nặng hiệu chỉnh theo Phụ lục 11 QĐ 3848/BYT.',
         isAdultMethod: true,
         tableRoundedWeightKg: actualWeightKg
       };
     }
   }
 
-  // 2. TRẺ EM (< 16 TUỔI) — Áp dụng Bảng CDC 2014 theo hướng dẫn Phụ lục 9
-  // Bảng 1: CÂN NẶNG HIỆU CHỈNH Ở TRẺ EM DƯ CÂN HOẶC BÉO PHÌ (dựa theo hướng dẫn của CDC 2014)
+  // 2. TRẺ EM (< 16 TUỔI) — Bảng CDC 2014 mức bách phân vị 50% (Phụ lục 11 QĐ 3848/QĐ-BYT 2026)
   const ratio = actualWeightKg / stdWeight;
-  const isObese = ratio > 1.20; // Vượt quá 120% cân nặng chuẩn theo tuổi CDC 2014
+  const isObese = ratio > 1.20;
 
   let adjustedWeightKg = actualWeightKg;
-  let formulaNote = `Trẻ em: Cân nặng thực tế ${actualWeightKg} kg (${Math.round(ratio * 100)}% so với chuẩn tuổi CDC 2014: ${stdWeight} kg, thể trạng bình thường).`;
+  let formulaNote = `Trẻ em: Cân nặng thực ${actualWeightKg} kg (${Math.round(ratio * 100)}% so với chuẩn tuổi CDC 2014: ${stdWeight} kg).`;
   let warningText: string | undefined = undefined;
 
   if (isObese) {
     adjustedWeightKg = stdWeight;
-    formulaNote = `Trẻ em dư cân/béo phì (${Math.round(ratio * 100)}% chuẩn tuổi): Áp dụng Cân nặng hiệu chỉnh theo Bảng CDC 2014 (${stdWeight} kg) cho những giờ đầu (Phụ lục 9 - QĐ 2760/QĐ-BYT).`;
-    warningText = `Cảnh báo: Trẻ thừa cân / béo phì (${actualWeightKg} kg = ${Math.round(ratio * 100)}% so với chuẩn CDC 2014 ${stdWeight} kg). Khuyến cáo áp dụng tính cân nặng bù dịch cho trẻ em dư cân, béo phì này chỉ ước tính cho những giờ đầu và nên đo áp lực tĩnh mạch trung tâm (CVP) để theo dõi trong khi bù dịch.`;
+    formulaNote = `Trẻ thừa cân/béo phì (${Math.round(ratio * 100)}% chuẩn tuổi): Dùng Cân nặng hiệu chỉnh CDC 2014 = ${stdWeight} kg (Phụ lục 11 QĐ 3848/BYT 2026).`;
+    warningText = `Trẻ thừa cân/béo phì (${actualWeightKg} kg = ${Math.round(ratio * 100)}% chuẩn CDC 2014 ${stdWeight} kg): Dùng CN hiệu chỉnh ${stdWeight} kg cho dịch truyền, thuốc, chế phẩm máu và tính nước tiểu. Đánh giá lại sau giờ đầu bằng POCUS IVC hoặc CVP (Phụ lục 11).`;
   }
 
   return {
@@ -191,7 +263,6 @@ export function calculateWeightAdjustment(
 function addHoursToTime(startTimeStr: string, hoursToAdd: number): string {
   const [hStr, mStr] = startTimeStr.split(':');
   let totalMinutes = (parseInt(hStr || '8', 10) * 60) + parseInt(mStr || '0', 10) + Math.round(hoursToAdd * 60);
-  // Normalize 24h
   totalMinutes = (totalMinutes % (24 * 60) + (24 * 60)) % (24 * 60);
   const newH = Math.floor(totalMinutes / 60);
   const newM = totalMinutes % 60;
@@ -199,7 +270,203 @@ function addHoursToTime(startTimeStr: string, hoursToAdd: number): string {
 }
 
 /**
- * Xác định loại dịch tinh thể chống sốc chuẩn theo tình trạng lâm sàng & tổn thương gan (QĐ 2760/QĐ-BYT)
+ * Tính nhu cầu dịch uống cơ bản (Mục 3.1.1 & 3.2.1.1) & liều Paracetamol (Mục 3.1.2) — QĐ 3848/QĐ-BYT (2026)
+ */
+export function calculateOutpatientOralPlan(
+  patient: DenguePatientInput,
+  effectiveWeightKg: number
+): OutpatientOralPlan {
+  const isAdult = patient.ageYears >= 16;
+  const w = effectiveWeightKg;
+  let basicNeedMlDay = 2500;
+
+  if (!isAdult) {
+    if (w < 10) {
+      basicNeedMlDay = Math.round(100 * w);
+    } else if (w <= 20) {
+      basicNeedMlDay = Math.round(1000 + 50 * (w - 10));
+    } else {
+      basicNeedMlDay = Math.round(1500 + 20 * (w - 20));
+    }
+  } else {
+    basicNeedMlDay = 2500;
+  }
+
+  const warningSignOralMlDay = Math.round(basicNeedMlDay * 1.5);
+
+  const paracetamolSingleMinMg = isAdult ? 500 : Math.round(10 * w);
+  const paracetamolSingleMaxMg = isAdult ? 1000 : Math.min(1000, Math.round(15 * w));
+  const paracetamolMaxDailyMg = isAdult ? 4000 : Math.min(4000, Math.round(60 * w));
+
+  const isLiverImpaired = !!(patient.liverEnzymesAST_ALT && patient.liverEnzymesAST_ALT >= 400);
+
+  const admissionTriggers: string[] = [];
+  if (patient.ageYears <= 1) admissionTriggers.push('Trẻ sơ sinh / nhũ nhi (≤ 12 tháng)');
+  if (patient.ageYears >= 60) admissionTriggers.push('Người cao tuổi (≥ 60 tuổi)');
+  if (patient.isPregnant3rdTrimester) admissionTriggers.push('Phụ nữ có thai');
+  if (patient.comorbidities?.diabetes) admissionTriggers.push('Bệnh nền Đái tháo đường');
+  if (patient.comorbidities?.heartDisease) admissionTriggers.push('Bệnh tim mạch mạn tính');
+  if (patient.comorbidities?.ckd) admissionTriggers.push('Bệnh thận mạn (CKD)');
+  if (patient.comorbidities?.thalassemia) admissionTriggers.push('Bệnh thiếu máu tan máu');
+
+  return {
+    basicNeedMlDay,
+    warningSignOralMlDay,
+    paracetamolSingleMinMg,
+    paracetamolSingleMaxMg,
+    paracetamolMaxDailyMg,
+    oralSummary: isAdult
+      ? `Người lớn ngoại trú: tối thiểu 2.000 – 2.500 ml/24 giờ (DHCB đường uống ~1,5 × NCCB ≈ ${warningSignOralMlDay.toLocaleString('vi-VN')} ml/24h). Khuyến khích Oresol áp lực thẩm thấu thấp, nước dừa, cam, chanh; tránh đồ uống màu đỏ/nâu.`
+      : `Trẻ em (${w} kg): Nhu cầu cơ bản (NCCB) = ${basicNeedMlDay.toLocaleString('vi-VN')} ml/24 giờ; DHCB đường uống (~1,5 × NCCB) ≈ ${warningSignOralMlDay.toLocaleString('vi-VN')} ml/24 giờ. Chia nhiều lần, uống Oresol áp lực thẩm thấu thấp; tránh thực phẩm màu nâu/đỏ.`,
+    paracetamolNote: isLiverImpaired
+      ? `CHÚ Ý: Men gan AST/ALT ${patient.liverEnzymesAST_ALT} U/L (≥ 400 U/L) → TRÁNH DÙNG Paracetamol (Mục 4.6.3); hạ sốt bằng lau mát nước ấm và nới lỏng quần áo.`
+      : `Chỉ dùng Paracetamol đơn chất khi sốt ≥ 38,5°C: ${paracetamolSingleMinMg} – ${paracetamolSingleMaxMg} mg/lần mỗi 4–6 giờ (tối đa ${paracetamolMaxDailyMg} mg/24 giờ). Tuyệt đối KHÔNG dùng Aspirin, Ibuprofen, Diclofenac, NSAIDs hay Corticoid.`,
+    admissionTriggers
+  };
+}
+
+/**
+ * Sinh hướng dẫn cá thể hóa cho Đối tượng đặc biệt & Bệnh nền (Mục 5.1 – 5.7 QĐ 3848/QĐ-BYT 2026)
+ */
+export function evaluateSpecialPopulations(
+  patient: DenguePatientInput,
+  weightResult: WeightCalculationResult
+): SpecialPopulationDirective[] {
+  const directives: SpecialPopulationDirective[] = [];
+
+  if (patient.ageYears <= 1) {
+    directives.push({
+      id: 'sp_infant',
+      title: 'Sơ sinh & Nhũ nhi (≤ 12 tháng tuổi)',
+      badge: 'Mục 5.1',
+      level: 'danger',
+      summary: 'Nguy cơ phát hiện sốc muộn, Hct nền thấp sinh lý (30–35%), dễ dư dịch và khó đo CVP.',
+      keyActions: [
+        'Bắt buộc nhập viện theo dõi sát; đánh giá mạch cánh tay khi kiểm tra mạch trung tâm.',
+        'Lưu ý Hct bình thường chỉ 30–35% do thiếu máu sinh lý (không đợi Hct > 40% mới nghĩ cô đặc máu).',
+        'Ưu tiên siêu âm POCUS IVC thay thế đo CVP; kiểm soát chặt tốc độ dịch để phòng suy hô hấp.'
+      ],
+      sectionRef: 'Mục 5.1 — QĐ 3848/QĐ-BYT (2026)'
+    });
+  }
+
+  if (patient.ageYears >= 60) {
+    directives.push({
+      id: 'sp_elderly',
+      title: 'Người cao tuổi (≥ 60 tuổi)',
+      badge: 'Mục 5.3',
+      level: 'danger',
+      summary: 'Tỷ lệ nhập viện và tử vong cao gấp 3–5 lần; triệu chứng không điển hình và nhịp tim không tăng bù trừ khi tụt HA.',
+      keyActions: [
+        'Chỉ định nhập viện sớm kể cả khi chưa có DHCB; hội chẩn đa chuyên khoa sớm.',
+        'NGƯNG ngay toàn bộ NSAID, Aspirin, Clopidogrel khi nghi SXHD; chỉ dùng Paracetamol hạ sốt.',
+        'Dễ quá tải dịch: theo dõi SpO2, ran phổi, tĩnh mạch cổ mỗi 2–4 giờ; xét nghiệm điện giải, urê, creatinin hàng ngày và chỉnh liều thuốc theo eGFR.'
+      ],
+      sectionRef: 'Mục 5.3 — QĐ 3848/QĐ-BYT (2026)'
+    });
+  }
+
+  if (patient.isPregnant3rdTrimester && patient.gender === 'female') {
+    directives.push({
+      id: 'sp_pregnant',
+      title: 'Phụ nữ mang thai (3 tháng cuối)',
+      badge: 'Mục 5.4',
+      level: 'danger',
+      summary: 'Hct sinh lý thấp (28–40%); dùng CN hiệu chỉnh từ CN thực lúc nhập viện; nguy cơ xuất huyết nặng khi chuyển dạ N3–N6.',
+      keyActions: [
+        'Nhập BV Sản / Sản Nhi / Đa khoa và hội chẩn Sản khoa; theo dõi sát tim thai, phân biệt với hội chứng HELLP và gan thoái hóa mỡ cấp.',
+        'SXHD không phải lý do chấm dứt thai kỳ; tránh khởi phát chuyển dạ/mổ lấy thai trong N3–N6 (chỉ chấm dứt bắt buộc ≤ N3 khi TC ≥ 130 G/L).',
+        'Nếu chuyển dạ: truyền tiểu cầu trong vòng 6 giờ trước sinh, duy trì TC > 50 G/L (sinh thường) và > 75 G/L (mổ lấy thai); mục tiêu Hct ≥ 35% khi XH nặng.'
+      ],
+      sectionRef: 'Mục 5.4 — QĐ 3848/QĐ-BYT (2026)'
+    });
+  }
+
+  if (patient.comorbidities?.thalassemia) {
+    directives.push({
+      id: 'sp_thalassemia',
+      title: 'Bệnh thiếu máu tan máu (Thalassemia / G6PD)',
+      badge: 'Mục 5.5',
+      level: 'danger',
+      summary: 'Hct nền thấp (cô đặc máu khi tăng 20% so với nền), tổn thương gan/cơ tim nhiều hơn và sốc thường nặng.',
+      keyActions: [
+        'Chọn dịch ban đầu là NaCl 0,9% hoặc Ringer acetat (thường có tổn thương gan kèm theo).',
+        'Truyền máu sớm: duy trì Hct 25–30% (SXHD/DHCB) và truyền máu sớm khi Hct < 30% sau chống sốc.',
+        'Trường hợp sốc nặng: tốc độ đầu 15–20 ml/kg/15–30 phút kèm theo dõi sát quá tải, suy hô hấp, POCUS IVC và men tim.'
+      ],
+      sectionRef: 'Mục 5.5 — QĐ 3848/QĐ-BYT (2026)'
+    });
+  }
+
+  if (weightResult.isObese && !patient.isPregnant3rdTrimester) {
+    directives.push({
+      id: 'sp_obese',
+      title: 'Thừa cân / Béo phì (Phụ lục 11)',
+      badge: 'Mục 5.6',
+      level: 'warning',
+      summary: `Đang áp dụng Cân nặng hiệu chỉnh ${weightResult.adjustedWeightKg} kg (thay vì ${weightResult.actualWeightKg} kg) cho dịch truyền, thuốc, chế phẩm máu và tính nước tiểu.`,
+      keyActions: [
+        'Đặt sonde tiểu sớm và tính lưu lượng nước tiểu theo cân nặng hiệu chỉnh.',
+        'Sử dụng POCUS đánh giá dịch ổ bụng/màng phổi, chức năng tim và biến thiên IVC ngay sau giờ đầu; cân nhắc đặt CVP.',
+        'Xem xét CPT hoặc Albumin sớm nếu phải truyền điện giải tốc độ cao hoặc kém đáp ứng; hỗ trợ hô hấp sớm.'
+      ],
+      sectionRef: 'Mục 5.6 & Phụ lục 11 — QĐ 3848/QĐ-BYT (2026)'
+    });
+  }
+
+  if (patient.comorbidities?.diabetes) {
+    directives.push({
+      id: 'sp_diabetes',
+      title: 'Bệnh nền Đái tháo đường (ĐTĐ)',
+      badge: 'Mục 5.7.1',
+      level: 'warning',
+      summary: 'Nguy cơ SXHD nặng tăng 2–4 lần; dễ rối loạn đường huyết nặng và nhiễm toan ceton (DKA) đồng thời.',
+      keyActions: [
+        'TẠM NGƯNG Metformin (nguy cơ toan lactic) và thuốc ức chế SGLT2 (nguy cơ DKA đường huyết bình thường) ngay khi nhập viện.',
+        'Chuyển Insulin điều chỉnh theo đường huyết thực tế; mục tiêu ICU 140–180 mg/dL (7,8–10 mmol/L; ADA 2025), ngoài ICU 140–200 mg/dL.',
+        'Bù dịch: Ưu tiên Ringer lactat hơn NaCl 0,9% (trừ khi tổn thương gan); TRÁNH Dextrose 5% trừ khi hạ đường huyết; theo dõi đường huyết mỗi 1–2h nếu DKA.'
+      ],
+      sectionRef: 'Mục 5.7.1 — QĐ 3848/QĐ-BYT (2026)'
+    });
+  }
+
+  if (patient.comorbidities?.heartDisease) {
+    directives.push({
+      id: 'sp_heart',
+      title: 'Bệnh tim mạch mạn tính / Suy tim',
+      badge: 'Mục 5.7.2',
+      level: 'danger',
+      summary: 'Chẹn beta che lấp mạch nhanh bù trừ; dễ phù phổi cấp khi bù dịch và giai đoạn tái hấp thu.',
+      keyActions: [
+        'Bù dịch mục tiêu chặt chẽ: dùng nghiệm pháp nâng chân thụ động (PLR) hoặc test dịch ~5 ml/kg, đánh giá lại mỗi 15–30 phút dưới hướng dẫn POCUS IVC.',
+        'Xem xét Dobutamin nếu sốc kèm EF giảm nặng (< 30%); tránh dùng Noradrenalin đơn thuần.',
+        'Lưu ý Aspirin/Clopidogrel tăng xuất huyết; Spironolacton/ARNI gây tăng K+ nếu kèm AKI; BNP/NT-proBNP tăng nền nên khó đánh giá quá tải cấp.'
+      ],
+      sectionRef: 'Mục 5.7.2 — QĐ 3848/QĐ-BYT (2026)'
+    });
+  }
+
+  if (patient.comorbidities?.ckd) {
+    directives.push({
+      id: 'sp_ckd',
+      title: 'Bệnh thận mạn (CKD)',
+      badge: 'Mục 5.7.3',
+      level: 'danger',
+      summary: 'CKD 3–5 tăng nguy cơ AKI gấp 3–5 lần; bắt buộc giới hạn tốc độ bù dịch tối đa 5–7 ml/kg/giờ.',
+      keyActions: [
+        'Bù dịch thận trọng: TỐI ĐA 5–7 ml/kg/giờ (giảm hơn nữa nếu CKD giai đoạn 4–5); cân bằng dịch vào-ra chính xác; mục tiêu nước tiểu 0,5–1 ml/kg/h.',
+        'Chỉnh liều mọi thuốc theo eGFR; tránh thuốc độc thận (Aminoglycosid, Amphotericin B, thuốc cản quang) và tránh HES.',
+        'Lọc máu cấp khi tăng K+ kháng trị, quá tải kháng lợi tiểu hoặc hội chứng urê máu nặng. BN lọc máu định kỳ: tránh Heparin khi tiểu cầu < 50 G/L.'
+      ],
+      sectionRef: 'Mục 5.7.3 — QĐ 3848/QĐ-BYT (2026)'
+    });
+  }
+
+  return directives;
+}
+
+/**
+ * Xác định loại dịch tinh thể chuẩn theo QĐ 3848/QĐ-BYT (2026)
  */
 export function resolveCrystalloidFluid(patient: DenguePatientInput): {
   id: 'ringer_lactate' | 'ringer_acetate' | 'nacl_09';
@@ -211,6 +478,7 @@ export function resolveCrystalloidFluid(patient: DenguePatientInput): {
     (patient.liverEnzymesAST_ALT && patient.liverEnzymesAST_ALT >= 400) ||
     patient.clinicalResponse === 'liver_failure'
   );
+  const isThalassemia = !!patient.comorbidities?.thalassemia;
 
   if (isLiverImpaired) {
     const isNaCl = patient.preferredFluid === 'nacl_09';
@@ -218,7 +486,16 @@ export function resolveCrystalloidFluid(patient: DenguePatientInput): {
       id: isNaCl ? 'nacl_09' : 'ringer_acetate',
       name: isNaCl ? 'Natri Clorid 0.9%' : 'Ringer Acetate',
       isContraindicatedRL: true,
-      reason: `Tổn thương gan cấp (AST/ALT ${patient.liverEnzymesAST_ALT || '≥ 400'} U/L): Chống chỉ định Ringer Lactate (tránh toan Lactic chuyển hóa tử vong). Dung dịch bắt buộc thay thế: Ringer Acetate hoặc NaCl 0.9% theo QĐ 2760/QĐ-BYT.`
+      reason: `Tổn thương gan mức độ trung bình/nặng (AST/ALT ${patient.liverEnzymesAST_ALT || '≥ 400'} U/L): Tránh dùng Ringer Lactat và Paracetamol theo Mục 4.6.3 QĐ 3848/BYT (2026). Ưu tiên Ringer Acetate hoặc NaCl 0.9%.`
+    };
+  }
+
+  if (isThalassemia && patient.preferredFluid === 'auto') {
+    return {
+      id: 'nacl_09',
+      name: 'Natri Clorid 0.9% (hoặc Ringer Acetate)',
+      isContraindicatedRL: true,
+      reason: 'Người bệnh thiếu máu tan máu / Thalassemia (Mục 5.5 QĐ 3848/BYT 2026): Lựa chọn ban đầu là NaCl 0.9% hoặc Ringer Acetate do thường kèm tổn thương gan.'
     };
   }
 
@@ -228,11 +505,19 @@ export function resolveCrystalloidFluid(patient: DenguePatientInput): {
   if (patient.preferredFluid === 'nacl_09') {
     return { id: 'nacl_09', name: 'Natri Clorid 0.9%', isContraindicatedRL: false };
   }
+  if (patient.comorbidities?.diabetes) {
+    return {
+      id: 'ringer_lactate',
+      name: 'Ringer Lactate (Ưu tiên cho ĐTĐ)',
+      isContraindicatedRL: false,
+      reason: 'Mục 5.7.1 QĐ 3848/BYT (2026): Ở người bệnh Đái tháo đường, ưu tiên Ringer Lactat hơn NaCl 0.9% và tránh Dextrose 5% trừ khi hạ đường huyết.'
+    };
+  }
   return { id: 'ringer_lactate', name: 'Ringer Lactate', isContraindicatedRL: false };
 }
 
 /**
- * Tính toán Bảng Kế Hoạch Cọc Dịch 4 Cột
+ * Tính toán Bảng Kế Hoạch Cọc Dịch 4 Cột (QĐ 3848/QĐ-BYT 2026)
  */
 export function calculateFluidSchedule(
   patient: DenguePatientInput,
@@ -257,43 +542,32 @@ export function calculateFluidSchedule(
   templates.forEach((tpl, idx) => {
     const duration = customDurations?.[idx] !== undefined ? customDurations[idx] : tpl.defaultDurationHours;
     const rate = customRates?.[idx] !== undefined ? customRates[idx] : tpl.defaultRateMlKgH;
-    
-    // Thể tích cần truyền trong cữ này (ml) = VTBI cài đặt máy
+
     const neededMl = Math.round(rate * effectiveWeightKg * duration);
     totalVolumeMl += neededMl;
     totalDurationHours += duration;
 
-    // Tốc độ truyền máy cài đặt (ml/h) theo máy Infusomat P (chuẩn 1 chữ số thập phân hoặc số nguyên):
     const pumpRateMlH = Math.round(rate * effectiveWeightKg * 10) / 10;
     const vtbiMl = neededMl;
-    // Chế độ giữ vein KVO tự động theo chuẩn Infusomat P (Ảnh 2):
-    // Khi tốc độ > 10 ml/h -> KVO = 3 ml/h; Khi tốc độ <= 10 ml/h -> KVO = 1 ml/h
     const kvoRateMlH = pumpRateMlH > 10 ? 3 : 1;
 
-    // Số giọt mỗi phút (khi chuyển sang chế độ truyền tự do / không dùng máy):
-    // Trẻ em / dây vi giọt nhi khoa: 60 giọt/ml (microdrip) => Số giọt/phút = Tốc độ ml/h
-    // Người lớn / dây truyền tiêu chuẩn: 20 giọt/ml (macrodrip) => Số giọt/phút = (Tốc độ ml/h * 20) / 60 = Tốc độ / 3
     const isPediatric = ageGroup === 'child';
     const dropsPerMin = isPediatric
       ? Math.round(pumpRateMlH)
       : Math.round(pumpRateMlH / 3);
 
-    // Tính mốc thời gian
     const endClock = addHoursToTime(currentClock, duration);
     const timeWindow = `${currentClock} - ${endClock} (${duration}h)`;
 
-    // Tính điều phối chai dịch tại cọc (loại 500ml)
     const existingFluidMl = carryingFluidMl;
     const deficitMl = Math.max(0, neededMl - existingFluidMl);
     const bottlesToHang = Math.ceil(deficitMl / 500);
     const addedFluidMl = bottlesToHang * 500;
     const totalAtPoleMl = existingFluidMl + addedFluidMl;
-    
-    // Dịch còn dư sau khi kết thúc cữ truyền chuyển sang cữ tiếp theo
+
     const remainingAfterStep = Math.max(0, totalAtPoleMl - neededMl);
     carryingFluidMl = remainingAfterStep;
 
-    // Tính số thứ tự chai và chuỗi y lệnh cách dùng EMR chuẩn hóa
     const newBottles: number[] = [];
     for (let b = 1; b <= bottlesToHang; b++) {
       newBottles.push(currentBottleIdx + b);
@@ -308,15 +582,15 @@ export function calculateFluidSchedule(
     } else if (bottlesToHang > 0) {
       bottlePrefix = `Chai ${newBottles.join(', ')}`;
     } else {
-      bottlePrefix = `Duy trì đường truyền`;
+      bottlePrefix = 'Duy trì đường truyền';
     }
 
     const isColloidStage = tpl.fluidKind === 'colloid' || tpl.stageName.includes('Cao Phân Tử') || tpl.stageName.includes('CPT');
-    const stageFluidName = isColloidStage ? 'Cao Phân Tử (Dextran 40 / 6% HES 200)' : fluidInfo.name;
-    const contraNote = (!isColloidStage && fluidInfo.isContraindicatedRL) ? ' - Cấm RL do men gan tăng' : '';
+    const stageFluidName = isColloidStage ? 'Cao Phân Tử (Ưu tiên Dextran 40 / 70 / Gelatin)' : fluidInfo.name;
+    const contraNote = (!isColloidStage && fluidInfo.isContraindicatedRL) ? ' - Tránh RL' : '';
     const emrOrderText = isColloidStage
-      ? `${bottlePrefix} Cao Phân Tử Dextran 40 / 6% HES 200 (TTM) tốc độ ${pumpRateMlH} ml/h (tổng dịch ~ ${rate}ml/kg/h x ${duration}h - CPT)`
-      : `${bottlePrefix} ${fluidInfo.name} (TTM) tốc độ ${pumpRateMlH} ml/h (tổng dịch ~ ${rate}ml/kg/h x ${duration}h${contraNote})`;
+      ? `${bottlePrefix} Cao Phân Tử Dextran 40/70 (TTM) tốc độ ${pumpRateMlH} ml/h (VTBI ${neededMl} ml ~ ${rate} ml/kg/h x ${duration}h)`
+      : `${bottlePrefix} ${fluidInfo.name} (TTM) tốc độ ${pumpRateMlH} ml/h (VTBI ${neededMl} ml ~ ${rate} ml/kg/h x ${duration}h${contraNote})`;
 
     prevRemainingMl = remainingAfterStep;
     prevBottleIdx = bottlesToHang > 0 ? currentBottleIdx : prevBottleIdx;
@@ -349,8 +623,7 @@ export function calculateFluidSchedule(
 }
 
 /**
- * Tính toán Bảng Kế Hoạch Cọc Dịch Cao Phân Tử (CPT) 4 Cột & Đếm Tích Lũy Liều An Toàn
- * Chuẩn hóa 100% theo Phụ lục 8, 10, 11, 16.1 & 18 - QĐ 2760/QĐ-BYT
+ * Tính toán Bảng Kế Hoạch Cọc Dịch Cao Phân Tử (CPT) & Đếm Tích Lũy An Toàn (QĐ 3848/QĐ-BYT 2026)
  */
 export function calculateColloidSchedule(
   patient: DenguePatientInput,
@@ -360,6 +633,7 @@ export function calculateColloidSchedule(
   customRates?: Record<number, number>
 ): ColloidPlanResult {
   const ageGroup = classifyAgeGroup(patient.ageYears);
+  const isAdult = ageGroup === 'adult';
   const templates = DENGUE_COLLOID_TEMPLATES[ageGroup];
   const meta = DENGUE_COLLOID_METADATA[selectedColloid] || DENGUE_COLLOID_METADATA.dextran40;
 
@@ -369,9 +643,11 @@ export function calculateColloidSchedule(
   let currentBottleIdx = 0;
   let prevRemainingMl = 0;
   let prevBottleIdx = 0;
-  const safeLimitVolumeMl = Math.round(60 * effectiveWeightKg); // Giới hạn an toàn 60 ml/kg theo BYT 2023
+  const safeLimitPerKg = isAdult ? 30 : 60; // QĐ 3848: NL xem xét Albumin khi tổng CPT >= 20-30 ml/kg; TE >= 40-60 ml/kg
+  const safeLimitVolumeMl = Math.round(safeLimitPerKg * effectiveWeightKg);
 
   const rows: ColloidScheduleRow[] = [];
+  const fluidInfo = resolveCrystalloidFluid(patient);
 
   templates.forEach((tpl, idx) => {
     const duration = customDurations?.[idx] !== undefined ? customDurations[idx] : tpl.defaultDurationHours;
@@ -383,9 +659,8 @@ export function calculateColloidSchedule(
     }
 
     const cumulativeColloidMlPerKg = Math.round((cumulativeColloidMl / effectiveWeightKg) * 10) / 10;
-    const exceedsThreshold = cumulativeColloidMlPerKg >= 60;
+    const exceedsThreshold = cumulativeColloidMlPerKg >= safeLimitPerKg;
 
-    // Tốc độ truyền máy cài đặt (ml/h) và Thể tích cài đặt máy VTBI (ml)
     const pumpRateMlH = Math.round(rate * effectiveWeightKg * 10) / 10;
     const vtbiMl = stepVolumeMl;
     const kvoRateMlH = pumpRateMlH > 10 ? 3 : 1;
@@ -406,7 +681,6 @@ export function calculateColloidSchedule(
     const remainingAfterStep = Math.max(0, totalAtPoleMl - stepVolumeMl);
     carryingFluidMl = remainingAfterStep;
 
-    // Tính số thứ tự chai và chuỗi y lệnh cách dùng EMR
     const newBottles: number[] = [];
     for (let b = 1; b <= bottlesToHang; b++) {
       newBottles.push(currentBottleIdx + b);
@@ -421,13 +695,12 @@ export function calculateColloidSchedule(
     } else if (bottlesToHang > 0) {
       bottlePrefix = `Chai ${newBottles.join(', ')}`;
     } else {
-      bottlePrefix = `Duy trì đường truyền`;
+      bottlePrefix = 'Duy trì đường truyền';
     }
 
-    const fluidInfo = resolveCrystalloidFluid(patient);
     const crystalloidName = fluidInfo.isContraindicatedRL ? 'Ringer Acetate / NaCl 0.9%' : 'Ringer Lactate / NaCl 0.9%';
     const fluidLabel = tpl.fluidKind === 'colloid' ? meta.shortName : (fluidInfo.isContraindicatedRL ? 'Ringer Acetate (Điện giải)' : 'Điện giải');
-    const emrOrderText = `${bottlePrefix} (TTM) tốc độ ${pumpRateMlH} ml/h (tổng dịch ~ ${rate}ml/kg/h x ${duration}h - ${fluidLabel})`;
+    const emrOrderText = `${bottlePrefix} (TTM) tốc độ ${pumpRateMlH} ml/h (VTBI ${stepVolumeMl} ml ~ ${rate} ml/kg/h x ${duration}h - ${fluidLabel})`;
 
     prevRemainingMl = remainingAfterStep;
     prevBottleIdx = bottlesToHang > 0 ? currentBottleIdx : prevBottleIdx;
@@ -459,7 +732,8 @@ export function calculateColloidSchedule(
   });
 
   const totalColloidMlPerKg = Math.round((cumulativeColloidMl / effectiveWeightKg) * 10) / 10;
-  const isOverLimit = totalColloidMlPerKg >= 60;
+  const isOverLimit = totalColloidMlPerKg >= safeLimitPerKg;
+  const lowAlbumin = patient.serumAlbuminGDl !== undefined && patient.serumAlbuminGDl <= 2.5;
   const remainingSafeMl = Math.max(0, safeLimitVolumeMl - cumulativeColloidMl);
 
   return {
@@ -471,13 +745,13 @@ export function calculateColloidSchedule(
     safeLimitVolumeMl,
     remainingSafeMl,
     isOverLimit,
-    albuminRecommended: isOverLimit,
+    albuminRecommended: isOverLimit || lowAlbumin,
     deEscalationCriteria: DENGUE_DE_ESCALATION_CHECKLIST
   };
 }
 
 /**
- * Đánh giá lưu đồ chọn thuốc vận mạch & inotrope theo Phụ lục 15 & 18 - QĐ 2760/QĐ-BYT
+ * Đánh giá lưu đồ 3 nhánh CVP / POCUS IVC & chọn thuốc vận mạch (Phụ lục 8 & 10 — QĐ 3848/QĐ-BYT 2026)
  */
 export function evaluateVasopressorAlgorithm(
   profile: HemodynamicProfile,
@@ -486,99 +760,121 @@ export function evaluateVasopressorAlgorithm(
 ): VasopressorDecisionResult {
   const isAdult = ageYears >= 16;
   const fluidTestMl = Math.round(5 * effectiveWeightKg);
+  const tier = profile.cvpTier || (profile.cvpLevel === 'high' ? 'high' : 'mid');
 
-  // 1. CVP <= 15 cmH2O: Chưa đủ tiền tải / thiếu dịch lòng mạch
-  if (profile.cvpLevel === 'low_normal') {
+  // NHÁNH 1: CVP < 10 cmH2O hoặc POCUS thiếu dịch (IVC nhỏ, xẹp > 50%)
+  if (tier === 'low') {
+    const cptMaxRate = isAdult ? 15 : 20;
+    const albText = isAdult
+      ? `Albumin 10–20% liều 1 g/kg (${Math.round(effectiveWeightKg)} g) truyền TM 4–6 giờ`
+      : `Albumin 10% (5–20 ml/kg/h; KHÔNG phối hợp cùng CPT)`;
     return {
-      primaryDrug: 'Chưa ưu tiên vận mạch — Cần Test dịch CPT trước',
-      primaryDose: 'Test dịch CPT: 5 ml/kg trong 30 phút',
-      primaryPumpRateMlH: `${Math.round(10 * effectiveWeightKg)} ml/h trong 30 phút`,
-      secondaryDrug: 'Cao Phân Tử 10 - 20 ml/kg/h',
-      fluidAction: `Bơm Test Dịch Cao Phân Tử ${fluidTestMl} ml (5 ml/kg) truyền tĩnh mạch nhanh trong 30 phút. Theo dõi sát ΔCVP và huyết áp.`,
-      clinicalRationale: 'CVP ≤ 15 cmH2O chứng tỏ thể tích lòng mạch còn thiếu hụt do thất thoát huyết tương liên tục. Dùng vận mạch đơn thuần khi chưa bù đủ dịch sẽ gây co mạch ngoại biên nặng, hoại tử chi và suy thận.',
+      primaryDrug: 'Bù dịch nội mạch (CPT hoặc Albumin — Chưa dùng vận mạch đơn thuần)',
+      primaryDose: isAdult ? 'CPT 10–15 ml/kg/h hoặc Albumin 10–20% (1 g/kg)' : 'CPT 10–20 ml/kg/h hoặc Albumin 10%',
+      primaryPumpRateMlH: `${Math.round(10 * effectiveWeightKg)} – ${Math.round(cptMaxRate * effectiveWeightKg)} ml/giờ`,
+      secondaryDrug: albText,
+      fluidAction: `Tiếp tục bù CPT 10–${cptMaxRate} ml/kg/h HOẶC chuyển ${albText} nếu Albumin ≤ 2,5 g/dL, ARDS hoặc tổng CPT đã cao (${isAdult ? '≥ 20–30' : '≥ 40–60'} ml/kg).`,
+      clinicalRationale: 'CVP < 10 cmH2O hoặc siêu âm POCUS IVC nhỏ và xẹp > 50% cả 2 thì hô hấp cho thấy thiếu hụt thể tích tuần hoàn thực sự. Cần phục hồi tiền tải trước bằng CPT hoặc Albumin (Phụ lục 8 & 10 QĐ 3848/BYT 2026).',
       fluidTestMl,
       monitoringDirectives: [
-        `Truyền test Cao phân tử ${fluidTestMl} ml trong 30 phút.`,
-        'Nếu ΔCVP tăng ≥ 5 cmH2O hoặc huyết áp cải thiện: tiếp tục truyền CPT 10 - 20 ml/kg/h.',
-        'Nếu tổng liều CPT ≥ 60 ml/kg mà còn sốc: xem xét bù Albumin 5% hoặc 10% (Trang 20 QĐ 2760).',
-        'Nếu ΔCVP tăng nhanh mà không cải thiện huyết áp: chuyển sang nhánh đánh giá suy tim / dọa phù phổi.'
+        'Không phối hợp Albumin 10% cùng lúc với dung dịch Cao phân tử (Mục 3.4.1.3).',
+        'Đánh giá lại lâm sàng, CRT/PI, Hct và Albumin máu mỗi 4–6 giờ.',
+        'Đảm bảo đã xử trí đầy đủ gói ABCD (toan máu, xuất huyết, hạ Ca++, hạ đường huyết, hạ Na+).'
       ]
     };
   }
 
-  // 2. CVP > 15 cmH2O
-  // Case A: Quá tải dịch / Co bóp cơ tim bình thường nhưng ứ trệ
+  // NHÁNH 2: CVP 10 - 15 cmH2O hoặc POCUS nghi thiếu dịch, không quá tải → PLR / Test CPT 5 ml/kg/30ph
+  if (tier === 'mid') {
+    return {
+      primaryDrug: 'Làm Nghiệm pháp PLR hoặc Test CPT 5 ml/kg/30 phút',
+      primaryDose: `Test CPT ${fluidTestMl} ml trong 30 phút (hoặc nâng chân thụ động PLR)`,
+      primaryPumpRateMlH: `${Math.round(10 * effectiveWeightKg)} ml/giờ trong 30 phút`,
+      secondaryDrug: isAdult ? 'Nếu đáp ứng: CPT 10–15 ml/kg/h hoặc Albumin 10–20%' : 'Nếu đáp ứng: tiếp tục bù dịch theo phác đồ',
+      fluidAction: `Thực hiện PLR hoặc bơm Test CPT ${fluidTestMl} ml (5 ml/kg) trong 30 phút. Đánh giá đáp ứng bù dịch: Cung lượng tim hoặc Chỉ số tưới máu ngoại biên PI TĂNG ≥ 10%.`,
+      clinicalRationale: 'CVP 10–15 cmH2O nằm vùng ranh giới. Theo QĐ 3848/QĐ-BYT (2026), cần đánh giá đáp ứng bù dịch động (PLR, Test CPT 5 ml/kg/30ph, PPV, SVV, VTI hoặc PI tăng ≥ 10%) trước khi nạp thêm dịch hay chuyển vận mạch.',
+      fluidTestMl,
+      monitoringDirectives: [
+        'Đáp ứng (+): Lâm sàng cải thiện, siêu âm cung lượng tim tăng ≥ 10% HOẶC chỉ số PI tăng ≥ 10% → Tiếp tục bù dịch.',
+        'Không đáp ứng / xuất hiện quá tải → Ngưng bù dịch, chuyển sang nhánh CVP > 15 cmH2O (Vận mạch / Dobutamin).',
+        'Theo dõi liên tục SpO2, ran đáy phổi và POCUS phổi (tìm B-line mới xuất hiện).'
+      ]
+    };
+  }
+
+  // NHÁNH 3: CVP > 15 cmH2O hoặc POCUS dư dịch (IVC căng phồng, xẹp < 20%)
+  // Case 3A: Phù phổi / Quá tải dịch
   if (profile.isOverloaded) {
     return {
-      primaryDrug: 'Dobutamin',
-      primaryDose: '3 - 10 µg/kg/phút',
-      primaryPumpRateMlH: '3 - 10 ml/giờ trên bơm tiêm điện 50ml',
-      secondaryDrug: 'Furosemide 0.5 - 1 mg/kg TM chậm',
-      fluidAction: 'NGƯNG DỊCH TRUYỀN TĨNH MẠCH NGAY LẬP TỨC. Nằm đầu cao 30 - 45°, thở NCPAP.',
-      clinicalRationale: 'CVP > 15 cmH2O kèm dấu hiệu quá tải tuần hoàn / phù phổi cấp. Bắt buộc ngưng nạp dịch và dùng Dobutamin để tăng co bóp cơ tim, giảm áp lực mao mạch phổi bít kết hợp lợi tiểu Furosemide.',
+      primaryDrug: 'Dobutamin (Tăng co bóp cơ tim)',
+      primaryDose: '5 – 10 µg/kg/phút',
+      primaryPumpRateMlH: '5 – 10 ml/giờ trên bơm tiêm điện 50ml',
+      secondaryDrug: `Furosemid 0,5 – 1 mg/kg TM chậm (${Math.round(0.5 * effectiveWeightKg)} – ${Math.round(effectiveWeightKg)} mg)`,
+      fluidAction: 'NGƯNG DỊCH TRUYỀN TĨNH MẠCH NGAY LẬP TỨC. Nằm đầu cao, thở NCPAP / thở máy.',
+      clinicalRationale: 'CVP > 15 cmH2O hoặc POCUS IVC căng phồng (< 20% xẹp) kèm dấu hiệu quá tải / phù phổi cấp (Phụ lục 8 & 10 QĐ 3848/BYT 2026). Ngưng dịch ngay, dùng Dobutamin 5–10 µg/kg/phút và lợi tiểu khi huyết áp cho phép.',
       fluidTestMl: 0,
       monitoringDirectives: [
-        'Ngưng hoàn toàn dịch truyền tĩnh mạch.',
-        'Bơm tiêm điện Dobutamin khởi đầu 3 - 5 ml/h, chỉnh liều mỗi 15 phút theo SpO2 và ran phổi.',
-        `Furosemide ${Math.round(0.5 * effectiveWeightKg)} - ${Math.round(1 * effectiveWeightKg)} mg TM chậm khi huyết áp tâm thu ổn định.`,
-        'Đo áp lực bàng quang gián tiếp đo áp lực ổ bụng; xem xét chọc giải áp màng bụng nếu áp lực > 27 cmH2O.'
+        'Ngưng dịch truyền hoàn toàn; nằm đầu cao 30–45°, khởi động NCPAP 4–6 cmH2O (tăng tới 8–10 cmH2O).',
+        'Nếu thất bại NCPAP + đặt NKQ: ưu tiên an thần bằng Ketamin tĩnh mạch (tránh Midazolam/Diazepam/Morphin).',
+        'Đo áp lực bàng quang nếu bụng căng chướng (> 27 cmH2O thất bại NCPAP → xem xét chọc dẫn lưu màng bụng).'
       ]
     };
   }
 
-  // Case B: Co bóp cơ tim giảm (Viêm cơ tim / Sốc tim Dengue)
-  if (profile.cardiacContractility === 'reduced') {
-    return {
-      primaryDrug: isAdult ? 'Dobutamin hoặc Noradrenalin' : 'Dopamin',
-      primaryDose: isAdult ? 'Dobutamin 5 - 10 µg/kg/phút' : 'Dopamin 5 - 10 µg/kg/phút',
-      primaryPumpRateMlH: '5 - 10 ml/giờ trên bơm tiêm điện 50ml',
-      secondaryDrug: 'Dobutamin 3 - 10 µg/kg/phút',
-      secondaryDose: '3 - 10 µg/kg/phút (phối hợp)',
-      secondaryPumpRateMlH: '3 - 10 ml/giờ',
-      rescueDrug: 'Adrenalin 0.05 - 0.3 µg/kg/phút (0.5 - 3 ml/giờ)',
-      fluidAction: 'Hạn chế dịch truyền tối đa. Không bolus dịch nhanh khi CVP > 15 cmH2O.',
-      clinicalRationale: 'Suy chức năng co bóp cơ tim trong sốc Dengue kéo dài hoặc viêm cơ tim Dengue. Ưu tiên Dopamin/Dobutamin để cải thiện cung lượng tim. Nếu vẫn trơ phối hợp Adrenalin cứu nguy.',
-      fluidTestMl: 0,
-      monitoringDirectives: [
-        'Theo dõi liên tục monitor ECG tìm rối loạn nhịp nhanh hoặc nhịp chậm.',
-        'Siêu âm tim tại giường đánh giá EF, đường kính thất trái và tràn dịch màng ngoài tim.',
-        'Nếu huyết áp vẫn kẹt sau khi tăng Dopamin đến 10 µg/kg/phút: phối hợp Adrenalin 0.05 - 0.3 µg/kg/phút.'
-      ]
-    };
-  }
-
-  // Case C: Giảm kháng lực mạch hệ thống (HA tâm trương tụt, sốc ấm)
+  // Case 3B: Sốc có giảm kháng lực mạch máu (Sốc ấm / HA tâm trương tụt)
   if (profile.vascularTone === 'low_warm_shock') {
-    const noraMaxMlH = isAdult ? 10 : 3;
+    const noraMaxDose = isAdult ? '2,0' : '1,0';
+    const noraMaxMlH = isAdult ? 20 : 10;
     return {
       primaryDrug: 'Noradrenalin',
-      primaryDose: isAdult ? '0.05 - 1.0 µg/kg/phút' : '0.05 - 0.3 µg/kg/phút',
-      primaryPumpRateMlH: `0.5 - ${noraMaxMlH} ml/giờ trên bơm tiêm điện 50ml`,
-      secondaryDrug: 'Dobutamin 3 - 10 µg/kg/phút (nếu kèm giảm co bóp cơ tim)',
-      fluidAction: 'Duy trì dịch truyền tốc độ an toàn theo dõi sát CVP và ScvO2.',
-      clinicalRationale: 'Sốc có biểu hiện giảm kháng lực mạch hệ thống (HA tâm trương tụt sâu, hiệu áp rộng, chi ấm). Noradrenalin là thuốc co mạch mạnh chọn lựa hàng đầu để phục hồi trương lực mạch và nâng MAP.',
+      primaryDose: `0,05 – ${noraMaxDose} µg/kg/phút`,
+      primaryPumpRateMlH: `0,5 – ${noraMaxMlH} ml/giờ trên bơm tiêm điện 50ml`,
+      secondaryDrug: profile.cardiacContractility === 'reduced' ? 'Dobutamin 5 – 10 µg/kg/phút (5–10 ml/giờ)' : undefined,
+      rescueDrug: 'Adrenalin 0,05 – 1 µg/kg/phút (0,5 – 10 ml/giờ)',
+      fluidAction: 'Ngưng nạp dịch nhanh khi CVP > 15 cmH2O / IVC căng phồng; đánh giá lại huyết động và cung lượng tim.',
+      clinicalRationale: 'CVP > 15 cmH2O kèm sốc giảm kháng lực mạch máu hệ thống (Phụ lục 8 & 10 QĐ 3848/BYT 2026). Noradrenalin là vận mạch co mạch ưu tiên để nâng MAP (người lớn tới 2 µg/kg/phút, trẻ em tới 1 µg/kg/phút).',
       fluidTestMl: 0,
       monitoringDirectives: [
-        'Bắt buộc truyền qua tĩnh mạch lớn hoặc catheter tĩnh mạch trung tâm tránh hoại tử mô do thoát mạch.',
-        'Mục tiêu MAP: Trẻ ≤ 1T ≥ 50, ≤ 10T ≥ 60, > 10T & Người lớn ≥ 65 mmHg.',
-        'Điều chỉnh tốc độ bơm mỗi 5 - 10 phút để đạt MAP đích.'
+        'Truyền qua tĩnh mạch lớn hoặc catheter tĩnh mạch trung tâm (đặt qua TM nền khuỷu tay dưới siêu âm).',
+        'Chỉnh liều mỗi 5–10 phút theo HAĐMXL, độ ấm chi, PI và nước tiểu.',
+        'Nếu EF giảm nặng (< 30%) ở bệnh nhân tim mạch: phối hợp Dobutamin, tránh Noradrenalin đơn thuần (Mục 5.7.2).'
       ]
     };
   }
 
-  // Case D: Mặc định khi CVP > 15 cmH2O
+  // Case 3C: Sốc giảm co bóp cơ tim / Viêm cơ tim / Sốc lạnh CVP > 15
+  if (profile.cardiacContractility === 'reduced') {
+    return {
+      primaryDrug: 'Adrenalin (hoặc phối hợp Dobutamin)',
+      primaryDose: 'Adrenalin 0,05 – 1 µg/kg/phút',
+      primaryPumpRateMlH: '0,5 – 10 ml/giờ trên bơm tiêm điện 50ml',
+      secondaryDrug: 'Dobutamin 5 – 10 µg/kg/phút',
+      secondaryDose: '5 – 10 µg/kg/phút (nếu EF giảm / phù phổi)',
+      secondaryPumpRateMlH: '5 – 10 ml/giờ',
+      rescueDrug: 'Milrinon / Hội chẩn ECMO nếu viêm cơ tim kháng trị (Mục 4.5)',
+      fluidAction: 'NGƯNG bolus dịch nhanh khi CVP > 15 cmH2O / IVC căng phồng.',
+      clinicalRationale: 'Sốc kèm giảm co bóp cơ tim / viêm cơ tim Dengue với tiền tải đầy (Mục 3.4 & 4.5 QĐ 3848/BYT 2026). Adrenalin (0,05–1 µg/kg/phút) và/hoặc Dobutamin (5–10 µg/kg/phút) giúp phục hồi cung lượng tim và huyết áp.',
+      fluidTestMl: 0,
+      monitoringDirectives: [
+        'Siêu âm tim POCUS đánh giá sức co bóp thất trái/phải và tràn dịch màng tim.',
+        'Theo dõi ECG liên tục, men tim (Troponin I, CK-MB, NT-proBNP), Lactat máu mỗi 2–4 giờ.',
+        'Xử trí đồng thời gói ABCD và xem xét hỗ trợ hô hấp sớm (đặt NKQ ưu tiên Ketamin).'
+      ]
+    };
+  }
+
+  // Case 3D: Mặc định CVP > 15 cmH2O & còn sốc (Phụ lục 8 & 10 QĐ 3848/BYT 2026)
   return {
-    primaryDrug: isAdult ? 'Noradrenalin' : 'Dopamin',
-    primaryDose: isAdult ? '0.05 - 0.3 µg/kg/phút' : '5 - 10 µg/kg/phút',
-    primaryPumpRateMlH: isAdult ? '0.5 - 3 ml/giờ' : '5 - 10 ml/giờ',
-    secondaryDrug: 'Dobutamin 3 - 10 µg/kg/phút',
-    fluidAction: 'Ngưng dịch nếu CVP tiếp tục tăng; đánh giá lại chức năng tim phổi.',
-    clinicalRationale: 'CVP > 15 cmH2O cho thấy tiền tải đã đầy. Cần hỗ trợ co bóp và trương lực mạch bằng vận mạch.',
+    primaryDrug: isAdult ? 'Noradrenalin hoặc Adrenalin' : 'Adrenalin hoặc Noradrenalin',
+    primaryDose: isAdult ? 'Noradrenalin 0,05–2 µg/kg/phút hoặc Adrenalin 0,05–1 µg/kg/phút' : 'Adrenalin 0,05–1 µg/kg/phút hoặc Noradrenalin 0,05–1 µg/kg/phút',
+    primaryPumpRateMlH: isAdult ? '0,5 – 20 ml/giờ (Nora) hoặc 0,5 – 10 ml/giờ (Adre)' : '0,5 – 10 ml/giờ trên bơm tiêm điện 50ml',
+    secondaryDrug: 'Dobutamin 5 – 10 µg/kg/phút (nếu có dấu hiệu quá tải/phù phổi hoặc giảm co bóp)',
+    fluidAction: 'NGƯNG dịch truyền (CVP > 15 cmH2O / POCUS IVC dư dịch). Khởi động vận mạch ngay, hội chẩn chuyên gia và tìm nguyên nhân sốc khác.',
+    clinicalRationale: 'Chuẩn Phụ lục 8 & 10 QĐ 3848/QĐ-BYT (2026): Khi CVP > 15 cmH2O hoặc POCUS dư dịch mà vẫn còn sốc, ngưng nạp thêm dịch và dùng ngay Adrenalin (0,05–1 µg/kg/phút) hoặc Noradrenalin (TE 0,05–1; NL 0,05–2 µg/kg/phút).',
     fluidTestMl: 0,
     monitoringDirectives: [
-      'Đo CVP mỗi 1 - 2 giờ.',
-      'Khí máu động mạch kiểm tra Lactate và thăng bằng toan kiềm.',
-      'Duy trì lượng nước tiểu ≥ 0.5 - 1 ml/kg/h.'
+      'Hội chẩn chuyên gia, xử trí gói ABCD, đo cung lượng tim và tầm soát nguyên nhân sốc khác (viêm cơ tim, sốc nhiễm khuẩn, xuất huyết ẩn).',
+      'Theo dõi HAĐMXL, ScvO2 (≥ 70%), Lactat máu và nước tiểu mỗi giờ.'
     ]
   };
 }
@@ -606,88 +902,85 @@ export function calculateDoseFromPumpRate(drugName: string, rateMlH: number): nu
 }
 
 /**
- * Tính liều Vận Mạch Dopamin, Noradrenalin, Dobutamin & Adrenalin Bơm Tiêm Điện 50ml
- * Chuẩn hóa 100% theo Phụ lục 15 & Phụ lục 18 - QĐ 2760/QĐ-BYT
+ * Tính liều Vận Mạch Bơm Tiêm Điện 50ml theo QĐ 3848/QĐ-BYT (2026)
  */
-export function calculateVasopressorDoses(effectiveWeightKg: number): {
+export function calculateVasopressorDoses(effectiveWeightKg: number, ageYears: number = 16): {
   dopamin: VasopressorDoseInfo;
   noradrenalin: VasopressorDoseInfo;
   dobutamin: VasopressorDoseInfo;
   adrenalin: VasopressorDoseInfo;
 } {
-  // 1. Dopamin: Tổng liều (mg) = 3 * Cân nặng (kg) pha đủ 50ml Glucose 5%
-  // 1 ml/h = 1 µg/kg/phút
-  const dopaminTotalMg = Math.round(3 * effectiveWeightKg * 10) / 10;
-  const dopamin: VasopressorDoseInfo = {
-    drugName: 'Dopamin',
+  const isAdult = ageYears >= 16;
+
+  // 1. Adrenalin: 0.3 * CN (mg) pha đủ 50ml -> 1 ml/h = 0.1 µg/kg/phút
+  const adrenalinTotalMg = Math.round(0.3 * effectiveWeightKg * 100) / 100;
+  const adrenalin: VasopressorDoseInfo = {
+    drugName: 'Adrenalin',
     patientWeightKg: effectiveWeightKg,
-    calculationFormula: 'Tổng liều Dopamin (mg) = 3 × Cân nặng (kg) pha đủ 50ml G5%',
-    totalMg: dopaminTotalMg,
-    diluentSolution: 'Glucose 5% hoặc NaCl 0.9%',
+    calculationFormula: 'Tổng liều Adrenalin (mg) = 0,3 × Cân nặng (kg) pha đủ 50ml G5%',
+    totalMg: adrenalinTotalMg,
+    diluentSolution: 'Glucose 5% vừa đủ 50ml',
     syringeVolumeMl: 50,
-    infusionEquivalent: 'Tốc độ 1 ml/giờ = Liều 1 µg/kg/phút',
-    standardDoseRange: '5 - 10 µg/kg/phút (tối đa 20 µg/kg/phút)',
-    recommendedPumpRateMlH: '5 - 10 ml/giờ trên bơm tiêm điện 50ml',
-    clinicalIndications: 'Thuốc vận mạch chọn lựa đầu tiên khi sốc kéo dài, sốc trơ dịch kèm CVP > 10 cmH2O hoặc %PPV/SVV < 15%.',
-    precautions: 'Không pha chung với dung dịch kiềm (Natri Bicarbonat). Theo dõi liên tục nhịp tim trên monitor, giảm liều khi loạn nhịp nhanh.'
+    infusionEquivalent: 'Tốc độ 1 ml/giờ = Liều 0,1 µg/kg/phút',
+    standardDoseRange: '0,05 – 1,0 µg/kg/phút (QĐ 3848/BYT 2026)',
+    recommendedPumpRateMlH: '0,5 – 10 ml/giờ trên bơm tiêm điện 50ml',
+    clinicalIndications: 'Thuốc vận mạch ưu tiên hàng đầu trong QĐ 3848/BYT 2026 khi CVP > 15 cmH2O hoặc POCUS dư dịch mà vẫn còn sốc (đặc biệt ở trẻ em hoặc kèm giảm co bóp cơ tim).',
+    precautions: 'Theo dõi ECG liên tục, đường huyết và Lactat máu (Adrenalin có thể làm tăng nhẹ Lactat và đường huyết).'
   };
 
-  // 2. Noradrenalin: Tổng liều (mg) = 0.3 * Cân nặng (kg) pha đủ 50ml Glucose 5%
-  // 1 ml/h = 0.1 µg/kg/phút
+  // 2. Noradrenalin: 0.3 * CN (mg) pha đủ 50ml -> 1 ml/h = 0.1 µg/kg/phút
   const noradrenalinTotalMg = Math.round(0.3 * effectiveWeightKg * 100) / 100;
   const noradrenalin: VasopressorDoseInfo = {
     drugName: 'Noradrenalin',
     patientWeightKg: effectiveWeightKg,
-    calculationFormula: 'Tổng liều Noradrenalin (mg) = 0.3 × Cân nặng (kg) pha đủ 50ml G5%',
+    calculationFormula: 'Tổng liều Noradrenalin (mg) = 0,3 × Cân nặng (kg) pha đủ 50ml G5%',
     totalMg: noradrenalinTotalMg,
     diluentSolution: 'Glucose 5% vừa đủ 50ml',
     syringeVolumeMl: 50,
-    infusionEquivalent: 'Tốc độ 1 ml/giờ = Liều 0.1 µg/kg/phút',
-    standardDoseRange: '0.05 - 1.0 µg/kg/phút (trẻ em: 0.05 - 0.3 µg/kg/phút)',
-    recommendedPumpRateMlH: '0.5 - 5 ml/giờ trên bơm tiêm điện 50ml (chỉnh theo MAP đích)',
-    clinicalIndications: 'Chỉ định khi sốc SXHD có giảm kháng lực mạch hệ thống (HA tâm trương tụt, sốc ấm) hoặc thất bại với Dopamin.',
-    precautions: 'Bắt buộc truyền qua tĩnh mạch lớn hoặc catheter tĩnh mạch trung tâm. Nguy cơ hoại tử mô nếu thoát mạch.'
+    infusionEquivalent: 'Tốc độ 1 ml/giờ = Liều 0,1 µg/kg/phút',
+    standardDoseRange: isAdult ? '0,05 – 2,0 µg/kg/phút (Người lớn — QĐ 3848/2026)' : '0,05 – 1,0 µg/kg/phút (Trẻ em — QĐ 3848/2026)',
+    recommendedPumpRateMlH: isAdult ? '0,5 – 20 ml/giờ trên bơm tiêm điện 50ml' : '0,5 – 10 ml/giờ trên bơm tiêm điện 50ml',
+    clinicalIndications: 'Thuốc co mạch ưu tiên theo QĐ 3848/BYT 2026 khi sốc kèm giảm kháng lực mạch máu hệ thống (CVP > 15 cmH2O / POCUS dư dịch).',
+    precautions: 'Truyền qua tĩnh mạch lớn hoặc catheter tĩnh mạch trung tâm (tránh thoát mạch gây hoại tử). Tránh dùng đơn thuần khi suy tim EF < 30%.'
   };
 
-  // 3. Dobutamin: Tổng liều (mg) = 3 * Cân nặng (kg) pha đủ 50ml Glucose 5%
-  // 1 ml/h = 1 µg/kg/phút
+  // 3. Dobutamin: 3 * CN (mg) pha đủ 50ml -> 1 ml/h = 1 µg/kg/phút
   const dobutaminTotalMg = Math.round(3 * effectiveWeightKg * 10) / 10;
   const dobutamin: VasopressorDoseInfo = {
     drugName: 'Dobutamin',
     patientWeightKg: effectiveWeightKg,
     calculationFormula: 'Tổng liều Dobutamin (mg) = 3 × Cân nặng (kg) pha đủ 50ml G5%',
     totalMg: dobutaminTotalMg,
-    diluentSolution: 'Glucose 5% hoặc NaCl 0.9%',
+    diluentSolution: 'Glucose 5% hoặc NaCl 0,9%',
     syringeVolumeMl: 50,
     infusionEquivalent: 'Tốc độ 1 ml/giờ = Liều 1 µg/kg/phút',
-    standardDoseRange: '3 - 10 µg/kg/phút (tối đa 15 µg/kg/phút)',
-    recommendedPumpRateMlH: '3 - 10 ml/giờ trên bơm tiêm điện 50ml',
-    clinicalIndications: 'Chỉ định khi suy tim cấp do quá tải dịch, phù phổi cấp hoặc sốc tim trơ Dopamin kèm CVP > 15 cmH2O.',
-    precautions: 'Có thể gây tụt huyết áp nếu chưa bù đủ thể tích tuần hoàn. Theo dõi SpO2 và nghe tim phổi.'
+    standardDoseRange: '5 – 10 µg/kg/phút (QĐ 3848/BYT 2026)',
+    recommendedPumpRateMlH: '5 – 10 ml/giờ trên bơm tiêm điện 50ml',
+    clinicalIndications: 'Chỉ định hàng đầu khi quá tải dịch, phù phổi cấp (kèm ngưng dịch), viêm cơ tim hoặc suy tim giảm EF (< 30%) với CVP > 15 cmH2O.',
+    precautions: 'Có thể gây giãn mạch hạ HA nếu thiếu dịch nội mạch. Luôn đánh giá POCUS IVC / CVP trước và trong khi truyền.'
   };
 
-  // 4. Adrenalin: Tổng liều (mg) = 0.3 * Cân nặng (kg) pha đủ 50ml Glucose 5%
-  // 1 ml/h = 0.1 µg/kg/phút
-  const adrenalinTotalMg = Math.round(0.3 * effectiveWeightKg * 100) / 100;
-  const adrenalin: VasopressorDoseInfo = {
-    drugName: 'Adrenalin',
+  // 4. Dopamin: 3 * CN (mg) pha đủ 50ml -> 1 ml/h = 1 µg/kg/phút (Legacy / Tham khảo bổ sung)
+  const dopaminTotalMg = Math.round(3 * effectiveWeightKg * 10) / 10;
+  const dopamin: VasopressorDoseInfo = {
+    drugName: 'Dopamin (Tham khảo / Phác đồ bổ sung)',
     patientWeightKg: effectiveWeightKg,
-    calculationFormula: 'Tổng liều Adrenalin (mg) = 0.3 × Cân nặng (kg) pha đủ 50ml G5%',
-    totalMg: adrenalinTotalMg,
-    diluentSolution: 'Glucose 5% vừa đủ 50ml',
+    calculationFormula: 'Tổng liều Dopamin (mg) = 3 × Cân nặng (kg) pha đủ 50ml G5%',
+    totalMg: dopaminTotalMg,
+    diluentSolution: 'Glucose 5% hoặc NaCl 0,9%',
     syringeVolumeMl: 50,
-    infusionEquivalent: 'Tốc độ 1 ml/giờ = Liều 0.1 µg/kg/phút',
-    standardDoseRange: '0.05 - 0.3 µg/kg/phút',
-    recommendedPumpRateMlH: '0.5 - 3 ml/giờ trên bơm tiêm điện 50ml',
-    clinicalIndications: 'Chỉ định khi sốc SXHD trơ Dopamin và Dobutamin kèm giảm sức co bóp cơ tim, nhịp chậm hoặc ngừng tuần hoàn.',
-    precautions: 'Theo dõi monitor liên tục; nguy cơ tăng đường huyết, toan lactic và loạn nhịp nhanh thất.'
+    infusionEquivalent: 'Tốc độ 1 ml/giờ = Liều 1 µg/kg/phút',
+    standardDoseRange: '5 – 10 µg/kg/phút',
+    recommendedPumpRateMlH: '5 – 10 ml/giờ trên bơm tiêm điện 50ml',
+    clinicalIndications: 'Lưu ý QĐ 3848/QĐ-BYT (2026): Phác đồ sốc nặng mới ưu tiên Adrenalin / Noradrenalin (khi sốc) và Dobutamin (khi phù phổi/quá tải) thay cho Dopamin.',
+    precautions: 'Không pha chung với dung dịch kiềm (Natri Bicarbonat). Dễ gây nhịp nhanh xoang và loạn nhịp.'
   };
 
   return { dopamin, noradrenalin, dobutamin, adrenalin };
 }
 
 /**
- * Tính toán chế phẩm máu & thuốc cầm máu (Phụ lục 17 - QĐ 2760/BYT)
+ * Tính toán chế phẩm máu & thuốc cầm máu (Mục 4.1.3 & Phụ lục 12 — QĐ 3848/QĐ-BYT 2026)
  */
 export function calculateBloodProducts(
   patient: DenguePatientInput,
@@ -702,80 +995,83 @@ export function calculateBloodProducts(
   const ffpMaxMl = Math.round(20 * effectiveWeightKg);
   const cryoBags = Math.max(1, Math.ceil(effectiveWeightKg / 6));
   const pltPacks = Math.max(1, Math.ceil(effectiveWeightKg / 5));
-  const pltApheresis = Math.max(1, Math.ceil(effectiveWeightKg / 10));
 
   const items: BloodProductItem[] = [
     {
       id: 'hcl',
-      productName: 'Khối Hồng Cầu Lắng (HCL)',
-      indication: 'Sốc không cải thiện sau bù dịch 40-60 ml/kg kèm Hct < 35% hoặc Hct giảm nhanh > 20% so với ban đầu, hoặc xuất huyết tiêu hóa / phủ tạng ồ ạt.',
-      doseFormula: '5 - 10 ml/kg truyền tĩnh mạch (chỉnh liều nâng Hct mục tiêu 35 - 40%)',
+      productName: 'Khối Hồng Cầu Lắng (HCL — Ưu tiên)',
+      indication: 'Hct ≤ 35% kèm sốc thất bại/đáp ứng kém với bù dịch ≥ 40 ml/kg; HOẶC Hct giảm nhanh > 20%; HOẶC Hct ≤ 40% kèm đang xuất huyết ồ ạt (Cập nhật 2026).',
+      doseFormula: isAdult ? '5 – 10 ml/kg (Người lớn: 250 – 500 ml) trong 1–2 giờ' : '5 – 10 ml/kg truyền trong 1–2 giờ',
       calculatedDose: isAdult
-        ? `${hclMinMl} - ${hclMaxMl} ml (~${Math.max(1, Math.round(hclMinMl / 250))} - ${Math.max(1, Math.ceil(hclMaxMl / 250))} túi 250ml)`
-        : `${hclMinMl} - ${hclMaxMl} ml (truyền máy / bơm tiêm điện)`,
-      thresholdMet: !!(patient.currentHctPercent && patient.currentHctPercent <= 35) || !!patient.massiveBleeding,
-      targetClinical: 'Duy trì Hct mục tiêu từ 35% đến 40%, cải thiện huyết động, chi ấm, mạch chậm lại.',
-      precautions: 'Song song truyền Cao phân tử 10 ml/kg/h để nâng huyết áp trong lúc chờ máu. Làm phản ứng chéo tại giường.'
+        ? `250 – 500 ml (theo CN: ${hclMinMl} – ${hclMaxMl} ml)`
+        : `${hclMinMl} – ${hclMaxMl} ml trong 1–2 giờ`,
+      thresholdMet: !!(patient.currentHctPercent && patient.currentHctPercent <= 35) || !!patient.massiveBleeding || !!(patient.massiveBleeding && patient.currentHctPercent && patient.currentHctPercent <= 40),
+      targetClinical: 'Cải thiện huyết động, nâng Hct ổn định (PNCT ≥ 35%; Thalassemia duy trì 25–30%).',
+      precautions: 'Song song truyền điện giải / CPT 10 ml/kg/h trong lúc chờ máu. Xác định nhóm máu và định chéo tại giường.'
     },
     {
       id: 'whole_blood',
-      productName: 'Máu Toàn Phần (Lấy < 7 ngày)',
-      indication: 'Chỉ định khi mất máu cấp khối lượng lớn hoặc khi không có sẵn hồng cầu lắng.',
-      doseFormula: '10 - 20 ml/kg truyền tĩnh mạch trong 1 - 2 giờ',
-      calculatedDose: `${wbMinMl} - ${wbMaxMl} ml`,
+      productName: 'Máu Toàn Phần Mới (< 7 ngày)',
+      indication: 'Dùng khi mất máu ồ ạt hoặc không có sẵn khối hồng cầu lắng.',
+      doseFormula: isAdult ? '10 – 20 ml/kg (Người lớn: 500 – 1000 ml) trong 1–2 giờ' : '10 – 20 ml/kg trong 1–2 giờ',
+      calculatedDose: isAdult ? `500 – 1.000 ml (theo CN: ${wbMinMl} – ${wbMaxMl} ml)` : `${wbMinMl} – ${wbMaxMl} ml`,
       thresholdMet: !!patient.massiveBleeding,
-      targetClinical: 'Bù thể tích tuần hoàn và phục hồi khả năng mang oxy.',
-      precautions: 'Ưu tiên dùng hồng cầu lắng kết hợp dịch tinh thể/cao phân tử để tránh quá tải tuần hoàn.'
+      targetClinical: 'Bù đồng thời hồng cầu và thể tích tuần hoàn.',
+      precautions: 'Ưu tiên Hồng cầu lắng hơn Máu toàn phần để giảm nguy cơ quá tải tuần hoàn.'
     },
     {
       id: 'ffp',
       productName: 'Huyết Tương Tươi Đông Lạnh (FFP)',
-      indication: 'Rối loạn đông máu nặng (PT hay aPTT > 1.5 lần chứng hoặc INR > 1.5) kèm xuất huyết nặng, hoặc chuẩn bị thủ thuật xâm lấn, hoặc truyền máu khối lượng lớn.',
-      doseFormula: '10 - 20 ml/kg truyền tĩnh mạch trong 2 - 4 giờ',
-      calculatedDose: `${ffpMinMl} - ${ffpMaxMl} ml (khoảng ${Math.ceil(ffpMinMl / 200)} - ${Math.ceil(ffpMaxMl / 200)} túi 200ml)`,
+      indication: 'Rối loạn đông máu nặng (PT > 2 lần bình thường hoặc INR > 1,5) kèm ≥ 1 tiêu chuẩn: Đang xuất huyết nặng | Chỉ định chọc màng phổi/màng bụng | Truyền máu ≥ 1/2 thể tích máu.',
+      doseFormula: isAdult ? '10 – 20 ml/kg/2–4h (Người lớn: 300 – 500 ml TTM 2–4 giờ)' : '10 – 20 ml/kg TTM trong 2–4 giờ',
+      calculatedDose: isAdult ? `300 – 500 ml TTM 2–4h (theo CN: ${ffpMinMl} – ${ffpMaxMl} ml)` : `${ffpMinMl} – ${ffpMaxMl} ml TTM 2–4 giờ`,
       thresholdMet: !!(patient.inrValue && patient.inrValue > 1.5),
-      targetClinical: 'Mục tiêu đạt PT/PTc < 1.5, phục hồi các yếu tố đông máu huyết tương.',
-      precautions: 'Rã đông đúng kỹ thuật ở 37°C và dùng ngay trong vòng 4 giờ.'
+      targetClinical: 'Điều chỉnh rối loạn đông máu nặng trước nội soi cầm máu / thủ thuật.',
+      precautions: 'Truyền ngay sau rã đông; theo dõi dấu hiệu quá tải thể tích.'
     },
     {
       id: 'cryo',
       productName: 'Kết Tủa Lạnh (Cryoprecipitate)',
-      indication: 'Xuất huyết nặng kèm Fibrinogen máu < 1.0 g/L.',
-      doseFormula: '1 túi / 6 kg cân nặng (mỗi túi chứa ~150 mg Fibrinogen)',
-      calculatedDose: `${cryoBags} túi kết tủa lạnh`,
+      indication: 'Đang xuất huyết nặng kèm Fibrinogen máu < 1,0 g/L.',
+      doseFormula: isAdult ? 'Người lớn: 5 – 10 túi TTM 2–4 giờ (1 túi chứa 150 mg Fibrinogen)' : '1 túi / 6 kg (1 túi chứa 150 mg Fibrinogen)',
+      calculatedDose: isAdult ? `5 – 10 túi TTM 2–4 giờ (theo CN: ${cryoBags} túi)` : `${cryoBags} túi kết tủa lạnh`,
       thresholdMet: !!(patient.fibrinogenGL && patient.fibrinogenGL < 1.0),
-      targetClinical: 'Mục tiêu đạt Fibrinogen > 1.0 g/L.',
-      precautions: 'Truyền nhanh ngay sau khi rã đông.'
+      targetClinical: 'Nâng Fibrinogen máu ≥ 1,0 g/L.',
+      precautions: 'Truyền nhanh bằng bộ dây truyền máu mới.'
     },
     {
       id: 'platelets',
-      productName: 'Khối Tiểu Cầu (Tiểu cầu đậm đặc / Gạn tách)',
-      indication: 'Tiểu cầu < 50.000/mm³ kèm xuất huyết nặng hoặc chuẩn bị chọc màng phổi/bụng; hoặc Tiểu cầu < 5.000/mm³ dù chưa chảy máu.',
-      doseFormula: '1 đơn vị đậm đặc / 5 kg hoặc 1 đơn vị gạn tách (chiết tách) / 10 kg',
-      calculatedDose: `${pltPacks} đơn vị đậm đặc (hoặc ${pltApheresis} khối tiểu cầu chiết tách)`,
+      productName: 'Khối Tiểu Cầu (Gạn Tách / Pool Lọc Bạch Cầu)',
+      indication: 'TC < 50 G/L kèm đang xuất huyết nặng hoặc chọc màng phổi/bụng; HOẶC TC < 5 G/L (xem xét theo ca: trước phẫu thuật, thủ thuật xâm lấn, đang dùng chống đông).',
+      doseFormula: isAdult
+        ? '1 đơn vị gạn tách 250–300 ml (≥ 3,0×10¹¹) hoặc 1 đơn vị pool lọc BC 250 ml (có thể dùng pool 150 ml ≥ 1,4×10¹¹)'
+        : '1 đơn vị điều chế từ 250 ml MTP (≥ 0,35×10¹¹)/5 kg (không vượt quá liều người lớn; ưu tiên pool 40/80/120 ml)',
+      calculatedDose: isAdult
+        ? '1 đơn vị KTC gạn tách 250–300 ml hoặc 1 đv pool lọc BC 250 ml'
+        : `${pltPacks} đv từ 250 ml MTP (không vượt liều người lớn)`,
       thresholdMet: !!(patient.plateletsCount && (patient.plateletsCount < 5000 || (patient.massiveBleeding && patient.plateletsCount < 50000))),
-      targetClinical: 'Mục tiêu TC > 50.000/mm³ khi đang xuất huyết nặng; TC > 30.000/mm³ khi làm thủ thuật.',
-      precautions: 'Không truyền tiểu cầu dự phòng khi chưa có xuất huyết nặng (trừ khi TC < 5.000/mm³). Không dùng màng lọc bạch cầu chuẩn cho tiểu cầu.'
+      targetClinical: 'Mục tiêu là KIỂM SOÁT CHẢY MÁU (đánh giá sau 1h và/hoặc 24h, tính CCI), không nhằm đưa TC về bình thường.',
+      precautions: 'Truyền ngay khi nhận chế phẩm qua bộ dây truyền máu mới, KHÔNG làm ấm; truyền trong 30–60 phút (không quá 4 giờ/đơn vị).'
     },
     {
       id: 'ppi_omeprazole',
-      productName: 'Thuốc Ức Chế Bơm Proton (Omeprazole / Pantoprazole)',
-      indication: 'Nghi ngờ hoặc có xuất huyết tiêu hóa trên, loét dạ dày - tá tràng hoặc sốc SXHD kéo dài.',
-      doseFormula: isAdult ? 'Bolus 80 mg TM, sau đó 40 mg mỗi 12 giờ x 3 ngày' : '1 mg/kg/ngày tiêm tĩnh mạch chậm',
-      calculatedDose: isAdult ? '80 mg TM bolus, sau đó 40 mg q12h' : `${Math.round(1 * effectiveWeightKg)} mg tiêm tĩnh mạch chậm`,
-      thresholdMet: true,
-      targetClinical: 'Nâng pH dạ dày > 6.0 giúp ổn định cục máu đông.',
-      precautions: 'Không đặt sonde dạ dày qua đường mũi; nếu cần chỉ đặt qua đường MIỆNG.'
+      productName: 'Thuốc Ức Chế Bơm Proton (Omeprazol / Pantoprazol / Esomeprazol)',
+      indication: 'Xuất huyết tiêu hóa trên nặng hoặc nghi ngờ viêm loét dạ dày – tá tràng (Mục 4.1.3 & Phụ lục 12).',
+      doseFormula: isAdult ? 'Omeprazol 40 mg × 2 lần/ngày TTM (hoặc Pantoprazol, Esomeprazol)' : 'Omeprazol 1 mg/kg × 2 lần/ngày TTM',
+      calculatedDose: isAdult ? '40 mg × 2 lần/ngày truyền tĩnh mạch' : `${Math.round(effectiveWeightKg)} mg × 2 lần/ngày truyền tĩnh mạch`,
+      thresholdMet: !!patient.massiveBleeding,
+      targetClinical: 'Ổn định cục máu đông niêm mạc dạ dày – tá tràng.',
+      precautions: 'Ngưng ăn uống đường miệng; tránh đặt ống thông dạ dày (nếu XHTH ồ ạt chỉ đặt qua đường MIỆNG). Hội chẩn nội soi cầm máu → thất bại xem xét DSA nút mạch hoặc phẫu thuật.'
     },
     {
       id: 'vitamin_k1',
-      productName: 'Vitamin K1 (Phytomenadione)',
-      indication: 'Sốt xuất huyết Dengue có tổn thương gan nặng, suy gan cấp hoặc kéo dài thời gian đông máu.',
-      doseFormula: '1 mg/kg tiêm tĩnh mạch chậm, tối đa 20 mg/ngày',
-      calculatedDose: `${Math.min(20, Math.round(1 * effectiveWeightKg))} mg tĩnh mạch chậm`,
-      thresholdMet: !!(patient.liverEnzymesAST_ALT && patient.liverEnzymesAST_ALT >= 400),
-      targetClinical: 'Hỗ trợ tổng hợp các yếu tố đông máu phụ thuộc vitamin K tại gan (II, VII, IX, X).',
-      precautions: 'Tiêm tĩnh mạch thật chậm; tránh tiêm bắp do nguy cơ tụ máu lớn.'
+      productName: 'Vitamin K1 (Phytomenadione) — Cập Nhật Liều Tối Đa 2026',
+      indication: 'Xuất huyết nặng có rối loạn đông máu hoặc tổn thương gan nặng / suy gan cấp (Mục 4.1.3 & 4.6.3).',
+      doseFormula: '1 mg/kg/ngày tiêm TM chậm (TỐI ĐA 10 mg/ngày; Người lớn 10 mg/ngày) × 3 ngày',
+      calculatedDose: isAdult ? '10 mg/ngày tiêm TM chậm × 3 ngày' : `${Math.min(10, Math.round(effectiveWeightKg))} mg/ngày tiêm TM chậm × 3 ngày`,
+      thresholdMet: !!(patient.liverEnzymesAST_ALT && patient.liverEnzymesAST_ALT >= 400) || !!(patient.inrValue && patient.inrValue > 1.5),
+      targetClinical: 'Phục hồi tổng hợp các yếu tố đông máu phụ thuộc Vitamin K tại gan.',
+      precautions: 'Tiêm tĩnh mạch chậm; tuyệt đối không tiêm bắp. (QĐ 3848/2026 giới hạn tối đa 10 mg/ngày).'
     }
   ];
 
@@ -783,12 +1079,13 @@ export function calculateBloodProducts(
 }
 
 /**
- * Tính liều bù Albumin theo công thức Bộ Y Tế (Trang 20 - QĐ 2760)
+ * Tính liều bù Albumin theo Mục 3.4.1.3 (Trẻ em) & Mục 3.4.2 (Người lớn) — QĐ 3848/QĐ-BYT (2026)
  */
 export function calculateAlbuminDose(
   effectiveWeightKg: number,
   currentAlbuminGDl: number = 2.0,
-  targetAlbuminGDl: number = 3.5
+  targetAlbuminGDl: number = 3.5,
+  ageYears: number = 10
 ): {
   albuminGrams: number;
   vials20Percent50ml: number;
@@ -797,11 +1094,14 @@ export function calculateAlbuminDose(
   infusionRateMlH: string;
   indicationNotes: string;
 } {
+  const isAdult = ageYears >= 16;
   const diff = Math.max(0, targetAlbuminGDl - currentAlbuminGDl);
-  // Liều Albumin (g) = [nồng độ cần đạt (g/dl) - nồng độ hiện tại (g/dl)] x (0.8 x Cân nặng kg)
-  const albuminGrams = diff > 0 ? Math.round(diff * 0.8 * effectiveWeightKg * 10) / 10 : 0;
-  // Mỗi lọ Albumin 20% 50ml chứa 10g Albumin
-  const vials20Percent50ml = diff > 0 ? Math.max(1, Math.ceil(albuminGrams / 10)) : 0;
+
+  // Trẻ em: [Albumin đích - hiện tại] x (0.8 x CN); Người lớn: 1 g/kg trong 4-6h
+  const childGrams = diff > 0 ? Math.round(diff * 0.8 * effectiveWeightKg * 10) / 10 : 0;
+  const adultGrams = Math.round(1 * effectiveWeightKg * 10) / 10;
+  const albuminGrams = isAdult ? adultGrams : childGrams;
+  const vials20Percent50ml = albuminGrams > 0 ? Math.max(1, Math.ceil(albuminGrams / 10)) : 0;
 
   const minRateMlH = Math.round(5 * effectiveWeightKg);
   const maxRateMlH = Math.round(20 * effectiveWeightKg);
@@ -809,15 +1109,19 @@ export function calculateAlbuminDose(
   return {
     albuminGrams,
     vials20Percent50ml,
-    preparation5Percent: `Pha Albumin 5%: 1 lọ Albumin 20% 50ml + 150ml NaCl 0.9% = 200ml Albumin 5% (Cần ${vials20Percent50ml} lọ)`,
-    preparation10Percent: `Pha Albumin 10%: 1 lọ Albumin 20% 50ml + 50ml NaCl 0.9% = 100ml Albumin 10% (Cần ${vials20Percent50ml} lọ)`,
-    infusionRateMlH: `${minRateMlH} - ${maxRateMlH} ml/giờ (Tổng tốc độ dịch gồm CPT và Albumin ≤ 20 ml/kg/h)`,
-    indicationNotes: 'Chỉ định khi tổng CPT ≥ 60 ml/kg và đang chống sốc CPT ≥ 5-10 ml/kg/h kèm Albumin < 2.5 g/dL hoặc bệnh nhân suy gan, suy thận, ARDS. Ở người lớn: Chỉ định liều Albumin 1 g/kg truyền tĩnh mạch trong 4 - 6 giờ (Phụ lục 18 - QĐ 2760/BYT).'
+    preparation5Percent: `Pha Albumin 5%: 1 lọ Albumin 20% 50ml + 150ml NaCl 0,9% = 200ml (Cần ${vials20Percent50ml} lọ 20% 50ml)`,
+    preparation10Percent: `Pha Albumin 10% (chuẩn TE QĐ 3848): 1 lọ Albumin 20% 50ml + 50ml NaCl 0,9% = 100ml (Cần ${vials20Percent50ml} lọ 20% 50ml)`,
+    infusionRateMlH: isAdult
+      ? `Người lớn: Truyền ${adultGrams} g (1 g/kg) Albumin 10–20% tĩnh mạch trong 4 – 6 giờ`
+      : `Trẻ em: ${minRateMlH} – ${maxRateMlH} ml/giờ (5 – 20 ml/kg/h tùy huyết động; KHÔNG phối hợp cùng CPT)`,
+    indicationNotes: isAdult
+      ? 'Mục 3.4.2 QĐ 3848/BYT (2026): Xem xét Albumin 10–20% (1 g/kg trong 4–6h) khi Albumin máu ≤ 2,5 g/dL kèm suy gan nặng/suy thận/ARDS HOẶC tổng CPT ≥ 20–30 ml/kg mà huyết động chưa ổn định. Albumin 20% chỉ dùng khi đang sốc nặng và theo dõi sát quá tải.'
+      : 'Mục 3.4.1.3 QĐ 3848/BYT (2026): Chỉ định Albumin 10% khi Albumin < 2,5 g/dL, ARDS, hoặc tổng CPT ≥ 40–60 ml/kg còn sốc. LƯU Ý BẮT BUỘC: Dùng Albumin 10% KHÔNG phối hợp cùng CPT; kiểm tra lại Albumin máu sau 4–6 giờ.'
   };
 }
 
 /**
- * Tính phác đồ N-Acetylcysteine (NAC) 4 pha theo Phụ lục 26 - QĐ 2760/BYT
+ * Tính phác đồ N-Acetylcysteine (NAC) theo Bảng 3 Mốc Cân Nặng (Mục 4.6.3 — QĐ 3848/QĐ-BYT 2026)
  */
 export function calculateNACProtocol(
   patient: DenguePatientInput,
@@ -830,44 +1134,68 @@ export function calculateNACProtocol(
   const p1Mg = Math.round(150 * effectiveWeightKg);
   const p2Mg = Math.round(50 * effectiveWeightKg);
   const p3Mg = Math.round(100 * effectiveWeightKg);
-  const p4MgH = Math.round(6.25 * effectiveWeightKg * 10) / 10;
+  const p4DailyMg = Math.round(100 * effectiveWeightKg);
+
+  let weightTierLabel = '';
+  let vol1 = 200;
+  let vol2 = 500;
+  let vol3 = 1000;
+
+  if (effectiveWeightKg <= 20) {
+    weightTierLabel = 'Nhóm cân nặng 5 – 20 kg (Pha theo ml/kg)';
+    vol1 = Math.round(3 * effectiveWeightKg);
+    vol2 = Math.round(7 * effectiveWeightKg);
+    vol3 = Math.round(14 * effectiveWeightKg);
+  } else if (effectiveWeightKg <= 40) {
+    weightTierLabel = 'Nhóm cân nặng 21 – 40 kg (100 / 250 / 500 ml)';
+    vol1 = 100;
+    vol2 = 250;
+    vol3 = 500;
+  } else {
+    weightTierLabel = 'Nhóm cân nặng ≥ 41 kg (200 / 500 / 1000 ml)';
+    vol1 = 200;
+    vol2 = 500;
+    vol3 = 1000;
+  }
+
+  const diluentChoice = 'Nước cất, NaCl 0,45% hoặc Dextrose 5%';
 
   const phases: NACDosingPhase[] = [
     {
       phase: 1,
-      phaseName: 'Pha 1: Liều Tấn Công (Giờ 1)',
+      phaseName: 'Liều bắt đầu (Trong 1 giờ)',
       doseMgKg: 150,
       infusionTimeHours: 1,
-      diluent: 'Glucose 5% hoặc NaCl 0.9% 200ml',
+      diluent: `${vol1} ml (${diluentChoice})`,
       totalMg: p1Mg,
-      pumpRateMlH: '200 ml/h trong 1 giờ'
+      pumpRateMlH: `${vol1} ml/giờ trong 1 giờ`
     },
     {
       phase: 2,
-      phaseName: 'Pha 2: Duy trì bước 1 (4 giờ tiếp theo)',
+      phaseName: 'Liều thứ hai (Trong 4 giờ)',
       doseMgKg: 50,
       infusionTimeHours: 4,
-      diluent: 'Glucose 5% hoặc NaCl 0.9% 500ml',
+      diluent: `${vol2} ml (${diluentChoice})`,
       totalMg: p2Mg,
-      pumpRateMlH: '125 ml/h trong 4 giờ'
+      pumpRateMlH: `${Math.round((vol2 / 4) * 10) / 10} ml/giờ trong 4 giờ`
     },
     {
       phase: 3,
-      phaseName: 'Pha 3: Duy trì bước 2 (16 giờ tiếp theo)',
+      phaseName: 'Liều thứ ba (Trong 16 giờ)',
       doseMgKg: 100,
       infusionTimeHours: 16,
-      diluent: 'Glucose 5% hoặc NaCl 0.9% 1000ml',
+      diluent: `${vol3} ml (${diluentChoice})`,
       totalMg: p3Mg,
-      pumpRateMlH: '62.5 ml/h trong 16 giờ'
+      pumpRateMlH: `${Math.round((vol3 / 16) * 10) / 10} ml/giờ trong 16 giờ`
     },
     {
       phase: 4,
-      phaseName: 'Pha 4: Duy trì liên tục (48 - 72 giờ)',
-      doseMgKg: 6.25, // mg/kg/h
+      phaseName: 'Duy trì tiếp theo (48 – 72 giờ)',
+      doseMgKg: 100, // 100 mg/kg/ngày theo Mục 4.6.3 QĐ 3848
       infusionTimeHours: 48,
-      diluent: 'Bơm tiêm điện hoặc chai truyền liên tục',
-      totalMg: Math.round(p4MgH * 48),
-      pumpRateMlH: `${p4MgH} mg/giờ (chỉnh theo nồng độ pha)`
+      diluent: 'Truyền tĩnh mạch liên tục (100 mg/kg/ngày)',
+      totalMg: p4DailyMg,
+      pumpRateMlH: `${p4DailyMg} mg/ngày (~${Math.round((p4DailyMg / 24) * 10) / 10} mg/giờ) trong 48–72 giờ`
     }
   ];
 
@@ -875,61 +1203,108 @@ export function calculateNACProtocol(
     indicated: isSevere || isModerate,
     severityLevel: isSevere ? 'acute_liver_failure' : isModerate ? 'severe_hepatitis' : 'normal',
     astAltVal: astAlt,
+    weightTierLabel,
     summary: isSevere
-      ? `AST/ALT ${astAlt} U/L: Tổn thương gan cấp mức độ Nặng / Suy gan cấp. Bắt buộc kích hoạt phác đồ N-Acetylcysteine tĩnh mạch 4 pha và TUYỆT ĐỐI TRÁNH Ringer Lactate & Paracetamol.`
+      ? `AST/ALT ${astAlt} U/L: Tổn thương gan nặng / Suy gan cấp (Mục 4.6.3 QĐ 3848/2026). TRÁNH Ringer Lactat & Paracetamol; dùng NaCl 0,9% hoặc Ringer acetat; cân nhắc NAC tĩnh mạch (${weightTierLabel}).`
       : isModerate
-      ? `AST/ALT ${astAlt} U/L: Tổn thương gan trung bình. Dùng NaCl 0.9% hoặc Ringer Acetate, tránh thuốc độc gan.`
-      : 'Men gan trong giới hạn theo dõi.',
+      ? `AST/ALT ${astAlt} U/L: Tổn thương gan mức trung bình (400 – <1000 U/L). Nhập viện, TRÁNH Ringer Lactat & Paracetamol; ưu tiên NaCl 0,9% hoặc Ringer acetat.`
+      : `Men gan trong giới hạn theo dõi (${weightTierLabel} nếu cần NAC).`,
     phases,
     precautions: [
-      'Chống chỉ định tuyệt đối Ringer Lactate: Gan suy không chuyển hóa được lactate dẫn đến toan lactic mất bù.',
-      'Cấm dùng Paracetamol; hạ nhiệt bằng lau mát nước ấm.',
-      'Cảnh báo phản ứng phản vệ với N-Acetylcysteine; chống chỉ định ở bệnh nhân thiếu men G6PD.',
-      'Xem xét Lọc máu liên tục (CVVHDF) và Thay huyết tương (TPE) nếu không cải thiện sau 24 - 48 giờ.'
+      'Dung môi pha loãng NAC chuẩn QĐ 3848/2026: Nước cất, NaCl 0,45% hoặc Dextrose 5% (không dùng NaCl 0,9% để pha bảng 3 mức).',
+      'Khi suy gan cấp không do ngộ độc paracetamol có thể dùng liều 100 mg/kg/ngày TTM trực tiếp.',
+      'Phối hợp Vitamin K1 tối đa 10 mg/ngày × 3 ngày, Lactulose + Rifaximin nếu có bệnh não gan; theo dõi NH3, Lactat, đường huyết, đông máu mỗi 4–6 giờ.',
+      'Xem xét CVVHDF khi suy đa cơ quan / thất bại nội khoa; Thay huyết tương thể tích cao nếu thất bại CVVHDF hoặc diễn tiến nhanh.'
     ]
   };
 }
 
 /**
- * Tính toán Gói Kiểm Soát Toàn Diện ABCS (Phụ lục 16.2 & 18)
+ * Tính toán Gói Điều Trị ABCD Phân Tầng Trẻ Em (Mục 4.4.1) & Người Lớn (Mục 4.4.2) — QĐ 3848/QĐ-BYT (2026)
  */
 export function calculateABCSChecklist(
   patient: DenguePatientInput,
   effectiveWeightKg: number
 ): ABCSChecklist {
+  const isAdult = patient.ageYears >= 16;
+  const hclDose = isAdult
+    ? `250 – 500 ml (theo CN: ${Math.round(5 * effectiveWeightKg)} – ${Math.round(10 * effectiveWeightKg)} ml)`
+    : `${Math.round(5 * effectiveWeightKg)} – ${Math.round(10 * effectiveWeightKg)} ml`;
+
+  if (isAdult) {
+    // Mục 4.4.2 — Ở người lớn (Cập nhật mới BICAR-ICU & ADA 2025 trong QĐ 3848/BYT 2026)
+    return {
+      protocolLabel: 'Phác đồ ABCD Người Lớn (≥ 16T — Mục 4.4.2 QĐ 3848/BYT 2026)',
+      acidosis: {
+        title: 'A — Toan Chuyển Hóa Nặng (BICAR-ICU)',
+        criteria: 'pH < 7,2 và HCO3⁻ < 10 mmol/L kèm Tổn thương thận cấp (AKI)',
+        action: 'Natri Bicarbonat 4,2% liều 125 – 250 ml (62,5 – 125 mmol) truyền TM trong 30 phút. Kiểm tra lại khí máu sau truyền, mục tiêu pH ≥ 7,3; tổng liều KHÔNG quá 1.000 ml (500 mmol)/24 giờ. Đồng thời đảm bảo thông khí và điều trị sốc.'
+      },
+      bleeding: {
+        title: 'B — Xuất Huyết Nặng & Ẩn (Phụ lục 12)',
+        criteria: 'Hct ≤ 35% hoặc giảm > 20% kèm sốc, HOẶC Hct ≤ 40% đang xuất huyết ồ ạt',
+        action: `Truyền Hồng cầu lắng ${hclDose} trong 1–2 giờ song song điện giải/CPT. FFP 300–500 ml nếu PT > 2 lần hoặc INR > 1,5; Kết tủa lạnh 5–10 túi nếu Fibrinogen < 1 g/L; Vitamin K1 10 mg/ngày × 3 ngày; Omeprazol 40 mg × 2 lần/ngày TTM.`
+      },
+      calcium: {
+        title: 'C — Hạ Calci Máu (Người Lớn)',
+        criteria: 'Calci ion hóa < 1,0 mmol/L hoặc có triệu chứng hạ calci',
+        action: 'Calci Clorid 10% liều 10 – 20 ml (1 – 2 g) pha loãng trong Glucose 5% hoặc NaCl 0,9% 10–20 ml, tiêm TM chậm trên 10 phút, theo dõi thoát mạch (có thể thay bằng Calci Gluconat 10% 20 – 30 ml).'
+      },
+      sugar: {
+        title: 'D — Hạ Đường Huyết (ADA 2025)',
+        criteria: 'Đường huyết < 70 mg/dL (< 3,9 mmol/L)',
+        action: 'Truyền nhanh Glucose 10% hoặc 30% liều 15 – 25 g glucose, kiểm tra lại đường huyết sau 15 phút, sau đó truyền duy trì glucose; mục tiêu đường huyết 140 – 180 mg/dL (7,8 – 10 mmol/L).'
+      },
+      hyponatremia: {
+        title: 'Na⁺ — Hạ Natri Máu Nặng (Mục 4.4.2)',
+        criteria: 'Natri máu < 125 mmol/L kèm rối loạn tri giác',
+        action: 'NaCl 3% TTM tốc độ tăng Natri máu 1 – 2 mmol/L/giờ trong 1–2 giờ đầu hoặc tới khi cải thiện triệu chứng thần kinh. KHÔNG tăng quá 10 – 12 mmol/L/24 giờ (≤ 8 mmol/L/24h nếu nguy cơ cao hủy myelin do thẩm thấu).'
+      }
+    };
+  }
+
+  // Mục 4.4.1 — Ở trẻ em (< 16T — QĐ 3848/BYT 2026)
   const bicarbMl = Math.round(2 * effectiveWeightKg);
-  const hclDose = `${Math.round(5 * effectiveWeightKg)} - ${Math.round(10 * effectiveWeightKg)} ml`;
-  const calciumMl = Math.min(10, Math.max(0.5, Math.round(0.15 * effectiveWeightKg * 10) / 10));
-  const dextroseMl = Math.round(1.5 * effectiveWeightKg);
+  const calciumMin = Math.min(5, Math.max(0.5, Math.round(0.1 * effectiveWeightKg * 10) / 10));
+  const calciumMax = Math.min(5, Math.max(1, Math.round(0.2 * effectiveWeightKg * 10) / 10));
+  const dexMin = Math.round(1 * effectiveWeightKg);
+  const dexMax = Math.round(2 * effectiveWeightKg);
+  const nacl3Ml = Math.round(4 * effectiveWeightKg);
 
   return {
+    protocolLabel: 'Phác đồ ABCD Trẻ Em (< 16T — Mục 4.4.1 QĐ 3848/BYT 2026)',
     acidosis: {
-      title: 'A — Acidosis (Toan Hóa Máu Chuyển Hóa)',
-      criteria: 'pH < 7.35 và/hoặc HCO3⁻ < 17 mEq/L (hoặc BE < -5)',
-      action: `Natri Bicarbonate 4.2% liều 2 ml/kg tĩnh mạch chậm: Tiêm ${bicarbMl} ml TM chậm trong 10-15 phút. Không tiêm cùng đường truyền với Calci hay Dopamin.`
+      title: 'A — Toan Chuyển Hóa (Trẻ Em)',
+      criteria: 'pH < 7,35 và/hoặc HCO3⁻ < 17 mmol/L',
+      action: `Natri Bicarbonat 4,2% liều 2 ml/kg (${bicarbMl} ml) tiêm tĩnh mạch chậm. Không truyền chung đường dây với Calci hay thuốc vận mạch.`
     },
     bleeding: {
-      title: 'B — Bleeding (Xuất Huyết Nặng & Ẩn)',
-      criteria: 'Hct < 35% hoặc giảm nhanh > 20% kèm sốc, hoặc xuất huyết tiêu hóa / phủ tạng',
-      action: `Truyền Hồng cầu lắng 5 - 10 ml/kg (${hclDose}) trong 1-2 giờ. Song song truyền CPT 10 ml/kg/h. Bù HTĐL nếu INR > 1.5, Kết tủa lạnh nếu Fibrinogen < 1 g/L.`
+      title: 'B — Xuất Huyết Nặng & Ẩn (Phụ lục 12)',
+      criteria: 'Hct ≤ 35% hoặc giảm > 20% kèm sốc, HOẶC Hct ≤ 40% đang xuất huyết ồ ạt',
+      action: `Truyền Hồng cầu lắng 5 – 10 ml/kg (${hclDose}) trong 1–2 giờ song song CPT 10 ml/kg/h. FFP 10–20 ml/kg nếu PT > 2 lần hoặc INR > 1,5; Vitamin K1 ${Math.min(10, Math.round(effectiveWeightKg))} mg/ngày (tối đa 10 mg) × 3 ngày; Omeprazol ${Math.round(effectiveWeightKg)} mg × 2 lần/ngày TTM.`
     },
     calcium: {
-      title: 'C — Calcium (Hạ Canxi Máu)',
-      criteria: 'Canxi ion hóa (Ca++) < 1.0 mmol/L',
-      action: `Calci Clorua 10% 0.1 - 0.2 ml/kg: Lấy ${calciumMl} ml Calci Clorua 10% pha loãng trong 15 ml Glucose 5% tiêm tĩnh mạch chậm trong 5 - 10 phút trên monitor.`
+      title: 'C — Hạ Calci Máu (Trẻ Em)',
+      criteria: 'Calci ion hóa < 1,0 mmol/L',
+      action: `Calci Clorid 10% liều 0,1 – 0,2 ml/kg (tối đa 2 – 5 ml/liều): Lấy ${calciumMin} – ${calciumMax} ml pha loãng trong 10 – 20 ml Dextrose 5%, tiêm TM chậm 5 – 10 phút trên monitor.`
     },
     sugar: {
-      title: 'S — Sugar (Hạ Đường Huyết)',
-      criteria: 'Glucose máu < 40 mg/dL (hoặc < 2.2 mmol/L)',
+      title: 'D — Hạ Đường Huyết (Trẻ Em)',
+      criteria: 'Đường huyết < 40 mg/dL (< 2,2 mmol/L)',
       action: patient.ageYears < 1
-        ? `Dextrose 10% liều 2 ml/kg: Tiêm ${Math.round(2 * effectiveWeightKg)} ml Dextrose 10% TM chậm.`
-        : `Dextrose 30% liều 1 - 2 ml/kg: Tiêm ${dextroseMl} ml Dextrose 30% TM chậm, sau đó duy trì truyền Glucose 5-10%.`
+        ? `Trẻ < 1 tuổi: Dextrose 10% liều 2 ml/kg (${dexMax} ml) tiêm tĩnh mạch chậm.`
+        : `Dextrose 30% liều 1 – 2 ml/kg (${dexMin} – ${dexMax} ml) tiêm tĩnh mạch chậm, kiểm tra lại đường huyết và duy trì.`
+    },
+    hyponatremia: {
+      title: 'Na⁺ — Hạ Natri Máu Nặng (Mục 4.4.1)',
+      criteria: 'Natri máu < 125 mmol/L kèm rối loạn tri giác',
+      action: `Natri Clorid 3% liều 4 ml/kg (${nacl3Ml} ml) truyền tĩnh mạch trong 30 phút, lặp lại khi cần và theo dõi điện giải đồ.`
     }
   };
 }
 
 /**
- * Phân tích và quyết định nhánh xử trí lâm sàng khi không đáp ứng
+ * Phân tích và quyết định nhánh xử trí lâm sàng theo QĐ 3848/QĐ-BYT (2026)
  */
 export function calculateBranchDecision(
   patient: DenguePatientInput,
@@ -939,8 +1314,11 @@ export function calculateBranchDecision(
   const currentHct = patient.currentHctPercent;
   const baselineHct = patient.baselineHctPercent || (isAdult ? (patient.gender === 'male' ? 43 : 38) : 38);
   const response = patient.clinicalResponse || 'good';
+  const lowPI = patient.perfusionIndex !== undefined && patient.perfusionIndex < 0.7;
+  const highCRT = patient.crtSeconds !== undefined && patient.crtSeconds >= 3;
+  const narrowPP25 = patient.pulsePressureMmHg !== undefined && patient.pulsePressureMmHg <= 25;
 
-  // 1. Nhánh Xuất Huyết Mất Máu Cấp
+  // 1. Nhánh Xuất Huyết Mất Máu Cấp (Phụ lục 12)
   const isBleedingSuspicion =
     patient.massiveBleeding ||
     (currentHct !== undefined && (currentHct <= 35 || (baselineHct - currentHct) / baselineHct > 0.2));
@@ -948,109 +1326,127 @@ export function calculateBranchDecision(
   if (isBleedingSuspicion && (patient.severity === 'shock' || patient.severity === 'severe_shock' || response === 'refractory' || response === 'worsened')) {
     return {
       branchType: 'blood',
-      title: 'NHÁNH XỬ TRÍ XUẤT HUYẾT NẶNG & MẤT MÁU CẤP (Phụ Lục 17)',
-      recommendedFluid: 'Hồng Cầu Lắng (5 - 10 ml/kg) + Song song Cao Phân Tử 10 ml/kg/h',
+      title: 'NHÁNH XỬ TRÍ XUẤT HUYẾT NẶNG & MẤT MÁU CẤP (Phụ Lục 12 — QĐ 3848/2026)',
+      recommendedFluid: 'Hồng Cầu Lắng 5–10 ml/kg (ưu tiên) + Song song điện giải / CPT 10 ml/kg/h',
       rateMlKgH: 10,
       durationHours: 2,
-      reasoning: `Bệnh nhân sốc không cải thiện với Hct tụt (${currentHct || '< 35'}%), nghi ngờ xuất huyết tiêu hóa hoặc xuất huyết phủ tạng ẩn. Không thể bù bằng dịch tinh thể đơn thuần.`,
+      reasoning: `Người bệnh sốc không cải thiện kèm Hct thấp (${currentHct ?? '< 35'}%) hoặc xuất huyết ồ ạt. Cần ngưng ăn uống, lập 2 đường truyền, truyền HCL khẩn và hội chẩn nội soi cầm máu (DSA/phẫu thuật nếu thất bại).`,
       warnings: [
-        'Bắt buộc thăm dò trực tràng, kiểm tra dịch hút dạ dày qua đường MIỆNG.',
-        'Truyền HCL 5-10 ml/kg kết hợp CPT 10 ml/kg/h trong lúc chờ máu.',
-        'Bổ sung Omeprazole 1 mg/kg TM và Vitamin K1 nếu có bệnh gan.'
+        'Tránh đặt ống thông dạ dày (nếu XHTH ồ ạt chỉ đặt qua đường MIỆNG).',
+        'Omeprazol TTM (TE 1 mg/kg × 2/ngày; NL 40 mg × 2/ngày) + Vitamin K1 tối đa 10 mg/ngày × 3 ngày.',
+        'Điều chỉnh rối loạn đông máu (FFP khi PT > 2 lần / INR > 1,5; Kết tủa lạnh khi Fibrinogen < 1 g/L).'
       ]
     };
   }
 
-  // 2. Nhánh SXHD Có Dấu Hiệu Cảnh Báo Diễn Tiến Vào Sốc (Phụ lục 4 & 6)
+  // 2. Nhánh SXHD Có DHCB + chi lạnh/CRT ≥ 3s/PI < 0.7 + hiệu áp ≤ 25 mmHg -> XỬ TRÍ NHƯ SỐC (Mục 3.2.1.4)
+  if (patient.severity === 'warning_signs' && (narrowPP25 || (lowPI && highCRT))) {
+    return {
+      branchType: 'cpt',
+      title: 'CẢNH BÁO TIỀN SỐC / NÂNG BẬC XỬ TRÍ NHƯ SỐC SXHD (Mục 3.2.1.4 — QĐ 3848/2026)',
+      recommendedFluid: isAdult
+        ? 'Chống sốc theo Phụ lục 9 với liều đầu CPT 10–15 ml/kg/h x 1 giờ'
+        : 'Đánh giá ngay Sốc SXHD: RL/NaCl 0,9% 10–20 ml/kg/h (xem Phụ lục 3 & 6)',
+      rateMlKgH: isAdult ? 15 : 20,
+      durationHours: 1,
+      reasoning: `Theo Mục 3.2.1.4 QĐ 3848/BYT (2026): SXHD cảnh báo kèm giảm tưới máu (PI ${patient.perfusionIndex ?? '< 0,7'} / CRT ${patient.crtSeconds ?? '≥ 3'}s) và/hoặc hiệu áp ≤ 25 mmHg (${patient.pulsePressureMmHg ?? '≤ 25'} mmHg) phải điều trị ngay như Sốc SXHD!`,
+      warnings: [
+        'Chuyển ngay phân độ trên CDSS sang "Sốc SXHD" để tính chính xác bảng cọc dịch chống sốc.',
+        'Theo dõi DHST, CRT/PI mỗi 15–30 phút và Hct mỗi 1 giờ.'
+      ]
+    };
+  }
+
+  // 3. Nhánh DHCB diễn tiến xấu vào sốc (Phụ lục 3, 4, 5)
   if (patient.severity === 'warning_signs' && (response === 'refractory' || response === 'worsened')) {
     if (isAdult) {
-      // Phụ lục 6 & Mục B2.1.5: Người lớn DHCB có biểu hiện sốc -> Liều chống sốc đầu tiên BẮT BUỘC là Cao Phân Tử 10 - 15 ml/kg/h!
       return {
         branchType: 'cpt',
-        title: 'NGƯỜI LỚN DHCB VÀO SỐC: LIỀU ĐẦU BẮT BUỘC DÙNG CAO PHÂN TỬ (Phụ lục 6)',
-        recommendedFluid: 'Cao Phân Tử: Dextran 40 hoặc 6% HES 200 (10 - 15 ml/kg/h trong 1 giờ)',
+        title: 'NGƯỜI LỚN DHCB VÀO SỐC: LIỀU ĐẦU LÀ CAO PHÂN TỬ 10–15 ML/KG/H (Phụ Lục 5 & 9)',
+        recommendedFluid: 'Cao Phân Tử (ưu tiên Dextran 40/70 hoặc Gelatin): 10 – 15 ml/kg/h × 1 giờ',
         rateMlKgH: 15,
         durationHours: 1,
-        reasoning: 'Chuẩn Phụ lục 6 & Mục B2.1.5 BYT 2023: Bệnh nhân người lớn có DHCB đang truyền dịch nhưng xuất hiện sốc (mạch nhanh nhẹ khó bắt, HA tụt/kẹt, Hct tăng). BẮT BUỘC dùng liều chống sốc đầu tiên là CAO PHÂN TỬ 10 - 15 ml/kg/h trong 1 giờ (không bù lại dịch tinh thể 15 ml/kg/h do tính thấm thành mạch đã thoát dịch nặng).',
+        reasoning: 'Mục 3.2.2.2 & Phụ lục 5 (QĐ 3848/BYT 2026): Người lớn DHCB đang truyền dịch mà xuất hiện sốc (chi lạnh, CRT > 3s hoặc PI < 0,7, mạch nhanh nhẹ, HA kẹt/tụt, Hct tăng) → chống sốc theo Phụ lục 9 với liều đầu là CPT 10–15 ml/kg/h.',
         warnings: [
-          'Đo lại Hct tại giường ngay sau 1 giờ truyền CPT.',
-          'Nếu ra sốc: chuyển sang Ringer Lactate/NaCl 0.9% 10 ml/kg/h trong 2h -> 6 ml/kg/h x 2h -> 3 ml/kg/h x 5-7h -> 1.5 ml/kg/h x 12h.',
-          'Nếu không cải thiện: CPT lần 2 liều 10 ml/kg/h trong 1 giờ và kích hoạt Lưu đồ Phụ lục 18.'
+          'Điều trị đồng thời gói ABCD (toan máu, xuất huyết, hạ Ca++, hạ đường huyết).',
+          'Đo lại Hct và đánh giá lâm sàng/PI sau 1 giờ.'
         ]
       };
     } else {
-      // Trẻ em DHCB diễn tiến xấu (Phụ lục 4)
+      const hasSevereLiver = !!(patient.liverEnzymesAST_ALT && patient.liverEnzymesAST_ALT >= 1000);
       return {
         branchType: 'cpt',
-        title: 'TRẺ EM DHCB DIỄN TIẾN XẤU / VÀO SỐC (Phụ lục 4)',
-        recommendedFluid: 'Điện giải 10 - 20 ml/kg/h x 1h (nếu tổng dịch ≤ 60 ml/kg) HOẶC CPT 10 - 20 ml/kg/h x 1h (nếu tổng dịch > 60 ml/kg)',
+        title: 'TRẺ EM / THIẾU NIÊN DHCB VÀO SỐC & HCT TĂNG (Phụ Lục 3 & 4)',
+        recommendedFluid: hasSevereLiver
+          ? 'Tổng dịch ≤ 60 ml/kg: Điện giải 10–20 ml/kg/h | Tổng dịch > 60 ml/kg + Tổn thương gan nặng: ALBUMIN 10% (10–20 ml/kg/h × 1h)'
+          : 'Tổng dịch ≤ 60 ml/kg: Điện giải 10–20 ml/kg/h × 1h | Tổng dịch > 60 ml/kg: CPT 10–20 ml/kg/h × 1h',
         rateMlKgH: 15,
         durationHours: 1,
-        reasoning: 'Phụ lục 4 BYT 2023: Nếu mạch nhanh, HA tụt hoặc kẹt, Hct tăng: Kiểm tra tổng dịch truyền đã nhận: Nếu ≤ 60 ml/kg tăng tốc độ điện giải 10 - 20 ml/kg/h x 1h; nếu > 60 ml/kg chuyển sang Cao phân tử 10 - 20 ml/kg/h x 1h. Sau đó xử trí tiếp theo phác đồ sốc SXHD.',
+        reasoning: 'Mục 3.2.1.4 & Phụ lục 3–4 (QĐ 3848/BYT 2026): Nếu sốc + Hct tăng khi đang truyền DHCB: Tổng dịch ≤ 60 ml/kg → tăng điện giải 10–20 ml/kg/h × 1h; Tổng dịch > 60 ml/kg → dùng Albumin 10% nếu có tổn thương gan nặng, hoặc CPT 10–20 ml/kg/h × 1h nếu không tổn thương gan nặng.',
         warnings: [
-          'Điều trị toan máu, xuất huyết, hạ đường huyết, hạ calci nếu có.',
-          'Theo dõi sát mạch, HA mỗi 15 - 30 phút.'
+          'Xử trí đồng thời gói ABCD và chuyển sang lưu đồ Sốc SXHD (Phụ lục 6 / 7).',
+          'Theo dõi DHST, CRT/PI mỗi 15–30 phút.'
         ]
       };
     }
   }
 
-  // 3. Nhánh Thất Thoát Huyết Tương Nặng - Đổi Cao Phân Tử
+  // 4. Nhánh Thất thoát huyết tương nặng → CPT (Phụ lục 6, 7, 9)
   const isHctHigh = currentHct !== undefined && currentHct >= 40;
   if ((isHctHigh || response === 'refractory') && patient.severity !== 'warning_signs') {
     const cptRate = isAdult ? 15 : 20;
     return {
       branchType: 'cpt',
-      title: 'NHÁNH CAO PHÂN TỬ NẤC THANG (CPT ESCALATION - Phụ Lục 8 & 16)',
-      recommendedFluid: 'Cao Phân Tử: Dextran 40 hoặc 6% HES 200 (10 - 20 ml/kg/h)',
+      title: 'NHÁNH CAO PHÂN TỬ NẤC THANG (CPT ESCALATION — Phụ Lục 6, 7, 9)',
+      recommendedFluid: isAdult
+        ? 'Cao Phân Tử (ưu tiên Dextran 40/70 hoặc Gelatin): 10 – 15 ml/kg/h × 1 giờ'
+        : 'Cao Phân Tử (ưu tiên Dextran 40/70 hoặc Gelatin): 10 – 20 ml/kg/h × 1 giờ',
       rateMlKgH: cptRate,
       durationHours: 1,
-      reasoning: `Dịch tinh thể không giữ được thể tích do thất thoát huyết tương liên tục (Hct ${currentHct || '≥ 40'}%). Cần áp lực keo mạnh để kéo dịch vào lòng mạch.`,
+      reasoning: `Không cải thiện lâm sàng với Hct còn cao (${currentHct ?? '≥ 40'}%). Chuyển Cao phân tử để kéo dịch vào lòng mạch. Theo WHO (2025) & QĐ 3848/BYT: ưu tiên Dextran hoặc Gelatin, hạn chế HES.`,
       warnings: [
-        'Đo lại Hct tại giường sau 1 giờ truyền CPT.',
-        'Giám sát tổng liều CPT: Tối đa 60 ml/kg (tránh tổn thương thận cấp).',
-        'Nếu sau 2 đợt CPT vẫn không ra sốc -> Chuyển sang Lưu đồ Sốc Thất Bại Bù Dịch (Phụ lục 18).'
+        'Đo lại Hct tại giường và PI/CRT sau 1 giờ truyền CPT.',
+        'Nếu tổng dịch đã bù ≥ 40–60 ml/kg còn sốc → kích hoạt Sốc thất bại bù dịch (POCUS IVC / CVP / Albumin / Vận mạch).'
       ]
     };
   }
 
-  // 4. Nhánh Sốc Thất Bại Bù Dịch / Tái Sốc Kéo Dài
-  if (response === 'refractory' || response === 'worsened') {
+  // 5. Nhánh Sốc thất bại bù dịch (Phụ lục 8 & 10)
+  if (response === 'refractory' || response === 'worsened' || patient.ivcStatus === 'distended') {
     return {
       branchType: 'refractory_shock',
-      title: 'LƯU ĐỒ SỐC SXHD KHÔNG ĐÁP ỨNG DỊCH TRUYỀN (Phụ Lục 18)',
-      recommendedFluid: 'Đo CVP & HAĐMXL + Test CPT 5 ml/kg/30ph + Bù Albumin & Vận Mạch',
+      title: 'LƯU ĐỒ SỐC THẤT BẠI BÙ DỊCH (Phụ Lục 8 & 10 — QĐ 3848/2026)',
+      recommendedFluid: 'Hội chẩn + Gói ABCD + Đo CVP / POCUS IVC + PLR/Test CPT 5 ml/kg/30ph + Albumin/Vận mạch',
       rateMlKgH: 5,
       durationHours: 0.5,
-      reasoning: 'Sốc trơ với bù dịch thông thường. Cần phối hợp đo CVP để phân định thiếu thể tích (CVP ≤ 15) hay suy cơ tim/quá tải (CVP > 15) và bù dịch Albumin / vận mạch tương ứng.',
+      reasoning: `Sốc kéo dài hoặc không đáp ứng bù dịch. Sử dụng phân nhánh 3 mức CVP/POCUS (< 10: bù CPT/Albumin; 10–15: PLR/Test CPT xem PI tăng ≥ 10%; > 15: Adrenalin/Noradrenalin hoặc Dobutamin nếu phù phổi).`,
       warnings: [
-        'Hội chẩn khẩn cấp chuyên gia SXHD.',
-        'Kiểm tra đầy đủ gói ABCS: Khí máu, điện giải, Calci ion, đường huyết.',
-        'Đo CVP qua tĩnh mạch nền khuỷu tay Seldinger cải tiến (cấm chọc TM cảnh/dưới đòn).'
+        'Hội chẩn khoa / bệnh viện / tuyến trên và cân nhắc đặt NKQ thở máy (ưu tiên Ketamin).',
+        'Kiểm tra đầy đủ gói ABCD theo tuổi (Mục 4.4.1 / 4.4.2).'
       ]
     };
   }
 
-  // Mặc định: Phác đồ chuẩn
+  // Mặc định: Phác đồ chuẩn 2026
   const fluidInfo = resolveCrystalloidFluid(patient);
   return {
     branchType: 'standard',
-    title: 'PHÁC ĐỒ BÙ DỊCH CHUẨN THEO PHÂN ĐỘ BỘ Y TẾ 2023',
-    recommendedFluid: fluidInfo.isContraindicatedRL ? 'Ringer Acetate hoặc NaCl 0.9% (Chống chỉ định Ringer Lactate)' : 'Ringer Lactate hoặc NaCl 0.9%',
-    rateMlKgH: patient.severity === 'warning_signs' ? 6 : 15,
-    durationHours: 2,
-    reasoning: fluidInfo.isContraindicatedRL
-      ? `Bệnh nhân có tổn thương gan (AST/ALT ${patient.liverEnzymesAST_ALT || '≥ 400'} U/L). Bắt buộc dùng Ringer Acetate hoặc NaCl 0.9% để tránh toan Lactic tử vong.`
-      : 'Bù dịch tinh thể theo tiến trình nấc thang giảm dần tốc độ kết hợp theo dõi sát sinh hiệu và Hct.',
+    title: 'PHÁC ĐỒ BÙ DỊCH CHUẨN THEO QĐ 3848/QĐ-BYT (08/12/2026)',
+    recommendedFluid: fluidInfo.isContraindicatedRL
+      ? `${fluidInfo.name} (Tránh Ringer Lactat)`
+      : `${fluidInfo.name} hoặc NaCl 0.9%`,
+    rateMlKgH: patient.severity === 'warning_signs' ? 6 : (isAdult ? 15 : 20),
+    durationHours: patient.severity === 'warning_signs' ? 2 : 1,
+    reasoning: fluidInfo.reason || `Bù dịch tinh thể giảm bậc theo đúng sơ đồ ${patient.severity === 'warning_signs' ? (isAdult ? 'Phụ lục 5' : 'Phụ lục 3–4') : (isAdult ? 'Phụ lục 9–10' : 'Phụ lục 6–8')} QĐ 3848/QĐ-BYT (2026), kết hợp theo dõi độ ấm chi, CRT/PI, Hct và nước tiểu.`,
     warnings: [
-      'Đo lại Hct và sinh hiệu trước mỗi lần giảm tốc độ.',
-      'Duy trì nước tiểu ≥ 0.5 - 1 ml/kg/h.'
+      'Đo lại Hct, độ ấm chi, CRT/PI và sinh hiệu trước mỗi lần đổi tốc độ dịch.',
+      'Duy trì nước tiểu ≥ 0,5 – 1 ml/kg/giờ (tính theo CN hiệu chỉnh nếu thừa cân/béo phì).'
     ]
   };
 }
 
 /**
- * Tổng hợp toàn bộ Kế Hoạch Điều Trị CDSS SXHD Dengue Toàn Diện
+ * Tổng hợp toàn bộ Kế Hoạch Điều Trị CDSS SXHD Dengue Toàn Diện (QĐ 3848/QĐ-BYT ngày 08/12/2026)
  */
 export function generateDengueCDSSPlan(
   patient: DenguePatientInput,
@@ -1075,79 +1471,187 @@ export function generateDengueCDSSPlan(
   );
 
   const colloidPlan = calculateColloidSchedule(patient, effectiveWeight, 'dextran40', customDurations, customRates);
+  const piInterpretation = interpretPerfusionIndex(patient.perfusionIndex);
+  const pocusInterpretation = interpretPocusIvc(patient.ivcStatus);
+  const outpatientOralPlan = calculateOutpatientOralPlan(patient, effectiveWeight);
+  const specialPopulationDirectives = evaluateSpecialPopulations(patient, weightResult);
+
+  // Ánh xạ CVP / POCUS vào cấu hình huyết động mặc định
+  let defaultCvpTier: 'low' | 'mid' | 'high' = 'mid';
+  if (patient.ivcStatus === 'collapsed' || (patient.cvpValue !== undefined && patient.cvpValue < 10)) {
+    defaultCvpTier = 'low';
+  } else if (patient.ivcStatus === 'distended' || (patient.cvpValue !== undefined && patient.cvpValue > 15)) {
+    defaultCvpTier = 'high';
+  }
+
   const defaultHemodynamic: HemodynamicProfile = {
-    cvpLevel: 'low_normal',
+    cvpLevel: defaultCvpTier === 'high' ? 'high' : 'low_normal',
+    cvpTier: defaultCvpTier,
     cardiacContractility: 'normal',
     vascularTone: 'normal',
-    isOverloaded: false
+    isOverloaded: patient.ivcStatus === 'distended'
   };
   const vasopressorDecision = evaluateVasopressorAlgorithm(defaultHemodynamic, effectiveWeight, patient.ageYears);
 
-  const { dopamin, noradrenalin, dobutamin, adrenalin } = calculateVasopressorDoses(effectiveWeight);
+  const { dopamin, noradrenalin, dobutamin, adrenalin } = calculateVasopressorDoses(effectiveWeight, patient.ageYears);
   const bloodProducts = calculateBloodProducts(patient, effectiveWeight);
   const nacProtocol = calculateNACProtocol(patient, effectiveWeight);
   const abcsChecklist = calculateABCSChecklist(patient, effectiveWeight);
   const branchDecision = calculateBranchDecision(patient, effectiveWeight);
 
-  // Sinh danh sách Cảnh Báo An Toàn
+  // Sinh danh sách Cảnh Báo An Toàn Lâm Sàng (QĐ 3848/QĐ-BYT 2026)
   const alerts: CDSSAlertItem[] = [];
-
-  if (weightResult.isObese) {
-    alerts.push({
-      id: 'alert_obese',
-      level: 'danger',
-      title: patient.ageYears >= 16
-        ? 'CẢNH BÁO QUÁ TẢI DỊCH Ở NGƯỜI LỚN THỪA CÂN / BÉO PHÌ'
-        : 'CẢNH BÁO QUÁ TẢI DỊCH Ở TRẺ THỪA CÂN / BÉO PHÌ',
-      message: weightResult.warningText || (patient.ageYears >= 16 ? 'Bệnh nhân thừa cân. Dùng cân nặng hiệu chỉnh AdjBW.' : 'Bệnh nhân thừa cân. Bắt buộc dùng cân nặng hiệu chỉnh CDC 2014.'),
-      ruleCode: patient.ageYears >= 16 ? 'ADULT_OBESE_RULE' : 'CDC_2014_OBESE_RULE'
-    });
-  }
 
   if (patient.severity === 'severe_shock') {
     alerts.push({
-      id: 'alert_severe_shock',
+      id: 'alert_severe_shock_cpr',
       level: 'danger',
-      title: 'SỐC SXHD NGUY KỊCH (MẠCH = 0, HUYẾT ÁP = 0)',
-      message: 'Bơm trực tiếp tĩnh mạch 15-20 ml/kg trong 15 phút. Lập ngay 2 đường truyền kim lớn. Chuẩn bị sẵn Dịch Cao Phân Tử (Dextran 40 / HES 200) và thuốc vận mạch.',
-      ruleCode: 'SEVERE_SHOCK_EMERGENCY'
+      title: 'SỐC SXHD NẶNG — KIỂM TRA NGAY MẠCH TRUNG TÂM TRƯỚC BÙ DỊCH (Mục 3.4)',
+      message: 'Đánh giá ngay đường thở, nhịp thở và mạch trung tâm (cảnh/bẹn; cánh tay ở nhũ nhi). Nếu KHÔNG có mạch trung tâm → tiến hành Hồi sinh tim phổi (CPR) ngay! Nếu còn mạch: bơm TM nhanh 15–20 ml/kg trong 15 phút.',
+      ruleCode: 'SEVERE_SHOCK_CPR_CHECK_2026'
     });
   } else if (patient.severity === 'shock') {
     alerts.push({
       id: 'alert_shock',
       level: 'warning',
-      title: 'SỐC SXHD (CÒN BÙ) — CẦN ĐO LẠI HCT SAU 1 GIỜ',
-      message: 'Tải nhanh 15-20 ml/kg/h trong giờ đầu. Bắt buộc đo lại Hct tại giường trước khi chuyển cữ truyền.',
+      title: 'SỐC SXHD — THEO DÕI DHST, CRT/PI MỖI 15–30 PHÚT & HCT SAU 1 GIỜ',
+      message: `Tải nhanh ${ageGroup === 'adult' ? '15' : '20'} ml/kg/h trong giờ đầu (trẻ em tụt HA nặng: 20 ml/kg/30 phút). Đánh giá lại lâm sàng, PI/CRT và Hct tại giường ngay sau 1 giờ.`,
       ruleCode: 'SHOCK_RESUS_1H'
     });
   }
 
-  // Cảnh báo trần an toàn dịch cao phân tử
+  // Cảnh báo nâng bậc DHCB -> Sốc khi hiệu áp <= 25 mmHg hoặc PI < 0.7 (Mục 3.2.1.4)
+  if (patient.severity === 'warning_signs' && (
+    (patient.pulsePressureMmHg !== undefined && patient.pulsePressureMmHg <= 25) ||
+    (patient.perfusionIndex !== undefined && patient.perfusionIndex < 0.7)
+  )) {
+    alerts.push({
+      id: 'alert_dhcb_escalate_shock',
+      level: 'danger',
+      title: 'DHCB KÈM GIẢM TƯỚI MÁU (PI < 0,7) HOẶC HIỆU ÁP ≤ 25 mmHg — XỬ TRÍ NHƯ SỐC SXHD',
+      message: 'Theo Mục 3.2.1.4 QĐ 3848/BYT (2026): SXHD cảnh báo có chi lạnh, CRT ≥ 3s hoặc PI < 0,7, lừ đừ/vật vã, HA còn bình thường nhưng hiệu áp ≤ 25 mmHg phải xử trí ngay theo phác đồ Sốc SXHD.',
+      ruleCode: 'DHCB_PP25_ESCALATION_2026'
+    });
+  }
+
+  if (piInterpretation && (piInterpretation.category === 'shock' || piInterpretation.category === 'severe_shock')) {
+    alerts.push({
+      id: 'alert_pi_critical',
+      level: 'danger',
+      title: `CHỈ SỐ TƯỚI MÁU NGOẠI BIÊN PI = ${piInterpretation.value}% — ${piInterpretation.label.toUpperCase()}`,
+      message: `${piInterpretation.action} (Phụ lục 14 QĐ 3848/BYT 2026).`,
+      ruleCode: 'PI_LOW_2026'
+    });
+  }
+
+  if (patient.ivcStatus === 'distended') {
+    alerts.push({
+      id: 'alert_pocus_overload',
+      level: 'danger',
+      title: 'SIÊU ÂM POCUS IVC CĂNG PHỒNG (XẸP < 20%) — CẢNH BÁO DƯ DỊCH / QUÁ TẢI',
+      message: 'Mục 3.3.1.4 & Phụ lục 13 QĐ 3848/BYT (2026): IVC giãn to căng phồng cả 2 thì hô hấp. NGƯNG DỊCH ngay, xem xét Dobutamin 5–10 µg/kg/phút (nếu phù phổi) hoặc Adrenalin/Noradrenalin (nếu còn sốc).',
+      ruleCode: 'POCUS_IVC_DISTENDED_2026'
+    });
+  }
+
+  if (weightResult.isObese) {
+    alerts.push({
+      id: 'alert_obese',
+      level: 'danger',
+      title: patient.isPregnant3rdTrimester
+        ? 'PHỤ NỮ MANG THAI 3 THÁNG CUỐI — DÙNG CÂN NẶNG HIỆU CHỈNH'
+        : (patient.ageYears >= 16 ? 'NGƯỜI LỚN THỪA CÂN / BÉO PHÌ (BMI ≥ 25) — PHỤ LỤC 11' : 'TRẺ EM THỪA CÂN / BÉO PHÌ — CÂN NẶNG HIỆU CHỈNH CDC 2014'),
+      message: weightResult.warningText || `Áp dụng Cân nặng hiệu chỉnh ${effectiveWeight} kg để phòng quá tải dịch và đánh giá lại bằng POCUS IVC / CVP sau giờ đầu.`,
+      ruleCode: 'OBESE_ADJUSTED_WEIGHT_PL11'
+    });
+  }
+
+  if (patient.comorbidities?.ckd) {
+    alerts.push({
+      id: 'alert_ckd_cap',
+      level: 'danger',
+      title: 'BỆNH THẬN MẠN (CKD): GIỚI HẠN TỐC ĐỘ BÙ DỊCH TỐI ĐA 5 – 7 ML/KG/GIỜ (Mục 5.7.3)',
+      message: 'Người bệnh CKD có nguy cơ AKI tăng 3–5 lần và rất dễ phù phổi cấp. Bù dịch tối đa 5–7 ml/kg/giờ (giảm hơn nếu CKD 4–5), tránh HES và thuốc độc thận, chỉnh liều mọi thuốc theo eGFR.',
+      ruleCode: 'CKD_FLUID_CAP_2026'
+    });
+  }
+
+  if (patient.comorbidities?.diabetes) {
+    alerts.push({
+      id: 'alert_diabetes_meds',
+      level: 'warning',
+      title: 'ĐÁI THÁO ĐƯỜNG: NGƯNG METFORMIN & SGLT2i NGAY KHI NHẬP VIỆN (Mục 5.7.1)',
+      message: 'Tạm ngưng Metformin (toan lactic) và SGLT2i (DKA đường huyết bình thường). Chuyển Insulin đích ICU 140–180 mg/dL (ADA 2025), ngoài ICU 140–200 mg/dL; ưu tiên Ringer lactat, tránh Dextrose 5% trừ khi hạ đường huyết.',
+      ruleCode: 'DIABETES_MANAGEMENT_2026'
+    });
+  }
+
+  if (patient.comorbidities?.heartDisease) {
+    alerts.push({
+      id: 'alert_heart_disease',
+      level: 'danger',
+      title: 'BỆNH TIM MẠCH MẠN: DÙNG PLR / TEST DỊCH 5 ML/KG + POCUS IVC (Mục 5.7.2)',
+      message: 'Chẹn beta làm che lấp mạch nhanh bù trừ; dễ phù phổi cấp khi bù dịch và khi tái hấp thu. Dùng Dobutamin nếu EF < 30%, tránh Noradrenalin đơn thuần.',
+      ruleCode: 'HEART_DISEASE_2026'
+    });
+  }
+
+  if (patient.comorbidities?.thalassemia) {
+    alerts.push({
+      id: 'alert_thalassemia',
+      level: 'warning',
+      title: 'THIẾU MÁU TAN MÁU / THALASSEMIA: TRUYỀN MÁU SỚM DUY TRÌ HCT 25–30% (Mục 5.5)',
+      message: 'Hct nền thấp; chọn NaCl 0,9% hoặc Ringer acetat; truyền máu sớm khi Hct < 30% sau bù dịch chống sốc và theo dõi sát men tim, chức năng gan.',
+      ruleCode: 'THALASSEMIA_2026'
+    });
+  }
+
+  if (patient.ageYears >= 60) {
+    alerts.push({
+      id: 'alert_elderly',
+      level: 'warning',
+      title: 'NGƯỜI CAO TUỔI (≥ 60 TUỔI): TỬ VONG CAO 3–5×, NGƯNG ASPIRIN/NSAID/CLOPIDOGREL (Mục 5.3)',
+      message: 'Triệu chứng thường không điển hình, nhịp tim không tăng bù trừ khi tụt HA. Theo dõi phù phổi mỗi 2–4 giờ và chỉnh liều thuốc theo eGFR.',
+      ruleCode: 'ELDERLY_2026'
+    });
+  }
+
+  if (patient.serumAlbuminGDl !== undefined && patient.serumAlbuminGDl <= 2.5) {
+    alerts.push({
+      id: 'alert_low_albumin',
+      level: 'danger',
+      title: `ALBUMIN MÁU THẤP (${patient.serumAlbuminGDl} g/dL ≤ 2,5 g/dL) — CÂN NHẮC BÙ ALBUMIN`,
+      message: ageGroup === 'adult'
+        ? 'Người lớn có Albumin ≤ 2,5 g/dL: xem xét Albumin 10–20% liều 1 g/kg trong 4–6h khi sốc nặng, suy gan/thận, ARDS hoặc tổng CPT ≥ 20–30 ml/kg.'
+        : 'Trẻ em có Albumin < 2,5 g/dL: chỉ định truyền Albumin 10% (5–20 ml/kg/h; KHÔNG phối hợp cùng CPT) nếu sốc kéo dài/ARDS.',
+      ruleCode: 'LOW_ALBUMIN_2026'
+    });
+  }
+
   if (colloidPlan.isOverLimit) {
     alerts.push({
       id: 'alert_colloid_limit',
       level: 'danger',
-      title: 'CẢNH BÁO TRẦN CAO PHÂN TỬ: TỔNG LIỀU ĐẠT ≥ 60 ML/KG',
-      message: `Tổng lượng CPT đã đạt ${colloidPlan.totalColloidMlPerKg} ml/kg (ngưỡng trần an toàn: 60 ml/kg). Nguy cơ tổn thương thận cấp và rối loạn đông máu. Nếu vẫn còn sốc: Đo CVP, cân nhắc bù Albumin 5% hoặc 10% (Trang 20 QĐ 2760/BYT) và vận mạch.`,
-      ruleCode: 'COLLOID_SAFETY_LIMIT_60'
+      title: `CẢNH BÁO TỔNG LIỀU CAO PHÂN TỬ ĐẠT ${colloidPlan.totalColloidMlPerKg} ML/KG`,
+      message: `Tổng lượng CPT dự kiến vượt ngưỡng ${ageGroup === 'adult' ? '30' : '60'} ml/kg. WHO (2025) & QĐ 3848 cảnh báo nguy cơ AKI và RLĐM; cân nhắc đo CVP/POCUS và chuyển Albumin (không phối hợp Albumin 10% cùng CPT).`,
+      ruleCode: 'COLLOID_SAFETY_LIMIT'
     });
   }
 
-  // Cảnh báo không đáp ứng / xuất huyết
   if (branchDecision.branchType === 'blood') {
     alerts.push({
       id: 'alert_bleeding',
       level: 'danger',
-      title: 'BÁO ĐỘNG ĐỎ: XUẤT HUYẾT NỘI ẨN / MẤT MÁU CẤP',
-      message: 'Hct giảm thấp hoặc giảm nhanh kết hợp sốc không cải thiện. Chỉ định truyền Hồng Cầu Lắng khẩn cấp và CPT song song!',
+      title: 'BÁO ĐỘNG ĐỎ: XUẤT HUYẾT NẶNG / MẤT MÁU CẤP (Phụ lục 12)',
+      message: 'Hct giảm thấp/nhanh hoặc đang xuất huyết ồ ạt kèm sốc. Khẩn trương truyền Hồng cầu lắng 5–10 ml/kg song song CPT 10 ml/kg/h và hội chẩn nội soi cầm máu.',
       ruleCode: 'OCCULT_BLEEDING_ALERT'
     });
   } else if (branchDecision.branchType === 'cpt') {
     alerts.push({
       id: 'alert_cpt_escalation',
       level: 'danger',
-      title: 'BÁO ĐỘNG: THẤT THOÁT HUYẾT TƯƠNG TRƠ DỊCH TINH THỂ',
-      message: 'Hct còn cao ≥ 40%. Chuyển ngay sang Cao Phân Tử (Dextran 40 / 6% HES 200) 10-20 ml/kg/h trong 1 giờ!',
+      title: 'BÁO ĐỘNG: CẦN NÂNG BẬC CAO PHÂN TỬ / XỬ TRÍ SỐC',
+      message: branchDecision.recommendedFluid,
       ruleCode: 'CPT_ESCALATION_ALERT'
     });
   }
@@ -1156,8 +1660,8 @@ export function generateDengueCDSSPlan(
     alerts.push({
       id: 'alert_liver_moderate',
       level: 'warning',
-      title: 'TỔN THƯƠNG GAN TRUNG BÌNH (AST/ALT 400 - 1000 U/L): TRÁNH RINGER LACTATE',
-      message: `Men gan tăng cao (${patient.liverEnzymesAST_ALT} U/L). Bắt buộc chuyển sang Ringer Acetate hoặc NaCl 0.9%, tránh thuốc độc gan (Paracetamol, NSAIDs) và theo dõi sát đông máu theo QĐ 2760/BYT.`,
+      title: 'TỔN THƯƠNG GAN TRUNG BÌNH (AST/ALT 400 – <1000 U/L): TRÁNH RINGER LACTAT & PARACETAMOL',
+      message: `Men gan ${patient.liverEnzymesAST_ALT} U/L (Mục 4.6.3 QĐ 3848/2026). Chuyển sang NaCl 0,9% hoặc Ringer acetat; tránh thuốc độc gan; nếu cần CPT xem xét Albumin 5–10%.`,
       ruleCode: 'LIVER_INJURY_MODERATE'
     });
   }
@@ -1166,120 +1670,133 @@ export function generateDengueCDSSPlan(
     alerts.push({
       id: 'alert_liver_failure',
       level: 'danger',
-      title: 'CẢNH BÁO SUY GAN CẤP: TUYỆT ĐỐI TRÁNH RINGER LACTATE & PARACETAMOL',
-      message: 'Men gan AST/ALT ≥ 1000 U/L. Khởi động phác đồ N-Acetylcysteine (NAC) 4 pha, dùng NaCl 0.9% hoặc Ringer Acetate.',
+      title: 'TỔN THƯƠNG GAN NẶNG / SUY GAN CẤP (AST/ALT ≥ 1000 U/L) — PHÁC ĐỒ NAC 3 BẬC',
+      message: `Mục 4.6.3 QĐ 3848/2026: TRÁNH Ringer Lactat & Paracetamol; ưu tiên Ringer acetat / NaCl 0,9%, Albumin 5–10%, Vitamin K1 (max 10 mg/ngày) và cân nhắc truyền tĩnh mạch NAC (${nacProtocol.weightTierLabel}).`,
       ruleCode: 'ACUTE_LIVER_FAILURE_ALERT'
     });
   }
 
-  // Cảnh báo thời gian truyền dịch chuẩn hóa theo QĐ 2760/BYT 2023
-  if (patient.severity === 'warning_signs') {
-    if (ageGroup === 'child') {
-      if (totalDurationHours > 48) {
-        alerts.push({
-          id: 'alert_prolonged_fluid_warning_child',
-          level: 'danger',
-          title: 'THỜI GIAN TRUYỀN DỊCH DHCB TRẺ EM VƯỢT QUÁ 48 GIỜ',
-          message: 'Theo Phụ lục 4 QĐ 2760/BYT: Thời gian truyền dịch DHCB trẻ em thông thường không quá 24 - 48 giờ. Cần đánh giá kỹ nguy cơ quá tải dịch, tràn dịch màng phổi/màng bụng gây suy hô hấp.',
-          ruleCode: 'FLUID_OVERLOAD_RISK'
-        });
-      }
-    } else {
-      // Thiếu niên hoặc Người lớn: Phụ lục 5 & 6 quy định ngưng dịch sau 12 - 24 giờ
-      if (totalDurationHours > 24) {
-        alerts.push({
-          id: 'alert_prolonged_fluid_warning_adult',
-          level: 'warning',
-          title: 'THỜI GIAN TRUYỀN DỊCH DHCB VƯỢT QUÁ 24 GIỜ (PHỤ LỤC 5 & 6)',
-          message: 'Theo Phụ lục 5 & 6 QĐ 2760/BYT: Thời gian truyền dịch DHCB thiếu niên/người lớn chỉ từ 12 - 24 giờ. Rà soát ngưng dịch ngay nếu lâm sàng ổn định, mạch/HA bình thường và Hct ổn định.',
-          ruleCode: 'FLUID_OVERLOAD_RISK'
-        });
-      }
-    }
-  } else {
-    // Sốc hoặc Sốc nặng
-    if (ageGroup === 'adolescent') {
-      // Phụ lục 11: Thiếu niên chống sốc thông thường không quá 24 giờ
-      if (totalDurationHours > 24) {
-        alerts.push({
-          id: 'alert_prolonged_shock_fluid_adolescent',
-          level: 'warning',
-          title: 'THỜI GIAN CHỐNG SỐC THIẾU NIÊN VƯỢT QUÁ 24 GIỜ (PHỤ LỤC 11)',
-          message: 'Theo Phụ lục 11 QĐ 2760/BYT: Thời gian chống sốc thông thường ở thiếu niên không quá 24 giờ. Ngừng dịch truyền khi hết sốc 24 giờ.',
-          ruleCode: 'FLUID_OVERLOAD_RISK'
-        });
-      }
-    } else {
-      // Trẻ em (Phụ lục 8 & 12) và Người lớn (Phụ lục 16.1 & 16.2): 24 - 48 giờ
-      if (totalDurationHours > 48) {
-        alerts.push({
-          id: 'alert_prolonged_shock_fluid_danger',
-          level: 'danger',
-          title: 'THỜI GIAN CHỐNG SỐC VƯỢT QUÁ 48 GIỜ (NGUY CƠ QUÁ TẢI CẤP)',
-          message: 'Theo QĐ 2760/BYT: Thời gian chống sốc thông thường không quá 24 - 48 giờ. Bắt buộc kiểm tra CVP, siêu âm màng phổi/màng bụng, ran ẩm phổi và áp dụng tiêu chuẩn ngưng dịch.',
-          ruleCode: 'FLUID_OVERLOAD_RISK'
-        });
-      } else if (totalDurationHours > 24) {
-        alerts.push({
-          id: 'alert_prolonged_shock_fluid_monitor',
-          level: 'info',
-          title: 'THỜI GIAN CHỐNG SỐC > 24 GIỜ (RÀ SOÁT CAI DỊCH)',
-          message: 'Quy chuẩn BYT: Ngừng dịch truyền khi hết sốc 24 giờ (tổng thời gian 24 - 48 giờ). Nếu huyết động ổn định và Hct bình thường, chuẩn bị kế hoạch ngưng dịch.',
-          ruleCode: 'FLUID_MONITOR_24H'
-        });
-      }
-    }
+  // Cảnh báo thời gian truyền dịch theo QĐ 3848/QĐ-BYT (2026): thường không quá 24 – 48 giờ
+  if (totalDurationHours > 48) {
+    alerts.push({
+      id: 'alert_prolonged_fluid_48h',
+      level: 'danger',
+      title: 'TỔNG THỜI GIAN TRUYỀN DỊCH VƯỢT QUÁ 48 GIỜ (NGUY CƠ QUÁ TẢI CẤP)',
+      message: 'Theo QĐ 3848/BYT (2026): Thời gian truyền dịch thông thường không quá 24 – 48 giờ (và không cần bù dịch sau hết sốc 24 giờ). Rà soát ngay POCUS IVC, ran phổi và tiêu chuẩn ngưng dịch.',
+      ruleCode: 'FLUID_OVERLOAD_RISK_48H'
+    });
+  } else if (totalDurationHours > 24 && patient.severity !== 'severe_shock') {
+    alerts.push({
+      id: 'alert_monitor_fluid_24h',
+      level: 'info',
+      title: 'THỜI GIAN TRUYỀN DỊCH > 24 GIỜ — RÀ SOÁT TIÊU CHUẨN NGƯNG DỊCH',
+      message: 'QĐ 3848/BYT (2026): Thường xem xét ngưng dịch sau 24 – 48 giờ (đặc biệt sau hết sốc 24 giờ khi chi ấm, CRT < 2s, PI bình thường, Hct ổn định và tiểu ≥ 0,5 ml/kg/h).',
+      ruleCode: 'FLUID_MONITOR_24H'
+    });
   }
 
-  // Cảnh báo giai đoạn tái hấp thu (Ngày thứ 6 - 7 của bệnh theo trang 16 - 17 BYT)
   if (patient.dayOfIllness && patient.dayOfIllness >= 6) {
     alerts.push({
       id: 'alert_reabsorption_phase',
       level: 'warning',
-      title: 'BỆNH NHÂN NGÀY THỨ 6 - 7: GIAI ĐOẠN TÁI HẤP THU DỊCH TỰ NHIÊN',
-      message: `Bệnh nhân ở ngày thứ ${patient.dayOfIllness} của bệnh. Đây là giai đoạn hồi phục và dịch gian bào bắt đầu tái hấp thu ồ ạt trở lại lòng mạch (kéo dài 48-72h). Cần giảm tốc độ hoặc ngưng truyền dịch ngay khi lâm sàng ổn định để ngăn ngừa phù phổi cấp.`,
+      title: `NGÀY THỨ ${patient.dayOfIllness} CỦA BỆNH — GIAI ĐOẠN HỒI PHỤC & TÁI HẤP THU DỊCH`,
+      message: 'Dịch từ khoang kẽ đang tái hấp thu mạnh về lòng mạch (Hct giảm pha loãng sinh lý). Giảm/ngưng truyền dịch kịp thời khi huyết động ổn định để ngăn phù phổi cấp; cân nhắc Furosemid liều thấp 0,5 mg/kg vào N7 nếu quá tải không sốc.',
       ruleCode: 'REABSORPTION_PHASE_DAY6_7'
     });
   }
 
-  // Tạo nội dung Export cho Bệnh Án / DocSpace (SOAP Plan)
+  // Tạo nội dung Export cho Bệnh Án (SOAP Plan — QĐ 3848/QĐ-BYT 2026)
   const dateStr = new Date().toLocaleDateString('vi-VN');
+  const timeNowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+  const severityLabel = patient.severity === 'warning_signs'
+    ? 'SXHD có Dấu hiệu cảnh báo'
+    : patient.severity === 'shock'
+    ? 'Sốc SXHD'
+    : 'Sốc SXHD nặng';
+
   const soapLines = [
-    `--- KẾ HOẠCH ĐIỀU TRỊ & CHỐNG SỐC SXHD DENGUE (CDSS BYT 2023) [${dateStr}] ---`,
-    `Bệnh nhân: ${patient.ageYears} tuổi, Giới tính: ${patient.gender === 'male' ? 'Nam' : 'Nữ'}${patient.dayOfIllness ? ` | Ngày bệnh: Ngày ${patient.dayOfIllness}` : ''}`,
-    `Phân độ: ${patient.severity === 'warning_signs' ? 'SXHD có Dấu hiệu cảnh báo' : patient.severity === 'shock' ? 'Sốc SXHD' : 'Sốc SXHD nặng nguy kịch'}`,
-    `Cân nặng thực: ${patient.actualWeightKg} kg | Cân nặng chuẩn/IBW: ${weightResult.standardWeightKg} kg | Cân nặng tính dịch: ${effectiveWeight} kg`,
-    ...(weightResult.isObese ? [
-      patient.ageYears >= 16
-        ? `[LƯU Ý HIỆU CHỈNH NGƯỜI LỚN]: Đã hiệu chỉnh theo Phụ lục 9 BYT (BMI ${weightResult.bmi ?? ''} kg/m² ≥ 25: IBW = ${weightResult.idealWeightKg} kg, CN hiệu chỉnh = ${effectiveWeight} kg) để tránh quá tải tuần hoàn.`
-        : `[LƯU Ý HIỆU CHỈNH TRẺ EM]: Đã hiệu chỉnh theo Bảng CDC 2014 (${effectiveWeight} kg) cho trẻ dư cân/béo phì. Cần theo dõi sát CVP.`
-    ] : []),
-    ...(patient.isPregnant3rdTrimester ? [`[LƯU Ý PNCT 3 THÁNG CUỐI]: Đã hiệu chỉnh theo Mục C.2.6 QĐ 2760/BYT (Cân nặng trước mang thai + 1 kg mỗi tháng 3 tháng cuối = ${effectiveWeight} kg).`] : []),
-    ...(patient.currentHctPercent ? [`Hct hiện tại: ${patient.currentHctPercent}% | Đánh giá đáp ứng: ${patient.clinicalResponse || 'Theo dõi'}`] : []),
+    `--- KẾ HOẠCH ĐIỀU TRỊ SXHD DENGUE (QĐ 3848/QĐ-BYT ngày 08/12/2026) [${dateStr} ${timeNowStr}] ---`,
+    `Bệnh nhân: ${patient.ageYears} tuổi | Giới: ${patient.gender === 'male' ? 'Nam' : 'Nữ'}${patient.dayOfIllness ? ` | Ngày bệnh: N${patient.dayOfIllness}` : ''} | Phân độ: ${severityLabel}`,
+    `Cân nặng thực: ${patient.actualWeightKg} kg | Chuẩn/IBW: ${weightResult.standardWeightKg} kg | Cân nặng tính dịch: ${effectiveWeight} kg${weightResult.isObese ? ' (ĐÃ HIỆU CHỈNH — Phụ lục 11)' : ''}`,
+    ...(patient.currentHctPercent !== undefined || piInterpretation || patient.ivcStatus !== 'unknown'
+      ? [`Thông số theo dõi: ${[
+          patient.currentHctPercent !== undefined ? `Hct ${patient.currentHctPercent}%` : '',
+          piInterpretation ? `PI ${piInterpretation.value}% (${piInterpretation.label})` : '',
+          patient.crtSeconds !== undefined ? `CRT ${patient.crtSeconds}s` : '',
+          patient.pulsePressureMmHg !== undefined ? `Hiệu áp ${patient.pulsePressureMmHg} mmHg` : '',
+          patient.ivcStatus && patient.ivcStatus !== 'unknown' ? pocusInterpretation.label : ''
+        ].filter(Boolean).join(' | ')}`]
+      : []),
+    ...(specialPopulationDirectives.length > 0
+      ? [`Đối tượng đặc biệt / Bệnh nền: ${specialPopulationDirectives.map(d => `${d.title} (${d.badge})`).join('; ')}`]
+      : []),
     `\n1. NHÁNH XỬ TRÍ LÂM SÀNG: ${branchDecision.title}`,
     `  • Hướng xử trí: ${branchDecision.recommendedFluid}`,
-    `  • Lý luận lâm sàng: ${branchDecision.reasoning}`,
-    `\n2. BẢNG CỌC DỊCH ĐIỀU TRỊ BAN ĐẦU (${fluidInfo.name}):`,
-    ...rows.map(r => `  • Cữ ${r.stepIndex}: ${r.timeWindow} | Cài máy: ${r.pumpRateMlH} ml/h (VTBI: ${r.totalMl} ml, KVO: ${r.kvoRateMlH} ml/h) | Phác đồ: ${r.rateMlKgH} ml/kg/h (${r.dropsPerMin} giọt/phút) | Treo thêm ${r.bottlesToHang} chai 500ml | Tại cọc: ${r.totalAtPoleMl} ml`),
-    `\n3. PHÁC ĐỒ CAO PHÂN TỬ (CPT) & GIẢM LIỀU (PHỤ LỤC 10):`,
-    `  • Loại dịch khuyến cáo: ${colloidPlan.colloidName}`,
-    `  • Giới hạn an toàn CPT: ${colloidPlan.safeLimitVolumeMl} ml (tương đương 60 ml/kg)`,
-    `  • Bảng cọc dịch CPT nấc thang:`,
-    ...colloidPlan.rows.map(r => `    - Cữ ${r.stepIndex} (${r.fluidName}): ${r.timeWindow} | Cài máy: ${r.pumpRateMlH} ml/h (VTBI: ${r.stepVolumeMl} ml, KVO: ${r.kvoRateMlH} ml/h) | Phác đồ: ${r.rateMlKgH} ml/kg/h (${r.dropsPerMin} giọt/phút) | ${r.stepVolumeMl} ml (Tích lũy CPT: ${r.cumulativeColloidMlPerKg} ml/kg)`),
-    `  • 7 Tiêu chuẩn chuyển từ CPT sang Điện giải (Phụ lục 10): Mạch rõ, HA bình thường, Chi ấm CRT < 2s, Hct giảm dần, Nước tiểu ≥ 0.5-1 ml/kg/h, Gan thu nhỏ, CVP ổn định.`,
-    `\n4. LƯU ĐỒ VẬN MẠCH & BƠM TIÊM ĐIỆN 50ML (PHỤ LỤC 15 & 18):`,
-    `  • Test Dịch CPT (khi CVP ≤ 15 cmH2O): Bơm 5 ml/kg trong 30 phút (${vasopressorDecision.fluidTestMl} ml).`,
-    `  • Dopamin: Pha ${dopamin.totalMg} mg trong 50ml G5%. Tốc độ 1 ml/h = 1 µg/kg/phút (Khởi đầu 5-10 ml/h).`,
-    `  • Noradrenalin: Pha ${noradrenalin.totalMg} mg trong 50ml G5%. Tốc độ 1 ml/h = 0.1 µg/kg/phút (Khởi đầu 0.5-2 ml/h; ưu tiên khi HA tâm trương thấp / sốc ấm).`,
-    `  • Dobutamin: Pha ${dobutamin.totalMg} mg trong 50ml G5%. Tốc độ 1 ml/h = 1 µg/kg/phút (Khởi đầu 3-10 ml/h khi CVP > 15 cmH2O hoặc suy tim/dọa phù phổi).`,
-    `  • Adrenalin: Pha ${adrenalin.totalMg} mg trong 50ml G5%. Tốc độ 1 ml/h = 0.1 µg/kg/phút (Cứu nguy khi trơ Dopamin + Dobutamin).`,
-    `\n5. XUẤT HUYẾT NẶNG & CHẾ PHẨM MÁU (PHỤ LỤC 17):`,
-    `  • HCL (khi Hct < 35%): Truyền ${Math.round(5 * effectiveWeight)} - ${Math.round(10 * effectiveWeight)} ml trong 1-2h song song CPT 10 ml/kg/h.`,
-    `  • Gói ABCS: Acidosis (Bicarbonate 4.2% ${Math.round(2 * effectiveWeight)} ml); Calcium (Calci clorua 10% 2-5ml); Sugar (Dextrose 30% ${Math.round(1.5 * effectiveWeight)} ml).`,
-    ...(nacProtocol.indicated ? [`  • Phác đồ NAC Suy gan: Tấn công 150mg/kg (1h) -> 50mg/kg (4h) -> 100mg/kg (16h) -> Duy trì 6.25mg/kg/h. Tuyệt đối TRÁNH Ringer Lactate & Paracetamol.`] : []),
-    `\n6. TIÊU CHUẨN NGƯNG TRUYỀN DỊCH (TRANG 17 QĐ 2760/BYT):`,
+    `  • Lý luận: ${branchDecision.reasoning}`,
+    `\n2. BẢNG CỌC DỊCH ĐIỀU TRỊ (${fluidInfo.name} — Tổng ${totalVolumeMl} ml / ${totalDurationHours}h):`,
+    ...rows.map(r => `  • Cữ ${r.stepIndex}: ${r.timeWindow} | Máy: ${r.pumpRateMlH} ml/h (VTBI ${r.totalMl} ml, KVO ${r.kvoRateMlH} ml/h) | ${r.rateMlKgH} ml/kg/h (${r.dropsPerMin} giọt/ph) | Treo thêm ${r.bottlesToHang} chai 500ml`),
+    `\n3. PHÁC ĐỒ CAO PHÂN TỬ (CPT — WHO 2025: ưu tiên Dextran/Gelatin, hạn chế HES):`,
+    `  • Loại dịch: ${colloidPlan.colloidName} | Ngưỡng cân nhắc Albumin: ${colloidPlan.safeLimitVolumeMl} ml`,
+    ...colloidPlan.rows.map(r => `    - Cữ ${r.stepIndex} (${r.fluidName}): ${r.timeWindow} | ${r.pumpRateMlH} ml/h (${r.rateMlKgH} ml/kg/h) | VTBI ${r.stepVolumeMl} ml | Tích lũy CPT: ${r.cumulativeColloidMlPerKg} ml/kg`),
+    `\n4. HỒI SỨC HUYẾT ĐỘNG 3 NHÁNH CVP/POCUS & BƠM TIÊM ĐIỆN 50ML (Phụ lục 8 & 10):`,
+    `  • CVP < 10 / POCUS thiếu dịch: CPT hoặc Albumin (TE: Albumin 10% không phối hợp CPT; NL: Albumin 10–20% 1 g/kg trong 4–6h).`,
+    `  • CVP 10–15: PLR hoặc Test CPT 5 ml/kg/30ph (${vasopressorDecision.fluidTestMl} ml) — đáp ứng nếu CO hoặc PI tăng ≥ 10%.`,
+    `  • CVP > 15 / POCUS dư dịch: Sốc → Adrenalin (pha ${adrenalin.totalMg} mg/50ml, 0,05–1 µg/kg/ph) hoặc Noradrenalin (pha ${noradrenalin.totalMg} mg/50ml, ${ageGroup === 'adult' ? '0,05–2' : '0,05–1'} µg/kg/ph); Phù phổi → Ngưng dịch + Dobutamin (pha ${dobutamin.totalMg} mg/50ml, 5–10 µg/kg/ph).`,
+    `\n5. GÓI ABCD (${abcsChecklist.protocolLabel}) & CHẾ PHẨM MÁU (Phụ lục 12):`,
+    `  • A (Toan máu): ${abcsChecklist.acidosis.action}`,
+    `  • B (Xuất huyết): ${abcsChecklist.bleeding.action}`,
+    `  • C (Calci): ${abcsChecklist.calcium.action}`,
+    `  • D (Đường huyết): ${abcsChecklist.sugar.action}`,
+    ...(abcsChecklist.hyponatremia ? [`  • Na+ (Hạ Natri nặng): ${abcsChecklist.hyponatremia.action}`] : []),
+    ...(nacProtocol.indicated ? [`  • Suy gan cấp / NAC (${nacProtocol.weightTierLabel}): 150 mg/kg (1h) → 50 mg/kg (4h) → 100 mg/kg (16h) → duy trì 100 mg/kg/ngày (48–72h). Tránh RL & Paracetamol.`] : []),
+    `\n6. TIÊU CHUẨN NGƯNG DỊCH (Mục 3.4.1.4) & XUẤT VIỆN (Mục 3.5):`,
     ...DENGUE_DISCONTINUATION_CHECKLIST.map(c => `  • ${c}`),
-    `\n7. ĐIỀU DƯỠNG AN TOÀN: Đo Hct trước mỗi lần giảm tốc độ; Duy trì nước tiểu ≥ 0.5 - 1.0 ml/kg/h; Báo BS ngay nếu nước tiểu < 0.5 ml/kg/h hoặc ran ẩm phổi.`
+    `  • Xuất viện đủ 6 tiêu chí: ${DENGUE_DISCHARGE_CRITERIA.join(' | ')}`
+  ];
+
+  // Tạo Mẫu Giấy Tóm Tắt Điều Trị SXHD Kèm Giấy Chuyển Tuyến (Phụ lục 15 — QĐ 3848/QĐ-BYT 2026)
+  const firstStep = rows[0];
+  const referralLines = [
+    `================================================================`,
+    `GIẤY TÓM TẮT ĐIỀU TRỊ SỐT XUẤT HUYẾT DENGUE KÈM GIẤY CHUYỂN TUYẾN`,
+    `(Phụ lục 15 — Ban hành kèm theo QĐ 3848/QĐ-BYT ngày 08/12/2026)`,
+    `================================================================`,
+    `Ngày giờ tóm tắt : ${timeNowStr}, ${dateStr}`,
+    `Họ tên người bệnh: ..............................................`,
+    `Tuổi / Giới      : ${patient.ageYears} tuổi / ${patient.gender === 'male' ? 'Nam' : 'Nữ'} | Ngày bệnh: ${patient.dayOfIllness ? `Ngày ${patient.dayOfIllness}` : '-'}`,
+    `Cân nặng thực    : ${patient.actualWeightKg} kg | Chiều cao: ${patient.heightCm ? `${patient.heightCm} cm` : '-'} | CN tính dịch: ${effectiveWeight} kg${weightResult.isObese ? ' (Hiệu chỉnh PL 11)' : ''}`,
+    `Chẩn đoán phân độ: ${severityLabel}`,
+    `----------------------------------------------------------------`,
+    `[I. LÂM SÀNG TẠI THỜI ĐIỂM CHUYỂN]`,
+    `  - Độ ấm chi, CRT / PI : ${[
+      patient.crtSeconds !== undefined ? `CRT ${patient.crtSeconds} giây` : 'CRT: -',
+      piInterpretation ? `PI ${piInterpretation.value}% (${piInterpretation.label})` : 'PI: -'
+    ].join(' | ')}`,
+    `  - Mạch (l/ph)         : ...... l/ph   | HA (mmHg): ...... / ......${patient.pulsePressureMmHg !== undefined ? ` (Hiệu áp ${patient.pulsePressureMmHg} mmHg)` : ''}`,
+    `  - Nhịp thở (l/ph)     : ...... l/ph   | SpO2 (%): ...... %`,
+    `  - Nước tiểu (ml)      : ...... ml/h`,
+    `  - CVP / Siêu âm POCUS : ${patient.cvpValue !== undefined ? `CVP ${patient.cvpValue} cmH2O` : 'CVP: -'} | ${pocusInterpretation.label}`,
+    `----------------------------------------------------------------`,
+    `[II. XÉT NGHIỆM]`,
+    `  - Hct (%)             : ${patient.currentHctPercent !== undefined ? `${patient.currentHctPercent}%` : '-'} (Nền: ${patient.baselineHctPercent ?? '-'}%)`,
+    `  - Lactat (mmol/L)     : -`,
+    `  - Khác                : ${[
+      patient.plateletsCount !== undefined ? `Tiểu cầu ${patient.plateletsCount.toLocaleString('vi-VN')}/mm³` : '',
+      patient.liverEnzymesAST_ALT !== undefined ? `AST/ALT ${patient.liverEnzymesAST_ALT} U/L` : '',
+      patient.inrValue !== undefined ? `INR ${patient.inrValue}` : '',
+      patient.fibrinogenGL !== undefined ? `Fibrinogen ${patient.fibrinogenGL} g/L` : '',
+      patient.serumAlbuminGDl !== undefined ? `Albumin ${patient.serumAlbuminGDl} g/dL` : ''
+    ].filter(Boolean).join(' | ') || '-'}`,
+    `----------------------------------------------------------------`,
+    `[III. XỬ TRÍ ĐÃ & ĐANG THỰC HIỆN]`,
+    `  - Hỗ trợ hô hấp       : Thở oxy gọng mũi 2–6 L/phút (hoặc NCPAP / NKQ nếu suy hô hấp)`,
+    `  - Dịch truyền         : ${fluidInfo.name} — Cữ hiện tại: ${firstStep ? `${firstStep.rateMlKgH} ml/kg/h (${firstStep.pumpRateMlH} ml/h, VTBI ${firstStep.totalMl} ml)` : '-'} | Tổng kế hoạch: ${totalVolumeMl} ml/${totalDurationHours}h`,
+    `  - Máu / Chế phẩm máu  : ${patient.massiveBleeding ? `Chỉ định HCL ${Math.round(5 * effectiveWeight)}–${Math.round(10 * effectiveWeight)} ml` : '-'}`,
+    `  - Khác (Vận mạch/Thuốc): ${specialPopulationDirectives.length > 0 ? specialPopulationDirectives.map(d => d.title).join(', ') : '-'}`,
+    `----------------------------------------------------------------`,
+    `LƯU Ý AN TOÀN CHUYỂN VIỆN (PHỤ LỤC 15 QĐ 3848/BYT):`,
+    `  • Hạn chế chuyển tuyến khi người bệnh đã vào sốc nặng; tăng cường hội chẩn tuyến trên.`,
+    `  • Trước khi chuyển bắt buộc ổn định huyết động, duy trì đường truyền tĩnh mạch chắc chắn, chuẩn bị đủ phương tiện cấp cứu cơ bản và tiếp tục cấp cứu trên đường vận chuyển.`
   ];
 
   return {
@@ -1300,10 +1817,15 @@ export function generateDengueCDSSPlan(
     nacProtocol,
     branchDecision,
     abcsChecklist,
+    piInterpretation,
+    pocusInterpretation,
+    outpatientOralPlan,
+    specialPopulationDirectives,
     alerts,
     nursingInstructions: DENGUE_NURSING_CHECKLIST,
     discontinuationChecklist: DENGUE_DISCONTINUATION_CHECKLIST,
     soapExportText: soapLines.join('\n'),
+    referralSummaryText: referralLines.join('\n'),
     createdAt: new Date().toISOString()
   };
 }

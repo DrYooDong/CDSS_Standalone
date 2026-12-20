@@ -6,6 +6,13 @@ export type Gender = 'male' | 'female';
 export type DengueAgeGroup = 'child' | 'adolescent' | 'adult';
 export type DengueSeverity = 'warning_signs' | 'shock' | 'severe_shock';
 
+export interface DengueComorbidities {
+  diabetes?: boolean;
+  heartDisease?: boolean;
+  ckd?: boolean;
+  thalassemia?: boolean;
+}
+
 export interface DenguePatientInput {
   ageYears: number;
   gender: Gender;
@@ -25,6 +32,13 @@ export interface DenguePatientInput {
   preferredFluid?: 'auto' | 'ringer_lactate' | 'ringer_acetate' | 'nacl_09';
   isPregnant3rdTrimester?: boolean;
   dayOfIllness?: number;
+  // 2026 QĐ 3848/QĐ-BYT Clinical Parameters
+  perfusionIndex?: number; // PI (%) - Phụ lục 14
+  crtSeconds?: number; // CRT (giây)
+  pulsePressureMmHg?: number; // Hiệu áp (mmHg)
+  ivcStatus?: 'unknown' | 'collapsed' | 'normal' | 'distended'; // POCUS IVC - Phụ lục 13
+  serumAlbuminGDl?: number; // Albumin máu (g/dL)
+  comorbidities?: DengueComorbidities;
 }
 
 export interface WeightCalculationResult {
@@ -59,7 +73,7 @@ export interface FluidScheduleRow {
   totalAtPoleMl: number;
   monitoringNotes: string;
   hctCheckRequired: boolean;
-  emrOrderText?: string; // Câu y lệnh cách dùng EMR: e.g. "Chai 1 (TTM) tốc độ 156 ml/h (tổng dịch 312 ml ~ 6 ml/kg/h x 2h)"
+  emrOrderText?: string; // Câu y lệnh cách dùng EMR
 }
 
 export interface VasopressorDoseInfo {
@@ -101,16 +115,56 @@ export interface NACProtocolResult {
   indicated: boolean;
   severityLevel: 'normal' | 'severe_hepatitis' | 'acute_liver_failure';
   astAltVal: number;
+  weightTierLabel?: string;
   summary: string;
   phases: NACDosingPhase[];
   precautions: string[];
 }
 
 export interface ABCSChecklist {
+  protocolLabel?: string;
   acidosis: { title: string; criteria: string; action: string };
   bleeding: { title: string; criteria: string; action: string };
   calcium: { title: string; criteria: string; action: string };
   sugar: { title: string; criteria: string; action: string };
+  hyponatremia?: { title: string; criteria: string; action: string };
+}
+
+export interface PerfusionIndexInterpretation {
+  value: number;
+  category: 'normal' | 'warning' | 'shock' | 'severe_shock';
+  label: string;
+  action: string;
+}
+
+export interface PocusIvcInterpretation {
+  status: 'unknown' | 'collapsed' | 'normal' | 'distended';
+  label: string;
+  criteriaAdult: string;
+  criteriaChild: string;
+  collapsibility: string;
+  action: string;
+}
+
+export interface OutpatientOralPlan {
+  basicNeedMlDay: number;
+  warningSignOralMlDay: number;
+  paracetamolSingleMinMg: number;
+  paracetamolSingleMaxMg: number;
+  paracetamolMaxDailyMg: number;
+  oralSummary: string;
+  paracetamolNote: string;
+  admissionTriggers: string[];
+}
+
+export interface SpecialPopulationDirective {
+  id: string;
+  title: string;
+  badge: string;
+  level: 'info' | 'warning' | 'danger';
+  summary: string;
+  keyActions: string[];
+  sectionRef: string;
 }
 
 export interface CDSSAlertItem {
@@ -171,6 +225,7 @@ export interface ColloidPlanResult {
 
 export interface HemodynamicProfile {
   cvpLevel: 'low_normal' | 'high'; // <= 15 vs > 15 cmH2O
+  cvpTier?: 'low' | 'mid' | 'high'; // < 10 | 10-15 | > 15 cmH2O (QĐ 3848/2026)
   cardiacContractility: 'normal' | 'reduced';
   vascularTone: 'normal' | 'low_warm_shock' | 'high_cold_shock';
   isOverloaded: boolean;
@@ -213,9 +268,14 @@ export interface DengueCDSSPlan {
   nacProtocol: NACProtocolResult;
   branchDecision: BranchDecisionResult;
   abcsChecklist: ABCSChecklist;
+  piInterpretation?: PerfusionIndexInterpretation;
+  pocusInterpretation: PocusIvcInterpretation;
+  outpatientOralPlan: OutpatientOralPlan;
+  specialPopulationDirectives: SpecialPopulationDirective[];
   alerts: CDSSAlertItem[];
   nursingInstructions: string[];
   discontinuationChecklist?: string[];
   soapExportText: string;
+  referralSummaryText: string;
   createdAt: string;
 }
