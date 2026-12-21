@@ -15295,7 +15295,7 @@
         ["path", { d: "M5 12h14", key: "1ays0h" }],
         ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
       ];
-      var ArrowRight2 = createLucideIcon("arrow-right", __iconNode$ok);
+      var ArrowRight = createLucideIcon("arrow-right", __iconNode$ok);
       var __iconNode$oj = [
         ["path", { d: "m3 8 4-4 4 4", key: "11wl7u" }],
         ["path", { d: "M7 4v16", key: "1glfcx" }],
@@ -16453,7 +16453,7 @@
           }
         ]
       ];
-      var BookOpen4 = createLucideIcon("book-open", __iconNode$mw);
+      var BookOpen3 = createLucideIcon("book-open", __iconNode$mw);
       var __iconNode$mv = [
         ["path", { d: "M12 7v6", key: "lw1j43" }],
         [
@@ -17714,7 +17714,7 @@
       ];
       var CheckLine = createLucideIcon("check-line", __iconNode$kH);
       var __iconNode$kG = [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]];
-      var Check4 = createLucideIcon("check", __iconNode$kG);
+      var Check3 = createLucideIcon("check", __iconNode$kG);
       var __iconNode$kF = [
         [
           "path",
@@ -18336,7 +18336,7 @@
         ["path", { d: "M12 6v6l4 2", key: "mmk7yg" }],
         ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }]
       ];
-      var Clock42 = createLucideIcon("clock-4", __iconNode$ji);
+      var Clock4 = createLucideIcon("clock-4", __iconNode$ji);
       var __iconNode$jh = [
         ["path", { d: "M12 6v6l2 4", key: "1287s9" }],
         ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }]
@@ -19681,7 +19681,7 @@
         ["path", { d: "M10 14 21 3", key: "gplh6r" }],
         ["path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6", key: "a6xqqp" }]
       ];
-      var ExternalLink2 = createLucideIcon("external-link", __iconNode$gV);
+      var ExternalLink = createLucideIcon("external-link", __iconNode$gV);
       var __iconNode$gU = [
         ["path", { d: "m15 18-.722-3.25", key: "1j64jw" }],
         ["path", { d: "M2 8a10.645 10.645 0 0 0 20 0", key: "1e7gxb" }],
@@ -20246,7 +20246,7 @@
         ["path", { d: "M16 13H8", key: "t4e002" }],
         ["path", { d: "M16 17H8", key: "z1uh3a" }]
       ];
-      var FileText2 = createLucideIcon("file-text", __iconNode$f_);
+      var FileText = createLucideIcon("file-text", __iconNode$f_);
       var __iconNode$fZ = [
         ["path", { d: "M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4", key: "1pf5j1" }],
         ["path", { d: "M14 2v4a2 2 0 0 0 2 2h4", key: "tnqrlb" }],
@@ -21437,7 +21437,7 @@
         ["path", { d: "M22 10v6", key: "1lu8f3" }],
         ["path", { d: "M6 12.5V16a6 3 0 0 0 12 0v-3.5", key: "1r8lef" }]
       ];
-      var GraduationCap4 = createLucideIcon("graduation-cap", __iconNode$ea);
+      var GraduationCap3 = createLucideIcon("graduation-cap", __iconNode$ea);
       var __iconNode$e9 = [
         ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
         ["path", { d: "M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20", key: "13o1zl" }],
@@ -22425,7 +22425,7 @@
         ["path", { d: "M12 16v-4", key: "1dtifu" }],
         ["path", { d: "M12 8h.01", key: "e9boi3" }]
       ];
-      var Info5 = createLucideIcon("info", __iconNode$cT);
+      var Info3 = createLucideIcon("info", __iconNode$cT);
       var __iconNode$cS = [
         ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", key: "afitv7" }],
         ["path", { d: "M7 7h.01", key: "7u93v4" }],
@@ -22765,7 +22765,7 @@
           }
         ]
       ];
-      var Layers22 = createLucideIcon("layers-2", __iconNode$co);
+      var Layers2 = createLucideIcon("layers-2", __iconNode$co);
       var __iconNode$cn = [
         [
           "path",
@@ -22789,7 +22789,7 @@
           }
         ]
       ];
-      var Layers3 = createLucideIcon("layers", __iconNode$cn);
+      var Layers = createLucideIcon("layers", __iconNode$cn);
       var __iconNode$cm = [
         ["rect", { width: "7", height: "9", x: "3", y: "3", rx: "1", key: "10lvy0" }],
         ["rect", { width: "7", height: "5", x: "14", y: "3", rx: "1", key: "16une8" }],
@@ -25488,7 +25488,7 @@
         ],
         ["path", { d: "m8.5 8.5 7 7", key: "rvfmvr" }]
       ];
-      var Pill4 = createLucideIcon("pill", __iconNode$83);
+      var Pill5 = createLucideIcon("pill", __iconNode$83);
       var __iconNode$82 = [
         ["path", { d: "M12 17v5", key: "bb1du9" }],
         ["path", { d: "M15 9.34V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H7.89", key: "znwnzq" }],
@@ -26573,7 +26573,7 @@
         ["path", { d: "M12 3v18", key: "108xh3" }],
         ["path", { d: "M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2", key: "3gwbw2" }]
       ];
-      var Scale3 = createLucideIcon("scale", __iconNode$6l);
+      var Scale2 = createLucideIcon("scale", __iconNode$6l);
       var __iconNode$6k = [
         ["path", { d: "M3 7V5a2 2 0 0 1 2-2h2", key: "aa7l1z" }],
         ["path", { d: "M17 3h2a2 2 0 0 1 2 2v2", key: "4qcy5o" }],
@@ -26954,7 +26954,7 @@
         ["path", { d: "M12 8v4", key: "1got3b" }],
         ["path", { d: "M12 16h.01", key: "1drbdi" }]
       ];
-      var ShieldAlert5 = createLucideIcon("shield-alert", __iconNode$5K);
+      var ShieldAlert4 = createLucideIcon("shield-alert", __iconNode$5K);
       var __iconNode$5J = [
         [
           "path",
@@ -27555,7 +27555,7 @@
         ["path", { d: "M22 4h-4", key: "gwowj6" }],
         ["circle", { cx: "4", cy: "20", r: "2", key: "6kqj1y" }]
       ];
-      var Sparkles6 = createLucideIcon("sparkles", __iconNode$4S);
+      var Sparkles = createLucideIcon("sparkles", __iconNode$4S);
       var __iconNode$4R = [
         ["rect", { width: "16", height: "20", x: "4", y: "2", rx: "2", key: "1nb95v" }],
         ["path", { d: "M12 6h.01", key: "1vi96p" }],
@@ -28583,7 +28583,7 @@
         ["path", { d: "M3 9h18", key: "1pudct" }],
         ["path", { d: "M3 15h18", key: "5xshup" }]
       ];
-      var Table3 = createLucideIcon("table", __iconNode$2$);
+      var Table = createLucideIcon("table", __iconNode$2$);
       var __iconNode$2_ = [
         ["rect", { width: "10", height: "14", x: "3", y: "8", rx: "2", key: "1vrsiq" }],
         ["path", { d: "M5 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-2.4", key: "1j4zmg" }],
@@ -30500,7 +30500,7 @@
         ArrowLeftFromLine,
         ArrowLeftRight,
         ArrowLeftToLine,
-        ArrowRight: ArrowRight2,
+        ArrowRight,
         ArrowRightFromLine,
         ArrowRightLeft: ArrowRightLeft2,
         ArrowRightToLine,
@@ -30618,7 +30618,7 @@
         BookLock,
         BookMarked,
         BookMinus,
-        BookOpen: BookOpen4,
+        BookOpen: BookOpen3,
         BookOpenCheck,
         BookOpenText,
         BookPlus,
@@ -30735,7 +30735,7 @@
         ChartPie,
         ChartScatter,
         ChartSpline,
-        Check: Check4,
+        Check: Check3,
         CheckCheck,
         CheckLine,
         ChefHat,
@@ -30826,7 +30826,7 @@
         Clock12,
         Clock2: Clock22,
         Clock3: Clock32,
-        Clock4: Clock42,
+        Clock4,
         Clock5,
         Clock6,
         Clock7,
@@ -30978,7 +30978,7 @@
         Euro,
         EvCharger,
         Expand,
-        ExternalLink: ExternalLink2,
+        ExternalLink,
         Eye,
         EyeClosed,
         EyeOff,
@@ -31038,7 +31038,7 @@
         FileStack,
         FileSymlink,
         FileTerminal,
-        FileText: FileText2,
+        FileText,
         FileType,
         FileType2,
         FileUp,
@@ -31154,7 +31154,7 @@
         GlobeLock,
         Goal,
         Gpu,
-        GraduationCap: GraduationCap4,
+        GraduationCap: GraduationCap3,
         Grape,
         Grid2x2,
         Grid2x2Check,
@@ -31236,7 +31236,7 @@
         Inbox,
         IndianRupee,
         Infinity: Infinity2,
-        Info: Info5,
+        Info: Info3,
         InspectionPanel,
         Instagram,
         Italic,
@@ -31267,8 +31267,8 @@
         Lasso,
         LassoSelect,
         Laugh,
-        Layers: Layers3,
-        Layers2: Layers22,
+        Layers,
+        Layers2,
         LayoutDashboard,
         LayoutGrid,
         LayoutList,
@@ -31543,7 +31543,7 @@
         Pilcrow,
         PilcrowLeft,
         PilcrowRight,
-        Pill: Pill4,
+        Pill: Pill5,
         PillBottle,
         Pin,
         PinOff,
@@ -31652,7 +31652,7 @@
         Save,
         SaveAll,
         SaveOff,
-        Scale: Scale3,
+        Scale: Scale2,
         Scale3d,
         Scaling,
         Scan,
@@ -31694,7 +31694,7 @@
         Sheet,
         Shell,
         Shield,
-        ShieldAlert: ShieldAlert5,
+        ShieldAlert: ShieldAlert4,
         ShieldBan,
         ShieldCheck: ShieldCheck2,
         ShieldEllipsis,
@@ -31749,7 +31749,7 @@
         Space,
         Spade,
         Sparkle,
-        Sparkles: Sparkles6,
+        Sparkles,
         Speaker,
         Speech,
         SpellCheck,
@@ -31861,7 +31861,7 @@
         Sword,
         Swords,
         Syringe,
-        Table: Table3,
+        Table,
         Table2,
         TableCellsMerge,
         TableCellsSplit,
@@ -32265,12 +32265,12 @@
       exports.ArrowLeftSquareIcon = SquareArrowLeft;
       exports.ArrowLeftToLine = ArrowLeftToLine;
       exports.ArrowLeftToLineIcon = ArrowLeftToLine;
-      exports.ArrowRight = ArrowRight2;
+      exports.ArrowRight = ArrowRight;
       exports.ArrowRightCircle = CircleArrowRight;
       exports.ArrowRightCircleIcon = CircleArrowRight;
       exports.ArrowRightFromLine = ArrowRightFromLine;
       exports.ArrowRightFromLineIcon = ArrowRightFromLine;
-      exports.ArrowRightIcon = ArrowRight2;
+      exports.ArrowRightIcon = ArrowRight;
       exports.ArrowRightLeft = ArrowRightLeft2;
       exports.ArrowRightLeftIcon = ArrowRightLeft2;
       exports.ArrowRightSquare = SquareArrowRight;
@@ -32549,10 +32549,10 @@
       exports.BookMarkedIcon = BookMarked;
       exports.BookMinus = BookMinus;
       exports.BookMinusIcon = BookMinus;
-      exports.BookOpen = BookOpen4;
+      exports.BookOpen = BookOpen3;
       exports.BookOpenCheck = BookOpenCheck;
       exports.BookOpenCheckIcon = BookOpenCheck;
-      exports.BookOpenIcon = BookOpen4;
+      exports.BookOpenIcon = BookOpen3;
       exports.BookOpenText = BookOpenText;
       exports.BookOpenTextIcon = BookOpenText;
       exports.BookPlus = BookPlus;
@@ -32789,14 +32789,14 @@
       exports.ChartScatterIcon = ChartScatter;
       exports.ChartSpline = ChartSpline;
       exports.ChartSplineIcon = ChartSpline;
-      exports.Check = Check4;
+      exports.Check = Check3;
       exports.CheckCheck = CheckCheck;
       exports.CheckCheckIcon = CheckCheck;
       exports.CheckCircle = CircleCheckBig;
       exports.CheckCircle2 = CircleCheck;
       exports.CheckCircle2Icon = CircleCheck;
       exports.CheckCircleIcon = CircleCheckBig;
-      exports.CheckIcon = Check4;
+      exports.CheckIcon = Check3;
       exports.CheckLine = CheckLine;
       exports.CheckLineIcon = CheckLine;
       exports.CheckSquare = SquareCheckBig;
@@ -33004,8 +33004,8 @@
       exports.Clock2Icon = Clock22;
       exports.Clock3 = Clock32;
       exports.Clock3Icon = Clock32;
-      exports.Clock4 = Clock42;
-      exports.Clock4Icon = Clock42;
+      exports.Clock4 = Clock4;
+      exports.Clock4Icon = Clock4;
       exports.Clock5 = Clock5;
       exports.Clock5Icon = Clock5;
       exports.Clock6 = Clock6;
@@ -33337,8 +33337,8 @@
       exports.EvChargerIcon = EvCharger;
       exports.Expand = Expand;
       exports.ExpandIcon = Expand;
-      exports.ExternalLink = ExternalLink2;
-      exports.ExternalLinkIcon = ExternalLink2;
+      exports.ExternalLink = ExternalLink;
+      exports.ExternalLinkIcon = ExternalLink;
       exports.Eye = Eye;
       exports.EyeClosed = EyeClosed;
       exports.EyeClosedIcon = EyeClosed;
@@ -33475,8 +33475,8 @@
       exports.FileSymlinkIcon = FileSymlink;
       exports.FileTerminal = FileTerminal;
       exports.FileTerminalIcon = FileTerminal;
-      exports.FileText = FileText2;
-      exports.FileTextIcon = FileText2;
+      exports.FileText = FileText;
+      exports.FileTextIcon = FileText;
       exports.FileType = FileType;
       exports.FileType2 = FileType2;
       exports.FileType2Icon = FileType2;
@@ -33739,8 +33739,8 @@
       exports.GpuIcon = Gpu;
       exports.Grab = HandGrab;
       exports.GrabIcon = HandGrab;
-      exports.GraduationCap = GraduationCap4;
-      exports.GraduationCapIcon = GraduationCap4;
+      exports.GraduationCap = GraduationCap3;
+      exports.GraduationCapIcon = GraduationCap3;
       exports.Grape = Grape;
       exports.GrapeIcon = Grape;
       exports.Grid = Grid3x3;
@@ -33932,8 +33932,8 @@
       exports.IndianRupeeIcon = IndianRupee;
       exports.Infinity = Infinity2;
       exports.InfinityIcon = Infinity2;
-      exports.Info = Info5;
-      exports.InfoIcon = Info5;
+      exports.Info = Info3;
+      exports.InfoIcon = Info3;
       exports.Inspect = SquareMousePointer;
       exports.InspectIcon = SquareMousePointer;
       exports.InspectionPanel = InspectionPanel;
@@ -34002,12 +34002,12 @@
       exports.LassoSelectIcon = LassoSelect;
       exports.Laugh = Laugh;
       exports.LaughIcon = Laugh;
-      exports.Layers = Layers3;
-      exports.Layers2 = Layers22;
-      exports.Layers2Icon = Layers22;
-      exports.Layers3 = Layers3;
-      exports.Layers3Icon = Layers3;
-      exports.LayersIcon = Layers3;
+      exports.Layers = Layers;
+      exports.Layers2 = Layers2;
+      exports.Layers2Icon = Layers2;
+      exports.Layers3 = Layers;
+      exports.Layers3Icon = Layers;
+      exports.LayersIcon = Layers;
       exports.Layout = PanelsTopLeft;
       exports.LayoutDashboard = LayoutDashboard;
       exports.LayoutDashboardIcon = LayoutDashboard;
@@ -34232,7 +34232,7 @@
       exports.LucideArrowLeftRight = ArrowLeftRight;
       exports.LucideArrowLeftSquare = SquareArrowLeft;
       exports.LucideArrowLeftToLine = ArrowLeftToLine;
-      exports.LucideArrowRight = ArrowRight2;
+      exports.LucideArrowRight = ArrowRight;
       exports.LucideArrowRightCircle = CircleArrowRight;
       exports.LucideArrowRightFromLine = ArrowRightFromLine;
       exports.LucideArrowRightLeft = ArrowRightLeft2;
@@ -34374,7 +34374,7 @@
       exports.LucideBookLock = BookLock;
       exports.LucideBookMarked = BookMarked;
       exports.LucideBookMinus = BookMinus;
-      exports.LucideBookOpen = BookOpen4;
+      exports.LucideBookOpen = BookOpen3;
       exports.LucideBookOpenCheck = BookOpenCheck;
       exports.LucideBookOpenText = BookOpenText;
       exports.LucideBookPlus = BookPlus;
@@ -34494,7 +34494,7 @@
       exports.LucideChartPie = ChartPie;
       exports.LucideChartScatter = ChartScatter;
       exports.LucideChartSpline = ChartSpline;
-      exports.LucideCheck = Check4;
+      exports.LucideCheck = Check3;
       exports.LucideCheckCheck = CheckCheck;
       exports.LucideCheckCircle = CircleCheckBig;
       exports.LucideCheckCircle2 = CircleCheck;
@@ -34602,7 +34602,7 @@
       exports.LucideClock12 = Clock12;
       exports.LucideClock2 = Clock22;
       exports.LucideClock3 = Clock32;
-      exports.LucideClock4 = Clock42;
+      exports.LucideClock4 = Clock4;
       exports.LucideClock5 = Clock5;
       exports.LucideClock6 = Clock6;
       exports.LucideClock7 = Clock7;
@@ -34768,7 +34768,7 @@
       exports.LucideEuro = Euro;
       exports.LucideEvCharger = EvCharger;
       exports.LucideExpand = Expand;
-      exports.LucideExternalLink = ExternalLink2;
+      exports.LucideExternalLink = ExternalLink;
       exports.LucideEye = Eye;
       exports.LucideEyeClosed = EyeClosed;
       exports.LucideEyeOff = EyeOff;
@@ -34837,7 +34837,7 @@
       exports.LucideFileStack = FileStack;
       exports.LucideFileSymlink = FileSymlink;
       exports.LucideFileTerminal = FileTerminal;
-      exports.LucideFileText = FileText2;
+      exports.LucideFileText = FileText;
       exports.LucideFileType = FileType;
       exports.LucideFileType2 = FileType2;
       exports.LucideFileUp = FileUp;
@@ -34969,7 +34969,7 @@
       exports.LucideGoal = Goal;
       exports.LucideGpu = Gpu;
       exports.LucideGrab = HandGrab;
-      exports.LucideGraduationCap = GraduationCap4;
+      exports.LucideGraduationCap = GraduationCap3;
       exports.LucideGrape = Grape;
       exports.LucideGrid = Grid3x3;
       exports.LucideGrid2X2 = Grid2x2;
@@ -35065,7 +35065,7 @@
       exports.LucideIndentIncrease = ListIndentIncrease;
       exports.LucideIndianRupee = IndianRupee;
       exports.LucideInfinity = Infinity2;
-      exports.LucideInfo = Info5;
+      exports.LucideInfo = Info3;
       exports.LucideInspect = SquareMousePointer;
       exports.LucideInspectionPanel = InspectionPanel;
       exports.LucideInstagram = Instagram;
@@ -35100,9 +35100,9 @@
       exports.LucideLasso = Lasso;
       exports.LucideLassoSelect = LassoSelect;
       exports.LucideLaugh = Laugh;
-      exports.LucideLayers = Layers3;
-      exports.LucideLayers2 = Layers22;
-      exports.LucideLayers3 = Layers3;
+      exports.LucideLayers = Layers;
+      exports.LucideLayers2 = Layers2;
+      exports.LucideLayers3 = Layers;
       exports.LucideLayout = PanelsTopLeft;
       exports.LucideLayoutDashboard = LayoutDashboard;
       exports.LucideLayoutGrid = LayoutGrid;
@@ -35417,7 +35417,7 @@
       exports.LucidePilcrowLeft = PilcrowLeft;
       exports.LucidePilcrowRight = PilcrowRight;
       exports.LucidePilcrowSquare = SquarePilcrow;
-      exports.LucidePill = Pill4;
+      exports.LucidePill = Pill5;
       exports.LucidePillBottle = PillBottle;
       exports.LucidePin = Pin;
       exports.LucidePinOff = PinOff;
@@ -35535,7 +35535,7 @@
       exports.LucideSave = Save;
       exports.LucideSaveAll = SaveAll;
       exports.LucideSaveOff = SaveOff;
-      exports.LucideScale = Scale3;
+      exports.LucideScale = Scale2;
       exports.LucideScale3D = Scale3d;
       exports.LucideScale3d = Scale3d;
       exports.LucideScaling = Scaling;
@@ -35583,7 +35583,7 @@
       exports.LucideSheet = Sheet;
       exports.LucideShell = Shell;
       exports.LucideShield = Shield;
-      exports.LucideShieldAlert = ShieldAlert5;
+      exports.LucideShieldAlert = ShieldAlert4;
       exports.LucideShieldBan = ShieldBan;
       exports.LucideShieldCheck = ShieldCheck2;
       exports.LucideShieldClose = ShieldX;
@@ -35648,7 +35648,7 @@
       exports.LucideSpace = Space;
       exports.LucideSpade = Spade;
       exports.LucideSparkle = Sparkle;
-      exports.LucideSparkles = Sparkles6;
+      exports.LucideSparkles = Sparkles;
       exports.LucideSpeaker = Speaker;
       exports.LucideSpeech = Speech;
       exports.LucideSpellCheck = SpellCheck;
@@ -35739,7 +35739,7 @@
       exports.LucideStar = Star;
       exports.LucideStarHalf = StarHalf;
       exports.LucideStarOff = StarOff;
-      exports.LucideStars = Sparkles6;
+      exports.LucideStars = Sparkles;
       exports.LucideStepBack = StepBack;
       exports.LucideStepForward = StepForward;
       exports.LucideStethoscope = Stethoscope;
@@ -35766,7 +35766,7 @@
       exports.LucideSword = Sword;
       exports.LucideSwords = Swords;
       exports.LucideSyringe = Syringe;
-      exports.LucideTable = Table3;
+      exports.LucideTable = Table;
       exports.LucideTable2 = Table2;
       exports.LucideTableCellsMerge = TableCellsMerge;
       exports.LucideTableCellsSplit = TableCellsSplit;
@@ -36499,10 +36499,10 @@
       exports.PilcrowRightIcon = PilcrowRight;
       exports.PilcrowSquare = SquarePilcrow;
       exports.PilcrowSquareIcon = SquarePilcrow;
-      exports.Pill = Pill4;
+      exports.Pill = Pill5;
       exports.PillBottle = PillBottle;
       exports.PillBottleIcon = PillBottle;
-      exports.PillIcon = Pill4;
+      exports.PillIcon = Pill5;
       exports.Pin = Pin;
       exports.PinIcon = Pin;
       exports.PinOff = PinOff;
@@ -36735,12 +36735,12 @@
       exports.SaveIcon = Save;
       exports.SaveOff = SaveOff;
       exports.SaveOffIcon = SaveOff;
-      exports.Scale = Scale3;
+      exports.Scale = Scale2;
       exports.Scale3D = Scale3d;
       exports.Scale3DIcon = Scale3d;
       exports.Scale3d = Scale3d;
       exports.Scale3dIcon = Scale3d;
-      exports.ScaleIcon = Scale3;
+      exports.ScaleIcon = Scale2;
       exports.Scaling = Scaling;
       exports.ScalingIcon = Scaling;
       exports.Scan = Scan;
@@ -36830,8 +36830,8 @@
       exports.Shell = Shell;
       exports.ShellIcon = Shell;
       exports.Shield = Shield;
-      exports.ShieldAlert = ShieldAlert5;
-      exports.ShieldAlertIcon = ShieldAlert5;
+      exports.ShieldAlert = ShieldAlert4;
+      exports.ShieldAlertIcon = ShieldAlert4;
       exports.ShieldBan = ShieldBan;
       exports.ShieldBanIcon = ShieldBan;
       exports.ShieldCheck = ShieldCheck2;
@@ -36961,8 +36961,8 @@
       exports.SpadeIcon = Spade;
       exports.Sparkle = Sparkle;
       exports.SparkleIcon = Sparkle;
-      exports.Sparkles = Sparkles6;
-      exports.SparklesIcon = Sparkles6;
+      exports.Sparkles = Sparkles;
+      exports.SparklesIcon = Sparkles;
       exports.Speaker = Speaker;
       exports.SpeakerIcon = Speaker;
       exports.Speech = Speech;
@@ -37143,8 +37143,8 @@
       exports.StarIcon = Star;
       exports.StarOff = StarOff;
       exports.StarOffIcon = StarOff;
-      exports.Stars = Sparkles6;
-      exports.StarsIcon = Sparkles6;
+      exports.Stars = Sparkles;
+      exports.StarsIcon = Sparkles;
       exports.StepBack = StepBack;
       exports.StepBackIcon = StepBack;
       exports.StepForward = StepForward;
@@ -37197,7 +37197,7 @@
       exports.SwordsIcon = Swords;
       exports.Syringe = Syringe;
       exports.SyringeIcon = Syringe;
-      exports.Table = Table3;
+      exports.Table = Table;
       exports.Table2 = Table2;
       exports.Table2Icon = Table2;
       exports.TableCellsMerge = TableCellsMerge;
@@ -37208,7 +37208,7 @@
       exports.TableColumnsSplitIcon = TableColumnsSplit;
       exports.TableConfig = Columns3Cog;
       exports.TableConfigIcon = Columns3Cog;
-      exports.TableIcon = Table3;
+      exports.TableIcon = Table;
       exports.TableOfContents = TableOfContents;
       exports.TableOfContentsIcon = TableOfContents;
       exports.TableProperties = TableProperties;
@@ -45495,26 +45495,26 @@
         for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
         return n;
       }
-      function _iterableToArrayLimit(r, t) {
-        var e = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-        if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
-        if (null != e) {
-          var l, n, i, a, u = [], o = true, f = false;
+      function _iterableToArrayLimit(r, l) {
+        var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+        if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r;
+        if (null != t) {
+          var e, n, i, a, o = [], u = true, f = false;
           try {
-            if (i = (e = e.call(r)).next, 0 === t) {
-              if (Object(e) !== e) return;
-              o = false;
-            } else for (; !(o = (l = i.call(e)).done) && (u.push(l.value), u.length !== t); o = true) ;
+            if (i = (t = t.call(r)).next, 0 === l) {
+              if (Object(t) !== t) return;
+              u = false;
+            } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = true) ;
           } catch (r2) {
             f = true, n = r2;
           } finally {
             try {
-              if (!o && null != e.return && (a = e.return(), Object(a) !== a)) return;
+              if (!u && null != (a = t.return) && (a = a.call(t), Object(a) !== a)) return;
             } finally {
               if (f) throw n;
             }
           }
-          return u;
+          return o;
         }
       }
       function _nonIterableRest() {
@@ -45580,28 +45580,20 @@
       var entries = Object.entries;
       var objectKeys = Object.keys;
       var setPrototypeOf = Object.setPrototypeOf;
-      var isFrozen = Object.isFrozen;
       var getPrototypeOf = Object.getPrototypeOf;
       var getOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
       var freeze = Object.freeze;
       var seal = Object.seal;
       var create = Object.create;
-      var _ref = typeof Reflect !== "undefined" && Reflect;
-      var apply = _ref.apply;
-      var construct = _ref.construct;
-      if (!freeze) freeze = function freeze2(x) {
-        return x;
-      };
-      if (!seal) seal = function seal2(x) {
-        return x;
-      };
-      if (!apply) apply = function apply2(func, thisArg) {
-        for (var _len = arguments.length, args = new Array(_len > 2 ? _len - 2 : 0), _key = 2; _key < _len; _key++) args[_key - 2] = arguments[_key];
-        return func.apply(thisArg, args);
-      };
-      if (!construct) construct = function construct2(Func) {
-        for (var _len2 = arguments.length, args = new Array(_len2 > 1 ? _len2 - 1 : 0), _key2 = 1; _key2 < _len2; _key2++) args[_key2 - 1] = arguments[_key2];
-        return new Func(...args);
+      var apply = Reflect.apply;
+      var construct = Reflect.construct;
+      var NODE_TYPE = {
+        element: 1,
+        text: 3,
+        processingInstruction: 7,
+        comment: 8,
+        document: 9,
+        documentFragment: 11
       };
       var arrayForEach = unapply(Array.prototype.forEach);
       var arrayLastIndexOf = unapply(Array.prototype.lastIndexOf);
@@ -45637,49 +45629,41 @@
       var typeErrorCreate = unconstruct(TypeError);
       function unapply(func) {
         return function(thisArg) {
-          for (var _len3 = arguments.length, args = new Array(_len3 > 1 ? _len3 - 1 : 0), _key3 = 1; _key3 < _len3; _key3++) args[_key3 - 1] = arguments[_key3];
+          for (var _len = arguments.length, args = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) args[_key - 1] = arguments[_key];
           return apply(func, thisArg, args);
         };
       }
       function unconstruct(Func) {
         return function() {
-          for (var _len4 = arguments.length, args = new Array(_len4), _key4 = 0; _key4 < _len4; _key4++) args[_key4] = arguments[_key4];
+          for (var _len2 = arguments.length, args = new Array(_len2), _key2 = 0; _key2 < _len2; _key2++) args[_key2] = arguments[_key2];
           return construct(Func, args);
         };
       }
       function addToSet(set, array) {
         let transformCaseFunc = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : stringToLowerCase;
-        if (setPrototypeOf) setPrototypeOf(set, null);
+        setPrototypeOf(set, null);
         if (!arrayIsArray(array)) return set;
         let l = array.length;
         while (l--) {
-          let element = array[l];
-          if (typeof element === "string") {
-            const lcElement = transformCaseFunc(element);
-            if (lcElement !== element) {
-              if (!isFrozen(array)) array[l] = lcElement;
-              element = lcElement;
-            }
-          }
-          set[element] = true;
+          const element = array[l];
+          set[typeof element === "string" ? transformCaseFunc(element) : element] = true;
         }
         return set;
       }
       function cleanArray(array) {
-        for (let index = 0; index < array.length; index++) if (!objectHasOwnProperty(array, index)) array[index] = null;
-        return array;
+        const copy = [];
+        for (let index = 0; index < array.length; index++) copy[index] = objectHasOwnProperty(array, index) ? array[index] : null;
+        return copy;
       }
       function clone(object) {
         const newObject = create(null);
-        for (const _ref2 of entries(object)) {
-          var _ref3 = _slicedToArray(_ref2, 2);
-          const property = _ref3[0];
-          const value = _ref3[1];
-          if (objectHasOwnProperty(object, property)) {
-            if (arrayIsArray(value)) newObject[property] = cleanArray(value);
-            else if (value && typeof value === "object" && value.constructor === Object) newObject[property] = clone(value);
-            else newObject[property] = value;
-          }
+        for (const _ref of entries(object)) {
+          var _ref2 = _slicedToArray(_ref, 2);
+          const property = _ref2[0];
+          const value = _ref2[1];
+          if (arrayIsArray(value)) newObject[property] = cleanArray(value);
+          else if (value && typeof value === "object" && value.constructor === Object) newObject[property] = clone(value);
+          else newObject[property] = value;
         }
         return newObject;
       }
@@ -46013,7 +45997,6 @@
         "semantics",
         "annotation",
         "annotation-xml",
-        "mprescripts",
         "none"
       ]);
       var text = freeze(["#text"]);
@@ -46398,6 +46381,7 @@
       var ERB_EXPR = seal(/<%[\w\W]*|^[\w\W]*%>/g);
       var TMPLIT_EXPR = seal(/\${[\w\W]*/g);
       var TMPL_MARKER = seal(/{{|}}|\${|<%|%>/);
+      var TMPL_MARKER_TRAILING = seal(/[{}%$<]+$/g);
       var NON_WHITESPACE = seal(/[^\t\n\f\r ]/);
       var NUL = seal(/\u0000/g);
       var DATA_ATTR = seal(/^data-[\-\w.\u00B7-\uFFFF]+$/);
@@ -46414,14 +46398,201 @@
       var SELF_CLOSING_TAG = seal(/\/>/i);
       var ATTR_VALUE_BREAKOUT = seal(/((--!?|])>)|<\/(style|script|title|xmp|textarea|noscript|iframe|noembed|noframes)/i);
       var LEADING_WHITESPACE = seal(/^[\r\n\t ]+/);
-      var NODE_TYPE = {
-        element: 1,
-        text: 3,
-        processingInstruction: 7,
-        comment: 8,
-        document: 9,
-        documentFragment: 11
-      };
+      function createInPlaceSanitizer(env) {
+        const getAttributes = env.getAttributes, getChildNodes = env.getChildNodes, getParentNode = env.getParentNode, getShadowRoot = env.getShadowRoot, removeChild = env.removeChild, MutationObserver = env.MutationObserver, readNodeType = env.readNodeType, readNodeName = env.readNodeName, isDocumentFragment = env.isDocumentFragment, stripAttributeNode = env.stripAttributeNode, isPatchLinkageAttribute = env.isPatchLinkageAttribute, transformCase = env.transformCase, isAllowedAttribute = env.isAllowedAttribute, isSafeForXml = env.isSafeForXml, getRemoved = env.getRemoved, createNodeIterator = env.createNodeIterator, sanitizeNode = env.sanitizeNode, runShadowNodeHooks = env.runShadowNodeHooks;
+        let visitedNodes = null;
+        let returnCounts = null;
+        const saveTracking = function saveTracking2() {
+          return {
+            visitedNodes,
+            returnCounts
+          };
+        };
+        const startTracking = function startTracking2() {
+          visitedNodes = setCreate();
+          returnCounts = mapCreate();
+        };
+        const restoreTracking = function restoreTracking2(saved) {
+          visitedNodes = saved.visitedNodes;
+          returnCounts = saved.returnCounts;
+        };
+        const walkTree = function walkTree2(root, visit) {
+          let intoShadow = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : false;
+          const stack = [root];
+          while (stack.length > 0) {
+            const node = stack.pop();
+            if (visit(node) === false) continue;
+            if (intoShadow && readNodeType(node) === NODE_TYPE.element) {
+              const shadowRoot = getShadowRoot(node);
+              if (isDocumentFragment(shadowRoot)) stack.push(shadowRoot);
+            }
+            const childNodes = getChildNodes(node);
+            if (childNodes) for (let i = childNodes.length - 1; i >= 0; --i) stack.push(childNodes[i]);
+          }
+        };
+        const stripAttributes = function stripAttributes2(element, keepAllowed) {
+          const attributes = getAttributes(element);
+          if (!attributes) return;
+          for (let i = attributes.length - 1; i >= 0; --i) {
+            const attribute = attributes[i];
+            const name = attribute && attribute.name;
+            if (typeof name === "string" && !(keepAllowed && isAllowedAttribute(name))) stripAttributeNode(element, attribute, name);
+          }
+        };
+        const neutralizeSubtree = function neutralizeSubtree2(root) {
+          walkTree(root, (node) => {
+            if (readNodeType(node) === NODE_TYPE.element) stripAttributes(node, true);
+          });
+        };
+        const neutralizeRoot = function neutralizeRoot2(root) {
+          neutralizeSubtree(root);
+          const childNodes = getChildNodes(root);
+          if (childNodes) arrayForEach(arraySlice(childNodes), (child) => {
+            try {
+              removeChild(root, child);
+            } catch (_) {
+            }
+          });
+          if (readNodeType(root) === NODE_TYPE.element) stripAttributes(root, false);
+        };
+        const collectLiveNodes = function collectLiveNodes2(root) {
+          const nodes = [];
+          walkTree(root, (node) => {
+            nodes.push(node);
+          }, true);
+          return nodes;
+        };
+        const observeMirrorTargets = function observeMirrorTargets2(before) {
+          let observer = null;
+          if (!MutationObserver) return observer;
+          arrayForEach(before, (node) => {
+            if (readNodeType(node) === NODE_TYPE.element && transformCase(readNodeName(node)) === "selectedcontent") {
+              observer = observer || new MutationObserver(() => void 0);
+              observer.observe(node, { childList: true });
+            }
+          });
+          return observer;
+        };
+        const neutralizeMirrorCopies = function neutralizeMirrorCopies2(observer) {
+          arrayForEach(observer.takeRecords(), (record) => {
+            arrayForEach(record.addedNodes, neutralizeSubtree);
+            arrayForEach(record.removedNodes, neutralizeSubtree);
+          });
+          observer.disconnect();
+        };
+        const neutralizeEscapedElements = function neutralizeEscapedElements2(root, before) {
+          const reachable = setCreate();
+          arrayForEach(collectLiveNodes(root), (node) => {
+            if (readNodeType(node) === NODE_TYPE.element) setAdd(reachable, node);
+          });
+          arrayForEach(before, (node) => {
+            if (readNodeType(node) === NODE_TYPE.element && !setHas(reachable, node)) stripAttributes(node, true);
+          });
+        };
+        const neutralizeDiscarded = function neutralizeDiscarded2(root, before) {
+          let rootRemoved = false;
+          arrayForEach(getRemoved(), (entry) => {
+            if (entry.element) {
+              rootRemoved = rootRemoved || entry.element === root;
+              neutralizeSubtree(entry.element);
+            }
+          });
+          neutralizeEscapedElements(root, before);
+          return rootRemoved;
+        };
+        const failClosed = function failClosed2(root, before) {
+          neutralizeRoot(root);
+          neutralizeDiscarded(root, before);
+        };
+        const MAX_UNVISITED_ROUNDS = 8;
+        const TREE_KEPT_CHANGING = "the tree kept changing during in-place sanitization; refusing to return it";
+        const markVisited = function markVisited2(node) {
+          if (!visitedNodes) return;
+          setAdd(visitedNodes, node);
+          const returns = mapGet(returnCounts, node);
+          if (returns === void 0) return;
+          if (returns >= MAX_UNVISITED_ROUNDS) throw typeErrorCreate(TREE_KEPT_CHANGING);
+          mapSet(returnCounts, node, returns + 1);
+        };
+        const unmarkVisited = function unmarkVisited2(node) {
+          if (!visitedNodes) return;
+          setDelete(visitedNodes, node);
+          if (mapGet(returnCounts, node) === void 0) mapSet(returnCounts, node, 0);
+        };
+        const sanitizeUnvisitedIn = function sanitizeUnvisitedIn2(container, inShadow, root, original) {
+          const iterator = createNodeIterator(container);
+          let node;
+          while (node = iterator.nextNode()) {
+            if (!setHas(original, node) || setHas(visitedNodes, node)) continue;
+            if (inShadow) runShadowNodeHooks(node);
+            sanitizeNode(node, root);
+          }
+        };
+        return {
+          saveTracking,
+          startTracking,
+          restoreTracking,
+          markVisited,
+          unmarkVisited,
+          neutralizeSubtree,
+          neutralizePatchLinkage: function neutralizePatchLinkage(root) {
+            if (!isSafeForXml()) return;
+            walkTree(root, (node) => {
+              const nodeType = readNodeType(node);
+              if (nodeType === NODE_TYPE.processingInstruction || nodeType === NODE_TYPE.comment && regExpTest(COMMENT_MARKUP_PROBE, node.data)) {
+                const parentNode = node === root ? null : getParentNode(node);
+                if (parentNode) {
+                  arrayPush(getRemoved(), { element: node });
+                  removeChild(parentNode, node);
+                }
+                return false;
+              }
+              if (nodeType === NODE_TYPE.element) {
+                const element = node;
+                const lcTag = transformCase(readNodeName(node));
+                try {
+                  if (element.hasAttribute && element.hasAttribute("patchsrc")) element.removeAttribute("patchsrc");
+                  if (element.hasAttribute && element.hasAttribute("for") && isPatchLinkageAttribute("for", lcTag)) element.removeAttribute("for");
+                } catch (_) {
+                }
+              }
+              return true;
+            });
+          },
+          collectLiveNodes,
+          observeMirrorTargets,
+          neutralizeMirrorCopies,
+          sanitizeUnvisitedNodes: function sanitizeUnvisitedNodes(root, before) {
+            const visited = visitedNodes;
+            let original = null;
+            const getOriginal = () => {
+              if (!original) {
+                original = setCreate();
+                arrayForEach(before, (beforeNode) => {
+                  setAdd(original, beforeNode);
+                });
+              }
+              return original;
+            };
+            for (let round = 0; ; round++) {
+              const live = collectLiveNodes(root);
+              const containers = [root];
+              let pending = false;
+              arrayForEach(live, (node) => {
+                if (readNodeType(node) === NODE_TYPE.documentFragment) arrayPush(containers, node);
+                else if (!pending && !setHas(visited, node)) pending = setHas(getOriginal(), node);
+              });
+              if (!pending) return;
+              if (round >= MAX_UNVISITED_ROUNDS) throw typeErrorCreate(TREE_KEPT_CHANGING);
+              arrayForEach(containers, (container, index) => {
+                sanitizeUnvisitedIn(container, index > 0, root, getOriginal());
+              });
+            }
+          },
+          neutralizeDiscarded,
+          failClosed
+        };
+      }
       var LITERAL_TEXT_ELEMENTS = freeze(addToSet({}, [
         "style",
         "script",
@@ -46499,7 +46670,7 @@
       function createDOMPurify() {
         let window2 = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : getGlobal();
         const DOMPurify = (root) => createDOMPurify(root);
-        DOMPurify.version = "3.5.1";
+        DOMPurify.version = "3.5.2";
         DOMPurify.removed = [];
         if (!window2 || !window2.document || window2.document.nodeType !== NODE_TYPE.document || !window2.Element) {
           DOMPurify.isSupported = false;
@@ -46507,13 +46678,12 @@
         }
         let document2 = window2.document;
         const originalDocument = document2;
-        const currentScript = originalDocument.currentScript;
         const HTMLTemplateElement = window2.HTMLTemplateElement, Node2 = window2.Node, Element = window2.Element, NodeFilter = window2.NodeFilter, DOMParser2 = window2.DOMParser, MutationObserver = window2.MutationObserver, trustedTypes = window2.trustedTypes;
         const ElementPrototype = Element.prototype;
-        const remove = lookupGetter(ElementPrototype, "remove");
         const removeChild = lookupGetter(ElementPrototype, "removeChild");
         const removeAttributeNode = lookupGetter(ElementPrototype, "removeAttributeNode");
         const getNextSibling = lookupGetter(ElementPrototype, "nextSibling");
+        const closest = lookupGetter(ElementPrototype, "closest");
         const getChildNodes = lookupGetter(ElementPrototype, "childNodes");
         const getParentNode = lookupGetter(ElementPrototype, "parentNode");
         const getShadowRoot = lookupGetter(ElementPrototype, "shadowRoot");
@@ -46527,6 +46697,8 @@
         const _readNodeName = function _readNodeName2(node) {
           return getNodeName ? getNodeName(node) : node.nodeName;
         };
+        const hostScript = originalDocument.currentScript;
+        const currentScript = hostScript && getNodeName && stringToLowerCase(getNodeName(hostScript)) === "script" ? hostScript : null;
         const getNamespaceURI = lookupAccessor(ElementPrototype, "namespaceURI");
         const _readNamespaceURI = function _readNamespaceURI2(element) {
           return getNamespaceURI ? getNamespaceURI(element) : element.namespaceURI;
@@ -46546,26 +46718,23 @@
         const _assertNotInTrustedTypesPolicy = function _assertNotInTrustedTypesPolicy2() {
           if (IN_TRUSTED_TYPES_POLICY > 0) throw typeErrorCreate('A configured TRUSTED_TYPES_POLICY callback (createHTML or createScriptURL) must not call DOMPurify.sanitize, as that causes infinite recursion. Do not pass a policy whose callbacks wrap DOMPurify as TRUSTED_TYPES_POLICY; see the "DOMPurify and Trusted Types" section of the README.');
         };
-        const _createTrustedHTML = function _createTrustedHTML2(html2) {
+        const _callTrustedTypesPolicy = function _callTrustedTypesPolicy2(method, value) {
           _assertNotInTrustedTypesPolicy();
           IN_TRUSTED_TYPES_POLICY++;
           try {
-            return trustedTypesPolicy.createHTML(html2);
+            return trustedTypesPolicy[method](value);
           } finally {
             IN_TRUSTED_TYPES_POLICY--;
           }
+        };
+        const _createTrustedHTML = function _createTrustedHTML2(html2) {
+          return _callTrustedTypesPolicy("createHTML", html2);
+        };
+        const _createTrustedScriptURL = function _createTrustedScriptURL2(scriptUrl) {
+          return _callTrustedTypesPolicy("createScriptURL", scriptUrl);
         };
         const _signOutput = function _signOutput2(html2) {
           return trustedTypesPolicy && RETURN_TRUSTED_TYPE ? _createTrustedHTML(html2) : html2;
-        };
-        const _createTrustedScriptURL = function _createTrustedScriptURL2(scriptUrl) {
-          _assertNotInTrustedTypesPolicy();
-          IN_TRUSTED_TYPES_POLICY++;
-          try {
-            return trustedTypesPolicy.createScriptURL(scriptUrl);
-          } finally {
-            IN_TRUSTED_TYPES_POLICY--;
-          }
         };
         const _getDefaultTrustedTypesPolicy = function _getDefaultTrustedTypesPolicy2() {
           if (!defaultTrustedTypesPolicyResolved) {
@@ -46577,7 +46746,7 @@
         const _document = document2, implementation = _document.implementation, createNodeIterator = _document.createNodeIterator, createDocumentFragment = _document.createDocumentFragment, getElementsByTagName = _document.getElementsByTagName;
         const importNode = originalDocument.importNode;
         let hooks = _createHooksMap();
-        DOMPurify.isSupported = typeof entries === "function" && typeof getParentNode === "function" && implementation && implementation.createHTMLDocument !== void 0;
+        DOMPurify.isSupported = Boolean(implementation) && typeof implementation.createDocument === "function";
         const MUSTACHE_EXPR$1 = MUSTACHE_EXPR, ERB_EXPR$1 = ERB_EXPR, TMPLIT_EXPR$1 = TMPLIT_EXPR, DATA_ATTR$1 = DATA_ATTR, ARIA_ATTR$1 = ARIA_ATTR, IS_SCRIPT_OR_DATA$1 = IS_SCRIPT_OR_DATA, ATTR_WHITESPACE$1 = ATTR_WHITESPACE, CUSTOM_ELEMENT$1 = CUSTOM_ELEMENT;
         let IS_ALLOWED_URI$1 = IS_ALLOWED_URI;
         let ALLOWED_TAGS = null;
@@ -46598,20 +46767,8 @@
         let CUSTOM_ELEMENT_HANDLING = null;
         let FORBID_TAGS = null;
         let FORBID_ATTR = null;
-        const EXTRA_ELEMENT_HANDLING = Object.seal(create(null, {
-          tagCheck: {
-            writable: true,
-            configurable: false,
-            enumerable: true,
-            value: null
-          },
-          attributeCheck: {
-            writable: true,
-            configurable: false,
-            enumerable: true,
-            value: null
-          }
-        }));
+        let extraTagCheck = null;
+        let extraAttrCheck = null;
         let ALLOW_ARIA_ATTR = true;
         let ALLOW_DATA_ATTR = true;
         let ALLOW_UNKNOWN_PROTOCOLS = false;
@@ -46631,8 +46788,7 @@
         const SANITIZE_NAMED_PROPS_PREFIX = "user-content-";
         let KEEP_CONTENT = true;
         let IN_PLACE = false;
-        let IN_PLACE_VISITED = null;
-        let IN_PLACE_RETURNS = null;
+        let SANITIZED_SHADOW_ROOTS = null;
         let USE_PROFILES = false;
         let FORBID_CONTENTS = null;
         const DEFAULT_FORBID_CONTENTS = addToSet({}, [
@@ -46693,7 +46849,6 @@
         const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
         const HTML_NAMESPACE = "http://www.w3.org/1999/xhtml";
         let NAMESPACE = HTML_NAMESPACE;
-        let IS_EMPTY_INPUT = false;
         let ALLOWED_NAMESPACES = null;
         const DEFAULT_ALLOWED_NAMESPACES = addToSet({}, [
           MATHML_NAMESPACE,
@@ -46800,17 +46955,17 @@
               addToSet(ALLOWED_ATTR, xml);
             }
           }
-          EXTRA_ELEMENT_HANDLING.tagCheck = null;
-          EXTRA_ELEMENT_HANDLING.attributeCheck = null;
+          extraTagCheck = null;
+          extraAttrCheck = null;
           if (objectHasOwnProperty(cfg, "ADD_TAGS")) {
-            if (typeof cfg.ADD_TAGS === "function") EXTRA_ELEMENT_HANDLING.tagCheck = cfg.ADD_TAGS;
+            if (typeof cfg.ADD_TAGS === "function") extraTagCheck = cfg.ADD_TAGS;
             else if (arrayIsArray(cfg.ADD_TAGS)) {
               if (ALLOWED_TAGS === DEFAULT_ALLOWED_TAGS) ALLOWED_TAGS = cloneSet(ALLOWED_TAGS);
               addToSet(ALLOWED_TAGS, cfg.ADD_TAGS, transformCaseFunc);
             }
           }
           if (objectHasOwnProperty(cfg, "ADD_ATTR")) {
-            if (typeof cfg.ADD_ATTR === "function") EXTRA_ELEMENT_HANDLING.attributeCheck = cfg.ADD_ATTR;
+            if (typeof cfg.ADD_ATTR === "function") extraAttrCheck = cfg.ADD_ATTR;
             else if (arrayIsArray(cfg.ADD_ATTR)) {
               if (ALLOWED_ATTR === DEFAULT_ALLOWED_ATTR) ALLOWED_ATTR = cloneSet(ALLOWED_ATTR);
               addToSet(ALLOWED_ATTR, cfg.ADD_ATTR, transformCaseFunc);
@@ -46889,13 +47044,10 @@
         };
         const _forceRemove = function _forceRemove2(node) {
           arrayPush(DOMPurify.removed, { element: node });
-          _unmarkVisited(node);
-          try {
-            getParentNode(node).removeChild(node);
-          } catch (_) {
-            remove(node);
-            if (!getParentNode(node)) throw typeErrorCreate("a node selected for removal could not be detached from its tree and cannot be safely returned; refusing to sanitize in place");
-          }
+          inPlaceTree.unmarkVisited(node);
+          const parentNode = node ? getParentNode(node) : null;
+          if (!parentNode) throw typeErrorCreate("a node selected for removal could not be detached from its tree and cannot be safely returned; refusing to sanitize in place");
+          removeChild(parentNode, node);
         };
         const _stripAttributeNode = function _stripAttributeNode2(element, attribute, name) {
           try {
@@ -46906,17 +47058,6 @@
             } catch (_2) {
             }
           }
-        };
-        const _neutralizeRoot = function _neutralizeRoot2(root) {
-          _neutralizeSubtree(root);
-          const childNodes = getChildNodes(root);
-          if (childNodes) arrayForEach(arraySlice(childNodes), (child) => {
-            try {
-              removeChild(root, child);
-            } catch (_) {
-            }
-          });
-          if (_readNodeType(root) === NODE_TYPE.element) _stripAttributes(root, false);
         };
         const _removeAttribute = function _removeAttribute2(name, element, attr) {
           if (!attr) try {
@@ -46944,160 +47085,38 @@
             }
           }
         };
-        const _stripAttributes = function _stripAttributes2(element, keepAllowed) {
-          const attributes = getAttributes(element);
-          if (!attributes) return;
-          for (let i = attributes.length - 1; i >= 0; --i) {
-            const attribute = attributes[i];
-            const name = attribute && attribute.name;
-            if (typeof name === "string" && !(keepAllowed && ALLOWED_ATTR[transformCaseFunc(name)])) _stripAttributeNode(element, attribute, name);
-          }
-        };
-        const _walkTree = function _walkTree2(root, visit) {
-          let intoShadow = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : false;
-          const stack = [root];
-          while (stack.length > 0) {
-            const node = stack.pop();
-            if (visit(node) === false) continue;
-            if (intoShadow && _readNodeType(node) === NODE_TYPE.element) {
-              const shadowRoot = getShadowRoot(node);
-              if (_isDocumentFragment(shadowRoot)) stack.push(shadowRoot);
-            }
-            const childNodes = getChildNodes(node);
-            if (childNodes) for (let i = childNodes.length - 1; i >= 0; --i) stack.push(childNodes[i]);
-          }
-        };
-        const _neutralizeSubtree = function _neutralizeSubtree2(root) {
-          _walkTree(root, (node) => {
-            if (_readNodeType(node) === NODE_TYPE.element) _stripAttributes(node, true);
-          });
-        };
-        const _collectLiveNodes = function _collectLiveNodes2(root) {
-          const nodes = [];
-          _walkTree(root, (node) => {
-            nodes.push(node);
-          }, true);
-          return nodes;
-        };
-        const _observeMirrorTargets = function _observeMirrorTargets2(before) {
-          let observer = null;
-          if (!MutationObserver) return observer;
-          arrayForEach(before, (node) => {
-            if (_readNodeType(node) === NODE_TYPE.element && transformCaseFunc(_readNodeName(node)) === "selectedcontent") {
-              observer = observer || new MutationObserver(() => void 0);
-              observer.observe(node, { childList: true });
-            }
-          });
-          return observer;
-        };
-        const _neutralizeMirrorCopies = function _neutralizeMirrorCopies2(observer) {
-          arrayForEach(observer.takeRecords(), (record) => {
-            arrayForEach(record.addedNodes, _neutralizeSubtree);
-            arrayForEach(record.removedNodes, _neutralizeSubtree);
-          });
-          observer.disconnect();
-        };
-        const _neutralizeEscapedElements = function _neutralizeEscapedElements2(root, before) {
-          const reachable = setCreate();
-          arrayForEach(_collectLiveNodes(root), (node) => {
-            if (_readNodeType(node) === NODE_TYPE.element) setAdd(reachable, node);
-          });
-          arrayForEach(before, (node) => {
-            if (_readNodeType(node) === NODE_TYPE.element && !setHas(reachable, node)) _stripAttributes(node, true);
-          });
-        };
-        const _neutralizeDiscarded = function _neutralizeDiscarded2(root, before) {
-          let rootRemoved = false;
-          arrayForEach(DOMPurify.removed, (entry) => {
-            if (entry.element) {
-              rootRemoved = rootRemoved || entry.element === root;
-              _neutralizeSubtree(entry.element);
-            }
-          });
-          _neutralizeEscapedElements(root, before);
-          return rootRemoved;
-        };
-        const _failClosed = function _failClosed2(root, before) {
-          _neutralizeRoot(root);
-          _neutralizeDiscarded(root, before);
-        };
-        const MAX_UNVISITED_ROUNDS = 8;
-        const _sanitizeUnvisitedNodes = function _sanitizeUnvisitedNodes2(root, before) {
-          const visited = IN_PLACE_VISITED;
-          let original = null;
-          const getOriginal = () => {
-            if (!original) {
-              original = setCreate();
-              arrayForEach(before, (beforeNode) => {
-                setAdd(original, beforeNode);
-              });
-            }
-            return original;
-          };
-          for (let round = 0; ; round++) {
-            const live = _collectLiveNodes(root);
-            const containers = [root];
-            let pending = false;
-            arrayForEach(live, (node) => {
-              if (_readNodeType(node) === NODE_TYPE.documentFragment) arrayPush(containers, node);
-              else if (!pending && !setHas(visited, node)) pending = setHas(getOriginal(), node);
-            });
-            if (!pending) return;
-            if (round >= MAX_UNVISITED_ROUNDS) throw typeErrorCreate("the tree kept changing during in-place sanitization; refusing to return it");
-            arrayForEach(containers, (container, index) => {
-              _sanitizeUnvisitedIn(container, index > 0, root, getOriginal());
-            });
-          }
-        };
-        const _sanitizeUnvisitedIn = function _sanitizeUnvisitedIn2(container, inShadow, root, original) {
-          const iterator = _createNodeIterator(container);
-          let node;
-          while (node = iterator.nextNode()) {
-            if (!setHas(original, node) || setHas(IN_PLACE_VISITED, node)) continue;
-            if (inShadow) _executeHooks(hooks.uponSanitizeShadowNode, node, null);
-            _sanitizeNode(node, root);
-          }
-        };
-        const _markVisited = function _markVisited2(node) {
-          if (!IN_PLACE_VISITED) return;
-          setAdd(IN_PLACE_VISITED, node);
-          const returns = mapGet(IN_PLACE_RETURNS, node);
-          if (returns === void 0) return;
-          if (returns >= MAX_UNVISITED_ROUNDS) throw typeErrorCreate("the tree kept changing during in-place sanitization; refusing to return it");
-          mapSet(IN_PLACE_RETURNS, node, returns + 1);
-        };
-        const _unmarkVisited = function _unmarkVisited2(node) {
-          if (!IN_PLACE_VISITED) return;
-          setDelete(IN_PLACE_VISITED, node);
-          if (mapGet(IN_PLACE_RETURNS, node) === void 0) mapSet(IN_PLACE_RETURNS, node, 0);
-        };
         const _isPatchLinkageAttribute = function _isPatchLinkageAttribute2(lcName, lcTag) {
           if (!SAFE_FOR_XML) return false;
           if (lcName === "patchsrc") return true;
           return lcName === "for" && lcTag !== "label" && lcTag !== "output";
         };
-        const _neutralizePatchLinkage = function _neutralizePatchLinkage2(root) {
-          if (!SAFE_FOR_XML) return;
-          _walkTree(root, (node) => {
-            const nodeType = _readNodeType(node);
-            if (nodeType === NODE_TYPE.processingInstruction || nodeType === NODE_TYPE.comment && regExpTest(COMMENT_MARKUP_PROBE, node.data)) {
-              try {
-                remove(node);
-              } catch (_) {
-              }
-              return false;
-            }
-            if (nodeType === NODE_TYPE.element) {
-              const element = node;
-              const lcTag = transformCaseFunc(_readNodeName(node));
-              try {
-                if (element.hasAttribute && element.hasAttribute("patchsrc")) element.removeAttribute("patchsrc");
-                if (element.hasAttribute && element.hasAttribute("for") && _isPatchLinkageAttribute("for", lcTag)) element.removeAttribute("for");
-              } catch (_) {
-              }
-            }
-            return true;
-          });
+        const inPlaceTree = createInPlaceSanitizer({
+          getAttributes,
+          getChildNodes,
+          getParentNode,
+          getShadowRoot,
+          removeChild,
+          MutationObserver,
+          readNodeType: _readNodeType,
+          readNodeName: _readNodeName,
+          isDocumentFragment: (value) => _isDocumentFragment(value),
+          stripAttributeNode: _stripAttributeNode,
+          isPatchLinkageAttribute: _isPatchLinkageAttribute,
+          transformCase: (name) => transformCaseFunc(name),
+          isAllowedAttribute: (name) => Boolean(ALLOWED_ATTR[transformCaseFunc(name)]),
+          isSafeForXml: () => SAFE_FOR_XML,
+          getRemoved: () => DOMPurify.removed,
+          createNodeIterator: (root) => _createNodeIterator(root),
+          sanitizeNode(node, root) {
+            _sanitizeNode(node, root);
+          },
+          runShadowNodeHooks(node) {
+            _executeHooks(hooks.uponSanitizeShadowNode, node, null);
+          }
+        });
+        const _removeForceBodyMarker = function _removeForceBodyMarker2(body) {
+          const marker = getChildNodes(body)[0];
+          if (marker && stringToLowerCase(_readNodeName(marker)) === "remove") _forceRemove(marker);
         };
         const _initDocument = function _initDocument2(dirty) {
           let doc = null;
@@ -47116,11 +47135,12 @@
           if (!doc || !doc.documentElement) {
             doc = implementation.createDocument(NAMESPACE, "template", null);
             try {
-              doc.documentElement.innerHTML = IS_EMPTY_INPUT ? emptyHTML : dirtyPayload;
+              doc.documentElement.innerHTML = dirtyPayload;
             } catch (_) {
             }
           }
           const body = doc.body || doc.documentElement;
+          if (FORCE_BODY) _removeForceBodyMarker(body);
           if (dirty && leadingWhitespace) body.insertBefore(document2.createTextNode(leadingWhitespace), body.childNodes[0] || null);
           if (NAMESPACE === HTML_NAMESPACE) return getElementsByTagName.call(doc, WHOLE_DOCUMENT ? "html" : "body")[0];
           return WHOLE_DOCUMENT ? doc.documentElement : body;
@@ -47145,6 +47165,7 @@
           });
         };
         const TABLE_STRUCTURE = "table,tbody,thead,tfoot,tr,colgroup";
+        const TABLE_REORDERING_PARTS = "caption caption,caption col,caption colgroup,caption tbody,caption td,caption tfoot,caption th,caption thead,caption tr,td caption,td col,td colgroup,td tbody,td td,td tfoot,td th,td thead,td tr,th caption,th col,th colgroup,th tbody,th td,th tfoot,th th,th thead,th tr";
         const TABLE_CONTENT = addToSet({}, [
           "caption",
           "colgroup",
@@ -47178,11 +47199,33 @@
             });
           });
         };
+        const _tablePartReorders = function _tablePartReorders2(root) {
+          var _root$querySelectorAl2;
+          if (PARSER_MEDIA_TYPE === "application/xhtml+xml") return false;
+          const parts = (_root$querySelectorAl2 = root.querySelectorAll) === null || _root$querySelectorAl2 === void 0 ? void 0 : _root$querySelectorAl2.call(root, TABLE_REORDERING_PARTS);
+          if (!parts || parts.length === 0) return false;
+          let reorders = false;
+          arrayForEach(parts, (part) => {
+            if (reorders) return;
+            const parent = getParentNode(part);
+            const nearest = parent && _readNodeType(parent) === NODE_TYPE.element ? closest(parent, "table,caption,td,th") : null;
+            if (nearest && stringToLowerCase(_readNodeName(nearest)) !== "table") reorders = true;
+          });
+          return reorders;
+        };
+        const MARKER_TAIL_CHARS = "{}%$<";
+        const MARKER_HEAD_CHARS = "{}%>";
+        const _mayFormMarker = function _mayFormMarker2(trailing, leading) {
+          return stringIndexOf(trailing, "{") !== -1 && stringIndexOf(leading, "{") !== -1 || stringIndexOf(trailing, "}") !== -1 && stringIndexOf(leading, "}") !== -1 || stringIndexOf(trailing, "$") !== -1 && stringIndexOf(leading, "{") !== -1 || stringIndexOf(trailing, "<") !== -1 && stringIndexOf(leading, "%") !== -1 || stringIndexOf(trailing, "%") !== -1 && stringIndexOf(leading, ">") !== -1;
+        };
         const _scrubOwnCharacterData = function _scrubOwnCharacterData2(node) {
           _fosterTableContent(node);
           node.normalize();
           const walker = _createNodeIterator(node, true);
           let previousText = null;
+          const trailingHalfNodes = [];
+          let trailingChars = "";
+          let leadingChars = "";
           let currentNode = walker.nextNode();
           while (currentNode) {
             let data = currentNode.data;
@@ -47195,6 +47238,13 @@
               currentNode.data = data;
             }
             if (data && _readNodeType(currentNode) === NODE_TYPE.text) {
+              const first = data[0];
+              const last = data.slice(-1);
+              if (stringIndexOf(MARKER_TAIL_CHARS, last) !== -1) {
+                trailingChars += last;
+                arrayPush(trailingHalfNodes, currentNode);
+              }
+              if (stringIndexOf(MARKER_HEAD_CHARS, first) !== -1) leadingChars += first;
               if (previousText) {
                 const tail = previousText.data;
                 const boundary = tail[tail.length - 1] + data[0];
@@ -47204,6 +47254,9 @@
             }
             currentNode = walker.nextNode();
           }
+          if (_mayFormMarker(trailingChars, leadingChars) && _tablePartReorders(node)) arrayForEach(trailingHalfNodes, (textNode) => {
+            textNode.data = stringReplace(textNode.data, TMPL_MARKER_TRAILING, "");
+          });
         };
         const _isClobbered = function _isClobbered2(element) {
           const realTagName = getNodeName ? getNodeName(element) : null;
@@ -47275,12 +47328,12 @@
         };
         const _handleHookDetachedNode = function _handleHookDetachedNode2(currentNode, root) {
           if (currentNode === root || getParentNode(currentNode) !== null) return false;
-          if (IN_PLACE) _neutralizeSubtree(currentNode);
-          _unmarkVisited(currentNode);
+          if (IN_PLACE) inPlaceTree.neutralizeSubtree(currentNode);
+          inPlaceTree.unmarkVisited(currentNode);
           return true;
         };
         const _sanitizeElements = function _sanitizeElements2(currentNode, root) {
-          _markVisited(currentNode);
+          inPlaceTree.markVisited(currentNode);
           _executeHooks(hooks.beforeSanitizeElements, currentNode, null);
           if (_handleHookDetachedNode(currentNode, root)) return true;
           if (_isClobbered(currentNode)) {
@@ -47299,7 +47352,7 @@
             _forceRemove(currentNode);
             return true;
           }
-          if ((FORBID_TAGS[tagName] || !(EXTRA_ELEMENT_HANDLING.tagCheck instanceof Function && EXTRA_ELEMENT_HANDLING.tagCheck(tagName)) && !ALLOWED_TAGS[tagName]) && _sanitizeDisallowedNode(currentNode, tagName, root)) return true;
+          if ((FORBID_TAGS[tagName] || !ALLOWED_TAGS[tagName] && !(extraTagCheck && extraTagCheck(tagName))) && _sanitizeDisallowedNode(currentNode, tagName, root)) return true;
           if (nodeType === NODE_TYPE.element && !_checkValidNamespace(currentNode)) {
             _forceRemove(currentNode);
             return true;
@@ -47323,10 +47376,9 @@
           if (FORBID_ATTR[lcName]) return false;
           if (_isPatchLinkageAttribute(lcName, lcTag)) return false;
           if (SANITIZE_DOM && (lcName === "id" || lcName === "name") && (value in document2 || value in formElement)) return false;
-          const nameIsPermitted = ALLOWED_ATTR[lcName] || EXTRA_ELEMENT_HANDLING.attributeCheck instanceof Function && EXTRA_ELEMENT_HANDLING.attributeCheck(lcName, lcTag);
           if (ALLOW_DATA_ATTR && regExpTest(DATA_ATTR$1, lcName)) return true;
           if (ALLOW_ARIA_ATTR && regExpTest(ARIA_ATTR$1, lcName)) return true;
-          if (!nameIsPermitted) return _isBasicCustomElement(lcTag) && _matchesNameCheck(CUSTOM_ELEMENT_HANDLING.tagNameCheck, lcTag) && _matchesNameCheck(CUSTOM_ELEMENT_HANDLING.attributeNameCheck, lcName, lcTag) || lcName === "is" && CUSTOM_ELEMENT_HANDLING.allowCustomizedBuiltInElements && _matchesNameCheck(CUSTOM_ELEMENT_HANDLING.tagNameCheck, value);
+          if (!(ALLOWED_ATTR[lcName] || extraAttrCheck && extraAttrCheck(lcName, lcTag))) return _isBasicCustomElement(lcTag) && _matchesNameCheck(CUSTOM_ELEMENT_HANDLING.tagNameCheck, lcTag) && _matchesNameCheck(CUSTOM_ELEMENT_HANDLING.attributeNameCheck, lcName, lcTag) || lcName === "is" && CUSTOM_ELEMENT_HANDLING.allowCustomizedBuiltInElements && _matchesNameCheck(CUSTOM_ELEMENT_HANDLING.tagNameCheck, value);
           if (URI_SAFE_ATTRIBUTES[lcName]) return true;
           const compactValue = stringReplace(value, ATTR_WHITESPACE$1, "");
           if (regExpTest(IS_ALLOWED_URI$1, compactValue)) return true;
@@ -47439,7 +47491,22 @@
           _sanitizeAttributes(node, root);
           if (_isDocumentFragment(node.content)) _sanitizeShadowDOM2(node.content);
         };
+        const _sanitizeMirrorCopies = function _sanitizeMirrorCopies2(root) {
+          var _root$querySelectorAl3;
+          if (!ALLOWED_TAGS.selectedcontent && !extraTagCheck) return;
+          const mirrors = (_root$querySelectorAl3 = root.querySelectorAll) === null || _root$querySelectorAl3 === void 0 ? void 0 : _root$querySelectorAl3.call(root, "selectedcontent");
+          if (!mirrors || mirrors.length === 0) return;
+          arrayForEach(arraySlice(mirrors), (mirror) => {
+            const iterator = _createNodeIterator(mirror);
+            let node = iterator.nextNode();
+            while (node = iterator.nextNode()) _sanitizeNode(node, mirror);
+          });
+        };
+        const _isSanitizedShadowRoot = function _isSanitizedShadowRoot2(shadowRoot) {
+          return SANITIZED_SHADOW_ROOTS !== null && setHas(SANITIZED_SHADOW_ROOTS, shadowRoot);
+        };
         const _sanitizeShadowDOM2 = function _sanitizeShadowDOM(fragment) {
+          if (SANITIZED_SHADOW_ROOTS) setAdd(SANITIZED_SHADOW_ROOTS, fragment);
           let shadowNode = null;
           const shadowIterator = _createNodeIterator(fragment);
           _executeHooks(hooks.beforeSanitizeShadowDOM, fragment, null);
@@ -47448,12 +47515,13 @@
             _sanitizeNode(shadowNode, fragment);
             if (_readNodeType(shadowNode) === NODE_TYPE.element) {
               const innerSr = getShadowRoot(shadowNode);
-              if (_isDocumentFragment(innerSr)) {
+              if (_isDocumentFragment(innerSr) && !_isSanitizedShadowRoot(innerSr)) {
                 _sanitizeAttachedShadowRoots(innerSr);
                 _sanitizeShadowDOM2(innerSr);
               }
             }
           }
+          _sanitizeMirrorCopies(fragment);
           if (SAFE_FOR_TEMPLATES) _scrubOwnCharacterData(fragment);
           _executeHooks(hooks.afterSanitizeShadowDOM, fragment, null);
         };
@@ -47465,7 +47533,7 @@
           while (stack.length > 0) {
             const item = stack.pop();
             if (item.shadow) {
-              _sanitizeShadowDOM2(item.shadow);
+              if (!_isSanitizedShadowRoot(item.shadow)) _sanitizeShadowDOM2(item.shadow);
               continue;
             }
             const node = item.node;
@@ -47503,8 +47571,7 @@
           let importedNode = null;
           let currentNode = null;
           let returnNode = null;
-          IS_EMPTY_INPUT = !dirty;
-          if (IS_EMPTY_INPUT) dirty = "<!-->";
+          if (!dirty) dirty = "";
           if (typeof dirty !== "string" && !_isNode(dirty)) {
             dirty = stringifyValue(dirty);
             if (typeof dirty !== "string") throw typeErrorCreate("dirty is not a string, aborting");
@@ -47518,25 +47585,24 @@
           DOMPurify.removed = [];
           const inPlace = IN_PLACE && typeof dirty !== "string" && _isNode(dirty);
           let inPlaceNodes = [];
-          const outerVisited = IN_PLACE_VISITED;
-          const outerReturns = IN_PLACE_RETURNS;
+          const outerTracking = inPlaceTree.saveTracking();
+          SANITIZED_SHADOW_ROOTS = _isNode(dirty) ? setCreate() : null;
           if (inPlace) {
-            _neutralizePatchLinkage(dirty);
-            inPlaceNodes = _collectLiveNodes(dirty);
+            inPlaceTree.neutralizePatchLinkage(dirty);
+            inPlaceNodes = inPlaceTree.collectLiveNodes(dirty);
             const nn = _readNodeName(dirty);
             if (typeof nn === "string") {
               const tagName = transformCaseFunc(nn);
               if (!ALLOWED_TAGS[tagName] || FORBID_TAGS[tagName]) {
-                _failClosed(dirty, inPlaceNodes);
+                inPlaceTree.failClosed(dirty, inPlaceNodes);
                 throw typeErrorCreate("root node is forbidden and cannot be sanitized in-place");
               }
             }
             if (_isClobbered(dirty)) {
-              _failClosed(dirty, inPlaceNodes);
+              inPlaceTree.failClosed(dirty, inPlaceNodes);
               throw typeErrorCreate("root node is clobbered and cannot be sanitized in-place");
             }
-            IN_PLACE_VISITED = setCreate();
-            IN_PLACE_RETURNS = mapCreate();
+            inPlaceTree.startTracking();
           } else if (_isNode(dirty)) {
             body = _initDocument("<!---->");
             const scratchDocument = body.ownerDocument;
@@ -47555,27 +47621,26 @@
             body = _initDocument(dirty);
             if (!body) return RETURN_DOM ? null : RETURN_TRUSTED_TYPE ? emptyHTML : "";
           }
-          if (body && FORCE_BODY) _forceRemove(body.firstChild);
           const walkRoot = inPlace ? dirty : body;
           let mirrorObserver = null;
           try {
             if (inPlace) {
-              mirrorObserver = _observeMirrorTargets(inPlaceNodes);
+              mirrorObserver = inPlaceTree.observeMirrorTargets(inPlaceNodes);
               _sanitizeAttachedShadowRoots(dirty);
             }
             const nodeIterator = _createNodeIterator(walkRoot);
             while (currentNode = nodeIterator.nextNode()) _sanitizeNode(currentNode, walkRoot);
-            if (inPlace) _sanitizeUnvisitedNodes(dirty, inPlaceNodes);
+            if (inPlace) inPlaceTree.sanitizeUnvisitedNodes(dirty, inPlaceNodes);
+            else _sanitizeMirrorCopies(body);
           } catch (error) {
-            if (inPlace) _failClosed(dirty, inPlaceNodes);
+            if (inPlace) inPlaceTree.failClosed(dirty, inPlaceNodes);
             throw error;
           } finally {
-            if (mirrorObserver) _neutralizeMirrorCopies(mirrorObserver);
-            IN_PLACE_VISITED = outerVisited;
-            IN_PLACE_RETURNS = outerReturns;
+            if (mirrorObserver) inPlaceTree.neutralizeMirrorCopies(mirrorObserver);
+            inPlaceTree.restoreTracking(outerTracking);
           }
           if (inPlace) {
-            if (_neutralizeDiscarded(dirty, inPlaceNodes)) throw typeErrorCreate("a node selected for removal could not be safely returned; refusing to sanitize in place");
+            if (inPlaceTree.neutralizeDiscarded(dirty, inPlaceNodes)) throw typeErrorCreate("a node selected for removal could not be safely returned; refusing to sanitize in place");
             if (SAFE_FOR_TEMPLATES) _scrubTemplateExpressions2(dirty);
             return dirty;
           }
@@ -47599,11 +47664,13 @@
           const outerTags = ALLOWED_TAGS;
           const outerAttr = ALLOWED_ATTR;
           const outerRemoved = DOMPurify.removed;
+          const outerShadowRoots = SANITIZED_SHADOW_ROOTS;
           ACTIVE_CONFIG = null;
           try {
             return _sanitize(dirty, cfg);
           } finally {
             ACTIVE_CONFIG = outerConfig;
+            SANITIZED_SHADOW_ROOTS = outerShadowRoots;
             if (outerConfig) {
               if (!SET_CONFIG) _parseConfig(outerConfig);
               ALLOWED_TAGS = outerTags;
@@ -47712,10 +47779,11 @@
       var SHARED = "__core-js_shared__";
       var store = module.exports = globalThis2[SHARED] || defineGlobalProperty(SHARED, {});
       (store.versions || (store.versions = [])).push({
-        version: "3.51.0",
+        version: "3.52.0",
         mode: IS_PURE ? "pure" : "global",
+        // eslint-disable-next-line no-restricted-syntax -- the copyright stays readable in the sources
         copyright: "\xA9 2013\u20132025 Denis Pushkarev (zloirock.ru), 2025\u20132026 CoreJS Company (core-js.io). All rights reserved.",
-        license: "https://github.com/zloirock/core-js/blob/v3.51.0/LICENSE",
+        license: "https://github.com/zloirock/core-js/blob/v3.52.0/LICENSE",
         source: "https://github.com/zloirock/core-js"
       });
     }
@@ -47767,7 +47835,7 @@
       var NATIVE_BIND = require_function_bind_native();
       var FunctionPrototype = Function.prototype;
       var call = FunctionPrototype.call;
-      var uncurryThisWithBind = NATIVE_BIND && FunctionPrototype.bind.bind(call, call);
+      var uncurryThisWithBind = NATIVE_BIND && FunctionPrototype.bind.bind(call);
       module.exports = NATIVE_BIND ? uncurryThisWithBind : function(fn) {
         return function() {
           return call.apply(fn, arguments);
@@ -47793,20 +47861,8 @@
       var isNullOrUndefined = require_is_null_or_undefined();
       var $TypeError = TypeError;
       module.exports = function(it) {
-        if (isNullOrUndefined(it)) throw new $TypeError("Can't call method on " + it);
+        if (isNullOrUndefined(it)) throw new $TypeError("Can't call method on " + (it === null ? "null" : "undefined"));
         return it;
-      };
-    }
-  });
-
-  // node_modules/core-js/internals/to-object.js
-  var require_to_object = __commonJS({
-    "node_modules/core-js/internals/to-object.js"(exports, module) {
-      "use strict";
-      var requireObjectCoercible = require_require_object_coercible();
-      var $Object = Object;
-      module.exports = function(argument) {
-        return $Object(requireObjectCoercible(argument));
       };
     }
   });
@@ -47816,10 +47872,10 @@
     "node_modules/core-js/internals/has-own-property.js"(exports, module) {
       "use strict";
       var uncurryThis = require_function_uncurry_this();
-      var toObject = require_to_object();
+      var requireObjectCoercible = require_require_object_coercible();
       var hasOwnProperty = uncurryThis({}.hasOwnProperty);
-      module.exports = Object.hasOwn || function hasOwn(it, key) {
-        return hasOwnProperty(toObject(it), key);
+      module.exports = function hasOwn(it, key) {
+        return hasOwnProperty(requireObjectCoercible(it), key);
       };
     }
   });
@@ -47849,23 +47905,62 @@
     }
   });
 
+  // node_modules/core-js/internals/classof-raw.js
+  var require_classof_raw = __commonJS({
+    "node_modules/core-js/internals/classof-raw.js"(exports, module) {
+      "use strict";
+      var uncurryThis = require_function_uncurry_this();
+      var toString = uncurryThis({}.toString);
+      var stringSlice = uncurryThis("".slice);
+      module.exports = function(it) {
+        return stringSlice(toString(it), 8, -1);
+      };
+    }
+  });
+
+  // node_modules/core-js/internals/environment.js
+  var require_environment = __commonJS({
+    "node_modules/core-js/internals/environment.js"(exports, module) {
+      "use strict";
+      var globalThis2 = require_global_this();
+      var userAgent = require_environment_user_agent();
+      var classof = require_classof_raw();
+      var userAgentStartsWith = function(string) {
+        return userAgent.slice(0, string.length) === string;
+      };
+      module.exports = (function() {
+        if (userAgentStartsWith("Bun/")) return "BUN";
+        if (userAgentStartsWith("Cloudflare-Workers")) return "CLOUDFLARE";
+        if (userAgentStartsWith("Deno/")) return "DENO";
+        if (userAgentStartsWith("Node.js/")) return "NODE";
+        if (globalThis2.Bun && typeof Bun.version == "string") return "BUN";
+        if (globalThis2.Deno && typeof Deno.version == "object") return "DENO";
+        if (classof(globalThis2.process) === "process") return "NODE";
+        if (globalThis2.window && globalThis2.document) return "BROWSER";
+        if ("ScriptApp" in globalThis2 && "Utilities" in globalThis2) return "GAS";
+        return "REST";
+      })();
+    }
+  });
+
   // node_modules/core-js/internals/environment-v8-version.js
   var require_environment_v8_version = __commonJS({
     "node_modules/core-js/internals/environment-v8-version.js"(exports, module) {
       "use strict";
       var globalThis2 = require_global_this();
       var userAgent = require_environment_user_agent();
+      var ENVIRONMENT = require_environment();
       var process2 = globalThis2.process;
       var Deno2 = globalThis2.Deno;
       var versions = process2 && process2.versions || Deno2 && Deno2.version;
-      var v8 = versions && versions.v8;
+      var v8 = versions && ENVIRONMENT !== "BUN" && versions.v8;
       var match;
       var version;
       if (v8) {
         match = v8.split(".");
         version = match[0] > 0 && match[0] < 4 ? 1 : +(match[0] + match[1]);
       }
-      if (!version && userAgent) {
+      if (!version && userAgent && !/Ladybird\//.test(userAgent)) {
         match = userAgent.match(/Edge\/(\d+)/);
         if (!match || match[1] >= 74) {
           match = userAgent.match(/Chrome\/(\d+)/);
@@ -47897,7 +47992,11 @@
     "node_modules/core-js/internals/use-symbol-as-uid.js"(exports, module) {
       "use strict";
       var NATIVE_SYMBOL = require_symbol_constructor_detection();
-      module.exports = NATIVE_SYMBOL && !Symbol.sham && typeof Symbol.iterator == "symbol";
+      function canUseSymbol() {
+        "@babel/helpers - typeof";
+        return !Symbol.sham && typeof Symbol.iterator == "symbol";
+      }
+      module.exports = NATIVE_SYMBOL && canUseSymbol();
     }
   });
 
@@ -47966,9 +48065,11 @@
     "node_modules/core-js/internals/is-object.js"(exports, module) {
       "use strict";
       var isCallable = require_is_callable();
-      module.exports = function(it) {
+      function isObject(it) {
+        "@babel/helpers - typeof";
         return typeof it == "object" ? it !== null : isCallable(it);
-      };
+      }
+      module.exports = isObject;
     }
   });
 
@@ -48074,15 +48175,33 @@
     "node_modules/core-js/internals/is-symbol.js"(exports, module) {
       "use strict";
       var getBuiltIn = require_get_built_in();
-      var isCallable = require_is_callable();
+      var hasOwn = require_has_own_property();
+      var isObject = require_is_object();
       var isPrototypeOf = require_object_is_prototype_of();
+      var shared = require_shared_store();
+      var NATIVE_SYMBOL = require_symbol_constructor_detection();
       var USE_SYMBOL_AS_UID = require_use_symbol_as_uid();
-      var $Object = Object;
-      module.exports = USE_SYMBOL_AS_UID ? function(it) {
+      function isNativeSymbol(it) {
+        "@babel/helpers - typeof";
         return typeof it == "symbol";
-      } : function(it) {
-        var $Symbol = getBuiltIn("Symbol");
-        return isCallable($Symbol) && isPrototypeOf($Symbol.prototype, $Object(it));
+      }
+      module.exports = USE_SYMBOL_AS_UID ? isNativeSymbol : function(it) {
+        if (typeof it === "string") {
+          var wks = shared.wks;
+          for (var name in wks) {
+            if (hasOwn(wks, name) && wks[name] === it) return true;
+          }
+          return false;
+        }
+        if (!isObject(it)) return false;
+        if (shared.symbols) {
+          var state = shared.state && shared.state.get(it);
+          var key = shared.keys && shared.keys.state;
+          if (!state && key && hasOwn(it, key)) state = it[key];
+          return !!state && state.type === "Symbol" && state.facade === it;
+        }
+        var $Symbol = NATIVE_SYMBOL && getBuiltIn("Symbol");
+        return !!$Symbol && isPrototypeOf($Symbol.prototype, it);
       };
     }
   });
@@ -48163,7 +48282,7 @@
         if (!isObject(input) || isSymbol(input)) return input;
         var exoticToPrim = getMethod(input, TO_PRIMITIVE);
         var result;
-        if (exoticToPrim) {
+        if (exoticToPrim !== void 0) {
           if (pref === void 0) pref = "default";
           result = call(exoticToPrim, input, pref);
           if (!isObject(result) || isSymbol(result)) return result;
@@ -48181,9 +48300,10 @@
       "use strict";
       var toPrimitive = require_to_primitive();
       var isSymbol = require_is_symbol();
+      var $String = String;
       module.exports = function(argument) {
         var key = toPrimitive(argument, "string");
-        return isSymbol(key) ? key : key + "";
+        return isSymbol(key) ? key : $String(key);
       };
     }
   });
@@ -48330,7 +48450,7 @@
   var require_hidden_keys = __commonJS({
     "node_modules/core-js/internals/hidden-keys.js"(exports, module) {
       "use strict";
-      module.exports = {};
+      module.exports = Object.create ? /* @__PURE__ */ Object.create(null) : {};
     }
   });
 
@@ -48482,8 +48602,9 @@
           else defineGlobalProperty(key, value);
         } else {
           try {
-            if (!options.unsafe) delete O[key];
-            else if (O[key]) simple = true;
+            if (options.unsafe) {
+              if (O[key]) simple = true;
+            } else if (simple) delete O[key];
           } catch (error) {
           }
           if (simple) O[key] = value;
@@ -48495,19 +48616,6 @@
           });
         }
         return O;
-      };
-    }
-  });
-
-  // node_modules/core-js/internals/classof-raw.js
-  var require_classof_raw = __commonJS({
-    "node_modules/core-js/internals/classof-raw.js"(exports, module) {
-      "use strict";
-      var uncurryThis = require_function_uncurry_this();
-      var toString = uncurryThis({}.toString);
-      var stringSlice = uncurryThis("".slice);
-      module.exports = function(it) {
-        return stringSlice(toString(it), 8, -1);
       };
     }
   });
@@ -48577,6 +48685,20 @@
     }
   });
 
+  // node_modules/core-js/internals/to-object.js
+  var require_to_object = __commonJS({
+    "node_modules/core-js/internals/to-object.js"(exports, module) {
+      "use strict";
+      var isObject = require_is_object();
+      var requireObjectCoercible = require_require_object_coercible();
+      var $Object = Object;
+      module.exports = function(argument) {
+        requireObjectCoercible(argument);
+        return isObject(argument) ? argument : $Object(argument);
+      };
+    }
+  });
+
   // node_modules/core-js/internals/indexed-object.js
   var require_indexed_object = __commonJS({
     "node_modules/core-js/internals/indexed-object.js"(exports, module) {
@@ -48598,9 +48720,10 @@
   var require_to_indexed_object = __commonJS({
     "node_modules/core-js/internals/to-indexed-object.js"(exports, module) {
       "use strict";
+      var toObject = require_to_object();
       var IndexedObject = require_indexed_object();
       var requireObjectCoercible = require_require_object_coercible();
-      module.exports = function(it) {
+      module.exports = IndexedObject === Object ? toObject : function(it) {
         return IndexedObject(requireObjectCoercible(it));
       };
     }
@@ -48627,6 +48750,47 @@
         } catch (error) {
         }
         if (hasOwn(O, P)) return createPropertyDescriptor(!call(propertyIsEnumerableModule.f, O, P), O[P]);
+      };
+    }
+  });
+
+  // node_modules/core-js/internals/v8-names-order-bug.js
+  var require_v8_names_order_bug = __commonJS({
+    "node_modules/core-js/internals/v8-names-order-bug.js"(exports, module) {
+      "use strict";
+      var DESCRIPTORS = require_descriptors();
+      var fails = require_fails();
+      module.exports = DESCRIPTORS && fails(function() {
+        var object = { _: 0 };
+        var keys = "qwertyuiopasdfghjklz";
+        var index = 0;
+        while (index < keys.length) object[keys.charAt(index)] = index++;
+        delete object._;
+        return Object.getOwnPropertyNames(object).join("") !== keys;
+      });
+    }
+  });
+
+  // node_modules/core-js/internals/array-has-index.js
+  var require_array_has_index = __commonJS({
+    "node_modules/core-js/internals/array-has-index.js"(exports, module) {
+      "use strict";
+      var $String = String;
+      var NEEDS_STRING = true;
+      try {
+        array = [];
+        prototype = { 0: 1 };
+        setPrototypeOf = Object.setPrototypeOf;
+        if (setPrototypeOf) setPrototypeOf(array, prototype);
+        else array.__proto__ = prototype;
+        NEEDS_STRING = "0" in array ? !(0 in array) : "0" in { __proto__: prototype };
+      } catch (error) {
+      }
+      var array;
+      var prototype;
+      var setPrototypeOf;
+      module.exports = function(object, index) {
+        return (NEEDS_STRING ? $String(index) : index) in object;
       };
     }
   });
@@ -48698,6 +48862,7 @@
   var require_array_includes = __commonJS({
     "node_modules/core-js/internals/array-includes.js"(exports, module) {
       "use strict";
+      var hasIndex = require_array_has_index();
       var toIndexedObject = require_to_indexed_object();
       var toAbsoluteIndex = require_to_absolute_index();
       var lengthOfArrayLike = require_length_of_array_like();
@@ -48713,7 +48878,7 @@
             if (value !== value) return true;
           }
           else for (; length > index; index++) {
-            if ((IS_INCLUDES || index in O) && O[index] === el) return IS_INCLUDES || index || 0;
+            if ((IS_INCLUDES || hasIndex(O, index)) && O[index] === el) return IS_INCLUDES || index || 0;
           }
           return !IS_INCLUDES && -1;
         };
@@ -48773,10 +48938,33 @@
   var require_object_get_own_property_names = __commonJS({
     "node_modules/core-js/internals/object-get-own-property-names.js"(exports) {
       "use strict";
+      var fails = require_fails();
+      var getBuiltIn = require_get_built_in();
+      var toIndexedObject = require_to_indexed_object();
       var internalObjectKeys = require_object_keys_internal();
       var enumBugKeys = require_enum_bug_keys();
+      var nativeGetOwnPropertyNames = Object.getOwnPropertyNames;
+      var ownKeys = getBuiltIn("Reflect", "ownKeys");
+      var Proxy2 = getBuiltIn("Proxy");
+      var iterator = Proxy2 && getBuiltIn("Symbol", "iterator");
       var hiddenKeys = enumBugKeys.concat("length", "prototype");
-      exports.f = Object.getOwnPropertyNames || function getOwnPropertyNames(O) {
+      var PROXY_SYMBOL_BUG = ownKeys && typeof iterator == "symbol" && !fails(function() {
+        var proxy = new Proxy2({}, { ownKeys: function() {
+          return [iterator];
+        } });
+        return !fails(function() {
+          return nativeGetOwnPropertyNames(proxy).length;
+        }) || ownKeys(proxy)[0] !== iterator;
+      });
+      exports.f = PROXY_SYMBOL_BUG ? function getOwnPropertyNames(O) {
+        var keys = ownKeys(toIndexedObject(O));
+        var length = 0;
+        for (var i = 0; i < keys.length; i++) {
+          if (typeof keys[i] == "string") keys[length++] = keys[i];
+        }
+        keys.length = length;
+        return keys;
+      } : nativeGetOwnPropertyNames || function getOwnPropertyNames(O) {
         return internalObjectKeys(O, hiddenKeys);
       };
     }
@@ -48794,17 +48982,54 @@
   var require_own_keys = __commonJS({
     "node_modules/core-js/internals/own-keys.js"(exports, module) {
       "use strict";
-      var getBuiltIn = require_get_built_in();
+      var globalThis2 = require_global_this();
       var uncurryThis = require_function_uncurry_this();
+      var V8_NAMES_ORDER_BUG = require_v8_names_order_bug();
       var getOwnPropertyNamesModule = require_object_get_own_property_names();
       var getOwnPropertySymbolsModule = require_object_get_own_property_symbols();
       var anObject = require_an_object();
-      var concat = uncurryThis([].concat);
-      module.exports = getBuiltIn("Reflect", "ownKeys") || function ownKeys(it) {
-        var keys = getOwnPropertyNamesModule.f(anObject(it));
-        var getOwnPropertySymbols = getOwnPropertySymbolsModule.f;
-        return getOwnPropertySymbols ? concat(keys, getOwnPropertySymbols(it)) : keys;
-      };
+      var result = globalThis2.Reflect && globalThis2.Reflect.ownKeys;
+      if (!result) {
+        $String = String;
+        concat = uncurryThis([].concat);
+        nativeObjectKeys = Object.keys;
+        nativeObjectCreate = Object.create;
+        hasOrderedNames = function(it, names) {
+          var length = names.length;
+          if (length < 2) return true;
+          var key = names[length - 2];
+          var number = key >>> 0;
+          if ($String(number) === key && number !== 4294967295) return true;
+          var keys = nativeObjectKeys(it);
+          if (keys.length !== length) return false;
+          for (var index = 0; index < length; index++) {
+            if (names[index] !== keys[index]) return false;
+          }
+          return true;
+        };
+        result = function ownKeys(it) {
+          anObject(it);
+          var names = getOwnPropertyNamesModule.f(it);
+          var getOwnPropertySymbols = getOwnPropertySymbolsModule.f;
+          var symbols = getOwnPropertySymbols ? getOwnPropertySymbols(it) : null;
+          if (V8_NAMES_ORDER_BUG && it !== globalThis2) {
+            var namesOrdered = hasOrderedNames(it, names);
+            var symbolsUnordered = symbols && symbols.length > 1;
+            if (!namesOrdered || symbolsUnordered) {
+              nativeObjectCreate(it);
+              if (!namesOrdered) names = getOwnPropertyNamesModule.f(it);
+              if (symbolsUnordered) symbols = getOwnPropertySymbols(it);
+            }
+          }
+          return symbols && symbols.length ? concat(names, symbols) : names;
+        };
+      }
+      var $String;
+      var concat;
+      var nativeObjectKeys;
+      var nativeObjectCreate;
+      var hasOrderedNames;
+      module.exports = result;
     }
   });
 
@@ -48862,6 +49087,7 @@
       var defineGlobalProperty = require_define_global_property();
       var copyConstructorProperties = require_copy_constructor_properties();
       var isForced = require_is_forced();
+      var isObject = require_is_object();
       module.exports = function(options, source) {
         var TARGET = options.target;
         var GLOBAL = options.global;
@@ -48883,7 +49109,7 @@
           FORCED = isForced(GLOBAL ? key : TARGET + (STATIC ? "." : "#") + key, options.forced);
           if (!FORCED && targetProperty !== void 0) {
             if (typeof sourceProperty == typeof targetProperty) continue;
-            copyConstructorProperties(sourceProperty, targetProperty);
+            if (isObject(sourceProperty) && isObject(targetProperty)) copyConstructorProperties(sourceProperty, targetProperty);
           }
           if (options.sham || targetProperty && targetProperty.sham) {
             createNonEnumerableProperty(sourceProperty, "sham", true);
@@ -48891,30 +49117,6 @@
           defineBuiltIn(target, key, sourceProperty, options);
         }
       };
-    }
-  });
-
-  // node_modules/core-js/internals/environment.js
-  var require_environment = __commonJS({
-    "node_modules/core-js/internals/environment.js"(exports, module) {
-      "use strict";
-      var globalThis2 = require_global_this();
-      var userAgent = require_environment_user_agent();
-      var classof = require_classof_raw();
-      var userAgentStartsWith = function(string) {
-        return userAgent.slice(0, string.length) === string;
-      };
-      module.exports = (function() {
-        if (userAgentStartsWith("Bun/")) return "BUN";
-        if (userAgentStartsWith("Cloudflare-Workers")) return "CLOUDFLARE";
-        if (userAgentStartsWith("Deno/")) return "DENO";
-        if (userAgentStartsWith("Node.js/")) return "NODE";
-        if (globalThis2.Bun && typeof Bun.version == "string") return "BUN";
-        if (globalThis2.Deno && typeof Deno.version == "object") return "DENO";
-        if (classof(globalThis2.process) === "process") return "NODE";
-        if (globalThis2.window && globalThis2.document) return "BROWSER";
-        return "REST";
-      })();
     }
   });
 
@@ -49085,6 +49287,7 @@
       var inspectSource = require_inspect_source();
       var noop = function() {
       };
+      var constructTarget = noop;
       var construct = getBuiltIn("Reflect", "construct");
       var constructorRegExp = /^\s*(?:class|function)\b/;
       var exec = uncurryThis(constructorRegExp.exec);
@@ -49092,7 +49295,7 @@
       var isConstructorModern = function isConstructor(argument) {
         if (!isCallable(argument)) return false;
         try {
-          construct(noop, [], argument);
+          construct(constructTarget, [], argument);
           return true;
         } catch (error) {
           return false;
@@ -49115,6 +49318,10 @@
       isConstructorLegacy.sham = true;
       module.exports = !construct || fails(function() {
         var called;
+        var Proxy2 = getBuiltIn("Proxy");
+        if (Proxy2) constructTarget = new Proxy2(noop, { construct: function() {
+          return {};
+        } });
         return isConstructorModern(isConstructorModern.call) || !isConstructorModern(Object) || !isConstructorModern(function() {
           called = true;
         }) || called;
@@ -49205,12 +49412,25 @@
     }
   });
 
-  // node_modules/core-js/internals/array-slice.js
-  var require_array_slice = __commonJS({
-    "node_modules/core-js/internals/array-slice.js"(exports, module) {
+  // node_modules/core-js/internals/array-slice-simple.js
+  var require_array_slice_simple = __commonJS({
+    "node_modules/core-js/internals/array-slice-simple.js"(exports, module) {
       "use strict";
-      var uncurryThis = require_function_uncurry_this();
-      module.exports = uncurryThis([].slice);
+      var DESCRIPTORS = require_descriptors();
+      var createPropertyDescriptor = require_create_property_descriptor();
+      var $Array = Array;
+      var defineProperty = Object.defineProperty;
+      module.exports = function(list, start, end) {
+        var k = start || 0;
+        var fin = end === void 0 ? list.length : end;
+        var result = new $Array(fin > k ? fin - k : 0);
+        for (var n = 0; k < fin; k++, n++) {
+          var value = list[k];
+          if (DESCRIPTORS && n in result) defineProperty(result, n, createPropertyDescriptor(0, value));
+          else result[n] = value;
+        }
+        return result;
+      };
     }
   });
 
@@ -49246,14 +49466,14 @@
       var hasOwn = require_has_own_property();
       var fails = require_fails();
       var html = require_html();
-      var arraySlice = require_array_slice();
+      var arraySlice = require_array_slice_simple();
       var createElement = require_document_create_element();
       var validateArgumentsLength = require_validate_arguments_length();
       var IS_IOS = require_environment_is_ios();
       var IS_NODE = require_environment_is_node();
       var set = globalThis2.setImmediate;
       var clear = globalThis2.clearImmediate;
-      var process2 = globalThis2.process;
+      var process2 = IS_NODE && globalThis2.process;
       var Dispatch = globalThis2.Dispatch;
       var Function2 = globalThis2.Function;
       var MessageChannel2 = globalThis2.MessageChannel;
@@ -49300,7 +49520,7 @@
         clear = function clearImmediate(id) {
           delete queue[id];
         };
-        if (IS_NODE) {
+        if (process2 && isCallable(process2.nextTick)) {
           defer = function(id) {
             process2.nextTick(runner(id));
           };
@@ -49308,7 +49528,7 @@
           defer = function(id) {
             Dispatch.now(runner(id));
           };
-        } else if (MessageChannel2 && !IS_IOS) {
+        } else if (MessageChannel2 && !IS_IOS && !IS_NODE) {
           channel = new MessageChannel2();
           port = channel.port2;
           channel.port1.onmessage = eventListener;
@@ -49332,21 +49552,6 @@
       module.exports = {
         set,
         clear
-      };
-    }
-  });
-
-  // node_modules/core-js/internals/safe-get-built-in.js
-  var require_safe_get_built_in = __commonJS({
-    "node_modules/core-js/internals/safe-get-built-in.js"(exports, module) {
-      "use strict";
-      var globalThis2 = require_global_this();
-      var DESCRIPTORS = require_descriptors();
-      var getOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
-      module.exports = function(name) {
-        if (!DESCRIPTORS) return globalThis2[name];
-        var descriptor = getOwnPropertyDescriptor(globalThis2, name);
-        return descriptor && descriptor.value;
       };
     }
   });
@@ -49403,34 +49608,60 @@
     "node_modules/core-js/internals/microtask.js"(exports, module) {
       "use strict";
       var globalThis2 = require_global_this();
-      var safeGetBuiltIn = require_safe_get_built_in();
+      var getOwnPropertyDescriptor = require_object_get_own_property_descriptor().f;
+      var call = require_function_call();
       var bind = require_function_bind_context();
+      var isCallable = require_is_callable();
       var macrotask = require_task().set;
       var Queue = require_queue();
+      var DESCRIPTORS = require_descriptors();
+      var IS_PURE = require_is_pure();
       var IS_IOS = require_environment_is_ios();
       var IS_IOS_PEBBLE = require_environment_is_ios_pebble();
       var IS_WEBOS_WEBKIT = require_environment_is_webos_webkit();
       var IS_NODE = require_environment_is_node();
       var MutationObserver = globalThis2.MutationObserver || globalThis2.WebKitMutationObserver;
       var document2 = globalThis2.document;
-      var process2 = globalThis2.process;
+      var navigator2 = globalThis2.navigator;
+      var process2 = IS_NODE && globalThis2.process;
       var Promise2 = globalThis2.Promise;
-      var microtask = safeGetBuiltIn("queueMicrotask");
+      var microtask;
       var notify;
       var toggle;
       var node;
       var promise;
       var then;
-      if (!microtask) {
+      var $setTimeout;
+      var RN_NATIVE_QUEUE = !IS_NODE && (globalThis2.RN$Bridgeless === true || globalThis2.RN$enableMicrotasksInReact === true);
+      var IS_REACT_NATIVE = RN_NATIVE_QUEUE || !IS_NODE && navigator2 && navigator2.product === "ReactNative";
+      if (DESCRIPTORS && !RN_NATIVE_QUEUE) {
+        getPrototypeOf = Object.getPrototypeOf;
+        object = globalThis2;
+        while (object && object !== Object.prototype) {
+          descriptor = getOwnPropertyDescriptor(object, "queueMicrotask");
+          if (descriptor || !getPrototypeOf) break;
+          object = getPrototypeOf(object);
+        }
+        microtask = descriptor && descriptor.value;
+      } else microtask = globalThis2.queueMicrotask;
+      var getPrototypeOf;
+      var object;
+      var descriptor;
+      var nativeQueueMicrotask = microtask;
+      if (typeof microtask != "function" || !IS_PURE && IS_REACT_NATIVE && "prototype" in microtask) {
         queue = new Queue();
         flush = function() {
-          var parent, fn;
-          if (IS_NODE && (parent = process2.domain)) parent.exit();
-          while (fn = queue.get()) try {
-            fn();
+          var parent;
+          if (process2 && (parent = process2.domain)) parent.exit();
+          while (queue.head) try {
+            queue.get()();
           } catch (error) {
             if (queue.head) notify();
-            throw error;
+            if (typeof $setTimeout != "function") throw error;
+            call($setTimeout, globalThis2, function() {
+              throw error;
+            }, 0);
+            break;
           }
           if (parent) parent.enter();
         };
@@ -49442,13 +49673,14 @@
             node.data = toggle = !toggle;
           };
         } else if (!IS_IOS_PEBBLE && Promise2 && Promise2.resolve) {
+          $setTimeout = globalThis2.setTimeout;
           promise = Promise2.resolve(void 0);
           promise.constructor = Promise2;
           then = bind(promise.then, promise);
           notify = function() {
             then(flush);
           };
-        } else if (IS_NODE) {
+        } else if (process2 && isCallable(process2.nextTick)) {
           notify = function() {
             process2.nextTick(flush);
           };
@@ -49465,7 +49697,12 @@
       }
       var queue;
       var flush;
-      module.exports = microtask;
+      module.exports = {
+        enqueue: microtask,
+        // Bun < 1.4.0 bug
+        // https://github.com/oven-sh/bun/issues/9249
+        forced: nativeQueueMicrotask !== microtask || nativeQueueMicrotask.length !== 1
+      };
     }
   });
 
@@ -49505,6 +49742,15 @@
     }
   });
 
+  // node_modules/core-js/internals/environment-is-cloudflare-or-gas.js
+  var require_environment_is_cloudflare_or_gas = __commonJS({
+    "node_modules/core-js/internals/environment-is-cloudflare-or-gas.js"(exports, module) {
+      "use strict";
+      var ENVIRONMENT = require_environment();
+      module.exports = ENVIRONMENT === "CLOUDFLARE" || ENVIRONMENT === "GAS";
+    }
+  });
+
   // node_modules/core-js/internals/promise-constructor-detection.js
   var require_promise_constructor_detection = __commonJS({
     "node_modules/core-js/internals/promise-constructor-detection.js"(exports, module) {
@@ -49517,17 +49763,18 @@
       var wellKnownSymbol = require_well_known_symbol();
       var ENVIRONMENT = require_environment();
       var IS_PURE = require_is_pure();
+      var IS_CLOUDFLARE_OR_GAS = require_environment_is_cloudflare_or_gas();
       var V8_VERSION = require_environment_v8_version();
       var NativePromisePrototype = NativePromiseConstructor && NativePromiseConstructor.prototype;
       var SPECIES = wellKnownSymbol("species");
       var SUBCLASSING = false;
       var NATIVE_PROMISE_REJECTION_EVENT = isCallable(globalThis2.PromiseRejectionEvent);
-      var FORCED_PROMISE_CONSTRUCTOR = isForced("Promise", function() {
+      var FORCED_PROMISE_CONSTRUCTOR = !isCallable(NativePromiseConstructor) || isForced("Promise", function() {
         var PROMISE_CONSTRUCTOR_SOURCE = inspectSource(NativePromiseConstructor);
         var GLOBAL_CORE_JS_PROMISE = PROMISE_CONSTRUCTOR_SOURCE !== String(NativePromiseConstructor);
         if (!GLOBAL_CORE_JS_PROMISE && V8_VERSION === 66) return true;
         if (IS_PURE && !(NativePromisePrototype["catch"] && NativePromisePrototype["finally"])) return true;
-        if (!V8_VERSION || V8_VERSION < 51 || !/native code/.test(PROMISE_CONSTRUCTOR_SOURCE)) {
+        if ((V8_VERSION ? V8_VERSION < 51 : !IS_CLOUDFLARE_OR_GAS) || !/native code/.test(PROMISE_CONSTRUCTOR_SOURCE)) {
           var promise = new NativePromiseConstructor(function(resolve) {
             resolve(1);
           });
@@ -49542,7 +49789,7 @@
           }) instanceof FakePromise;
           if (!SUBCLASSING) return true;
         }
-        return !GLOBAL_CORE_JS_PROMISE && (ENVIRONMENT === "BROWSER" || ENVIRONMENT === "DENO") && !NATIVE_PROMISE_REJECTION_EVENT;
+        return !GLOBAL_CORE_JS_PROMISE && (ENVIRONMENT === "BROWSER" || IS_PURE && ENVIRONMENT === "DENO") && !NATIVE_PROMISE_REJECTION_EVENT;
       });
       module.exports = {
         CONSTRUCTOR: FORCED_PROMISE_CONSTRUCTOR,
@@ -49594,7 +49841,7 @@
       var anInstance = require_an_instance();
       var speciesConstructor = require_species_constructor();
       var task = require_task().set;
-      var microtask = require_microtask();
+      var microtask = require_microtask().enqueue;
       var hostReportErrors = require_host_report_errors();
       var perform = require_perform();
       var Queue = require_queue();
@@ -49613,7 +49860,8 @@
       var PromisePrototype = NativePromisePrototype;
       var TypeError2 = globalThis2.TypeError;
       var document2 = globalThis2.document;
-      var process2 = globalThis2.process;
+      var process2 = IS_NODE && globalThis2.process;
+      var NODE_EVENTS = process2 && isCallable(process2.emit);
       var newPromiseCapability = newPromiseCapabilityModule.f;
       var newGenericPromiseCapability = newPromiseCapability;
       var DISPATCH_EVENT = !!(document2 && document2.createEvent && globalThis2.dispatchEvent);
@@ -49699,11 +49947,11 @@
           var result;
           if (IS_UNHANDLED) {
             result = perform(function() {
-              if (IS_NODE) {
+              if (NODE_EVENTS) {
                 process2.emit("unhandledRejection", value, promise);
               } else dispatchEvent(UNHANDLED_REJECTION, promise, value);
             });
-            state.rejection = IS_NODE || isUnhandled(state) ? UNHANDLED : HANDLED;
+            state.rejection = NODE_EVENTS || isUnhandled(state) ? UNHANDLED : HANDLED;
             if (result.error) throw result.value;
           }
         });
@@ -49714,7 +49962,7 @@
       var onHandleUnhandled = function(state) {
         call(task, globalThis2, function() {
           var promise = state.facade;
-          if (IS_NODE) {
+          if (NODE_EVENTS) {
             process2.emit("rejectionHandled", promise);
           } else dispatchEvent(REJECTION_HANDLED, promise, state.value);
         });
@@ -49793,7 +50041,7 @@
           state.parent = true;
           reaction.ok = isCallable(onFulfilled) ? onFulfilled : true;
           reaction.fail = isCallable(onRejected) && onRejected;
-          reaction.domain = IS_NODE ? process2.domain : void 0;
+          reaction.domain = process2 ? process2.domain : void 0;
           if (state.state === PENDING) state.reactions.add(reaction);
           else microtask(function() {
             callReaction(reaction, state);
@@ -49808,7 +50056,7 @@
           this.reject = bind(internalReject, state);
         };
         newPromiseCapabilityModule.f = newPromiseCapability = function(C) {
-          return C === PromiseConstructor || C === PromiseWrapper ? new OwnPromiseCapability(C) : newGenericPromiseCapability(C);
+          return C === PromiseConstructor || C === PromiseWrapper ? new OwnPromiseCapability() : newGenericPromiseCapability(C);
         };
         if (!IS_PURE && isCallable(NativePromiseConstructor) && NativePromisePrototype !== Object.prototype) {
           nativeThen = NativePromisePrototype.then;
@@ -49868,10 +50116,16 @@
       var isNullOrUndefined = require_is_null_or_undefined();
       var getMethod = require_get_method();
       var wellKnownSymbol = require_well_known_symbol();
+      var USE_SYMBOL_AS_UID = require_use_symbol_as_uid();
       var ITERATOR = wellKnownSymbol("iterator");
       var ArrayPrototype = Array.prototype;
       module.exports = function(it) {
-        if (!isNullOrUndefined(it)) return getMethod(it, ITERATOR) || getMethod(it, "@@iterator") || (classof(it) === "Arguments" ? ArrayPrototype[ITERATOR] : void 0);
+        if (!isNullOrUndefined(it)) {
+          var method = getMethod(it, ITERATOR);
+          if (method !== void 0) return method;
+          if (!USE_SYMBOL_AS_UID) method = getMethod(it, "@@iterator");
+          return method !== void 0 ? method : classof(it) === "Arguments" ? ArrayPrototype[ITERATOR] : void 0;
+        }
       };
     }
   });
@@ -49906,7 +50160,7 @@
         anObject(iterator);
         try {
           innerResult = getMethod(iterator, "return");
-          if (!innerResult) {
+          if (innerResult === void 0) {
             if (kind === "throw") throw value;
             return value;
           }
@@ -49950,7 +50204,7 @@
         var IS_ITERATOR = !!(options && options.IS_ITERATOR);
         var INTERRUPTED = !!(options && options.INTERRUPTED);
         var fn = bind(unboundFunction, that);
-        var iterator, iterFn, index, length, result, next, step;
+        var iterator, iterFn, index, result, next, step;
         var stop = function(condition) {
           var $iterator = iterator;
           iterator = void 0;
@@ -49970,9 +50224,9 @@
           iterator = iterable;
         } else {
           iterFn = getIteratorMethod(iterable);
-          if (!iterFn) throw new $TypeError(tryToString(iterable) + " is not iterable");
+          if (iterFn === void 0) throw new $TypeError(tryToString(iterable) + " is not iterable");
           if (isArrayIteratorMethod(iterFn)) {
-            for (index = 0, length = lengthOfArrayLike(iterable); length > index; index++) {
+            for (index = 0; lengthOfArrayLike(iterable) > index; index++) {
               result = callFn(iterable[index]);
               if (result && isPrototypeOf(ResultPrototype, result)) return result;
             }
@@ -49981,7 +50235,7 @@
           iterator = getIterator(iterable, iterFn);
         }
         next = IS_RECORD ? iterable.next : iterator.next;
-        while (!(step = call(next, iterator)).done) {
+        while (!(step = anObject(call(next, iterator))).done) {
           var value = step.value;
           try {
             result = callFn(value);
@@ -50000,6 +50254,7 @@
   var require_check_correctness_of_iteration = __commonJS({
     "node_modules/core-js/internals/check-correctness-of-iteration.js"(exports, module) {
       "use strict";
+      var defineProperty = require_object_define_property().f;
       var wellKnownSymbol = require_well_known_symbol();
       var ITERATOR = wellKnownSymbol("iterator");
       var SAFE_CLOSING = false;
@@ -50030,19 +50285,44 @@
           return false;
         }
         var ITERATION_SUPPORT = false;
+        var NEXT_REREAD = false;
+        var STEP_ERRORS_CLOSING = false;
+        var object = {};
         try {
-          var object = {};
+          object[ITERATOR] = function() {
+            var iterator = {
+              next: function() {
+                var done = ITERATION_SUPPORT;
+                ITERATION_SUPPORT = true;
+                iterator.next = function() {
+                  NEXT_REREAD = true;
+                  return { done: true };
+                };
+                return { done, value: [{}, {}] };
+              }
+            };
+            return iterator;
+          };
+          exec(object);
+        } catch (error) {
+        }
+        if (ITERATION_SUPPORT) try {
           object[ITERATOR] = function() {
             return {
               next: function() {
-                return { done: ITERATION_SUPPORT = true };
+                return defineProperty({}, "value", { get: function() {
+                  throw 1;
+                } });
+              },
+              "return": function() {
+                STEP_ERRORS_CLOSING = true;
               }
             };
           };
           exec(object);
         } catch (error) {
         }
-        return ITERATION_SUPPORT;
+        return ITERATION_SUPPORT && !NEXT_REREAD && !STEP_ERRORS_CLOSING;
       };
     }
   });
@@ -50630,14 +50910,20 @@
       var isArray = require_is_array();
       var isConstructor = require_is_constructor();
       var isObject = require_is_object();
+      var isPrototypeOf = require_object_is_prototype_of();
       var wellKnownSymbol = require_well_known_symbol();
       var SPECIES = wellKnownSymbol("species");
       var $Array = Array;
+      var ArrayPrototype = $Array.prototype;
+      var isForeignArrayConstructor = function(C) {
+        var prototype = C.prototype;
+        return isArray(prototype) && prototype.constructor === C && !isPrototypeOf(ArrayPrototype, prototype);
+      };
       module.exports = function(originalArray) {
         var C;
         if (isArray(originalArray)) {
           C = originalArray.constructor;
-          if (isConstructor(C) && (C === $Array || isArray(C.prototype))) C = void 0;
+          if (C !== $Array && isConstructor(C) && isForeignArrayConstructor(C)) C = void 0;
           else if (isObject(C)) {
             C = C[SPECIES];
             if (C === null) C = void 0;
@@ -50654,7 +50940,7 @@
       "use strict";
       var arraySpeciesConstructor = require_array_species_constructor();
       module.exports = function(originalArray, length) {
-        return new (arraySpeciesConstructor(originalArray))(length === 0 ? 0 : length);
+        return new (arraySpeciesConstructor(originalArray))(length);
       };
     }
   });
@@ -50677,6 +50963,7 @@
   var require_array_iteration = __commonJS({
     "node_modules/core-js/internals/array-iteration.js"(exports, module) {
       "use strict";
+      var hasIndex = require_array_has_index();
       var bind = require_function_bind_context();
       var IndexedObject = require_indexed_object();
       var toObject = require_to_object();
@@ -50700,7 +50987,7 @@
           var resIndex = 0;
           var target = IS_MAP ? arraySpeciesCreate($this, length) : IS_FILTER || IS_FILTER_REJECT ? arraySpeciesCreate($this, 0) : void 0;
           var value, result;
-          for (; length > index; index++) if (NO_HOLES || index in self2) {
+          for (; length > index; index++) if (NO_HOLES || hasIndex(self2, index)) {
             value = self2[index];
             result = boundFunction(value, index, O);
             if (TYPE) {
@@ -50750,7 +51037,7 @@
         // https://tc39.es/ecma262/#sec-array.prototype.find
         find: createMethod(5),
         // `Array.prototype.findIndex` method
-        // https://tc39.es/ecma262/#sec-array.prototype.findIndex
+        // https://tc39.es/ecma262/#sec-array.prototype.findindex
         findIndex: createMethod(6),
         // `Array.prototype.filterReject` method
         // https://github.com/tc39/proposal-array-filtering
@@ -50765,14 +51052,15 @@
       "use strict";
       var fails = require_fails();
       var wellKnownSymbol = require_well_known_symbol();
+      var IS_CLOUDFLARE_OR_GAS = require_environment_is_cloudflare_or_gas();
       var V8_VERSION = require_environment_v8_version();
       var SPECIES = wellKnownSymbol("species");
       module.exports = function(METHOD_NAME) {
-        return V8_VERSION >= 51 || !fails(function() {
-          var array = [];
+        return (V8_VERSION ? V8_VERSION >= 51 : IS_CLOUDFLARE_OR_GAS) || !fails(function() {
+          var array = [1];
           var constructor = array.constructor = {};
-          constructor[SPECIES] = function() {
-            return { foo: 1 };
+          constructor[SPECIES] = function(length) {
+            return { foo: METHOD_NAME === "slice" || METHOD_NAME === "splice" ? length : 1 };
           };
           return array[METHOD_NAME](Boolean).foo !== 1;
         });
@@ -50800,10 +51088,21 @@
   var require_to_string = __commonJS({
     "node_modules/core-js/internals/to-string.js"(exports, module) {
       "use strict";
-      var classof = require_classof();
+      var fails = require_fails();
+      var isObject = require_is_object();
+      var isSymbol = require_is_symbol();
+      var toPrimitive = require_to_primitive();
+      var USE_SYMBOL_AS_UID = require_use_symbol_as_uid();
+      var $Object = Object;
       var $String = String;
+      var $TypeError = TypeError;
+      var BROKEN_BOXED_SYMBOL = USE_SYMBOL_AS_UID && !fails(function() {
+        $String($Object(Symbol("toString detection")));
+      });
       module.exports = function(argument) {
-        if (classof(argument) === "Symbol") throw new TypeError("Cannot convert a Symbol value to a string");
+        if (typeof argument == "string") return argument;
+        if (BROKEN_BOXED_SYMBOL && isObject(argument)) argument = toPrimitive(argument, "string");
+        if (isSymbol(argument)) throw new $TypeError("Cannot convert a Symbol value to a string");
         return $String(argument);
       };
     }
@@ -50825,15 +51124,17 @@
       var requireObjectCoercible = require_require_object_coercible();
       var toString = require_to_string();
       var whitespaces = require_whitespaces();
-      var replace = uncurryThis("".replace);
-      var ltrim = RegExp("^[" + whitespaces + "]+");
-      var rtrim = RegExp("(^|[^" + whitespaces + "])[" + whitespaces + "]+$");
+      var charAt = uncurryThis("".charAt);
+      var indexOf = uncurryThis("".indexOf);
+      var stringSlice = uncurryThis("".slice);
       var createMethod = function(TYPE) {
         return function($this) {
           var string = toString(requireObjectCoercible($this));
-          if (TYPE & 1) string = replace(string, ltrim, "");
-          if (TYPE & 2) string = replace(string, rtrim, "$1");
-          return string;
+          var start = 0;
+          var end = string.length;
+          if (TYPE & 1) while (start < end && indexOf(whitespaces, charAt(string, start)) !== -1) start++;
+          if (TYPE & 2) while (start < end && indexOf(whitespaces, charAt(string, end - 1)) !== -1) end--;
+          return stringSlice(string, start, end);
         };
       };
       module.exports = {
@@ -50858,18 +51159,18 @@
       var fails = require_fails();
       var uncurryThis = require_function_uncurry_this();
       var toString = require_to_string();
-      var trim = require_string_trim().trim;
+      var trimStart = require_string_trim().start;
       var whitespaces = require_whitespaces();
       var charAt = uncurryThis("".charAt);
       var $parseFloat = globalThis2.parseFloat;
       var Symbol2 = globalThis2.Symbol;
       var ITERATOR = Symbol2 && Symbol2.iterator;
-      var FORCED = 1 / $parseFloat(whitespaces + "-0") !== -Infinity || ITERATOR && !fails(function() {
+      var FORCED = 1 / $parseFloat(whitespaces + "-0") !== -Infinity || $parseFloat("\u180E1") === 1 || ITERATOR && !fails(function() {
         $parseFloat(Object(ITERATOR));
       });
       module.exports = FORCED ? function parseFloat2(string) {
-        var trimmedString = trim(toString(string));
-        var result = $parseFloat(trimmedString);
+        var trimmedString = trimStart(toString(string));
+        var result = $parseFloat(trimmedString > "~" ? "" : trimmedString);
         return result === 0 && charAt(trimmedString, 0) === "-" ? -0 : result;
       } : $parseFloat;
     }
@@ -50908,6 +51209,58 @@
     }
   });
 
+  // node_modules/core-js/internals/regexp-native-source.js
+  var require_regexp_native_source = __commonJS({
+    "node_modules/core-js/internals/regexp-native-source.js"(exports, module) {
+      "use strict";
+      var DESCRIPTORS = require_descriptors();
+      var defineProperty = require_object_define_property().f;
+      var fails = require_fails();
+      var uncurryThis = require_function_uncurry_this();
+      var uncurryThisAccessor = require_function_uncurry_this_accessor();
+      var RegExpPrototype = RegExp.prototype;
+      var getSource = uncurryThisAccessor(RegExpPrototype, "source", "get");
+      var toSource;
+      if (!getSource && DESCRIPTORS && !fails(function() {
+        var re = /a/;
+        defineProperty(re, "source", { configurable: true, get: function() {
+          return "b";
+        } });
+        toSource = uncurryThis(RegExpPrototype.toSource);
+        return re.source !== "b" || toSource(re) !== "/a/";
+      })) {
+        slice = uncurryThis("".slice);
+        lastIndexOf = uncurryThis("".lastIndexOf);
+        getSource = function(re) {
+          var literal = toSource(re);
+          return slice(literal, 1, lastIndexOf(literal, "/"));
+        };
+      }
+      var slice;
+      var lastIndexOf;
+      module.exports = getSource;
+    }
+  });
+
+  // node_modules/core-js/internals/regexp-get-source.js
+  var require_regexp_get_source = __commonJS({
+    "node_modules/core-js/internals/regexp-get-source.js"(exports, module) {
+      "use strict";
+      var getInternalState = require_internal_state().get;
+      var nativeSource = require_regexp_native_source();
+      var RegExpPrototype = RegExp.prototype;
+      module.exports = function(it) {
+        var rawSource = getInternalState(it).rawSource;
+        if (rawSource) return rawSource;
+        if (nativeSource && it !== RegExpPrototype) try {
+          return nativeSource(it);
+        } catch (error) {
+        }
+        return it.source;
+      };
+    }
+  });
+
   // node_modules/core-js/internals/regexp-sticky-helpers.js
   var require_regexp_sticky_helpers = __commonJS({
     "node_modules/core-js/internals/regexp-sticky-helpers.js"(exports, module) {
@@ -50926,7 +51279,10 @@
       var BROKEN_CARET = UNSUPPORTED_Y || fails(function() {
         var re = $RegExp("^r", "gy");
         re.lastIndex = 2;
-        return re.exec("str") !== null;
+        if (re.exec("str") !== null) return true;
+        re = $RegExp("(?:)", "gy");
+        re.lastIndex = 2;
+        return re.exec("a") !== null;
       });
       module.exports = {
         BROKEN_CARET,
@@ -50940,9 +51296,10 @@
   var require_object_keys = __commonJS({
     "node_modules/core-js/internals/object-keys.js"(exports, module) {
       "use strict";
+      var DESCRIPTORS = require_descriptors();
       var internalObjectKeys = require_object_keys_internal();
       var enumBugKeys = require_enum_bug_keys();
-      module.exports = Object.keys || function keys(O) {
+      module.exports = DESCRIPTORS && Object.keys || function keys(O) {
         return internalObjectKeys(O, enumBugKeys);
       };
     }
@@ -51018,7 +51375,7 @@
           activeXDocument = new ActiveXObject("htmlfile");
         } catch (error) {
         }
-        NullProtoObject = typeof document != "undefined" ? document.domain && activeXDocument ? NullProtoObjectViaActiveX(activeXDocument) : NullProtoObjectViaIFrame() : NullProtoObjectViaActiveX(activeXDocument);
+        NullProtoObject = typeof document == "undefined" || document.domain && activeXDocument ? NullProtoObjectViaActiveX(activeXDocument) : NullProtoObjectViaIFrame();
         var length = enumBugKeys.length;
         while (length--) delete NullProtoObject[PROTOTYPE][enumBugKeys[length]];
         return NullProtoObject();
@@ -51069,16 +51426,25 @@
   var require_regexp_exec = __commonJS({
     "node_modules/core-js/internals/regexp-exec.js"(exports, module) {
       "use strict";
+      var globalThis2 = require_global_this();
       var call = require_function_call();
       var uncurryThis = require_function_uncurry_this();
+      var classof = require_classof_raw();
+      var fails = require_fails();
+      var toLength = require_to_length();
       var toString = require_to_string();
       var regexpFlags = require_regexp_flags();
+      var getRegExpSource = require_regexp_get_source();
       var stickyHelpers = require_regexp_sticky_helpers();
       var shared = require_shared();
       var create = require_object_create();
-      var getInternalState = require_internal_state().get;
+      var createProperty = require_create_property();
+      var getOwnPropertyDescriptorModule = require_object_get_own_property_descriptor();
+      var InternalStateModule = require_internal_state();
       var UNSUPPORTED_DOT_ALL = require_regexp_unsupported_dot_all();
       var UNSUPPORTED_NCG = require_regexp_unsupported_ncg();
+      var enforceInternalState = InternalStateModule.enforce;
+      var getInternalState = InternalStateModule.get;
       var nativeReplace = shared("native-string-replace", String.prototype.replace);
       var nativeExec = RegExp.prototype.exec;
       var patchedExec = nativeExec;
@@ -51100,52 +51466,71 @@
         var object = re.groups = create(null);
         for (var i = 0; i < groups.length; i++) {
           var group = groups[i];
-          object[group[0]] = re[group[1]];
+          var name = group[0];
+          if (name !== "__proto__" || !getOwnPropertyDescriptorModule.f(object, name)) {
+            createProperty(object, name, re[group[1]]);
+          }
         }
       };
-      if (PATCH) {
-        patchedExec = function exec(string) {
-          var re = this;
+      var nativeExecState = getInternalState(nativeExec);
+      if ((PATCH || nativeExecState.source) && !nativeExecState.patchedRegExpExec) {
+        BROKEN_STICKY_POSITION = !UNSUPPORTED_Y && fails(function() {
+          var $RegExp = globalThis2.RegExp;
+          return call(nativeExec, $RegExp("$", "y"), "ab") !== null || call(nativeExec, $RegExp("a|bc", "y"), "xa") !== null;
+        });
+        shared("native-regexp-exec", nativeExec);
+        execInternal = function(re, string) {
           var state = getInternalState(re);
           var str = toString(string);
           var raw = state.raw;
-          var result, reCopy, lastIndex;
+          var result, reCopy, lastIndex, source, prev;
           if (raw) {
             raw.lastIndex = re.lastIndex;
-            result = call(patchedExec, raw, str);
-            re.lastIndex = raw.lastIndex;
+            result = execInternal(raw, str);
+            if (raw.global || raw.sticky || state.sticky) re.lastIndex = raw.lastIndex;
             if (result && state.groups) setGroups(result, state.groups);
             return result;
           }
-          var groups = state.groups;
           var sticky = UNSUPPORTED_Y && re.sticky;
           var flags = call(regexpFlags, re);
-          var source = re.source;
-          var charsAdded = 0;
           var strCopy = str;
+          if (sticky || NPCG_INCLUDED) source = getRegExpSource(re);
           if (sticky) {
+            if (re.lastIndex > str.length) {
+              re.lastIndex = 0;
+              return null;
+            }
             flags = replace(flags, "y", "");
             if (indexOf(flags, "g") === -1) {
               flags += "g";
             }
             strCopy = stringSlice(str, re.lastIndex);
-            var prevChar = re.lastIndex > 0 && charAt(str, re.lastIndex - 1);
-            if (re.lastIndex > 0 && (!re.multiline || re.multiline && prevChar !== "\n" && prevChar !== "\r" && prevChar !== "\u2028" && prevChar !== "\u2029")) {
-              source = "(?: (?:" + source + "))";
-              strCopy = " " + strCopy;
-              charsAdded++;
+            if (re.lastIndex > 0) {
+              prev = charAt(str, re.lastIndex - 1);
+              source = "[\\s\\S](?:" + source + ")";
+              strCopy = (prev >= "\uD800" && prev <= "\uDBFF" ? " " : prev) + strCopy;
             }
             reCopy = new RegExp("^(?:" + source + ")", flags);
           }
           if (NPCG_INCLUDED) {
             reCopy = new RegExp("^" + source + "$(?!\\s)", flags);
           }
-          if (UPDATES_LAST_INDEX_WRONG) lastIndex = re.lastIndex;
+          var checkPosition = BROKEN_STICKY_POSITION && indexOf(flags, "y") !== -1;
+          if (checkPosition) {
+            var rawLastIndex = re.lastIndex;
+            lastIndex = toLength(rawLastIndex);
+            if (lastIndex !== rawLastIndex && classof(re) === "RegExp") re.lastIndex = lastIndex;
+          } else if (UPDATES_LAST_INDEX_WRONG) lastIndex = re.lastIndex;
           var match = call(nativeExec, sticky ? reCopy : re, strCopy);
+          if (checkPosition && match && match.index > lastIndex) {
+            re.lastIndex = 0;
+            return null;
+          }
           if (sticky) {
+            if (match && match.index > 0) match = null;
             if (match) {
               match.input = str;
-              match[0] = stringSlice(match[0], charsAdded);
+              match[0] = stringSlice(match[0], prev ? 1 : 0);
               match.index = re.lastIndex;
               re.lastIndex += match[0].length;
             } else re.lastIndex = 0;
@@ -51159,10 +51544,19 @@
               }
             });
           }
-          if (match && groups) setGroups(match, groups);
-          return match;
+          if (match && state.groups) setGroups(match, state.groups);
+          return match || (UNSUPPORTED_Y && !sticky ? false : null);
         };
+        patchedExec = function exec(string) {
+          return execInternal(this, string) || null;
+        };
+        execState = enforceInternalState(patchedExec);
+        execState.patchedRegExpExec = execInternal;
+        execState.skipsLastIndex = BROKEN_STICKY_POSITION;
       }
+      var BROKEN_STICKY_POSITION;
+      var execInternal;
+      var execState;
       module.exports = patchedExec;
     }
   });
@@ -51173,9 +51567,53 @@
       "use strict";
       var $ = require_export();
       var exec = require_regexp_exec();
-      $({ target: "RegExp", proto: true, forced: /./.exec !== exec }, {
+      var isCallable = require_is_callable();
+      var getInternalState = require_internal_state().get;
+      var current = /./.exec;
+      var FORCED = current !== exec && !(isCallable(current) && getInternalState(current).patchedRegExpExec);
+      $({ target: "RegExp", proto: true, forced: FORCED }, {
         exec
       });
+    }
+  });
+
+  // node_modules/core-js/internals/regexp-exec-abstract.js
+  var require_regexp_exec_abstract = __commonJS({
+    "node_modules/core-js/internals/regexp-exec-abstract.js"(exports, module) {
+      "use strict";
+      var call = require_function_call();
+      var uncurryThis = require_function_uncurry_this();
+      var anObject = require_an_object();
+      var isCallable = require_is_callable();
+      var hasOwn = require_has_own_property();
+      var classof = require_classof_raw();
+      var getOwnPropertyDescriptor = require_object_get_own_property_descriptor().f;
+      var getInternalState = require_internal_state().get;
+      var regexpExec = require_regexp_exec();
+      var $TypeError = TypeError;
+      var RegExpPrototype = RegExp.prototype;
+      var IS_PATCHED = !!getInternalState(regexpExec).patchedRegExpExec;
+      var indexOf = uncurryThis("".indexOf);
+      var isSharedLegacyExec = function(exec, state) {
+        if (!IS_PATCHED || !isCallable(exec)) return false;
+        state = state || getInternalState(exec);
+        return !state.patchedRegExpExec && typeof state.source == "string" && indexOf(state.source, "function exec(") !== -1 && (getOwnPropertyDescriptor(RegExpPrototype, "exec") || {}).value === exec;
+      };
+      var regExpExec = module.exports = function(R, S, stopOnGlobalNull) {
+        var exec = R.exec;
+        if (!isCallable(exec)) {
+          if (classof(R) !== "RegExp") throw new $TypeError("RegExp#exec called on incompatible receiver");
+          exec = regexpExec;
+        } else if (exec !== regexpExec && isSharedLegacyExec(exec) && !hasOwn(R, "exec")) {
+          exec = regexpExec;
+        }
+        var internal = stopOnGlobalNull && getInternalState(exec).patchedRegExpExec;
+        if (isCallable(internal)) return internal(R, S);
+        var result = call(exec, R, S);
+        if (result !== null) anObject(result);
+        return result;
+      };
+      regExpExec.isSharedLegacyExec = isSharedLegacyExec;
     }
   });
 
@@ -51186,13 +51624,27 @@
       require_es_regexp_exec();
       var call = require_function_call();
       var defineBuiltIn = require_define_built_in();
-      var regexpExec = require_regexp_exec();
+      var getOwnPropertyDescriptor = require_object_get_own_property_descriptor().f;
+      var hasOwn = require_has_own_property();
+      var hasInternalState = require_internal_state().has;
+      var isSharedLegacyExec = require_regexp_exec_abstract().isSharedLegacyExec;
+      var UNSUPPORTED_Y = require_regexp_sticky_helpers().UNSUPPORTED_Y;
       var fails = require_fails();
       var wellKnownSymbol = require_well_known_symbol();
-      var createNonEnumerableProperty = require_create_non_enumerable_property();
       var SPECIES = wellKnownSymbol("species");
       var RegExpPrototype = RegExp.prototype;
-      module.exports = function(KEY, exec, FORCED, SHAM) {
+      var regexpExec = RegExpPrototype.exec;
+      function hasCorrectSymbolFallback(method, symbol) {
+        "@babel/helpers - typeof";
+        if (typeof symbol != "symbol") return true;
+        try {
+          ""[method](symbol);
+        } catch (error) {
+          return error instanceof TypeError;
+        }
+        return false;
+      }
+      module.exports = function(KEY, exec, FORCED, STRING_FORCED, REGEXP_FORCED) {
         var SYMBOL = wellKnownSymbol(KEY);
         var DELEGATES_TO_SYMBOL = !fails(function() {
           var O = {};
@@ -51219,22 +51671,46 @@
           re[SYMBOL]("");
           return !execCalled;
         });
-        if (!DELEGATES_TO_SYMBOL || !DELEGATES_TO_EXEC || FORCED) {
+        FORCED = !DELEGATES_TO_SYMBOL || !DELEGATES_TO_EXEC || FORCED;
+        var NULL_METHOD_BUG = !FORCED && fails(function() {
+          var O = {};
+          O[SYMBOL] = null;
+          ""[KEY](O);
+        });
+        var SYMBOL_FALLBACK_BUG = !FORCED && (KEY === "match" || KEY === "search") && !hasCorrectSymbolFallback(KEY, SYMBOL);
+        var REPLACE_STRING = FORCED || STRING_FORCED || NULL_METHOD_BUG || SYMBOL_FALLBACK_BUG;
+        var REPLACE_REGEXP = FORCED || REGEXP_FORCED;
+        if (REPLACE_STRING || REPLACE_REGEXP) {
           var nativeRegExpMethod = /./[SYMBOL];
-          var methods = exec(SYMBOL, ""[KEY], function(nativeMethod, regexp, str, arg2, forceStringMethod) {
+          var methods = exec(SYMBOL, ""[KEY], function(nativeMethod, regexp, str, arg2) {
             var $exec = regexp.exec;
-            if ($exec === regexpExec || $exec === RegExpPrototype.exec) {
-              if (DELEGATES_TO_SYMBOL && !forceStringMethod) {
+            if (DELEGATES_TO_EXEC) {
+              if ($exec === regexpExec || $exec === RegExpPrototype.exec) {
                 return { done: true, value: call(nativeRegExpMethod, regexp, str, arg2) };
               }
-              return { done: true, value: call(nativeMethod, str, regexp, arg2) };
+            } else if (($exec === regexpExec || isSharedLegacyExec($exec) && !hasOwn(regexp, "exec")) && !hasInternalState(regexp) && (UNSUPPORTED_Y || !regexp.sticky)) {
+              var value = DELEGATES_TO_SYMBOL ? call(nativeRegExpMethod, regexp, str, arg2) : call(nativeMethod, str, regexp, arg2);
+              return { done: true, value };
             }
             return { done: false };
+          }, !DELEGATES_TO_SYMBOL, !REPLACE_REGEXP && !NULL_METHOD_BUG && !SYMBOL_FALLBACK_BUG, DELEGATES_TO_EXEC);
+          if (REPLACE_STRING) defineBuiltIn(String.prototype, KEY, methods[0]);
+          if (REPLACE_REGEXP) defineBuiltIn(RegExpPrototype, SYMBOL, methods[1], {
+            // In Rhino 1.7.13-1.9.3, redefining a symbol method with defineProperty can prevent later assignments.
+            unsafe: REGEXP_FORCED && (getOwnPropertyDescriptor(RegExpPrototype, SYMBOL) || {}).writable
           });
-          defineBuiltIn(String.prototype, KEY, methods[0]);
-          defineBuiltIn(RegExpPrototype, SYMBOL, methods[1]);
         }
-        if (SHAM) createNonEnumerableProperty(RegExpPrototype[SYMBOL], "sham", true);
+      };
+    }
+  });
+
+  // node_modules/core-js/internals/normalize-string-argument.js
+  var require_normalize_string_argument = __commonJS({
+    "node_modules/core-js/internals/normalize-string-argument.js"(exports, module) {
+      "use strict";
+      var toString = require_to_string();
+      module.exports = function(argument, $default) {
+        return argument === void 0 ? arguments.length < 2 ? "" : $default : toString(argument);
       };
     }
   });
@@ -51340,33 +51816,11 @@
     }
   });
 
-  // node_modules/core-js/internals/regexp-exec-abstract.js
-  var require_regexp_exec_abstract = __commonJS({
-    "node_modules/core-js/internals/regexp-exec-abstract.js"(exports, module) {
-      "use strict";
-      var call = require_function_call();
-      var anObject = require_an_object();
-      var isCallable = require_is_callable();
-      var classof = require_classof_raw();
-      var regexpExec = require_regexp_exec();
-      var $TypeError = TypeError;
-      module.exports = function(R, S) {
-        var exec = R.exec;
-        if (isCallable(exec)) {
-          var result = call(exec, R, S);
-          if (result !== null) anObject(result);
-          return result;
-        }
-        if (classof(R) === "RegExp") return call(regexpExec, R, S);
-        throw new $TypeError("RegExp#exec called on incompatible receiver");
-      };
-    }
-  });
-
   // node_modules/core-js/modules/es.string.match.js
   var require_es_string_match = __commonJS({
     "node_modules/core-js/modules/es.string.match.js"() {
       "use strict";
+      var globalThis2 = require_global_this();
       var call = require_function_call();
       var uncurryThis = require_function_uncurry_this();
       var fixRegExpWellKnownSymbolLogic = require_fix_regexp_well_known_symbol_logic();
@@ -51374,12 +51828,32 @@
       var isObject = require_is_object();
       var toLength = require_to_length();
       var toString = require_to_string();
+      var normalizeStringArgument = require_normalize_string_argument();
       var requireObjectCoercible = require_require_object_coercible();
       var getMethod = require_get_method();
       var advanceStringIndex = require_advance_string_index();
       var getRegExpFlags = require_regexp_get_flags();
       var regExpExec = require_regexp_exec_abstract();
       var stringIndexOf = uncurryThis("".indexOf);
+      var $RegExp = globalThis2.RegExp;
+      var BROKEN_UNICODE_ADVANCE = false;
+      try {
+        unicodeRe = $RegExp("(?=.)", "gu");
+        BROKEN_UNICODE_ADVANCE = true;
+        BROKEN_UNICODE_ADVANCE = "\u{1F600}".match(unicodeRe).length !== 1;
+        if (!BROKEN_UNICODE_ADVANCE) {
+          calls = 0;
+          unicodeRe.exec = function() {
+            if (!calls++) return [""];
+            BROKEN_UNICODE_ADVANCE = this.lastIndex === 0;
+            return null;
+          };
+          "".match(unicodeRe);
+        }
+      } catch (error) {
+      }
+      var unicodeRe;
+      var calls;
       fixRegExpWellKnownSymbolLogic("match", function(MATCH, nativeMatch, maybeCallNative) {
         return [
           // `String.prototype.match` method
@@ -51387,17 +51861,19 @@
           function match(regexp) {
             var O = requireObjectCoercible(this);
             var matcher = isObject(regexp) ? getMethod(regexp, MATCH) : void 0;
-            if (matcher) return call(matcher, regexp, O);
+            if (matcher !== void 0) return call(matcher, regexp, O);
             var S = toString(O);
-            return new RegExp(regexp)[MATCH](S);
+            return new RegExp(normalizeStringArgument(regexp))[MATCH](S);
           },
           // `RegExp.prototype[@@match]` method
-          // https://tc39.es/ecma262/#sec-regexp.prototype-@@match
+          // https://tc39.es/ecma262/#sec-regexp.prototype-%symbol.match%
           function(string) {
             var rx = anObject(this);
             var S = toString(string);
-            var res = maybeCallNative(nativeMatch, rx, S);
-            if (res.done) return res.value;
+            if (!BROKEN_UNICODE_ADVANCE) {
+              var res = maybeCallNative(nativeMatch, rx, S);
+              if (res.done) return res.value;
+            }
             var flags = toString(getRegExpFlags(rx));
             if (!~stringIndexOf(flags, "g")) return regExpExec(rx, S);
             var fullUnicode = !!~stringIndexOf(flags, "u") || !!~stringIndexOf(flags, "v");
@@ -51414,7 +51890,80 @@
             return n === 0 ? null : A;
           }
         ];
+      }, BROKEN_UNICODE_ADVANCE);
+    }
+  });
+
+  // node_modules/core-js/internals/regexp-has-matcher.js
+  var require_regexp_has_matcher = __commonJS({
+    "node_modules/core-js/internals/regexp-has-matcher.js"(exports, module) {
+      "use strict";
+      var call = require_function_call();
+      var isObject = require_is_object();
+      var getNativeSource = require_regexp_native_source();
+      var shared = require_shared();
+      var RegExpPrototype = RegExp.prototype;
+      var legacyMatcher = function(method) {
+        var STOP = { toString: function() {
+          throw STOP;
+        } };
+        var check2 = function(it) {
+          try {
+            call(method, it, STOP);
+          } catch (error) {
+            if (error === STOP) return true;
+          }
+        };
+        var re = /./g;
+        re.lastIndex = 1;
+        if (method && !check2({}) && check2(re) && re.lastIndex === 1) return check2;
+      };
+      var check = getNativeSource || legacyMatcher(shared("native-regexp-exec", RegExpPrototype.exec)) || legacyMatcher(RegExpPrototype.compile);
+      module.exports = check && function(it) {
+        if (isObject(it) && it !== RegExpPrototype) try {
+          return check(it) !== void 0;
+        } catch (error) {
+        }
+        return false;
+      };
+    }
+  });
+
+  // node_modules/core-js/internals/correct-prototype-getter.js
+  var require_correct_prototype_getter = __commonJS({
+    "node_modules/core-js/internals/correct-prototype-getter.js"(exports, module) {
+      "use strict";
+      var fails = require_fails();
+      module.exports = !fails(function() {
+        var F = function() {
+        };
+        F.prototype.constructor = null;
+        return Object.getPrototypeOf(new F()) !== F.prototype;
       });
+    }
+  });
+
+  // node_modules/core-js/internals/object-get-prototype-of.js
+  var require_object_get_prototype_of = __commonJS({
+    "node_modules/core-js/internals/object-get-prototype-of.js"(exports, module) {
+      "use strict";
+      var hasOwn = require_has_own_property();
+      var isCallable = require_is_callable();
+      var toObject = require_to_object();
+      var sharedKey = require_shared_key();
+      var CORRECT_PROTOTYPE_GETTER = require_correct_prototype_getter();
+      var IE_PROTO = sharedKey("IE_PROTO");
+      var $Object = Object;
+      var ObjectPrototype = $Object.prototype;
+      module.exports = CORRECT_PROTOTYPE_GETTER ? $Object.getPrototypeOf : function(O) {
+        var object = toObject(O);
+        if (hasOwn(object, IE_PROTO)) return object[IE_PROTO];
+        var constructor = object.constructor;
+        if (isCallable(constructor) && object instanceof constructor) {
+          return constructor.prototype;
+        }
+        return object instanceof $Object ? ObjectPrototype : null;
+      };
     }
   });
 
@@ -51424,47 +51973,53 @@
       "use strict";
       var uncurryThis = require_function_uncurry_this();
       var toObject = require_to_object();
-      var floor = Math.floor;
+      var toString = require_to_string();
       var charAt = uncurryThis("".charAt);
-      var replace = uncurryThis("".replace);
+      var indexOf = uncurryThis("".indexOf);
       var stringSlice = uncurryThis("".slice);
-      var SUBSTITUTION_SYMBOLS = /\$([$&'`]|\d{1,2}|<[^>]*>)/g;
-      var SUBSTITUTION_SYMBOLS_NO_NAMED = /\$([$&'`]|\d{1,2})/g;
       module.exports = function(matched, str, position, captures, namedCaptures, replacement) {
-        var tailPos = position + matched.length;
         var m = captures.length;
-        var symbols = SUBSTITUTION_SYMBOLS_NO_NAMED;
-        if (namedCaptures !== void 0) {
-          namedCaptures = toObject(namedCaptures);
-          symbols = SUBSTITUTION_SYMBOLS;
-        }
-        return replace(replacement, symbols, function(match, ch) {
-          var capture;
-          switch (charAt(ch, 0)) {
-            case "$":
-              return "$";
-            case "&":
-              return matched;
-            case "`":
-              return stringSlice(str, 0, position);
-            case "'":
-              return stringSlice(str, tailPos);
-            case "<":
-              capture = namedCaptures[stringSlice(ch, 1, -1)];
-              break;
-            default:
-              var n = +ch;
-              if (n === 0) return match;
-              if (n > m) {
-                var f = floor(n / 10);
-                if (f === 0) return match;
-                if (f <= m) return captures[f - 1] === void 0 ? charAt(ch, 1) : captures[f - 1] + charAt(ch, 1);
-                return match;
+        var result = "";
+        var index = 0;
+        var start, ch, next, n, end, capture;
+        if (namedCaptures !== void 0) namedCaptures = toObject(namedCaptures);
+        while ((start = indexOf(replacement, "$", index)) !== -1) {
+          if (start > index) result += stringSlice(replacement, index, start);
+          ch = charAt(replacement, start + 1);
+          index = start + 2;
+          if (ch === "$") result += "$";
+          else if (ch === "&") result += matched;
+          else if (ch === "`") result += stringSlice(str, 0, position);
+          else if (ch === "'") result += stringSlice(str, position + matched.length);
+          else if (ch === "<" && namedCaptures !== void 0) {
+            end = indexOf(replacement, ">", index);
+            if (end === -1) {
+              namedCaptures = void 0;
+              result += "$<";
+            } else {
+              capture = namedCaptures[stringSlice(replacement, index, end)];
+              index = end + 1;
+              if (capture !== void 0) result += toString(capture);
+            }
+          } else if (ch >= "0" && ch <= "9") {
+            n = +ch;
+            if (n * 10 <= m) {
+              next = charAt(replacement, index);
+              if (next >= "0" && next <= "9" && n * 10 + +next <= m) {
+                n = n * 10 + +next;
+                ch += next;
+                index++;
               }
-              capture = captures[n - 1];
+            }
+            if (n === 0 || n > m) result += "$" + ch;
+            else if (captures[n - 1] !== void 0) result += captures[n - 1];
+          } else {
+            result += "$";
+            index = start + 1;
           }
-          return capture === void 0 ? "" : capture;
-        });
+        }
+        if (index < replacement.length) result += index ? stringSlice(replacement, index) : replacement;
+        return result;
       };
     }
   });
@@ -51473,13 +52028,17 @@
   var require_es_string_replace = __commonJS({
     "node_modules/core-js/modules/es.string.replace.js"() {
       "use strict";
+      var globalThis2 = require_global_this();
       var apply = require_function_apply();
       var call = require_function_call();
       var uncurryThis = require_function_uncurry_this();
+      var uncurryThisAccessor = require_function_uncurry_this_accessor();
       var fixRegExpWellKnownSymbolLogic = require_fix_regexp_well_known_symbol_logic();
       var fails = require_fails();
       var anObject = require_an_object();
       var isCallable = require_is_callable();
+      var classof = require_classof_raw();
+      var hasRegExpMatcher = require_regexp_has_matcher();
       var isObject = require_is_object();
       var toIntegerOrInfinity = require_to_integer_or_infinity();
       var toLength = require_to_length();
@@ -51487,19 +52046,22 @@
       var requireObjectCoercible = require_require_object_coercible();
       var advanceStringIndex = require_advance_string_index();
       var getMethod = require_get_method();
+      var getPrototypeOf = require_object_get_prototype_of();
       var getSubstitution = require_get_substitution();
       var getRegExpFlags = require_regexp_get_flags();
       var regExpExec = require_regexp_exec_abstract();
       var wellKnownSymbol = require_well_known_symbol();
       var REPLACE = wellKnownSymbol("replace");
+      var $RegExp = globalThis2.RegExp;
       var max = Math.max;
       var min = Math.min;
       var concat = uncurryThis([].concat);
       var push = uncurryThis([].push);
       var stringIndexOf = uncurryThis("".indexOf);
+      var stringLastIndexOf = uncurryThis("".lastIndexOf);
       var stringSlice = uncurryThis("".slice);
       var maybeToString = function(it) {
-        return it === void 0 ? it : String(it);
+        return it === void 0 ? it : toString(it);
       };
       var REPLACE_KEEPS_$0 = (function() {
         return "a".replace(/./, "$0") === "$0";
@@ -51510,34 +52072,104 @@
         }
         return false;
       })();
+      var unicodeRe;
+      try {
+        unicodeRe = $RegExp("(?=.)", "gu");
+      } catch (error) {
+      }
+      var UNICODE_STRING_BUG = unicodeRe && fails(function() {
+        return "\u{1F600}".replace(unicodeRe, "-") !== "-\u{1F600}";
+      });
+      var UNICODE_REPLACE_BUG = UNICODE_STRING_BUG && fails(function() {
+        return unicodeRe[REPLACE]("\u{1F600}", "-") !== "-\u{1F600}";
+      });
       var REPLACE_SUPPORTS_NAMED_GROUPS = !fails(function() {
-        var re = /./;
+        var re = unicodeRe || /./;
+        var calls = 0;
         re.exec = function() {
-          var result = [];
+          if (calls++) {
+            if (this.lastIndex === 0) UNICODE_REPLACE_BUG = true;
+            return null;
+          }
+          var result = [""];
           result.groups = { a: "7" };
           return result;
         };
         return "".replace(re, "$<a>") !== "7";
       });
-      fixRegExpWellKnownSymbolLogic("replace", function(_, nativeReplace, maybeCallNative) {
+      var stickyRe;
+      var globalStickyRe;
+      if (!UNICODE_REPLACE_BUG) try {
+        stickyRe = $RegExp("a", "y");
+        globalStickyRe = $RegExp("a", "gy");
+      } catch (error) {
+      }
+      var STICKY_STRING_BUG = stickyRe && fails(function() {
+        stickyRe.lastIndex = 1;
+        return "aa".replace(stickyRe, "b") !== "ab" || stickyRe.lastIndex !== 2;
+      });
+      var REPLACE_BUGS = !REPLACE_SUPPORTS_NAMED_GROUPS || !REPLACE_KEEPS_$0 || REGEXP_REPLACE_SUBSTITUTES_UNDEFINED_CAPTURE || UNICODE_REPLACE_BUG;
+      var STICKY_REPLACE_BUG = !REPLACE_BUGS && globalStickyRe && fails(function() {
+        globalStickyRe.lastIndex = 1;
+        return globalStickyRe[REPLACE]("aa", "b") !== "bb" || globalStickyRe.lastIndex !== 0;
+      });
+      fixRegExpWellKnownSymbolLogic("replace", function(_, nativeReplace, maybeCallNative, nonDelegating, onlyStringForced, delegatesToExec) {
+        var FALLBACK_TO_REGEXP = nonDelegating || !fails(function() {
+          var re = /a/;
+          re[REPLACE] = void 0;
+          return call(nativeReplace, "a", re, "b") !== "b";
+        });
         var UNSAFE_SUBSTITUTE = REGEXP_REPLACE_SUBSTITUTES_UNDEFINED_CAPTURE ? "$" : "$0";
+        var ObjectPrototype = Object.prototype;
+        var RegExpPrototype = $RegExp.prototype;
+        var nativeRegExpReplace = RegExpPrototype[REPLACE];
+        var toSource = RegExpPrototype.toSource;
+        var $nativeReplace = uncurryThis(nativeReplace);
+        var getGlobal = uncurryThisAccessor(RegExpPrototype, "global", "get");
+        var getSticky = uncurryThisAccessor(RegExpPrototype, "sticky", "get");
         return [
           // `String.prototype.replace` method
           // https://tc39.es/ecma262/#sec-string.prototype.replace
           function replace(searchValue, replaceValue) {
             var O = requireObjectCoercible(this);
-            var replacer = isObject(searchValue) ? getMethod(searchValue, REPLACE) : void 0;
-            return replacer ? call(replacer, searchValue, O, replaceValue) : call(nativeReplace, toString(O), searchValue, replaceValue);
+            var isObjectSearch = isObject(searchValue);
+            if (onlyStringForced && !UNICODE_STRING_BUG && getGlobal && getSticky) {
+              var buggy = false;
+              if (isObjectSearch) try {
+                buggy = getPrototypeOf(searchValue) !== ObjectPrototype && getSticky(searchValue) && !getGlobal(searchValue);
+              } catch (error) {
+              }
+              if (!buggy) return $nativeReplace(this, searchValue, replaceValue);
+            }
+            var replacer = isObjectSearch ? getMethod(searchValue, REPLACE) : void 0;
+            if (replacer !== void 0) return call(replacer, searchValue, O, replaceValue);
+            var S = toString(O);
+            if (FALLBACK_TO_REGEXP && isObjectSearch && (hasRegExpMatcher ? hasRegExpMatcher(searchValue) : classof(searchValue) === "RegExp") && !(REPLACE in searchValue)) return call(nativeReplace, S, searchValue, replaceValue);
+            return call(nativeReplace, S, toString(searchValue), isCallable(replaceValue) ? replaceValue : toString(replaceValue));
           },
           // `RegExp.prototype[@@replace]` method
-          // https://tc39.es/ecma262/#sec-regexp.prototype-@@replace
+          // https://tc39.es/ecma262/#sec-regexp.prototype-%symbol.replace%
           function(string, replaceValue) {
             var rx = anObject(this);
             var S = toString(string);
             var functionalReplace = isCallable(replaceValue);
             if (!functionalReplace) replaceValue = toString(replaceValue);
+            if (STICKY_REPLACE_BUG && delegatesToExec && isCallable(toSource)) {
+              var literal;
+              try {
+                literal = call(toSource, rx);
+              } catch (error) {
+              }
+              var start = literal ? stringLastIndexOf(literal, "/") + 1 : 0;
+              if (!literal || !~stringIndexOf(literal, "g", start) || !~stringIndexOf(literal, "y", start)) {
+                return call(nativeRegExpReplace, rx, S, replaceValue);
+              }
+            }
             var flags = toString(getRegExpFlags(rx));
-            if (typeof replaceValue == "string" && !~stringIndexOf(replaceValue, UNSAFE_SUBSTITUTE) && !~stringIndexOf(replaceValue, "$<") && !~stringIndexOf(flags, "y")) {
+            if (
+              // On ChakraCore a previous core-js wrapper would read `exec` again, even without `u`.
+              !UNICODE_REPLACE_BUG && !STICKY_REPLACE_BUG && typeof replaceValue == "string" && !~stringIndexOf(replaceValue, UNSAFE_SUBSTITUTE) && !~stringIndexOf(replaceValue, "$<") && !~stringIndexOf(flags, "y")
+            ) {
               var res = maybeCallNative(nativeReplace, rx, S, replaceValue);
               if (res.done) return res.value;
             }
@@ -51561,11 +52193,12 @@
             var nextSourcePosition = 0;
             for (var i = 0; i < results.length; i++) {
               result = results[i];
+              var resultLength = toLength(result.length);
               var matched = toString(result[0]);
               var position = max(min(toIntegerOrInfinity(result.index), S.length), 0);
               var captures = [];
               var replacement;
-              for (var j = 1; j < result.length; j++) push(captures, maybeToString(result[j]));
+              for (var j = 1; j < resultLength; j++) push(captures, maybeToString(result[j]));
               var namedCaptures = result.groups;
               if (functionalReplace) {
                 var replacerArgs = concat([matched], captures, position, S);
@@ -51582,7 +52215,7 @@
             return accumulatedResult + stringSlice(S, nextSourcePosition);
           }
         ];
-      }, !REPLACE_SUPPORTS_NAMED_GROUPS || !REPLACE_KEEPS_$0 || REGEXP_REPLACE_SUBSTITUTES_UNDEFINED_CAPTURE);
+      }, REPLACE_BUGS, UNICODE_STRING_BUG || STICKY_STRING_BUG, STICKY_REPLACE_BUG);
     }
   });
 
@@ -51624,16 +52257,25 @@
       var MATCH = wellKnownSymbol("match");
       module.exports = function(METHOD_NAME) {
         var regexp = /./;
+        var object = {};
         try {
           "/./"[METHOD_NAME](regexp);
+          return false;
         } catch (error1) {
-          try {
-            regexp[MATCH] = false;
-            return "/./"[METHOD_NAME](regexp);
-          } catch (error2) {
-          }
         }
-        return false;
+        try {
+          regexp[MATCH] = false;
+          if (!"/./"[METHOD_NAME](regexp)) return false;
+          object[MATCH] = true;
+        } catch (error2) {
+          return false;
+        }
+        try {
+          "/./"[METHOD_NAME](object);
+          return false;
+        } catch (error3) {
+          return true;
+        }
       };
     }
   });
@@ -51896,25 +52538,58 @@
     }
   });
 
+  // node_modules/core-js/internals/array-method-sets-positive-length.js
+  var require_array_method_sets_positive_length = __commonJS({
+    "node_modules/core-js/internals/array-method-sets-positive-length.js"(exports, module) {
+      "use strict";
+      var apply = require_function_apply();
+      var setPrototypeOf = require_object_set_prototype_of();
+      var wellKnownSymbol = require_well_known_symbol();
+      var SPECIES = wellKnownSymbol("species");
+      module.exports = function(method, args) {
+        var count;
+        var Constructor = function() {
+        };
+        Constructor[SPECIES] = function(length) {
+          count = length;
+          return {};
+        };
+        var array = [1];
+        if (setPrototypeOf) setPrototypeOf(array, { constructor: Constructor });
+        else array.constructor = Constructor;
+        var result = apply(method, array, args);
+        return 1 / count > 0 && 1 / result.length > 0;
+      };
+    }
+  });
+
   // node_modules/core-js/modules/es.array.concat.js
   var require_es_array_concat = __commonJS({
     "node_modules/core-js/modules/es.array.concat.js"() {
       "use strict";
       var $ = require_export();
+      var apply = require_function_apply();
+      var hasIndex = require_array_has_index();
       var fails = require_fails();
+      var hasOwn = require_has_own_property();
       var isArray = require_is_array();
       var isObject = require_is_object();
       var toObject = require_to_object();
       var lengthOfArrayLike = require_length_of_array_like();
+      var getPrototypeOf = require_object_get_prototype_of();
       var doesNotExceedSafeInteger = require_does_not_exceed_safe_integer();
       var createProperty = require_create_property();
       var setArrayLength = require_array_set_length();
       var arraySpeciesCreate = require_array_species_create();
       var arrayMethodHasSpeciesSupport = require_array_method_has_species_support();
+      var arrayMethodSetsPositiveLength = require_array_method_sets_positive_length();
       var wellKnownSymbol = require_well_known_symbol();
+      var IS_CLOUDFLARE_OR_GAS = require_environment_is_cloudflare_or_gas();
       var V8_VERSION = require_environment_v8_version();
       var IS_CONCAT_SPREADABLE = wellKnownSymbol("isConcatSpreadable");
-      var IS_CONCAT_SPREADABLE_SUPPORT = V8_VERSION >= 51 || !fails(function() {
+      var ArrayPrototype = Array.prototype;
+      var nativeConcat = ArrayPrototype.concat;
+      var IS_CONCAT_SPREADABLE_SUPPORT = (V8_VERSION ? V8_VERSION >= 51 : IS_CLOUDFLARE_OR_GAS) || !fails(function() {
         var array = [];
         array[IS_CONCAT_SPREADABLE] = false;
         return array.concat()[0] !== array;
@@ -51925,9 +52600,13 @@
         return spreadable !== void 0 ? !!spreadable : isArray(O);
       };
       var FORCED = !IS_CONCAT_SPREADABLE_SUPPORT || !arrayMethodHasSpeciesSupport("concat");
-      $({ target: "Array", proto: true, arity: 1, forced: FORCED }, {
+      var SKIPS_SPECIES_LENGTH = !FORCED && !arrayMethodSetsPositiveLength(nativeConcat, []);
+      $({ target: "Array", proto: true, arity: 1, forced: FORCED || SKIPS_SPECIES_LENGTH }, {
         // eslint-disable-next-line no-unused-vars -- required for `.length`
         concat: function concat(arg) {
+          if (SKIPS_SPECIES_LENGTH && !(isArray(this) && (getPrototypeOf(this) !== ArrayPrototype || hasOwn(this, "constructor")))) {
+            return apply(nativeConcat, this, arguments);
+          }
           var O = toObject(this);
           var A = arraySpeciesCreate(O, 0);
           var n = 0;
@@ -51937,7 +52616,7 @@
             if (isConcatSpreadable(E)) {
               len = lengthOfArrayLike(E);
               doesNotExceedSafeInteger(n + len);
-              for (k = 0; k < len; k++, n++) if (k in E) createProperty(A, n, E[k]);
+              for (k = 0; k < len; k++, n++) if (hasIndex(E, k)) createProperty(A, n, E[k]);
             } else {
               doesNotExceedSafeInteger(n + 1);
               createProperty(A, n++, E);
@@ -51970,6 +52649,7 @@
   var require_array_reduce = __commonJS({
     "node_modules/core-js/internals/array-reduce.js"(exports, module) {
       "use strict";
+      var hasIndex = require_array_has_index();
       var aCallable = require_a_callable();
       var toObject = require_to_object();
       var IndexedObject = require_indexed_object();
@@ -51986,7 +52666,7 @@
           var index = IS_RIGHT ? length - 1 : 0;
           var i = IS_RIGHT ? -1 : 1;
           if (argumentsLength < 2) while (true) {
-            if (index in self2) {
+            if (hasIndex(self2, index)) {
               memo = self2[index];
               index += i;
               break;
@@ -51996,7 +52676,7 @@
               throw new $TypeError(REDUCE_EMPTY);
             }
           }
-          for (; IS_RIGHT ? index >= 0 : length > index; index += i) if (index in self2) {
+          for (; IS_RIGHT ? index >= 0 : length > index; index += i) if (hasIndex(self2, index)) {
             memo = callbackfn(memo, self2[index], index, O);
           }
           return memo;
@@ -52071,10 +52751,13 @@
   var require_es_string_split = __commonJS({
     "node_modules/core-js/modules/es.string.split.js"() {
       "use strict";
+      var globalThis2 = require_global_this();
       var call = require_function_call();
       var uncurryThis = require_function_uncurry_this();
       var fixRegExpWellKnownSymbolLogic = require_fix_regexp_well_known_symbol_logic();
       var anObject = require_an_object();
+      var classof = require_classof_raw();
+      var hasRegExpMatcher = require_regexp_has_matcher();
       var isObject = require_is_object();
       var requireObjectCoercible = require_require_object_coercible();
       var speciesConstructor = require_species_constructor();
@@ -52083,15 +52766,25 @@
       var toString = require_to_string();
       var getMethod = require_get_method();
       var getRegExpFlags = require_regexp_get_flags();
+      var getRegExpSource = require_regexp_get_source();
+      var getOwnPropertyDescriptor = require_object_get_own_property_descriptor().f;
+      var getInternalState = require_internal_state().get;
+      var defaultExec = RegExp.prototype.exec;
+      var exec = require_regexp_exec();
       var regExpExec = require_regexp_exec_abstract();
       var stickyHelpers = require_regexp_sticky_helpers();
       var fails = require_fails();
+      var isSharedLegacyExec = regExpExec.isSharedLegacyExec;
       var UNSUPPORTED_Y = stickyHelpers.UNSUPPORTED_Y;
+      var execState = getInternalState(defaultExec);
+      if (isSharedLegacyExec(defaultExec, execState)) execState = getInternalState(exec);
+      var SKIPS_LAST_INDEX = execState.skipsLastIndex;
       var MAX_UINT32 = 4294967295;
       var min = Math.min;
       var push = uncurryThis([].push);
       var stringSlice = uncurryThis("".slice);
       var stringIndexOf = uncurryThis("".indexOf);
+      var $RegExp = globalThis2.RegExp;
       var SPLIT_WORKS_WITH_OVERWRITTEN_EXEC = !fails(function() {
         var re = /(?:)/;
         var originalExec = re.exec;
@@ -52104,64 +52797,112 @@
       var BUGGY = "abbc".split(/(b)*/)[1] === "c" || // eslint-disable-next-line regexp/no-empty-group -- required for testing
       "test".split(/(?:)/, -1).length !== 4 || "ab".split(/(?:ab)*/).length !== 2 || ".".split(/(.?)(.?)/).length !== 4 || // eslint-disable-next-line regexp/no-empty-capturing-group, regexp/no-empty-group -- required for testing
       ".".split(/()()/).length > 1 || "".split(/.?/).length;
-      fixRegExpWellKnownSymbolLogic("split", function(SPLIT, nativeSplit, maybeCallNative) {
-        var internalSplit = "0".split(void 0, 0).length ? function(separator, limit) {
-          return separator === void 0 && limit === 0 ? [] : call(nativeSplit, this, separator, limit);
-        } : nativeSplit;
+      var BROKEN_UNICODE_ADVANCE = false;
+      if (!SKIPS_LAST_INDEX) try {
+        unicodeRe = $RegExp("(?:)", "u");
+        BROKEN_UNICODE_ADVANCE = true;
+        BROKEN_UNICODE_ADVANCE = "\u{1F600}".split(unicodeRe).length !== 1;
+      } catch (error) {
+      }
+      var unicodeRe;
+      fixRegExpWellKnownSymbolLogic("split", function(SPLIT, nativeSplit, _, nonDelegating) {
+        var FALLBACK_TO_REGEXP = nonDelegating || !fails(function() {
+          var re = /a/;
+          re[SPLIT] = void 0;
+          return call(nativeSplit, "xax", re).length !== 2;
+        });
+        var DefaultRegExp = RegExp;
+        var RegExpPrototype = DefaultRegExp.prototype;
+        var legacySplit = nonDelegating && !BUGGY && nativeSplit;
+        var isDefaultRegExp = function(C) {
+          if (C === DefaultRegExp) return true;
+          var source = getInternalState(C).source;
+          return typeof source == "string" && !!~stringIndexOf(source, "function RegExp(") && C.prototype === RegExpPrototype;
+        };
+        var hasDefaultProtoExec = function() {
+          var currentExec = (getOwnPropertyDescriptor(RegExpPrototype, "exec") || {}).value;
+          return currentExec === defaultExec || isSharedLegacyExec(currentExec);
+        };
         return [
           // `String.prototype.split` method
           // https://tc39.es/ecma262/#sec-string.prototype.split
           function split(separator, limit) {
             var O = requireObjectCoercible(this);
-            var splitter = isObject(separator) ? getMethod(separator, SPLIT) : void 0;
-            return splitter ? call(splitter, separator, O, limit) : call(internalSplit, toString(O), separator, limit);
+            var isObjectSeparator = isObject(separator);
+            var splitter = isObjectSeparator ? getMethod(separator, SPLIT) : void 0;
+            if (splitter !== void 0) return call(splitter, separator, O, limit);
+            var S = toString(O);
+            if (FALLBACK_TO_REGEXP && isObjectSeparator && (hasRegExpMatcher ? hasRegExpMatcher(separator) : classof(separator) === "RegExp") && !(SPLIT in separator)) return call(nativeSplit, S, separator, limit);
+            var lim = limit === void 0 ? void 0 : limit >>> 0;
+            if (separator === void 0) return lim === 0 ? [] : [S];
+            return call(nativeSplit, S, toString(separator), lim);
           },
           // `RegExp.prototype[@@split]` method
-          // https://tc39.es/ecma262/#sec-regexp.prototype-@@split
-          //
-          // NOTE: This cannot be properly polyfilled in engines that don't support
-          // the 'y' flag.
+          // https://tc39.es/ecma262/#sec-regexp.prototype-%symbol.split%
           function(string, limit) {
             var rx = anObject(this);
             var S = toString(string);
-            if (!BUGGY) {
-              var res = maybeCallNative(internalSplit, rx, S, limit, internalSplit !== nativeSplit);
-              if (res.done) return res.value;
-            }
             var C = speciesConstructor(rx, RegExp);
             var flags = toString(getRegExpFlags(rx));
             var unicodeMatching = !!~stringIndexOf(flags, "u") || !!~stringIndexOf(flags, "v");
-            if (UNSUPPORTED_Y) {
-              if (!~stringIndexOf(flags, "g")) flags += "g";
-            } else if (!~stringIndexOf(flags, "y")) flags += "y";
-            var splitter = new C(UNSUPPORTED_Y ? "^(?:" + rx.source + ")" : rx, flags);
+            var yIndex = stringIndexOf(flags, "y");
+            var pattern = UNSUPPORTED_Y ? getRegExpSource(rx) : rx;
+            var globalFlags = flags;
+            if (UNSUPPORTED_Y || SKIPS_LAST_INDEX) {
+              if (~yIndex && !~stringIndexOf(flags, "y", yIndex + 1)) {
+                globalFlags = stringSlice(flags, 0, yIndex) + stringSlice(flags, yIndex + 1);
+              }
+              if (!~stringIndexOf(globalFlags, "g")) globalFlags += "g";
+            }
+            var splitter = new C(pattern, UNSUPPORTED_Y ? globalFlags : ~yIndex ? flags : flags + "y");
             var lim = limit === void 0 ? MAX_UINT32 : limit >>> 0;
             if (lim === 0) return [];
+            if (UNSUPPORTED_Y && legacySplit && isDefaultRegExp(C) && typeof pattern == "string" && (limit === void 0 || typeof limit == "number") && !~stringIndexOf(flags, "s") && !(BROKEN_UNICODE_ADVANCE && unicodeMatching) && hasDefaultProtoExec()) {
+              return call(legacySplit, S, splitter, lim);
+            }
             if (S.length === 0) return regExpExec(splitter, S) === null ? [S] : [];
+            var searcher = SKIPS_LAST_INDEX && !unicodeMatching && isDefaultRegExp(C) && hasDefaultProtoExec() && new C(getRegExpSource(splitter), globalFlags);
             var p = 0;
             var q = 0;
             var A = [];
             while (q < S.length) {
-              splitter.lastIndex = UNSUPPORTED_Y ? 0 : q;
-              var z = regExpExec(splitter, UNSUPPORTED_Y ? stringSlice(S, q) : S);
-              var e;
-              if (z === null || (e = min(toLength(splitter.lastIndex + (UNSUPPORTED_Y ? q : 0)), S.length)) === p) {
+              if (searcher) {
+                searcher.lastIndex = q;
+                var next = regExpExec(searcher, S);
+                if (!next || (q = next.index) >= S.length) break;
+              }
+              splitter.lastIndex = q;
+              var z = regExpExec(splitter, S, UNSUPPORTED_Y);
+              var e, zIndex;
+              if (z === false) break;
+              if (z === null || UNSUPPORTED_Y && typeof (zIndex = z.index) == "number" && (zIndex < q || zIndex % 1 !== 0)) {
+                q = advanceStringIndex(S, q, unicodeMatching);
+                continue;
+              }
+              if (UNSUPPORTED_Y && typeof zIndex == "number") {
+                if (zIndex >= S.length) {
+                  splitter.lastIndex = 0;
+                  break;
+                }
+                q = zIndex;
+              }
+              if ((e = min(toLength(splitter.lastIndex), S.length)) === p) {
                 q = advanceStringIndex(S, q, unicodeMatching);
               } else {
                 push(A, stringSlice(S, p, q));
+                q = p = e;
                 if (A.length === lim) return A;
                 for (var i = 1; i <= z.length - 1; i++) {
                   push(A, z[i]);
                   if (A.length === lim) return A;
                 }
-                q = p = e;
               }
             }
             push(A, stringSlice(S, p));
             return A;
           }
         ];
-      }, BUGGY || !SPLIT_WORKS_WITH_OVERWRITTEN_EXEC, UNSUPPORTED_Y);
+      }, BUGGY || !SPLIT_WORKS_WITH_OVERWRITTEN_EXEC || BROKEN_UNICODE_ADVANCE, false, SKIPS_LAST_INDEX);
     }
   });
 
@@ -52283,7 +53024,7 @@
       var defineBuiltInAccessor = require_define_built_in_accessor();
       var FunctionPrototype = Function.prototype;
       var functionToString = uncurryThis(FunctionPrototype.toString);
-      var nameRE = /function\b(?:\s|\/\*[\S\s]*?\*\/|\/\/[^\n\r]*[\n\r]+)*([^\s(/]*)/;
+      var nameRE = /function\b(?:\s|\/\*[\S\s]*?\*\/|\/\/[^\n\r\u2028\u2029]*[\n\r\u2028\u2029]+)*([^\s(/]*)/;
       var regExpExec = uncurryThis(nameRE.exec);
       var NAME = "name";
       if (DESCRIPTORS && !FUNCTION_NAME_EXISTS) {
@@ -52311,7 +53052,7 @@
       var non = "\u200B\x85\u180E";
       module.exports = function(METHOD_NAME) {
         return fails(function() {
-          return !!whitespaces[METHOD_NAME]() || non[METHOD_NAME]() !== non || PROPER_FUNCTION_NAME && whitespaces[METHOD_NAME].name !== METHOD_NAME;
+          return !!whitespaces[METHOD_NAME]() || non[METHOD_NAME]() !== non || !"\u180E"[METHOD_NAME]() || PROPER_FUNCTION_NAME && whitespaces[METHOD_NAME].name !== METHOD_NAME;
         });
       };
     }
@@ -52636,6 +53377,7 @@
     "node_modules/core-js/internals/dom-iterables.js"(exports, module) {
       "use strict";
       module.exports = {
+        AudioTrackList: 0,
         CSSRuleList: 0,
         CSSStyleDeclaration: 0,
         CSSValueList: 0,
@@ -52666,7 +53408,8 @@
         StyleSheetList: 0,
         TextTrackCueList: 0,
         TextTrackList: 0,
-        TouchList: 0
+        TouchList: 0,
+        VideoTrackList: 0
       };
     }
   });
@@ -52799,6 +53542,7 @@
       "use strict";
       var bind = require_function_bind_context();
       var call = require_function_call();
+      var anObject = require_an_object();
       var toObject = require_to_object();
       var callWithSafeIterationClosing = require_call_with_safe_iteration_closing();
       var isArrayIteratorMethod = require_is_array_iterator_method();
@@ -52818,22 +53562,18 @@
         var mapping = mapfn !== void 0;
         if (mapping) mapfn = bind(mapfn, argumentsLength > 2 ? arguments[2] : void 0);
         var O = toObject(arrayLike);
-        var iteratorMethod = getIteratorMethod(O);
+        var iteratorMethod = getIteratorMethod(arrayLike);
         var index = 0;
         var length, result, step, iterator, next, value;
-        if (iteratorMethod && !(this === $Array && isArrayIteratorMethod(iteratorMethod))) {
+        if (iteratorMethod !== void 0 && !(this === $Array && isArrayIteratorMethod(iteratorMethod))) {
           result = IS_CONSTRUCTOR ? new this() : [];
-          iterator = getIterator(O, iteratorMethod);
+          iterator = getIterator(arrayLike, iteratorMethod);
           next = iterator.next;
-          for (; !(step = call(next, iterator)).done; index++) {
-            try {
-              doesNotExceedSafeInteger(index);
-            } catch (error) {
-              iteratorClose(iterator, "throw", error);
-            }
+          while (!(step = anObject(call(next, iterator))).done) {
             value = mapping ? callWithSafeIterationClosing(iterator, mapfn, [step.value, index], true) : step.value;
             try {
-              createProperty(result, index, value);
+              createProperty(result, index++, value);
+              doesNotExceedSafeInteger(index + 1);
             } catch (error) {
               iteratorClose(iterator, "throw", error);
             }
@@ -52844,11 +53584,38 @@
           for (; length > index; index++) {
             value = mapping ? mapfn(O[index], index) : O[index];
             createProperty(result, index, value);
+            if (iteratorMethod !== void 0) length = lengthOfArrayLike(O);
           }
         }
         setArrayLength(result, index);
         return result;
       };
+    }
+  });
+
+  // node_modules/core-js/internals/environment-webkit-version.js
+  var require_environment_webkit_version = __commonJS({
+    "node_modules/core-js/internals/environment-webkit-version.js"(exports, module) {
+      "use strict";
+      var userAgent = require_environment_user_agent();
+      var webkit = !/Ladybird\//.test(userAgent) && userAgent.match(/AppleWebKit\/(\d+)\./);
+      module.exports = !!webkit && +webkit[1];
+    }
+  });
+
+  // node_modules/core-js/internals/iterator-result-webkit-bug.js
+  var require_iterator_result_webkit_bug = __commonJS({
+    "node_modules/core-js/internals/iterator-result-webkit-bug.js"(exports, module) {
+      "use strict";
+      var fails = require_fails();
+      var getOwnPropertyDescriptor = require_object_get_own_property_descriptor().f;
+      var WEBKIT_VERSION = require_environment_webkit_version();
+      module.exports = WEBKIT_VERSION > 537 && !fails(function() {
+        var prototype = Function.prototype;
+        var caller = getOwnPropertyDescriptor(prototype, "caller");
+        var args = getOwnPropertyDescriptor(prototype, "arguments");
+        return !caller || !args || typeof caller.get != "function" || caller.get !== args.get;
+      });
     }
   });
 
@@ -52859,7 +53626,27 @@
       var $ = require_export();
       var from = require_array_from();
       var checkCorrectnessOfIteration = require_check_correctness_of_iteration();
-      var INCORRECT_ITERATION = !checkCorrectnessOfIteration(function(iterable) {
+      var ITERATOR_RESULT_WEBKIT_BUG = require_iterator_result_webkit_bug();
+      var fails = require_fails();
+      var wellKnownSymbol = require_well_known_symbol();
+      var ITERATOR = wellKnownSymbol("iterator");
+      var STOP = {};
+      var LOSES_CALLBACK_ERROR = fails(function() {
+        var iterable = {};
+        iterable[ITERATOR] = function() {
+          return { next: function() {
+            return { done: false, value: 1 };
+          }, "return": 1 };
+        };
+        try {
+          Array.from(iterable, function() {
+            throw STOP;
+          });
+        } catch (error) {
+          if (error !== STOP) throw error;
+        }
+      });
+      var INCORRECT_ITERATION = ITERATOR_RESULT_WEBKIT_BUG || LOSES_CALLBACK_ERROR || !checkCorrectnessOfIteration(function(iterable) {
         Array.from(iterable);
       });
       $({ target: "Array", stat: true, forced: INCORRECT_ITERATION }, {
@@ -52877,6 +53664,12 @@
       var defineProperty = require_object_define_property().f;
       var UNSCOPABLES = wellKnownSymbol("unscopables");
       var ArrayPrototype = Array.prototype;
+      var UNSCOPABLE = {
+        configurable: true,
+        enumerable: true,
+        writable: true,
+        value: true
+      };
       if (ArrayPrototype[UNSCOPABLES] === void 0) {
         defineProperty(ArrayPrototype, UNSCOPABLES, {
           configurable: true,
@@ -52884,7 +53677,7 @@
         });
       }
       module.exports = function(key) {
-        ArrayPrototype[UNSCOPABLES][key] = true;
+        defineProperty(ArrayPrototype[UNSCOPABLES], key, UNSCOPABLE);
       };
     }
   });
@@ -52897,13 +53690,12 @@
       var $includes = require_array_includes().includes;
       var fails = require_fails();
       var addToUnscopables = require_add_to_unscopables();
-      var BROKEN_ON_SPARSE = fails(function() {
-        return !Array(1).includes();
+      var FORCED = fails(function() {
+        return !Array.call(null, 1).includes() || [, 1].includes(void 0, 1) || [].includes(0, { valueOf: function() {
+          throw 1;
+        } }) !== false;
       });
-      var BROKEN_ON_SPARSE_WITH_FROM_INDEX = fails(function() {
-        return [, 1].includes(void 0, 1);
-      });
-      $({ target: "Array", proto: true, forced: BROKEN_ON_SPARSE || BROKEN_ON_SPARSE_WITH_FROM_INDEX }, {
+      $({ target: "Array", proto: true, forced: FORCED }, {
         includes: function includes(el) {
           return $includes(this, el, arguments.length > 1 ? arguments[1] : void 0);
         }
@@ -52918,15 +53710,27 @@
       "use strict";
       var $ = require_export();
       var uncurryThis = require_function_uncurry_this_clause();
+      var isArray = require_is_array();
       var $indexOf = require_array_includes().indexOf;
       var arrayMethodIsStrict = require_array_method_is_strict();
+      var fails = require_fails();
       var nativeIndexOf = uncurryThis([].indexOf);
       var NEGATIVE_ZERO = !!nativeIndexOf && 1 / nativeIndexOf([1], 1, -0) < 0;
-      var FORCED = NEGATIVE_ZERO || !arrayMethodIsStrict("indexOf");
+      var STRICT_METHOD = !!nativeIndexOf && arrayMethodIsStrict("indexOf");
+      var CONVERTS_FROM_INDEX_OF_EMPTY = STRICT_METHOD && fails(function() {
+        nativeIndexOf([], 0, { valueOf: function() {
+          throw 1;
+        } });
+      });
+      var INCORRECT_TO_LENGTH = STRICT_METHOD && fails(function() {
+        return nativeIndexOf({ 0: 0, length: -1 }, 0) !== -1 || nativeIndexOf({ 0: 0, 4294967296: 0, length: 4294967297 }, 0, 4294967296) !== 4294967296;
+      });
+      var FORCED = NEGATIVE_ZERO || CONVERTS_FROM_INDEX_OF_EMPTY || INCORRECT_TO_LENGTH || !STRICT_METHOD;
       $({ target: "Array", proto: true, forced: FORCED }, {
         indexOf: function indexOf(searchElement) {
           var fromIndex = arguments.length > 1 ? arguments[1] : void 0;
-          return NEGATIVE_ZERO ? nativeIndexOf(this, searchElement, fromIndex) || 0 : $indexOf(this, searchElement, fromIndex);
+          var type = typeof fromIndex;
+          return STRICT_METHOD && (!INCORRECT_TO_LENGTH || this !== void 0 && isArray(this)) && (!CONVERTS_FROM_INDEX_OF_EMPTY || fromIndex === void 0 || fromIndex === null || type === "number" || type === "string" || type === "boolean") ? nativeIndexOf(this, searchElement, fromIndex) || 0 : $indexOf(this, searchElement, fromIndex);
         }
       });
     }
@@ -52968,44 +53772,6 @@
           );
         }
       });
-    }
-  });
-
-  // node_modules/core-js/internals/correct-prototype-getter.js
-  var require_correct_prototype_getter = __commonJS({
-    "node_modules/core-js/internals/correct-prototype-getter.js"(exports, module) {
-      "use strict";
-      var fails = require_fails();
-      module.exports = !fails(function() {
-        function F() {
-        }
-        F.prototype.constructor = null;
-        return Object.getPrototypeOf(new F()) !== F.prototype;
-      });
-    }
-  });
-
-  // node_modules/core-js/internals/object-get-prototype-of.js
-  var require_object_get_prototype_of = __commonJS({
-    "node_modules/core-js/internals/object-get-prototype-of.js"(exports, module) {
-      "use strict";
-      var hasOwn = require_has_own_property();
-      var isCallable = require_is_callable();
-      var toObject = require_to_object();
-      var sharedKey = require_shared_key();
-      var CORRECT_PROTOTYPE_GETTER = require_correct_prototype_getter();
-      var IE_PROTO = sharedKey("IE_PROTO");
-      var $Object = Object;
-      var ObjectPrototype = $Object.prototype;
-      module.exports = CORRECT_PROTOTYPE_GETTER ? $Object.getPrototypeOf : function(O) {
-        var object = toObject(O);
-        if (hasOwn(object, IE_PROTO)) return object[IE_PROTO];
-        var constructor = object.constructor;
-        if (isCallable(constructor) && object instanceof constructor) {
-          return constructor.prototype;
-        }
-        return object instanceof $Object ? ObjectPrototype : null;
-      };
     }
   });
 
@@ -53059,14 +53825,17 @@
       var IteratorPrototype = require_iterators_core().IteratorPrototype;
       var create = require_object_create();
       var createPropertyDescriptor = require_create_property_descriptor();
+      var makeBuiltIn = require_make_built_in();
       var setToStringTag = require_set_to_string_tag();
       var Iterators = require_iterators();
       var returnThis = function() {
         return this;
       };
-      module.exports = function(IteratorConstructor, NAME, next, ENUMERABLE_NEXT) {
-        var TO_STRING_TAG = NAME + " Iterator";
-        IteratorConstructor.prototype = create(IteratorPrototype, { next: createPropertyDescriptor(+!ENUMERABLE_NEXT, next) });
+      module.exports = function(IteratorConstructor, NAME, next, ENUMERABLE_NEXT, TO_STRING_TAG) {
+        TO_STRING_TAG = TO_STRING_TAG || NAME + " Iterator";
+        IteratorConstructor.prototype = create(IteratorPrototype, {
+          next: createPropertyDescriptor(+!ENUMERABLE_NEXT, makeBuiltIn(next, "next"))
+        });
         setToStringTag(IteratorConstructor, TO_STRING_TAG, false, true);
         Iterators[TO_STRING_TAG] = returnThis;
         return IteratorConstructor;
@@ -53087,7 +53856,7 @@
       var getPrototypeOf = require_object_get_prototype_of();
       var setPrototypeOf = require_object_set_prototype_of();
       var setToStringTag = require_set_to_string_tag();
-      var createNonEnumerableProperty = require_create_non_enumerable_property();
+      var defineProperty = require_object_define_property().f;
       var defineBuiltIn = require_define_built_in();
       var wellKnownSymbol = require_well_known_symbol();
       var Iterators = require_iterators();
@@ -53149,8 +53918,12 @@
         }
         if (PROPER_FUNCTION_NAME && DEFAULT === VALUES && nativeIterator && nativeIterator.name !== VALUES) {
           if (!IS_PURE && CONFIGURABLE_FUNCTION_NAME) {
-            createNonEnumerableProperty(IterablePrototype, "name", VALUES);
-          } else {
+            try {
+              defineProperty(nativeIterator, "name", { value: VALUES });
+            } catch (error) {
+            }
+          }
+          if (IS_PURE || nativeIterator.name !== VALUES) {
             INCORRECT_VALUES_NAME = true;
             defaultIterator = function values() {
               return call(nativeIterator, this);
@@ -53195,6 +53968,7 @@
       "use strict";
       var charAt = require_string_multibyte().charAt;
       var toString = require_to_string();
+      var requireObjectCoercible = require_require_object_coercible();
       var InternalStateModule = require_internal_state();
       var defineIterator = require_iterator_define();
       var createIterResultObject = require_create_iter_result_object();
@@ -53204,7 +53978,7 @@
       defineIterator(String, "String", function(iterated) {
         setInternalState(this, {
           type: STRING_ITERATOR,
-          string: toString(iterated),
+          string: toString(requireObjectCoercible(iterated)),
           index: 0
         });
       }, function next() {
@@ -53212,7 +53986,10 @@
         var string = state.string;
         var index = state.index;
         var point;
-        if (index >= string.length) return createIterResultObject(void 0, true);
+        if (index >= string.length) {
+          state.string = "";
+          return createIterResultObject(void 0, true);
+        }
         point = charAt(string, index);
         state.index += point.length;
         return createIterResultObject(point, false);
@@ -53332,9 +54109,16 @@
       var NativeNumber = globalThis2[NUMBER];
       var PureNumberNamespace = path[NUMBER];
       var NumberPrototype = NativeNumber.prototype;
+      var Object2 = globalThis2.Object;
+      var parseInt2 = globalThis2.parseInt;
       var TypeError2 = globalThis2.TypeError;
       var stringSlice = uncurryThis("".slice);
       var charCodeAt = uncurryThis("".charCodeAt);
+      var isPadded = function(string) {
+        var first = charCodeAt(string, 0);
+        var last = charCodeAt(string, string.length - 1);
+        return first < 33 || first > 126 || last < 33 || last > 126;
+      };
       var toNumeric = function(value) {
         var primValue = toPrimitive(value, "number");
         return typeof primValue == "bigint" ? primValue : toNumber(primValue);
@@ -53343,8 +54127,11 @@
         var it = toPrimitive(argument, "number");
         var first, third, radix, maxCode, digits, length, index, code;
         if (isSymbol(it)) throw new TypeError2("Cannot convert a Symbol value to a number");
-        if (typeof it == "string" && it.length > 2) {
+        if (typeof it == "string" && isPadded(it)) {
           it = trim(it);
+          if (isPadded(it)) return NaN;
+        }
+        if (typeof it == "string" && it.length > 2) {
           first = charCodeAt(it, 0);
           if (first === 43 || first === 45) {
             third = charCodeAt(it, 2);
@@ -53372,12 +54159,12 @@
               code = charCodeAt(digits, index);
               if (code < 48 || code > maxCode) return NaN;
             }
-            return parseInt(digits, radix);
+            return parseInt2(digits, radix);
           }
         }
         return +it;
       };
-      var FORCED = isForced(NUMBER, !NativeNumber(" 0o1") || !NativeNumber("0b1") || NativeNumber("+0x1"));
+      var FORCED = isForced(NUMBER, !NativeNumber(" 0o1") || !NativeNumber("0b1") || NativeNumber("+0x1") || NativeNumber("\u180E1"));
       var calledWithNew = function(dummy) {
         return isPrototypeOf(NumberPrototype, dummy) && fails(function() {
           thisNumberValue(dummy);
@@ -53385,13 +54172,15 @@
       };
       var NumberWrapper = function Number2(value) {
         var n = arguments.length < 1 ? 0 : NativeNumber(toNumeric(value));
-        return calledWithNew(this) ? inheritIfRequired(Object(n), this, NumberWrapper) : n;
+        return calledWithNew(this) ? inheritIfRequired(Object2(n), this, NumberWrapper) : n;
       };
-      NumberWrapper.prototype = NumberPrototype;
+      if (FORCED || IS_PURE) NumberWrapper.prototype = NumberPrototype;
       if (FORCED && !IS_PURE) NumberPrototype.constructor = NumberWrapper;
       $({ global: true, constructor: true, wrap: true, forced: FORCED }, {
         Number: NumberWrapper
       });
+      for (enumerableKey in NumberPrototype) if (hasOwn(NumberPrototype, enumerableKey)) break;
+      var enumerableKey;
       var copyConstructorProperties = function(target, source) {
         for (var keys = DESCRIPTORS ? getOwnPropertyNames(source) : (
           // ES3:
@@ -53402,8 +54191,10 @@
           }
         }
       };
-      if (IS_PURE && PureNumberNamespace) copyConstructorProperties(path[NUMBER], PureNumberNamespace);
-      if (FORCED || IS_PURE) copyConstructorProperties(path[NUMBER], NativeNumber);
+      if (FORCED || IS_PURE && !DESCRIPTORS) {
+        if (IS_PURE && PureNumberNamespace) copyConstructorProperties(path[NUMBER], PureNumberNamespace);
+        copyConstructorProperties(path[NUMBER], NativeNumber);
+      }
     }
   });
 
@@ -53443,7 +54234,15 @@
       var toObject = require_to_object();
       var toAbsoluteIndex = require_to_absolute_index();
       var lengthOfArrayLike = require_length_of_array_like();
-      module.exports = [].fill || function fill(value) {
+      var fails = require_fails();
+      var nativeFill = [].fill;
+      var fillLocked = function(length) {
+        return function() {
+          nativeFill.call(Object.defineProperty({ length }, 0, { writable: false }));
+        };
+      };
+      var CORRECT_NATIVE = nativeFill && fails(fillLocked(1)) && !fails(fillLocked(-1));
+      module.exports = CORRECT_NATIVE ? nativeFill : function fill(value) {
         var O = toObject(this);
         var length = lengthOfArrayLike(O);
         var argumentsLength = arguments.length;
@@ -53463,7 +54262,7 @@
       var $ = require_export();
       var fill = require_array_fill();
       var addToUnscopables = require_add_to_unscopables();
-      $({ target: "Array", proto: true }, {
+      $({ target: "Array", proto: true, forced: [].fill !== fill }, {
         fill
       });
       addToUnscopables("fill");
@@ -53854,16 +54653,74 @@
     }
   });
 
+  // node_modules/core-js/internals/regexp-escape-pattern.js
+  var require_regexp_escape_pattern = __commonJS({
+    "node_modules/core-js/internals/regexp-escape-pattern.js"(exports, module) {
+      "use strict";
+      var uncurryThis = require_function_uncurry_this();
+      var charAt = uncurryThis("".charAt);
+      module.exports = function(pattern, dot) {
+        var result = "";
+        var brackets = false;
+        for (var i = 0; i < pattern.length; i++) {
+          var chr = charAt(pattern, i);
+          var escaped = chr === "\\";
+          if (escaped) chr = charAt(pattern, ++i);
+          switch (chr) {
+            case "\n":
+              result += "\\n";
+              continue;
+            case "\r":
+              result += "\\r";
+              continue;
+            case "\u2028":
+              result += "\\u2028";
+              continue;
+            case "\u2029":
+              result += "\\u2029";
+              continue;
+          }
+          if (escaped) result += "\\";
+          else if (chr === "[") brackets = true;
+          else if (chr === "]") brackets = false;
+          else if (!brackets && chr === "/") chr = "\\/";
+          else if (!brackets && dot && chr === ".") chr = dot;
+          result += chr;
+        }
+        return result || "(?:)";
+      };
+    }
+  });
+
+  // node_modules/core-js/internals/regexp-unsupported-source.js
+  var require_regexp_unsupported_source = __commonJS({
+    "node_modules/core-js/internals/regexp-unsupported-source.js"(exports, module) {
+      "use strict";
+      var globalThis2 = require_global_this();
+      var $RegExp = globalThis2.RegExp;
+      var source = $RegExp("/\n\r\u2028\u2029\\\n").source;
+      module.exports = source.charAt(0) === "/" || /[\n\r\u2028\u2029]/.test(source);
+    }
+  });
+
   // node_modules/core-js/modules/es.regexp.to-string.js
   var require_es_regexp_to_string = __commonJS({
     "node_modules/core-js/modules/es.regexp.to-string.js"() {
       "use strict";
+      var DESCRIPTORS = require_descriptors();
       var PROPER_FUNCTION_NAME = require_function_name().PROPER;
       var defineBuiltIn = require_define_built_in();
       var anObject = require_an_object();
       var $toString = require_to_string();
       var fails = require_fails();
       var getRegExpFlags = require_regexp_get_flags();
+      var hasRegExpMatcher = require_regexp_has_matcher();
+      var escapeRegExpPattern = require_regexp_escape_pattern();
+      var getInternalState = require_internal_state().get;
+      var defineProperty = require_object_define_property().f;
+      var getOwnPropertyDescriptor = require_object_get_own_property_descriptor().f;
+      var UNSUPPORTED_NCG = require_regexp_unsupported_ncg();
+      var UNSUPPORTED_SOURCE = require_regexp_unsupported_source();
       var TO_STRING = "toString";
       var RegExpPrototype = RegExp.prototype;
       var nativeToString = RegExpPrototype[TO_STRING];
@@ -53871,10 +54728,33 @@
         return nativeToString.call({ source: "a", flags: "b" }) !== "/a/b";
       });
       var INCORRECT_NAME = PROPER_FUNCTION_NAME && nativeToString.name !== TO_STRING;
-      if (NOT_GENERIC || INCORRECT_NAME) {
+      var LEGACY_READ_ONLY_SOURCE = !DESCRIPTORS && fails(function() {
+        var re = /a/;
+        re.source = "b";
+        return re.source !== "b";
+      });
+      var hasReadOnlySource = function(re) {
+        if (!DESCRIPTORS) return LEGACY_READ_ONLY_SOURCE;
+        var own = getOwnPropertyDescriptor(re, "source");
+        return own && !own.configurable && own.writable === false;
+      };
+      var READ_ONLY_SOURCE = (UNSUPPORTED_NCG || UNSUPPORTED_SOURCE) && hasReadOnlySource(new RegExp());
+      var IGNORES_REGEXP_PROPERTIES = DESCRIPTORS && !NOT_GENERIC && fails(function() {
+        var re = /a/;
+        if (hasReadOnlySource(re)) return false;
+        defineProperty(re, "source", { value: "b" });
+        defineProperty(re, "flags", { value: "i" });
+        return nativeToString.call(re) !== "/b/i";
+      });
+      if (NOT_GENERIC || INCORRECT_NAME || READ_ONLY_SOURCE || IGNORES_REGEXP_PROPERTIES) {
         defineBuiltIn(RegExpPrototype, TO_STRING, function toString() {
           var R = anObject(this);
-          var pattern = $toString(R.source);
+          var raw = READ_ONLY_SOURCE && getInternalState(R).rawSource;
+          var pattern = raw && hasReadOnlySource(R) ? escapeRegExpPattern(raw) : $toString(R.source);
+          if (READ_ONLY_SOURCE && !raw && hasRegExpMatcher) {
+            var escaped = escapeRegExpPattern(pattern);
+            if (escaped !== pattern && hasRegExpMatcher(R) && hasReadOnlySource(R)) pattern = escaped;
+          }
           var flags = $toString(getRegExpFlags(R));
           return "/" + pattern + "/" + flags;
         }, { unsafe: true });
@@ -53887,6 +54767,7 @@
     "node_modules/core-js/modules/es.array.iterator.js"(exports, module) {
       "use strict";
       var toIndexedObject = require_to_indexed_object();
+      var lengthOfArrayLike = require_length_of_array_like();
       var addToUnscopables = require_add_to_unscopables();
       var Iterators = require_iterators();
       var InternalStateModule = require_internal_state();
@@ -53908,14 +54789,15 @@
           kind
           // kind
         });
-      }, function() {
+      }, function next() {
         var state = getInternalState(this);
         var target = state.target;
-        var index = state.index++;
-        if (!target || index >= target.length) {
+        var index = state.index;
+        if (!target || index >= lengthOfArrayLike(target)) {
           state.target = null;
           return createIterResultObject(void 0, true);
         }
+        state.index = index + 1;
         switch (state.kind) {
           case "keys":
             return createIterResultObject(index, false);
@@ -53924,7 +54806,7 @@
         }
         return createIterResultObject([index, target[index]], false);
       }, "values");
-      var values = Iterators.Arguments = Iterators.Array;
+      var values = Iterators.Array;
       addToUnscopables("keys");
       addToUnscopables("values");
       addToUnscopables("entries");
@@ -53973,6 +54855,15 @@
     }
   });
 
+  // node_modules/core-js/internals/array-slice.js
+  var require_array_slice = __commonJS({
+    "node_modules/core-js/internals/array-slice.js"(exports, module) {
+      "use strict";
+      var uncurryThis = require_function_uncurry_this();
+      module.exports = uncurryThis([].slice);
+    }
+  });
+
   // node_modules/core-js/internals/object-get-own-property-names-external.js
   var require_object_get_own_property_names_external = __commonJS({
     "node_modules/core-js/internals/object-get-own-property-names-external.js"(exports, module) {
@@ -53990,7 +54881,7 @@
         }
       };
       module.exports.f = function getOwnPropertyNames(it) {
-        return windowNames && classof(it) === "Window" ? getWindowNames(it) : $getOwnPropertyNames(toIndexedObject(it));
+        return classof(it) === "Window" ? getWindowNames(it) : $getOwnPropertyNames(toIndexedObject(it));
       };
     }
   });
@@ -54150,27 +55041,23 @@
         var exported = {};
         var fixMethod = function(KEY) {
           var uncurriedNativeMethod = uncurryThis(NativePrototype[KEY]);
-          defineBuiltIn(
-            NativePrototype,
-            KEY,
-            KEY === "add" ? function add(value) {
-              uncurriedNativeMethod(this, value === 0 ? 0 : value);
-              return this;
-            } : KEY === "delete" ? function(key) {
-              return IS_WEAK && !isObject(key) ? false : uncurriedNativeMethod(this, key === 0 ? 0 : key);
-            } : KEY === "get" ? function get(key) {
-              return IS_WEAK && !isObject(key) ? void 0 : uncurriedNativeMethod(this, key === 0 ? 0 : key);
-            } : KEY === "has" ? function has(key) {
-              return IS_WEAK && !isObject(key) ? false : uncurriedNativeMethod(this, key === 0 ? 0 : key);
-            } : function set(key, value) {
-              uncurriedNativeMethod(this, key === 0 ? 0 : key, value);
-              return this;
-            }
-          );
+          defineBuiltIn(NativePrototype, KEY, KEY === "add" ? function add(value) {
+            uncurriedNativeMethod(this, value === 0 ? 0 : value);
+            return this;
+          } : KEY === "delete" ? function(key) {
+            return IS_WEAK && !isObject(key) ? false : uncurriedNativeMethod(this, key === 0 ? 0 : key);
+          } : KEY === "get" ? function get(key) {
+            return IS_WEAK && !isObject(key) ? void 0 : uncurriedNativeMethod(this, key === 0 ? 0 : key);
+          } : KEY === "has" ? function has(key) {
+            return IS_WEAK && !isObject(key) ? false : uncurriedNativeMethod(this, key === 0 ? 0 : key);
+          } : function set(key, value) {
+            uncurriedNativeMethod(this, key === 0 ? 0 : key, value);
+            return this;
+          });
         };
-        var REPLACE = isForced(
+        var REPLACE = !isCallable(NativeConstructor) || isForced(
           CONSTRUCTOR_NAME,
-          !isCallable(NativeConstructor) || !(IS_WEAK || NativePrototype.forEach && !fails(function() {
+          !(IS_WEAK || NativePrototype.forEach && !fails(function() {
             new NativeConstructor().entries().next();
           }))
         );
@@ -54269,7 +55156,7 @@
           var define2 = function(that, key, value) {
             var state = getInternalState(that);
             var entry = getEntry(that, key);
-            var previous, index;
+            var previous, index, frozen;
             if (entry) {
               entry.value = value;
             } else {
@@ -54286,16 +55173,21 @@
               if (DESCRIPTORS) state.size++;
               else that.size++;
               if (index !== "F") state.index[index] = entry;
+              else {
+                frozen = state.index.F || (state.index.F = []);
+                frozen[entry.frozenIndex = frozen.length] = entry;
+              }
             }
             return that;
           };
           var getEntry = function(that, key) {
             var state = getInternalState(that);
             var index = fastKey(key);
-            var entry;
+            var frozen, i;
             if (index !== "F") return state.index[index];
-            for (entry = state.first; entry; entry = entry.next) {
-              if (entry.key === key) return entry;
+            frozen = state.index.F;
+            if (frozen) for (i = 0; i < frozen.length; i++) {
+              if (frozen[i].key === key) return frozen[i];
             }
           };
           defineBuiltIns(Prototype, {
@@ -54323,10 +55215,17 @@
               var that = this;
               var state = getInternalState(that);
               var entry = getEntry(that, key);
+              var frozen, last;
               if (entry) {
                 var next = entry.next;
                 var prev = entry.previous;
-                delete state.index[entry.index];
+                if (entry.index !== "F") delete state.index[entry.index];
+                else {
+                  frozen = state.index.F;
+                  last = frozen[frozen.length - 1];
+                  frozen[last.frozenIndex = entry.frozenIndex] = last;
+                  frozen.length--;
+                }
                 entry.removed = true;
                 if (prev) prev.next = next;
                 if (next) next.previous = prev;
@@ -54395,7 +55294,7 @@
               kind,
               last: null
             });
-          }, function() {
+          }, function next() {
             var state = getInternalIteratorState(this);
             var kind = state.kind;
             var entry = state.last;
@@ -56139,9 +57038,9 @@
         }]);
         return Rotate2;
       })();
-      var Scale3 = /* @__PURE__ */ (function() {
-        function Scale4(_, scale, transformOrigin) {
-          _classCallCheck__default["default"](this, Scale4);
+      var Scale2 = /* @__PURE__ */ (function() {
+        function Scale3(_, scale, transformOrigin) {
+          _classCallCheck__default["default"](this, Scale3);
           this.type = "scale";
           this.scale = null;
           this.originX = null;
@@ -56155,7 +57054,7 @@
           this.originX = transformOrigin[0];
           this.originY = transformOrigin[1];
         }
-        _createClass__default["default"](Scale4, [{
+        _createClass__default["default"](Scale3, [{
           key: "apply",
           value: function apply(ctx) {
             var _this$scale = this.scale, x = _this$scale.x, y = _this$scale.y, originX = this.originX, originY = this.originY;
@@ -56182,7 +57081,7 @@
             point.applyTransform([x || 0, 0, 0, y || 0, 0, 0]);
           }
         }]);
-        return Scale4;
+        return Scale3;
       })();
       var Matrix = /* @__PURE__ */ (function() {
         function Matrix2(_, matrix, transformOrigin) {
@@ -56418,7 +57317,7 @@
       Transform.transformTypes = {
         translate: Translate,
         rotate: Rotate,
-        scale: Scale3,
+        scale: Scale2,
         matrix: Matrix,
         skewX: SkewX,
         skewY: SkewY
@@ -62244,7 +63143,7 @@
       exports.Rotate = Rotate;
       exports.SVGElement = SVGElement;
       exports.SVGFontLoader = SVGFontLoader;
-      exports.Scale = Scale3;
+      exports.Scale = Scale2;
       exports.Screen = Screen;
       exports.Skew = Skew;
       exports.SkewX = SkewX;
@@ -71604,33 +72503,124 @@
   var import_lucide_react = __toESM(require_lucide_react(), 1);
   var import_jsx_runtime = __toESM(require_jsx_runtime(), 1);
   var Header = ({
+    activeTask,
+    onTaskChange,
+    selectedSample,
+    onSelectSample,
     onReset,
-    onLoadSample,
     onExportPdf,
     onPrint,
     onOpenGuidelines,
     onOpenGuide
   }) => {
-    return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", { className: "lg:sticky lg:top-[52px] z-30 bg-white/95 dark:bg-[#111c2e]/95 backdrop-blur border-b border-slate-200/90 dark:border-slate-800 no-print transition-colors", children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "max-w-7xl mx-auto px-3 sm:px-6 h-12 sm:h-13 flex items-center justify-between gap-3", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "min-w-0", children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "flex items-baseline gap-2", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h1", { className: "text-sm sm:text-[15px] font-extrabold text-slate-900 dark:text-slate-100 tracking-tight truncate", children: [
-          "Vancomycin ",
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "text-teal-700 dark:text-teal-400", children: "CDSS" })
+    return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", { className: "lg:sticky lg:top-[52px] z-30 bg-white/95 dark:bg-[#111c2e]/95 backdrop-blur border-b border-slate-200/90 dark:border-slate-800 no-print transition-colors", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "max-w-7xl mx-auto px-3 sm:px-6 min-h-12 py-2 flex flex-wrap items-center justify-between gap-2.5", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "min-w-0 flex items-baseline gap-2", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h1", { className: "text-sm sm:text-[15px] font-extrabold text-slate-900 dark:text-slate-100 tracking-tight whitespace-nowrap", children: [
+            "Vancomycin ",
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "text-teal-700 dark:text-teal-400", children: "CDSS" })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "hidden xl:inline text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate", children: "\xB7 ASHP/IDSA 2020 \xB7 BV\u0110K C\xE0 Mau \xB7 Hi\u1EC7u ch\u1EC9nh suy th\u1EADn, b\xE9o ph\xEC & TDM AUC24/MIC" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "hidden lg:inline text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate", children: "\xB7 ASHP/IDSA 2020 \xB7 BV\u0110K C\xE0 Mau \xB7 Hi\u1EC7u ch\u1EC9nh suy th\u1EADn, b\xE9o ph\xEC & TDM AUC24/MIC" })
-      ] }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "flex items-center gap-1.5 shrink-0", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "flex items-center gap-1.5 flex-wrap justify-end", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
+            "select",
+            {
+              value: selectedSample,
+              onChange: (e) => {
+                const val = e.target.value;
+                if (val) onSelectSample(val);
+              },
+              "aria-label": "Ch\u1ECDn ca l\xE2m s\xE0ng m\u1EABu",
+              className: "h-8 px-2.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 focus:outline-none focus:border-teal-600 dark:focus:border-teal-400 cursor-pointer max-w-[185px] sm:max-w-[230px] truncate",
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", { value: "", className: "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200", children: "Ca l\xE2m s\xE0ng m\u1EABu..." }),
+                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", { value: "ward_elderly", className: "bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100", children: "1. N\u1ED9i khoa (CrCl ~50)" }),
+                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", { value: "obese_icu", className: "bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100", children: "2. B\xE9o ph\xEC 108kg ICU (Zhang 2024)" }),
+                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", { value: "ckd_camau", className: "bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100", children: "3. Suy th\u1EADn CrCl 32 (B\u1EA3ng C\xE0 Mau)" }),
+                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", { value: "ihd", className: "bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100", children: "4. Ch\u1EA1y th\u1EADn chu k\u1EF3 (IHD)" })
+              ]
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
+            "button",
+            {
+              type: "button",
+              onClick: onOpenGuide,
+              title: "C\u1EA9m nang h\u01B0\u1EDBng d\u1EABn cho B\xE1c s\u0129 m\u1EDBi",
+              "aria-label": "C\u1EA9m nang h\u01B0\u1EDBng d\u1EABn",
+              className: "h-8 px-2.5 text-teal-800 dark:text-teal-200 bg-teal-50 dark:bg-teal-950/60 hover:bg-teal-100 dark:hover:bg-teal-900/70 rounded-lg border border-teal-200 dark:border-teal-800/70 transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap",
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_lucide_react.GraduationCap, { className: "w-3.5 h-3.5 text-teal-700 dark:text-teal-400 shrink-0" }),
+                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "hidden md:inline", children: "C\u1EA9m nang" })
+              ]
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
+            "button",
+            {
+              type: "button",
+              onClick: onOpenGuidelines,
+              title: "Tra c\u1EE9u B\u1EA3ng li\u1EC1u & T\xE0i li\u1EC7u g\u1ED1c",
+              "aria-label": "Tra c\u1EE9u t\xE0i li\u1EC7u",
+              className: "h-8 px-2.5 text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap",
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_lucide_react.BookOpen, { className: "w-3.5 h-3.5 text-slate-600 dark:text-slate-400 shrink-0" }),
+                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "hidden lg:inline", children: "T\xE0i li\u1EC7u" })
+              ]
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+            "button",
+            {
+              type: "button",
+              onClick: onReset,
+              title: "L\xE0m m\u1EDBi th\xF4ng tin / \u0110\u1EB7t l\u1EA1i",
+              "aria-label": "L\xE0m m\u1EDBi th\xF4ng tin",
+              className: "h-8 w-8 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg border border-slate-200/90 dark:border-slate-700 transition-colors cursor-pointer flex items-center justify-center shrink-0",
+              children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_lucide_react.RotateCcw, { className: "w-3.5 h-3.5" })
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
+            "button",
+            {
+              type: "button",
+              onClick: onPrint,
+              title: "In phi\u1EBFu l\xE2m s\xE0ng (A4)",
+              "aria-label": "In phi\u1EBFu l\xE2m s\xE0ng",
+              className: "hidden sm:flex h-8 px-2.5 text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900/60 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer items-center gap-1.5 text-xs font-semibold whitespace-nowrap",
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_lucide_react.Printer, { className: "w-3.5 h-3.5 text-slate-600 dark:text-slate-400 shrink-0" }),
+                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "hidden md:inline", children: "In A4" })
+              ]
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
+            "button",
+            {
+              type: "button",
+              onClick: onExportPdf,
+              title: "Xu\u1EA5t b\xE1o c\xE1o PDF nhanh",
+              "aria-label": "Xu\u1EA5t b\xE1o c\xE1o PDF",
+              className: "h-8 px-2.5 text-white bg-teal-600 hover:bg-teal-700 rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-bold whitespace-nowrap",
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_lucide_react.FileDown, { className: "w-3.5 h-3.5 shrink-0" }),
+                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "hidden sm:inline", children: "Xu\u1EA5t PDF" })
+              ]
+            }
+          )
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "hidden md:block border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-[#0e1726]/80", children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "max-w-7xl mx-auto px-3 sm:px-6 flex items-center gap-1 overflow-x-auto no-scrollbar", children: [
         /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
           "button",
           {
             type: "button",
-            onClick: onOpenGuide,
-            title: "C\u1EA9m nang h\u01B0\u1EDBng d\u1EABn cho B\xE1c s\u0129 m\u1EDBi",
-            "aria-label": "C\u1EA9m nang h\u01B0\u1EDBng d\u1EABn",
-            className: "px-2.5 py-1.5 text-teal-800 dark:text-teal-200 bg-teal-50 dark:bg-teal-950/60 hover:bg-teal-100 dark:hover:bg-teal-900/70 rounded-lg border border-teal-200 dark:border-teal-800/70 transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-semibold",
+            onClick: () => onTaskChange("initial_dosing"),
+            className: `px-3.5 py-2.5 text-xs font-bold border-b-2 flex items-center gap-2 transition-colors whitespace-nowrap cursor-pointer ${activeTask === "initial_dosing" ? "border-teal-600 dark:border-teal-400 text-teal-800 dark:text-teal-300" : "border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"}`,
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_lucide_react.GraduationCap, { className: "w-3.5 h-3.5 text-teal-700 dark:text-teal-400" }),
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "hidden md:inline", children: "C\u1EA9m nang" })
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_lucide_react.Pill, { className: "w-3.5 h-3.5 shrink-0" }),
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "1. T\xEDnh Li\u1EC1u Kh\u1EDFi \u0110\u1EA7u (Initial Dosing)" })
             ]
           }
         ),
@@ -71638,71 +72628,16 @@
           "button",
           {
             type: "button",
-            onClick: onOpenGuidelines,
-            title: "Tra c\u1EE9u B\u1EA3ng li\u1EC1u & T\xE0i li\u1EC7u g\u1ED1c",
-            "aria-label": "Tra c\u1EE9u t\xE0i li\u1EC7u",
-            className: "px-2.5 py-1.5 text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-semibold",
+            onClick: () => onTaskChange("tdm_adjustment"),
+            className: `px-3.5 py-2.5 text-xs font-bold border-b-2 flex items-center gap-2 transition-colors whitespace-nowrap cursor-pointer ${activeTask === "tdm_adjustment" ? "border-teal-600 dark:border-teal-400 text-teal-800 dark:text-teal-300" : "border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"}`,
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_lucide_react.BookOpen, { className: "w-3.5 h-3.5 text-slate-600 dark:text-slate-400" }),
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "hidden lg:inline", children: "T\xE0i li\u1EC7u" })
-            ]
-          }
-        ),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
-          "button",
-          {
-            type: "button",
-            onClick: onLoadSample,
-            title: "N\u1EA1p ca l\xE2m s\xE0ng m\u1EABu",
-            "aria-label": "Ca l\xE2m s\xE0ng m\u1EABu",
-            className: "p-2 md:px-2.5 md:py-1.5 text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-semibold",
-            children: [
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_lucide_react.Sparkles, { className: "w-3.5 h-3.5 text-amber-500" }),
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "hidden xl:inline", children: "Ca m\u1EABu" })
-            ]
-          }
-        ),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
-          "button",
-          {
-            type: "button",
-            onClick: onReset,
-            title: "L\xE0m m\u1EDBi th\xF4ng tin / \u0110\u1EB7t l\u1EA1i",
-            "aria-label": "L\xE0m m\u1EDBi th\xF4ng tin",
-            className: "p-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg border border-slate-200/90 dark:border-slate-700 transition-colors cursor-pointer flex items-center justify-center",
-            children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_lucide_react.RotateCcw, { className: "w-3.5 h-3.5" })
-          }
-        ),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
-          "button",
-          {
-            type: "button",
-            onClick: onPrint,
-            title: "In phi\u1EBFu l\xE2m s\xE0ng (A4)",
-            "aria-label": "In phi\u1EBFu l\xE2m s\xE0ng",
-            className: "hidden sm:flex px-2.5 py-1.5 text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900/60 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer items-center gap-1.5 text-xs font-semibold",
-            children: [
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_lucide_react.Printer, { className: "w-3.5 h-3.5 text-slate-600 dark:text-slate-400" }),
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "hidden md:inline", children: "In A4" })
-            ]
-          }
-        ),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
-          "button",
-          {
-            type: "button",
-            onClick: onExportPdf,
-            title: "Xu\u1EA5t b\xE1o c\xE1o PDF nhanh",
-            "aria-label": "Xu\u1EA5t b\xE1o c\xE1o PDF",
-            className: "px-2.5 py-1.5 text-white bg-teal-600 hover:bg-teal-700 rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-bold",
-            children: [
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_lucide_react.FileDown, { className: "w-3.5 h-3.5" }),
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "hidden sm:inline", children: "Xu\u1EA5t PDF" })
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_lucide_react.Activity, { className: "w-3.5 h-3.5 shrink-0" }),
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "2. Ch\u1EC9nh Li\u1EC1u TDM (AUC24 / MIC)" })
             ]
           }
         )
-      ] })
-    ] }) });
+      ] }) })
+    ] });
   };
 
   // vancomycin/src/components/PatientInputCard.tsx
@@ -71784,23 +72719,81 @@
         onChange({ scrValue: num });
       }
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 sm:p-4.5 transition-all", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex items-center gap-2.5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "w-8 h-8 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center shrink-0 border border-teal-100/70 shadow-2xs", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_lucide_react2.User, { className: "w-4 h-4" }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h2", { className: "text-xs sm:text-sm font-bold text-slate-900 tracking-tight", children: "B\u1EC7nh Nh\xE2n & Ch\u1EE9c N\u0103ng Th\u1EADn" }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { className: "text-[10px] text-slate-500", children: "Cockcroft-Gault \u2022 CKD-EPI \u2022 ASHP/IDSA 2020" })
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "bg-white dark:bg-[#111c2e] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-4 sm:p-5 transition-colors", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100 dark:border-slate-800", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex items-center gap-2.5 min-w-0", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "w-8 h-8 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-400 flex items-center justify-center shrink-0 border border-teal-100 dark:border-teal-800/70", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_lucide_react2.User, { className: "w-4 h-4" }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "min-w-0", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h2", { className: "text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 tracking-tight truncate", children: "B\u1EC7nh Nh\xE2n & Ch\u1EE9c N\u0103ng Th\u1EADn" }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { className: "text-[11px] text-slate-500 dark:text-slate-400 truncate", children: "Cockcroft-Gault \xB7 CKD-EPI \xB7 ASHP/IDSA 2020" })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex items-center gap-2", children: [
-          !isCollapsed && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex bg-slate-100 p-0.5 rounded-lg text-[10px] sm:text-[11px] font-medium border border-slate-200/60", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+          "button",
+          {
+            type: "button",
+            onClick: () => setIsCollapsed(!isCollapsed),
+            className: "px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 rounded-lg transition-colors flex items-center gap-1 cursor-pointer border border-slate-200/70 dark:border-slate-700 shrink-0 whitespace-nowrap",
+            title: isCollapsed ? "M\u1EDF r\u1ED9ng bi\u1EC3u m\u1EABu" : "Thu g\u1ECDn bi\u1EC3u m\u1EABu",
+            children: isCollapsed ? /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_lucide_react2.Edit3, { className: "w-3 h-3 text-teal-600 dark:text-teal-400" }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "M\u1EDF" }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_lucide_react2.ChevronDown, { className: "w-3 h-3" })
+            ] }) : /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "Thu g\u1ECDn" }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_lucide_react2.ChevronUp, { className: "w-3 h-3" })
+            ] })
+          }
+        )
+      ] }),
+      isCollapsed ? /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+        "div",
+        {
+          onClick: () => setIsCollapsed(false),
+          className: "cursor-pointer bg-slate-50 dark:bg-[#0b1120] hover:bg-teal-50/40 dark:hover:bg-teal-950/20 p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-y-2 gap-x-3 text-xs transition-colors",
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex items-center gap-2 flex-wrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "font-bold text-slate-900 dark:text-slate-100", children: [
+                patient.gender === "male" ? "Nam" : "N\u1EEF",
+                ", ",
+                patient.age,
+                " ",
+                patient.ageUnit === "years" ? "tu\u1ED5i" : "tu\u1EA7n"
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "text-slate-300 dark:text-slate-600", children: "\xB7" }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "text-slate-700 dark:text-slate-300 font-medium font-mono tabular-nums", children: [
+                patient.weight,
+                " kg, ",
+                patient.height,
+                " cm"
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "text-[10px] bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-1.5 py-0.5 rounded font-semibold tabular-nums", children: [
+                "BMI ",
+                renal.bmi
+              ] })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex items-center gap-3", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex items-center gap-1.5", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "text-slate-500 dark:text-slate-400 font-medium", children: "CrCl:" }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: `font-black font-mono tabular-nums text-xs ${renal.crcl >= 90 ? "text-emerald-700 dark:text-emerald-400" : renal.crcl >= 50 ? "text-teal-700 dark:text-teal-400" : renal.crcl >= 30 ? "text-amber-700 dark:text-amber-400" : "text-rose-700 dark:text-rose-400"}`, children: [
+                  renal.crcl,
+                  " mL/ph\xFAt"
+                ] })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "text-[11px] text-teal-700 dark:text-teal-400 font-bold underline underline-offset-2 whitespace-nowrap", children: "Ch\u1EC9nh s\u1EEDa \u2192" })
+            ] })
+          ]
+        }
+      ) : (
+        /* EXPANDED FULL INPUT VIEW */
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "space-y-4", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "grid grid-cols-3 gap-1 bg-slate-100 dark:bg-[#0b1120] p-1 rounded-xl border border-slate-200/80 dark:border-slate-800 text-xs font-semibold", children: [
             /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
               "button",
               {
                 type: "button",
                 onClick: () => onChange({ patientType: "adult", ageUnit: "years", age: Math.max(18, patient.age) }),
-                className: `px-2 py-0.5 rounded-md transition-all cursor-pointer ${patient.patientType === "adult" ? "bg-white text-slate-900 shadow-2xs font-bold" : "text-slate-500 hover:text-slate-800"}`,
+                className: `py-1.5 px-2 rounded-lg transition-all cursor-pointer whitespace-nowrap ${patient.patientType === "adult" ? "bg-white dark:bg-slate-800 text-teal-800 dark:text-teal-300 shadow-2xs font-bold" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"}`,
                 children: "Ng\u01B0\u1EDDi l\u1EDBn"
               }
             ),
@@ -71809,7 +72802,7 @@
               {
                 type: "button",
                 onClick: () => onChange({ patientType: "pediatric", ageUnit: "years", age: 8 }),
-                className: `px-2 py-0.5 rounded-md transition-all cursor-pointer ${patient.patientType === "pediatric" ? "bg-white text-slate-900 shadow-2xs font-bold" : "text-slate-500 hover:text-slate-800"}`,
+                className: `py-1.5 px-2 rounded-lg transition-all cursor-pointer whitespace-nowrap ${patient.patientType === "pediatric" ? "bg-white dark:bg-slate-800 text-teal-800 dark:text-teal-300 shadow-2xs font-bold" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"}`,
                 children: "Tr\u1EBB em"
               }
             ),
@@ -71818,75 +72811,15 @@
               {
                 type: "button",
                 onClick: () => onChange({ patientType: "neonatal", ageUnit: "weeks", age: 3 }),
-                className: `px-2 py-0.5 rounded-md transition-all cursor-pointer ${patient.patientType === "neonatal" ? "bg-white text-slate-900 shadow-2xs font-bold" : "text-slate-500 hover:text-slate-800"}`,
+                className: `py-1.5 px-2 rounded-lg transition-all cursor-pointer whitespace-nowrap ${patient.patientType === "neonatal" ? "bg-white dark:bg-slate-800 text-teal-800 dark:text-teal-300 shadow-2xs font-bold" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"}`,
                 children: "S\u01A1 sinh"
               }
             )
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-            "button",
-            {
-              type: "button",
-              onClick: () => setIsCollapsed(!isCollapsed),
-              className: "px-2.5 py-1 text-[11px] font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 active:scale-95 rounded-lg transition-all flex items-center gap-1 cursor-pointer border border-slate-200/60",
-              title: isCollapsed ? "M\u1EDF r\u1ED9ng bi\u1EC3u m\u1EABu" : "Thu g\u1ECDn bi\u1EC3u m\u1EABu",
-              children: isCollapsed ? /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_lucide_react2.Edit3, { className: "w-3 h-3 text-teal-600" }),
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "M\u1EDF" }),
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_lucide_react2.ChevronDown, { className: "w-3 h-3" })
-              ] }) : /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "G\u1ECDn" }),
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_lucide_react2.ChevronUp, { className: "w-3 h-3" })
-              ] })
-            }
-          )
-        ] })
-      ] }),
-      isCollapsed ? /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
-        "div",
-        {
-          onClick: () => setIsCollapsed(false),
-          className: "cursor-pointer bg-slate-50 hover:bg-teal-50/40 p-3 rounded-xl border border-slate-200/80 flex flex-wrap items-center justify-between gap-y-2 gap-x-3 text-xs transition-all",
-          children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex items-center gap-2", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "font-bold text-slate-900", children: [
-                patient.gender === "male" ? "Nam" : "N\u1EEF",
-                ", ",
-                patient.age,
-                " ",
-                patient.ageUnit === "years" ? "tu\u1ED5i" : "tu\u1EA7n"
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "text-slate-300", children: "\u2022" }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "text-slate-700 font-medium font-mono", children: [
-                patient.weight,
-                " kg, ",
-                patient.height,
-                " cm"
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "text-[10px] bg-slate-200/70 text-slate-700 px-1.5 py-0.2 rounded font-semibold", children: [
-                "BMI ",
-                renal.bmi
-              ] })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex items-center gap-3", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex items-center gap-1.5", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "text-slate-500 font-medium", children: "CrCl:" }),
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: `font-black font-mono text-xs ${renal.crcl >= 90 ? "text-emerald-700" : renal.crcl >= 50 ? "text-teal-700" : renal.crcl >= 30 ? "text-amber-700" : "text-rose-700"}`, children: [
-                  renal.crcl,
-                  " mL/ph\xFAt"
-                ] })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "text-[10px] text-teal-700 font-bold underline underline-offset-2 flex items-center gap-0.5", children: "Ch\u1EC9nh s\u1EEDa \u2192" })
-            ] })
-          ]
-        }
-      ) : (
-        /* EXPANDED FULL INPUT VIEW */
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "space-y-3.5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "grid grid-cols-2 gap-3 text-xs", children: [
             /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "block text-[11px] font-semibold text-slate-700 mb-1 flex items-center gap-1", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_lucide_react2.Calendar, { className: "w-3 h-3 text-slate-400" }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1 flex items-center gap-1", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_lucide_react2.Calendar, { className: "w-3 h-3 text-slate-400 shrink-0" }),
                 /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { children: [
                   "Tu\u1ED5i (",
                   patient.ageUnit === "years" ? "n\u0103m" : "tu\u1EA7n",
@@ -71902,19 +72835,19 @@
                   value: rawAge,
                   onChange: (e) => handleAgeChange(e.target.value),
                   placeholder: "VD: 62",
-                  className: "w-full h-9 px-3 text-xs bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 outline-none transition-all font-mono font-bold text-slate-900"
+                  className: "w-full h-9 px-3 text-xs bg-slate-50 dark:bg-[#0b1120] border border-slate-300 dark:border-slate-700 rounded-xl focus:bg-white dark:focus:bg-[#0f172a] focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 dark:focus:border-teal-400 outline-none transition-colors font-mono tabular-nums font-bold text-slate-900 dark:text-slate-100"
                 }
               )
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("label", { className: "block text-[11px] font-semibold text-slate-700 mb-1", children: "Gi\u1EDBi t\xEDnh" }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "grid grid-cols-2 gap-1 bg-slate-100 p-0.5 rounded-xl h-9 border border-slate-200/80", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("label", { className: "block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1", children: "Gi\u1EDBi t\xEDnh" }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "grid grid-cols-2 gap-1 bg-slate-100 dark:bg-[#0b1120] p-0.5 rounded-xl h-9 border border-slate-200/80 dark:border-slate-800", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
                   "button",
                   {
                     type: "button",
                     onClick: () => onChange({ gender: "male" }),
-                    className: `text-xs font-semibold rounded-lg transition-all flex items-center justify-center cursor-pointer ${patient.gender === "male" ? "bg-white text-teal-900 shadow-2xs font-bold" : "text-slate-500 hover:text-slate-900"}`,
+                    className: `text-xs font-semibold rounded-lg transition-all flex items-center justify-center cursor-pointer ${patient.gender === "male" ? "bg-white dark:bg-slate-800 text-teal-900 dark:text-teal-300 shadow-2xs font-bold" : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"}`,
                     children: "Nam"
                   }
                 ),
@@ -71923,15 +72856,15 @@
                   {
                     type: "button",
                     onClick: () => onChange({ gender: "female" }),
-                    className: `text-xs font-semibold rounded-lg transition-all flex items-center justify-center cursor-pointer ${patient.gender === "female" ? "bg-white text-teal-900 shadow-2xs font-bold" : "text-slate-500 hover:text-slate-900"}`,
+                    className: `text-xs font-semibold rounded-lg transition-all flex items-center justify-center cursor-pointer ${patient.gender === "female" ? "bg-white dark:bg-slate-800 text-teal-900 dark:text-teal-300 shadow-2xs font-bold" : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"}`,
                     children: "N\u1EEF"
                   }
                 )
               ] })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "block text-[11px] font-semibold text-slate-700 mb-1 flex items-center gap-1", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_lucide_react2.Scale, { className: "w-3 h-3 text-slate-400" }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1 flex items-center gap-1", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_lucide_react2.Scale, { className: "w-3 h-3 text-slate-400 shrink-0" }),
                 /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "C\xE2n n\u1EB7ng" })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "relative", children: [
@@ -71945,15 +72878,15 @@
                     value: rawWeight,
                     onChange: (e) => handleWeightChange(e.target.value),
                     placeholder: "VD: 65",
-                    className: "w-full h-9 pl-3 pr-8 text-xs bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 outline-none transition-all font-mono font-bold text-slate-900"
+                    className: "w-full h-9 pl-3 pr-9 text-xs bg-slate-50 dark:bg-[#0b1120] border border-slate-300 dark:border-slate-700 rounded-xl focus:bg-white dark:focus:bg-[#0f172a] focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 dark:focus:border-teal-400 outline-none transition-colors font-mono tabular-nums font-bold text-slate-900 dark:text-slate-100"
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "absolute right-2.5 top-2.5 text-[11px] text-slate-400 font-semibold pointer-events-none", children: "kg" })
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "absolute right-3 top-2.5 text-[11px] text-slate-400 dark:text-slate-500 font-semibold pointer-events-none", children: "kg" })
               ] })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "block text-[11px] font-semibold text-slate-700 mb-1 flex items-center gap-1", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_lucide_react2.Ruler, { className: "w-3 h-3 text-slate-400" }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1 flex items-center gap-1", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_lucide_react2.Ruler, { className: "w-3 h-3 text-slate-400 shrink-0" }),
                 /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "Chi\u1EC1u cao" })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "relative", children: [
@@ -71967,16 +72900,16 @@
                     value: rawHeight,
                     onChange: (e) => handleHeightChange(e.target.value),
                     placeholder: "VD: 168",
-                    className: "w-full h-9 pl-3 pr-8 text-xs bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 outline-none transition-all font-mono font-bold text-slate-900"
+                    className: "w-full h-9 pl-3 pr-9 text-xs bg-slate-50 dark:bg-[#0b1120] border border-slate-300 dark:border-slate-700 rounded-xl focus:bg-white dark:focus:bg-[#0f172a] focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 dark:focus:border-teal-400 outline-none transition-colors font-mono tabular-nums font-bold text-slate-900 dark:text-slate-100"
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "absolute right-2.5 top-2.5 text-[11px] text-slate-400 font-semibold pointer-events-none", children: "cm" })
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "absolute right-3 top-2.5 text-[11px] text-slate-400 dark:text-slate-500 font-semibold pointer-events-none", children: "cm" })
               ] })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "col-span-2 sm:col-span-2", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex items-center justify-between mb-1", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "text-[11px] font-semibold text-slate-700 flex items-center gap-1", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_lucide_react2.Droplet, { className: "w-3 h-3 text-teal-600" }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "col-span-2", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex items-center justify-between gap-2 mb-1", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "text-[11px] font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_lucide_react2.Droplet, { className: "w-3 h-3 text-teal-600 dark:text-teal-400 shrink-0" }),
                   /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "Creatinin huy\u1EBFt thanh (SCr)" })
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
@@ -71984,7 +72917,7 @@
                   {
                     type: "button",
                     onClick: toggleScrUnit,
-                    className: "inline-flex items-center gap-1 text-[10px] font-bold text-teal-700 bg-teal-50 hover:bg-teal-100 px-2 py-0.5 rounded-md border border-teal-200 transition-all cursor-pointer",
+                    className: "inline-flex items-center gap-1 text-[10px] font-bold text-teal-700 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/60 hover:bg-teal-100 dark:hover:bg-teal-900/70 px-2 py-0.5 rounded-md border border-teal-200 dark:border-teal-800/70 transition-colors cursor-pointer whitespace-nowrap",
                     title: "Nh\u1EA5n \u0111\u1EC3 chuy\u1EC3n \u0111\u1ED5i gi\u1EEFa \xB5mol/L v\xE0 mg/dL",
                     children: [
                       /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_lucide_react2.ArrowRightLeft, { className: "w-2.5 h-2.5" }),
@@ -72007,28 +72940,28 @@
                     value: rawScr,
                     onChange: (e) => handleScrChange(e.target.value),
                     placeholder: patient.scrUnit === "umol_L" ? "VD: 110" : "VD: 1.24",
-                    className: "w-full h-9 pl-3 pr-20 text-xs bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 outline-none transition-all font-mono font-black text-slate-900"
+                    className: "w-full h-9 pl-3 pr-20 text-xs bg-slate-50 dark:bg-[#0b1120] border border-slate-300 dark:border-slate-700 rounded-xl focus:bg-white dark:focus:bg-[#0f172a] focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 dark:focus:border-teal-400 outline-none transition-colors font-mono tabular-nums font-black text-slate-900 dark:text-slate-100"
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "absolute right-2.5 top-2.5 text-[10px] text-slate-500 font-mono font-bold", children: patient.scrUnit === "umol_L" ? "\xB5mol/L" : "mg/dL" })
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "absolute right-3 top-2.5 text-[11px] text-slate-500 dark:text-slate-400 font-mono font-bold pointer-events-none", children: patient.scrUnit === "umol_L" ? "\xB5mol/L" : "mg/dL" })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "text-[10px] text-slate-500 mt-1 flex items-center justify-between", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "text-[10px] text-slate-500 dark:text-slate-400 mt-1 flex flex-wrap items-center justify-between gap-1", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "font-mono tabular-nums", children: [
                   "Quy \u0111\u1ED5i: ",
                   patient.scrUnit === "umol_L" ? `${renal.scrMgDl} mg/dL` : `${renal.scrUmolL} \xB5mol/L`
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "italic text-slate-400", children: "N\u1EEF cao tu\u1ED5i SCr < 60 \u0111\u01B0\u1EE3c chu\u1EA9n h\xF3a 60" })
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "italic text-slate-400 dark:text-slate-500", children: "N\u1EEF cao tu\u1ED5i SCr < 60 chu\u1EA9n h\xF3a 60" })
               ] })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "col-span-2 sm:col-span-2", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("label", { className: "block text-[11px] font-semibold text-slate-700 mb-1", children: "Ch\u1EC9 \u0111\u1ECBnh \u0111i\u1EC1u tr\u1ECB" }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "grid grid-cols-2 gap-1 bg-slate-100 p-0.5 rounded-xl h-9 border border-slate-200/80", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "col-span-2", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("label", { className: "block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1", children: "Ch\u1EC9 \u0111\u1ECBnh \u0111i\u1EC1u tr\u1ECB" }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "grid grid-cols-2 gap-1 bg-slate-100 dark:bg-[#0b1120] p-0.5 rounded-xl min-h-[38px] border border-slate-200/80 dark:border-slate-800", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
                   "button",
                   {
                     type: "button",
                     onClick: () => onChange({ indication: "severe_mrsa" }),
-                    className: `text-xs font-semibold rounded-lg transition-all flex items-center justify-center cursor-pointer ${patient.indication === "severe_mrsa" ? "bg-white text-teal-900 shadow-2xs font-bold" : "text-slate-500 hover:text-slate-900"}`,
+                    className: `py-1.5 px-2 text-xs font-semibold rounded-lg transition-all flex items-center justify-center cursor-pointer whitespace-nowrap ${patient.indication === "severe_mrsa" ? "bg-white dark:bg-slate-800 text-teal-900 dark:text-teal-300 shadow-2xs font-bold" : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"}`,
                     children: "Nhi\u1EC5m MRSA n\u1EB7ng"
                   }
                 ),
@@ -72037,63 +72970,64 @@
                   {
                     type: "button",
                     onClick: () => onChange({ indication: "non_severe" }),
-                    className: `text-xs font-semibold rounded-lg transition-all flex items-center justify-center cursor-pointer ${patient.indication === "non_severe" ? "bg-white text-slate-900 shadow-2xs font-bold" : "text-slate-500 hover:text-slate-900"}`,
+                    className: `py-1.5 px-2 text-xs font-semibold rounded-lg transition-all flex items-center justify-center cursor-pointer whitespace-nowrap ${patient.indication === "non_severe" ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-2xs font-bold" : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"}`,
                     children: "Nhi\u1EC5m khu\u1EA9n kh\xE1c"
                   }
                 )
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "text-[10px] text-slate-400 block mt-1", children: patient.indication === "severe_mrsa" ? "M\u1EE5c ti\xEAu AUC24: 400 - 600 mg\xB7h/L" : "M\u1EE5c ti\xEAu AUC24: 400 - 600 (ho\u1EB7c \u0111\xE1y 10-15)" })
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "text-[10px] text-slate-500 dark:text-slate-400 block mt-1", children: patient.indication === "severe_mrsa" ? "M\u1EE5c ti\xEAu AUC24: 400 \u2013 600 mg\xB7h/L" : "M\u1EE5c ti\xEAu AUC24: 400 \u2013 600 (ho\u1EB7c \u0111\xE1y 10\u201315 mg/L)" })
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "p-3 bg-slate-50 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-y-1.5 gap-x-3 text-xs", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex items-center gap-1.5", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_lucide_react2.Activity, { className: "w-4 h-4 text-teal-600 shrink-0" }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "text-slate-600 font-medium", children: "CrCl (Cockcroft-Gault):" }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: `font-black font-mono text-sm ${renal.crcl >= 90 ? "text-emerald-700" : renal.crcl >= 50 ? "text-teal-700" : renal.crcl >= 30 ? "text-amber-700" : "text-rose-700"}`, children: [
-                renal.crcl,
-                " mL/ph\xFAt"
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "p-3 bg-slate-50 dark:bg-[#0b1120] rounded-xl border border-slate-200 dark:border-slate-800 space-y-2 text-xs", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex flex-wrap items-center justify-between gap-2", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex items-center gap-1.5", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_lucide_react2.Activity, { className: "w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0" }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "text-slate-600 dark:text-slate-400 font-medium", children: "CrCl (Cockcroft-Gault):" }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: `font-black font-mono tabular-nums text-sm ${renal.crcl >= 90 ? "text-emerald-700 dark:text-emerald-400" : renal.crcl >= 50 ? "text-teal-700 dark:text-teal-400" : renal.crcl >= 30 ? "text-amber-700 dark:text-amber-400" : "text-rose-700 dark:text-rose-400"}`, children: [
+                  renal.crcl,
+                  " mL/ph\xFAt"
+                ] })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "text-[10px] font-semibold px-1.5 py-0.2 rounded bg-slate-200/80 text-slate-700 font-mono", children: renal.crclUsedWeight })
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono", children: renal.crclUsedWeight })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex items-center gap-1 text-[11px]", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "text-slate-500", children: "eGFR:" }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "font-mono font-bold text-slate-800", children: renal.egfrCkdEpi }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "text-slate-400", children: "mL/ph\xFAt/1.73m\xB2" })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex items-center gap-2 text-[11px]", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] pt-1.5 border-t border-slate-200/70 dark:border-slate-800", children: [
               /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex items-center gap-1", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "text-slate-500", children: "BMI:" }),
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("strong", { className: "font-mono text-slate-800", children: renal.bmi }),
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: `px-1.5 py-0.2 rounded text-[10px] font-bold ${renal.bmi >= 30 ? "bg-amber-100 text-amber-800" : "bg-slate-200 text-slate-700"}`, children: renal.bmiClassification })
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "text-slate-500 dark:text-slate-400", children: "eGFR:" }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "font-mono tabular-nums font-bold text-slate-800 dark:text-slate-100", children: renal.egfrCkdEpi }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "text-slate-400 dark:text-slate-500", children: "mL/ph\xFAt/1.73m\xB2" })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "text-slate-300", children: "|" }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "text-slate-600", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex items-center gap-1.5", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "text-slate-500 dark:text-slate-400", children: "BMI:" }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("strong", { className: "font-mono tabular-nums text-slate-800 dark:text-slate-100", children: renal.bmi }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: `px-1.5 py-0.5 rounded text-[10px] font-bold ${renal.bmi >= 30 ? "bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300" : "bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300"}`, children: renal.bmiClassification })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "text-slate-600 dark:text-slate-400", children: [
                 "IBW: ",
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("strong", { className: "font-mono text-slate-800", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("strong", { className: "font-mono tabular-nums text-slate-800 dark:text-slate-100", children: [
                   renal.ibw,
                   " kg"
                 ] })
               ] }),
-              renal.bmi >= 30 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "text-teal-800 font-bold bg-teal-50 px-1 rounded border border-teal-200", children: [
+              renal.bmi >= 30 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "text-teal-800 dark:text-teal-300 font-bold bg-teal-50 dark:bg-teal-950/60 px-1.5 py-0.5 rounded border border-teal-200 dark:border-teal-800/70 font-mono tabular-nums", children: [
                 "ABW: ",
                 renal.abw,
                 " kg"
               ] })
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "grid grid-cols-1 sm:grid-cols-12 gap-2.5 text-xs", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "sm:col-span-4", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "block text-[11px] font-semibold text-slate-700 mb-1 flex items-center gap-1", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_lucide_react2.Building2, { className: "w-3.5 h-3.5 text-slate-400" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "space-y-3 text-xs", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1 flex items-center gap-1", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_lucide_react2.Building2, { className: "w-3.5 h-3.5 text-slate-400 shrink-0" }),
                 /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "Khoa \u0111i\u1EC1u tr\u1ECB" })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "grid grid-cols-2 gap-1 bg-slate-100 p-0.5 rounded-xl h-9 border border-slate-200/80", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "grid grid-cols-2 gap-1 bg-slate-100 dark:bg-[#0b1120] p-0.5 rounded-xl min-h-[38px] border border-slate-200/80 dark:border-slate-800", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
                   "button",
                   {
                     type: "button",
                     onClick: () => onChange({ clinicalSetting: "ward" }),
-                    className: `text-xs font-semibold rounded-lg transition-all flex items-center justify-center cursor-pointer ${patient.clinicalSetting === "ward" ? "bg-white text-slate-900 shadow-2xs font-bold" : "text-slate-500 hover:text-slate-900"}`,
+                    className: `py-1.5 px-2 text-xs font-semibold rounded-lg transition-all flex items-center justify-center cursor-pointer whitespace-nowrap ${patient.clinicalSetting === "ward" ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-2xs font-bold" : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"}`,
                     children: "Khoa th\u01B0\u1EDDng"
                   }
                 ),
@@ -72102,24 +73036,24 @@
                   {
                     type: "button",
                     onClick: () => onChange({ clinicalSetting: "icu" }),
-                    className: `text-xs font-semibold rounded-lg transition-all flex items-center justify-center cursor-pointer ${patient.clinicalSetting === "icu" ? "bg-rose-50 text-rose-700 border border-rose-200 shadow-2xs font-bold" : "text-slate-500 hover:text-slate-900"}`,
+                    className: `py-1.5 px-2 text-xs font-semibold rounded-lg transition-all flex items-center justify-center cursor-pointer whitespace-nowrap ${patient.clinicalSetting === "icu" ? "bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70 shadow-2xs font-bold" : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"}`,
                     children: "H\u1ED3i s\u1EE9c (ICU)"
                   }
                 )
               ] })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "sm:col-span-8", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "block text-[11px] font-semibold text-slate-700 mb-1 flex items-center gap-1", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_lucide_react2.Droplet, { className: "w-3.5 h-3.5 text-slate-400" }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1 flex items-center gap-1", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_lucide_react2.Droplet, { className: "w-3.5 h-3.5 text-slate-400 shrink-0" }),
                 /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "T\xECnh tr\u1EA1ng th\u1EADn & Ph\u01B0\u01A1ng th\u1EE9c l\u1ECDc m\xE1u" })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "grid grid-cols-2 sm:grid-cols-4 gap-1 bg-slate-100 p-0.5 rounded-xl h-9 border border-slate-200/80 text-[11px]", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "grid grid-cols-2 sm:grid-cols-4 gap-1 bg-slate-100 dark:bg-[#0b1120] p-1 rounded-xl border border-slate-200/80 dark:border-slate-800 text-[11px]", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
                   "button",
                   {
                     type: "button",
                     onClick: () => onChange({ renalStatus: "normal_or_ckd" }),
-                    className: `rounded-lg font-semibold transition-all text-center flex items-center justify-center cursor-pointer ${patient.renalStatus === "normal_or_ckd" ? "bg-white text-slate-900 shadow-2xs font-bold" : "text-slate-500 hover:text-slate-900"}`,
+                    className: `min-h-[34px] py-1.5 px-1.5 rounded-lg font-semibold transition-all text-center flex items-center justify-center cursor-pointer whitespace-nowrap ${patient.renalStatus === "normal_or_ckd" ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-2xs font-bold" : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"}`,
                     children: "Kh\xF4ng l\u1ECDc"
                   }
                 ),
@@ -72128,7 +73062,7 @@
                   {
                     type: "button",
                     onClick: () => onChange({ renalStatus: "intermittent_hd" }),
-                    className: `rounded-lg font-semibold transition-all text-center flex items-center justify-center cursor-pointer ${patient.renalStatus === "intermittent_hd" ? "bg-white text-blue-800 shadow-2xs font-bold" : "text-slate-500 hover:text-slate-900"}`,
+                    className: `min-h-[34px] py-1.5 px-1.5 rounded-lg font-semibold transition-all text-center flex items-center justify-center cursor-pointer whitespace-nowrap ${patient.renalStatus === "intermittent_hd" ? "bg-white dark:bg-slate-800 text-blue-800 dark:text-blue-300 shadow-2xs font-bold" : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"}`,
                     children: "IHD chu k\u1EF3"
                   }
                 ),
@@ -72137,7 +73071,7 @@
                   {
                     type: "button",
                     onClick: () => onChange({ renalStatus: "crrt" }),
-                    className: `rounded-lg font-semibold transition-all text-center flex items-center justify-center cursor-pointer ${patient.renalStatus === "crrt" ? "bg-white text-purple-800 shadow-2xs font-bold" : "text-slate-500 hover:text-slate-900"}`,
+                    className: `min-h-[34px] py-1.5 px-1.5 rounded-lg font-semibold transition-all text-center flex items-center justify-center cursor-pointer whitespace-nowrap ${patient.renalStatus === "crrt" ? "bg-white dark:bg-slate-800 text-purple-800 dark:text-purple-300 shadow-2xs font-bold" : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"}`,
                     children: "L\u1ECDc CRRT"
                   }
                 ),
@@ -72146,23 +73080,23 @@
                   {
                     type: "button",
                     onClick: () => onChange({ renalStatus: "sled" }),
-                    className: `rounded-lg font-semibold transition-all text-center flex items-center justify-center cursor-pointer ${patient.renalStatus === "sled" ? "bg-white text-indigo-800 shadow-2xs font-bold" : "text-slate-500 hover:text-slate-900"}`,
+                    className: `min-h-[34px] py-1.5 px-1.5 rounded-lg font-semibold transition-all text-center flex items-center justify-center cursor-pointer whitespace-nowrap ${patient.renalStatus === "sled" ? "bg-white dark:bg-slate-800 text-indigo-800 dark:text-indigo-300 shadow-2xs font-bold" : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"}`,
                     children: "L\u1ECDc SLED"
                   }
                 )
               ] })
             ] })
           ] }),
-          patient.renalStatus === "intermittent_hd" && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "p-2.5 bg-blue-50/70 border border-blue-200 rounded-xl flex flex-wrap items-center justify-between gap-2 text-xs", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex items-center gap-2", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "font-bold text-blue-950 text-[11px]", children: "M\xE0ng l\u1ECDc:" }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex bg-blue-100/70 p-0.5 rounded-lg", children: [
+          patient.renalStatus === "intermittent_hd" && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "p-3 bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/70 rounded-xl space-y-2.5 text-xs", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex flex-wrap items-center justify-between gap-2", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "font-bold text-blue-950 dark:text-blue-200 text-[11px]", children: "M\xE0ng l\u1ECDc:" }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex bg-blue-100/80 dark:bg-blue-950/70 p-0.5 rounded-lg border border-blue-200/70 dark:border-blue-800/60", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
                   "button",
                   {
                     type: "button",
                     onClick: () => onChange({ hdDialyzerPermeability: "high" }),
-                    className: `px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer ${patient.hdDialyzerPermeability !== "low" ? "bg-white text-blue-900 shadow-2xs" : "text-blue-700"}`,
+                    className: `px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer whitespace-nowrap ${patient.hdDialyzerPermeability !== "low" ? "bg-white dark:bg-slate-800 text-blue-900 dark:text-blue-200 shadow-2xs" : "text-blue-700 dark:text-blue-400"}`,
                     children: "High-flux"
                   }
                 ),
@@ -72171,21 +73105,21 @@
                   {
                     type: "button",
                     onClick: () => onChange({ hdDialyzerPermeability: "low" }),
-                    className: `px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer ${patient.hdDialyzerPermeability === "low" ? "bg-white text-blue-900 shadow-2xs" : "text-blue-700"}`,
+                    className: `px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer whitespace-nowrap ${patient.hdDialyzerPermeability === "low" ? "bg-white dark:bg-slate-800 text-blue-900 dark:text-blue-200 shadow-2xs" : "text-blue-700 dark:text-blue-400"}`,
                     children: "Low-flux"
                   }
                 )
               ] })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex items-center gap-2", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "font-bold text-blue-950 text-[11px]", children: "Th\u1EDDi \u0111i\u1EC3m truy\u1EC1n:" }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex bg-blue-100/70 p-0.5 rounded-lg", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex flex-wrap items-center justify-between gap-2", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "font-bold text-blue-950 dark:text-blue-200 text-[11px]", children: "Th\u1EDDi \u0111i\u1EC3m truy\u1EC1n:" }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex bg-blue-100/80 dark:bg-blue-950/70 p-0.5 rounded-lg border border-blue-200/70 dark:border-blue-800/60", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
                   "button",
                   {
                     type: "button",
                     onClick: () => onChange({ hdTiming: "after_dialysis" }),
-                    className: `px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer ${patient.hdTiming !== "intradialytic" ? "bg-white text-blue-900 shadow-2xs" : "text-blue-700"}`,
+                    className: `px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer whitespace-nowrap ${patient.hdTiming !== "intradialytic" ? "bg-white dark:bg-slate-800 text-blue-900 dark:text-blue-200 shadow-2xs" : "text-blue-700 dark:text-blue-400"}`,
                     children: "Sau bu\u1ED5i l\u1ECDc"
                   }
                 ),
@@ -72194,24 +73128,24 @@
                   {
                     type: "button",
                     onClick: () => onChange({ hdTiming: "intradialytic" }),
-                    className: `px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer ${patient.hdTiming === "intradialytic" ? "bg-white text-blue-900 shadow-2xs" : "text-blue-700"}`,
-                    children: "Trong 60\u201390p cu\u1ED1i l\u1ECDc"
+                    className: `px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer whitespace-nowrap ${patient.hdTiming === "intradialytic" ? "bg-white dark:bg-slate-800 text-blue-900 dark:text-blue-200 shadow-2xs" : "text-blue-700 dark:text-blue-400"}`,
+                    children: "60\u201390p cu\u1ED1i l\u1ECDc"
                   }
                 )
               ] })
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pt-2 border-t border-slate-100", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex items-center justify-between mb-1.5", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "text-[11px] font-bold text-slate-700 flex items-center gap-1.5", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_lucide_react2.AlertTriangle, { className: "w-3.5 h-3.5 text-amber-500" }),
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "Thu\u1ED1c g\xE2y \u0111\u1ED9c th\u1EADn d\xF9ng \u0111\u1ED3ng th\u1EDDi" }),
-                patient.concomitantNephrotoxins.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "px-1.5 py-0.2 rounded-full text-[10px] font-black bg-rose-100 text-rose-700", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pt-3 border-t border-slate-100 dark:border-slate-800", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex flex-wrap items-center justify-between gap-1 mb-2", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "text-[11px] font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_lucide_react2.AlertTriangle, { className: "w-3.5 h-3.5 text-amber-500 shrink-0" }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "Thu\u1ED1c g\xE2y \u0111\u1ED9c th\u1EADn d\xF9ng k\xE8m" }),
+                patient.concomitantNephrotoxins.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300", children: [
                   patient.concomitantNephrotoxins.length,
                   " thu\u1ED1c"
                 ] })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "text-[10px] text-slate-400", children: "T\u0103ng nguy c\u01A1 AKI khi d\xF9ng chung" })
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "text-[10px] text-slate-400 dark:text-slate-500", children: "T\u0103ng nguy c\u01A1 AKI" })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "flex flex-wrap gap-1.5", children: NEPHROTOXIC_DRUGS.map((drug) => {
               const isSelected = patient.concomitantNephrotoxins.includes(drug);
@@ -72220,7 +73154,7 @@
                 {
                   type: "button",
                   onClick: () => toggleNephrotoxin(drug),
-                  className: `px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${isSelected ? "bg-rose-50 text-rose-800 border border-rose-300 shadow-2xs" : "bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200"}`,
+                  className: `px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${isSelected ? "bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-200 border border-rose-300 dark:border-rose-800" : "bg-slate-50 dark:bg-[#0b1120] hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700"}`,
                   children: [
                     isSelected ? "\u2713 " : "+ ",
                     drug
@@ -72242,8 +73176,7 @@
   var DosingRegimenCard = ({
     dosing,
     selectedMethod,
-    onMethodChange,
-    weightKg
+    onMethodChange
   }) => {
     const [copied, setCopied] = (0, import_react2.useState)(false);
     const [selectedCustomRegimen, setSelectedCustomRegimen] = (0, import_react2.useState)(null);
@@ -72290,24 +73223,24 @@
       }
       return dosing.dosingGrid;
     }, [dosing.dosingGrid, onlyShowWithinGoal]);
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "bg-white rounded-2xl border border-slate-200/80 shadow-xs p-4 sm:p-5 relative overflow-hidden", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "flex flex-col sm:flex-row sm:items-center justify-between pb-3 mb-4 border-b border-slate-100 gap-2.5", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "flex items-center gap-2", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "w-8 h-8 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center font-bold", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_lucide_react3.Pill, { className: "w-4 h-4" }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { className: "text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2", children: "Ph\xE1c \u0111\u1ED3 Vancomycin Khuy\u1EBFn c\xE1o" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "text-xs text-slate-500", children: "C\xE1 th\u1EC3 h\xF3a theo chu\u1EA9n ClinCalc & ASHP 2020 (\u0110\xEDch AUC24 = 400 - 600 mg\xB7h/L)" })
+    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "bg-white dark:bg-[#111c2e] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-4 sm:p-5 relative overflow-hidden transition-colors", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "flex flex-col sm:flex-row sm:items-center justify-between pb-3.5 mb-4 border-b border-slate-100 dark:border-slate-800 gap-2.5", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "flex items-center gap-2.5 min-w-0", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "w-8 h-8 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-400 border border-teal-100 dark:border-teal-800/70 flex items-center justify-center shrink-0", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_lucide_react3.Pill, { className: "w-4 h-4" }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "min-w-0", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { className: "text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 tracking-tight", children: "Ph\xE1c \u0111\u1ED3 Vancomycin Khuy\u1EBFn c\xE1o" }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "text-xs text-slate-500 dark:text-slate-400", children: "C\xE1 th\u1EC3 h\xF3a theo chu\u1EA9n ClinCalc & ASHP 2020 (\u0110\xEDch AUC24 = 400 \u2013 600 mg\xB7h/L)" })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "flex items-center gap-1.5 self-start sm:self-auto", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "flex bg-slate-100 p-0.5 rounded-lg text-xs font-medium", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "flex items-center gap-1.5 self-start sm:self-auto shrink-0", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "flex bg-slate-100 dark:bg-[#0b1120] p-0.5 rounded-xl border border-slate-200/80 dark:border-slate-800 text-xs font-semibold", children: [
             /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
               "button",
               {
                 type: "button",
                 onClick: () => onMethodChange("intermittent"),
-                className: `px-3 py-1.5 rounded-md transition-all ${selectedMethod === "intermittent" ? "bg-white text-slate-900 shadow-xs font-semibold" : "text-slate-600 hover:text-slate-900"}`,
-                children: "Truy\u1EC1n ng\u1EAFt qu\xE3ng (IIV)"
+                className: `px-3 py-1.5 rounded-lg transition-all cursor-pointer whitespace-nowrap ${selectedMethod === "intermittent" ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-2xs font-bold" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"}`,
+                children: "Ng\u1EAFt qu\xE3ng (IIV)"
               }
             ),
             /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
@@ -72315,8 +73248,8 @@
               {
                 type: "button",
                 onClick: () => onMethodChange("continuous"),
-                className: `px-3 py-1.5 rounded-md transition-all ${selectedMethod === "continuous" ? "bg-teal-600 text-white shadow-xs font-semibold" : "text-slate-600 hover:text-slate-900"}`,
-                children: "Truy\u1EC1n li\xEAn t\u1EE5c (CIV)"
+                className: `px-3 py-1.5 rounded-lg transition-all cursor-pointer whitespace-nowrap ${selectedMethod === "continuous" ? "bg-teal-600 text-white shadow-2xs font-bold" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"}`,
+                children: "Li\xEAn t\u1EE5c (CIV)"
               }
             )
           ] }),
@@ -72326,21 +73259,22 @@
               type: "button",
               onClick: handleCopyPrescription,
               title: "Sao ch\xE9p y l\u1EC7nh v\xE0o b\u1ED9 nh\u1EDB t\u1EA1m",
-              className: "p-1.5 text-slate-500 hover:text-teal-700 hover:bg-teal-50 active:scale-95 rounded-lg border border-slate-200 transition-all",
-              children: copied ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_lucide_react3.Check, { className: "w-4 h-4 text-emerald-600" }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_lucide_react3.Copy, { className: "w-4 h-4" })
+              "aria-label": "Sao ch\xE9p y l\u1EC7nh",
+              className: "h-8 w-8 text-slate-600 dark:text-slate-400 hover:text-teal-700 dark:hover:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-950/50 rounded-lg border border-slate-200 dark:border-slate-700 transition-colors flex items-center justify-center cursor-pointer",
+              children: copied ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_lucide_react3.Check, { className: "w-4 h-4 text-emerald-600 dark:text-emerald-400" }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_lucide_react3.Copy, { className: "w-4 h-4" })
             }
           )
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-3.5", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "p-4 rounded-xl border border-teal-200 bg-linear-to-b from-teal-50/70 to-white flex flex-col justify-between", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "p-4 rounded-xl border border-teal-200 dark:border-teal-800/70 bg-teal-50/40 dark:bg-teal-950/20 flex flex-col justify-between", children: [
           /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "flex items-center justify-between text-xs mb-1.5", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "font-bold text-teal-800 uppercase tracking-wide flex items-center gap-1", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_lucide_react3.Sparkles, { className: "w-3.5 h-3.5 text-teal-600" }),
-                " Li\u1EC1u n\u1EA1p (Loading Dose)"
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "flex items-center justify-between gap-2 text-xs mb-1.5", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "font-bold text-teal-800 dark:text-teal-300 uppercase tracking-wide flex items-center gap-1.5", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_lucide_react3.ShieldCheck, { className: "w-3.5 h-3.5 text-teal-600 dark:text-teal-400 shrink-0" }),
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Li\u1EC1u n\u1EA1p (Loading)" })
               ] }),
-              dosing.loadingDoseMg > 0 && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "text-[11px] font-semibold text-teal-700 bg-teal-100/80 px-2 py-0.5 rounded-full", children: [
+              dosing.loadingDoseMg > 0 && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "text-[11px] font-semibold font-mono tabular-nums text-teal-800 dark:text-teal-200 bg-teal-100/90 dark:bg-teal-900/60 px-2 py-0.5 rounded-md whitespace-nowrap", children: [
                 "~",
                 dosing.loadingDoseMgPerKg,
                 " mg/kg"
@@ -72348,30 +73282,30 @@
             ] }),
             dosing.loadingDoseMg > 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "my-2", children: [
               /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "flex items-baseline gap-2", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "text-3xl font-extrabold text-slate-900 tracking-tight font-mono", children: dosing.loadingDoseMg.toLocaleString("vi-VN") }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "text-base font-bold text-slate-600", children: "mg" })
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "text-3xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight font-mono tabular-nums", children: dosing.loadingDoseMg.toLocaleString("vi-VN") }),
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "text-base font-bold text-slate-600 dark:text-slate-300", children: "mg" })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "text-xs text-slate-600 mt-1", children: dosing.loadingNote })
-            ] }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "my-3 py-2 text-xs text-slate-500 italic", children: dosing.loadingNote || "Kh\xF4ng ch\u1EC9 \u0111\u1ECBnh li\u1EC1u n\u1EA1p cho \u0111\u1ED1i t\u01B0\u1EE3ng n\xE0y." })
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed", children: dosing.loadingNote })
+            ] }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "my-3 py-2 text-xs text-slate-500 dark:text-slate-400 italic", children: dosing.loadingNote || "Kh\xF4ng ch\u1EC9 \u0111\u1ECBnh li\u1EC1u n\u1EA1p cho \u0111\u1ED1i t\u01B0\u1EE3ng n\xE0y." })
           ] }),
-          dosing.loadingDoseMg > 0 && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pt-2.5 mt-2 border-t border-teal-100/80 flex items-center justify-between text-xs text-slate-600", children: [
+          dosing.loadingDoseMg > 0 && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pt-2.5 mt-2 border-t border-teal-200/70 dark:border-teal-800/60 flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300", children: [
             /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "flex items-center gap-1", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_lucide_react3.Clock, { className: "w-3.5 h-3.5 text-slate-400" }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_lucide_react3.Clock, { className: "w-3.5 h-3.5 text-slate-400 shrink-0" }),
               " Th\u1EDDi gian truy\u1EC1n:"
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "font-semibold text-slate-900 bg-white px-2 py-0.5 rounded border border-teal-100", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "font-semibold font-mono tabular-nums text-slate-900 dark:text-slate-100 bg-white dark:bg-[#0b1120] px-2 py-0.5 rounded border border-teal-200/80 dark:border-teal-800/70 whitespace-nowrap", children: [
               "T\u1ED1i thi\u1EC3u ",
               dosing.loadingInfusionMinutes,
               " ph\xFAt"
             ] })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "p-4 rounded-xl border border-cyan-200 bg-linear-to-b from-cyan-50/70 to-white flex flex-col justify-between", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "p-4 rounded-xl border border-cyan-200 dark:border-cyan-800/70 bg-cyan-50/40 dark:bg-cyan-950/20 flex flex-col justify-between", children: [
           /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "flex items-center justify-between text-xs mb-1.5", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "font-bold text-cyan-800 uppercase tracking-wide flex items-center gap-1", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_lucide_react3.Clock, { className: "w-3.5 h-3.5 text-cyan-600" }),
-                " Li\u1EC1u duy tr\xEC (Maintenance)"
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "flex items-center justify-between gap-2 text-xs mb-1.5 flex-wrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "font-bold text-cyan-900 dark:text-cyan-300 uppercase tracking-wide flex items-center gap-1.5", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_lucide_react3.Clock, { className: "w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400 shrink-0" }),
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Li\u1EC1u duy tr\xEC" })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "flex items-center gap-1.5", children: [
                 selectedCustomRegimen && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
@@ -72380,63 +73314,63 @@
                     type: "button",
                     onClick: () => setSelectedCustomRegimen(null),
                     title: "Kh\xF4i ph\u1EE5c li\u1EC1u m\u1EB7c \u0111\u1ECBnh",
-                    className: "flex items-center gap-1 text-[10px] text-amber-700 bg-amber-100 hover:bg-amber-200 px-1.5 py-0.5 rounded font-medium transition-all",
+                    className: "flex items-center gap-1 text-[10px] text-amber-800 dark:text-amber-200 bg-amber-100 dark:bg-amber-950/70 hover:bg-amber-200 dark:hover:bg-amber-900/80 px-1.5 py-0.5 rounded font-semibold transition-colors cursor-pointer",
                     children: [
                       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_lucide_react3.RotateCcw, { className: "w-3 h-3" }),
                       " M\u1EB7c \u0111\u1ECBnh"
                     ]
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "text-[11px] font-semibold text-cyan-700 bg-cyan-100/80 px-2 py-0.5 rounded-full", children: [
-                  "T\u1ED5ng 24h: ",
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "text-[11px] font-semibold font-mono tabular-nums text-cyan-800 dark:text-cyan-200 bg-cyan-100/90 dark:bg-cyan-900/60 px-2 py-0.5 rounded-md whitespace-nowrap", children: [
+                  "24h: ",
                   activeDailyMaintenanceMg.toLocaleString("vi-VN"),
                   " mg"
                 ] })
               ] })
             ] }),
             dosing.maintenanceMethod === "continuous" ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "my-2", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "flex items-baseline gap-2", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "text-3xl font-extrabold text-cyan-900 tracking-tight font-mono", children: dosing.continuousRateMgPerHour }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "text-base font-bold text-slate-700", children: "mg/gi\u1EDD" }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "text-xs text-slate-500 font-mono", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "flex items-baseline gap-2 flex-wrap", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "text-3xl font-extrabold text-cyan-950 dark:text-cyan-100 tracking-tight font-mono tabular-nums", children: dosing.continuousRateMgPerHour }),
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "text-base font-bold text-slate-700 dark:text-slate-300", children: "mg/gi\u1EDD" }),
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "text-xs text-slate-500 dark:text-slate-400 font-mono tabular-nums", children: [
                   "(",
                   activeDailyMaintenanceMg,
                   " mg/24h)"
                 ] })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "text-xs text-slate-600 mt-1", children: "Truy\u1EC1n t\u0129nh m\u1EA1ch li\xEAn t\u1EE5c v\u1EDBi b\u01A1m ti\xEAm \u0111i\u1EC7n ho\u1EB7c m\xE1y truy\u1EC1n d\u1ECBch." })
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed", children: "Truy\u1EC1n t\u0129nh m\u1EA1ch li\xEAn t\u1EE5c b\u1EB1ng b\u01A1m ti\xEAm \u0111i\u1EC7n ho\u1EB7c m\xE1y truy\u1EC1n d\u1ECBch." })
             ] }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "my-2", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "flex items-baseline gap-2", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "text-3xl font-extrabold text-slate-900 tracking-tight font-mono", children: activeDoseMg.toLocaleString("vi-VN") }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "text-base font-bold text-slate-600", children: "mg" }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "text-sm font-semibold text-cyan-700 ml-1", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "flex items-baseline gap-2 flex-wrap", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "text-3xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight font-mono tabular-nums", children: activeDoseMg.toLocaleString("vi-VN") }),
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "text-base font-bold text-slate-600 dark:text-slate-300", children: "mg" }),
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "text-sm font-bold text-cyan-800 dark:text-cyan-300 ml-0.5", children: [
                   "m\u1ED7i ",
                   activeIntervalHours,
                   " gi\u1EDD"
-                ] }),
-                selectedCustomRegimen && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "ml-auto text-[11px] font-bold text-teal-700 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-md", children: "B\xE1c s\u0129 \u0111\xE3 ch\u1ECDn t\u1EEB b\u1EA3ng" })
+                ] })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "text-xs text-slate-600 mt-1", children: "Chia \u0111\u1EC1u li\u1EC1u ng\u1EAFt qu\xE3ng qua \u0111\u01B0\u1EDDng truy\u1EC1n t\u0129nh m\u1EA1ch ch\u1EADm." })
+              selectedCustomRegimen && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "inline-block mt-1 text-[10px] font-bold text-teal-800 dark:text-teal-200 bg-teal-100/80 dark:bg-teal-900/60 border border-teal-200 dark:border-teal-800 px-2 py-0.5 rounded", children: "B\xE1c s\u0129 \u0111\xE3 ch\u1ECDn t\u1EEB b\u1EA3ng ph\xE2n li\u1EC1u" }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed", children: "Chia \u0111\u1EC1u li\u1EC1u ng\u1EAFt qu\xE3ng qua \u0111\u01B0\u1EDDng truy\u1EC1n t\u0129nh m\u1EA1ch ch\u1EADm." })
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pt-2.5 mt-2 border-t border-cyan-100/80 flex items-center justify-between text-xs text-slate-600", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pt-2.5 mt-2 border-t border-cyan-200/70 dark:border-cyan-800/60 flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300", children: [
             /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "flex items-center gap-1", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_lucide_react3.Clock, { className: "w-3.5 h-3.5 text-slate-400" }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_lucide_react3.Clock, { className: "w-3.5 h-3.5 text-slate-400 shrink-0" }),
               " Th\u1EDDi gian truy\u1EC1n:"
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "font-semibold text-slate-900 bg-white px-2 py-0.5 rounded border border-cyan-100", children: dosing.maintenanceMethod === "continuous" ? "Truy\u1EC1n li\xEAn t\u1EE5c 24/24" : `${activeInfusionMinutes} ph\xFAt m\u1ED7i c\u1EEF` })
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "font-semibold font-mono tabular-nums text-slate-900 dark:text-slate-100 bg-white dark:bg-[#0b1120] px-2 py-0.5 rounded border border-cyan-200/80 dark:border-cyan-800/70 whitespace-nowrap", children: dosing.maintenanceMethod === "continuous" ? "Li\xEAn t\u1EE5c 24/24" : `${activeInfusionMinutes} ph\xFAt m\u1ED7i c\u1EEF` })
           ] })
         ] })
       ] }),
-      selectedMethod === "intermittent" && dosing.dosingGrid && dosing.dosingGrid.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "mt-4 border border-slate-200 rounded-xl overflow-hidden bg-white shadow-xs", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "p-3 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("h3", { className: "text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-1.5", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_lucide_react3.Table, { className: "w-4 h-4 text-teal-600" }),
-              "Ma tr\u1EADn Ph\xE2n li\u1EC1u ClinCalc & D\u1EF1 \u0111o\xE1n D\u01B0\u1EE3c \u0111\u1ED9ng h\u1ECDc Qu\u1EA7n th\u1EC3 (ASHP 2020)"
+      selectedMethod === "intermittent" && dosing.dosingGrid && dosing.dosingGrid.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "mt-4 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden bg-white dark:bg-[#0e1726]", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "p-3 bg-slate-50 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "min-w-0", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("h3", { className: "text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_lucide_react3.Table, { className: "w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0" }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Ma tr\u1EADn Ph\xE2n li\u1EC1u ClinCalc & PK Qu\u1EA7n th\u1EC3 (ASHP 2020)" })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("p", { className: "text-[11px] text-slate-500 mt-0.5", children: [
-              "M\xF4 h\xECnh Matzke: k",
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("p", { className: "text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 font-mono tabular-nums", children: [
+              "Matzke: k",
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("sub", { children: "e" }),
               " = ",
               dosing.populationPk?.ke,
@@ -72453,89 +73387,84 @@
               " L/h"
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "flex items-center gap-2", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "flex items-center gap-2 shrink-0", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
             "button",
             {
               type: "button",
               onClick: () => setOnlyShowWithinGoal(!onlyShowWithinGoal),
-              className: `flex items-center gap-1 text-xs px-2.5 py-1 rounded-lg border transition-all ${onlyShowWithinGoal ? "bg-teal-50 border-teal-300 text-teal-800 font-medium" : "bg-white border-slate-300 text-slate-600 hover:bg-slate-50"}`,
+              className: `flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${onlyShowWithinGoal ? "bg-teal-50 dark:bg-teal-950/60 border-teal-300 dark:border-teal-800 text-teal-800 dark:text-teal-200 font-semibold" : "bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700"}`,
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_lucide_react3.Filter, { className: "w-3 h-3" }),
-                onlyShowWithinGoal ? "Ch\u1EC9 hi\u1EC7n \u0111\u1EA1t \u0111\xEDch (AUC 400-600)" : "Hi\u1EC7n t\u1EA5t c\u1EA3 li\u1EC1u"
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_lucide_react3.Filter, { className: "w-3 h-3 shrink-0" }),
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: onlyShowWithinGoal ? "\u0110\u1EA1t \u0111\xEDch (AUC 400\u2013600)" : "Hi\u1EC7n t\u1EA5t c\u1EA3 li\u1EC1u" })
               ]
             }
           ) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "overflow-x-auto max-h-80 overflow-y-auto", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("table", { className: "w-full text-xs text-left", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("thead", { className: "bg-slate-100/80 text-slate-700 sticky top-0 z-10 border-b border-slate-200 uppercase font-semibold text-[10px] tracking-wider", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { className: "py-2 px-3", children: "Li\u1EC1u \u0111\u01A1n" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { className: "py-2 px-3", children: "Kho\u1EA3ng c\xE1ch" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { className: "py-2 px-3", children: "Th\u1EDDi gian truy\u1EC1n" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { className: "py-2 px-3", children: "T\u1ED5ng 24h" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("th", { className: "py-2 px-3", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "overflow-x-auto max-h-80 overflow-y-auto", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("table", { className: "w-full text-xs text-left min-w-[680px]", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("thead", { className: "bg-slate-100 dark:bg-slate-800/95 text-slate-700 dark:text-slate-300 sticky top-0 z-10 border-b border-slate-200 dark:border-slate-700 uppercase font-semibold text-[10px] tracking-wider", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { className: "py-2.5 px-3", children: "Li\u1EC1u \u0111\u01A1n" }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { className: "py-2.5 px-2.5", children: "Kho\u1EA3ng c\xE1ch" }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { className: "py-2.5 px-2.5", children: "Truy\u1EC1n" }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { className: "py-2.5 px-2.5", children: "T\u1ED5ng 24h" }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("th", { className: "py-2.5 px-2.5", children: [
               "Peak (C",
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("sub", { children: "max" }),
               ")"
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("th", { className: "py-2 px-3", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("th", { className: "py-2.5 px-2.5", children: [
               "Trough (C",
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("sub", { children: "min" }),
               ")"
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("th", { className: "py-2 px-3", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("th", { className: "py-2.5 px-2.5", children: [
               "AUC",
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("sub", { children: "24" })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { className: "py-2 px-3", children: "AUC/MIC" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { className: "py-2 px-3 text-right", children: "L\u1EF1a ch\u1ECDn" })
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { className: "py-2.5 px-2.5", children: "AUC/MIC" }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { className: "py-2.5 px-3 text-right", children: "L\u1EF1a ch\u1ECDn" })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tbody", { className: "divide-y divide-slate-100", children: displayedGrid.map((reg, idx) => {
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tbody", { className: "divide-y divide-slate-100 dark:divide-slate-800/80", children: displayedGrid.map((reg, idx) => {
             const isCurrentActive = selectedCustomRegimen ? selectedCustomRegimen.doseMg === reg.doseMg && selectedCustomRegimen.intervalHours === reg.intervalHours : dosing.maintenanceDoseMg === reg.doseMg && dosing.maintenanceIntervalHours === reg.intervalHours;
             const isPreferred = reg.isPreferred;
             return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
               "tr",
               {
                 onClick: () => setSelectedCustomRegimen(reg),
-                className: `cursor-pointer transition-colors ${isCurrentActive ? "bg-teal-50/90 font-semibold text-teal-950" : isPreferred ? "bg-amber-50/70 hover:bg-amber-100/70 text-slate-900" : "hover:bg-slate-50 text-slate-800"}`,
+                className: `cursor-pointer transition-colors ${isCurrentActive ? "bg-teal-50/90 dark:bg-teal-950/45 font-semibold text-teal-950 dark:text-teal-100" : isPreferred ? "bg-amber-50/70 dark:bg-amber-950/25 hover:bg-amber-100/70 dark:hover:bg-amber-950/40 text-slate-900 dark:text-slate-100" : "hover:bg-slate-50 dark:hover:bg-slate-800/50 text-slate-800 dark:text-slate-200"}`,
                 children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("td", { className: "py-2 px-3 font-mono font-bold", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("td", { className: "py-2.5 px-3 font-mono tabular-nums font-bold whitespace-nowrap", children: [
                     reg.doseMg,
                     " mg"
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("td", { className: "py-2 px-3", children: [
-                    "M\u1ED7i ",
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("td", { className: "py-2.5 px-2.5 whitespace-nowrap", children: [
+                    "Q",
                     reg.intervalHours,
-                    " gi\u1EDD (Q",
-                    reg.intervalHours,
-                    "h)"
+                    "h"
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("td", { className: "py-2 px-3 text-slate-600", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("td", { className: "py-2.5 px-2.5 font-mono tabular-nums text-slate-600 dark:text-slate-400 whitespace-nowrap", children: [
                     reg.infusionMinutes,
-                    " ph\xFAt"
+                    "p"
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("td", { className: "py-2 px-3 font-mono", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("td", { className: "py-2.5 px-2.5 font-mono tabular-nums whitespace-nowrap", children: [
                     reg.dailyDoseMg,
                     " mg"
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("td", { className: "py-2 px-3 font-mono", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("td", { className: "py-2.5 px-2.5 font-mono tabular-nums whitespace-nowrap", children: [
                     reg.cPeak,
                     " mg/L"
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { className: "py-2 px-3 font-mono", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: `inline-flex items-center gap-1 ${reg.isHighTroughRisk ? "text-rose-700 font-bold" : reg.cTrough < 10 ? "text-amber-700" : "text-emerald-700 font-semibold"}`, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { className: "py-2.5 px-2.5 font-mono tabular-nums whitespace-nowrap", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: `inline-flex items-center gap-1 ${reg.isHighTroughRisk ? "text-rose-700 dark:text-rose-400 font-bold" : reg.cTrough < 10 ? "text-amber-700 dark:text-amber-400" : "text-emerald-700 dark:text-emerald-400 font-semibold"}`, children: [
                     reg.cTrough,
                     " mg/L",
-                    reg.isHighTroughRisk && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { title: "Nguy c\u01A1 \u0111\u1ED9c t\xEDnh th\u1EADn (Trough \u2265 20)", className: "text-[10px] px-1 bg-rose-100 rounded text-rose-800", children: "Nguy c\u01A1 AKI" })
+                    reg.isHighTroughRisk && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { title: "Nguy c\u01A1 \u0111\u1ED9c t\xEDnh th\u1EADn (Trough \u2265 20)", className: "text-[10px] px-1 py-0.5 bg-rose-100 dark:bg-rose-950/70 rounded text-rose-800 dark:text-rose-200 font-sans", children: "AKI" })
                   ] }) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { className: "py-2 px-3 font-mono", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: `font-bold ${reg.isWithinGoal ? "text-emerald-700 font-extrabold" : "text-slate-500"}`, children: reg.auc24 }) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { className: "py-2 px-3 font-mono", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: `px-1.5 py-0.5 rounded text-[11px] font-semibold ${reg.isWithinGoal ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-600"}`, children: reg.aucMicRatio }) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("td", { className: "py-2 px-3 text-right", children: [
-                    isPreferred && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-200 text-amber-900 mr-1.5", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_lucide_react3.Sparkles, { className: "w-2.5 h-2.5" }),
-                      " Khuy\xEAn d\xF9ng"
-                    ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { className: "py-2.5 px-2.5 font-mono tabular-nums whitespace-nowrap", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: `font-bold ${reg.isWithinGoal ? "text-emerald-700 dark:text-emerald-400 font-extrabold" : "text-slate-500 dark:text-slate-400"}`, children: reg.auc24 }) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { className: "py-2.5 px-2.5 font-mono tabular-nums whitespace-nowrap", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: `px-1.5 py-0.5 rounded text-[11px] font-semibold ${reg.isWithinGoal ? "bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300" : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400"}`, children: reg.aucMicRatio }) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("td", { className: "py-2.5 px-3 text-right whitespace-nowrap", children: [
+                    isPreferred && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-200/90 dark:bg-amber-900/70 text-amber-950 dark:text-amber-200 mr-1.5", children: "\u01AFu ti\xEAn" }),
                     isCurrentActive ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-teal-600 text-white", children: [
                       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_lucide_react3.Check, { className: "w-3 h-3" }),
-                      " \u0110ang \xE1p d\u1EE5ng"
+                      " \u0110ang d\xF9ng"
                     ] }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
                       "button",
                       {
@@ -72544,7 +73473,7 @@
                           e.stopPropagation();
                           setSelectedCustomRegimen(reg);
                         },
-                        className: "px-2 py-0.5 text-[11px] rounded border border-slate-300 hover:border-teal-500 hover:bg-teal-50 text-slate-700 transition-all",
+                        className: "px-2 py-0.5 text-[11px] font-semibold rounded border border-slate-300 dark:border-slate-600 hover:border-teal-500 hover:bg-teal-50 dark:hover:bg-teal-950/50 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer",
                         children: "Ch\u1ECDn"
                       }
                     )
@@ -72555,36 +73484,40 @@
             );
           }) })
         ] }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "p-2.5 bg-slate-50 border-t border-slate-200 text-[11px] text-slate-500 flex flex-wrap items-center justify-between gap-2", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "flex items-center gap-1", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_lucide_react3.CheckCircle2, { className: "w-3.5 h-3.5 text-emerald-600" }),
-            "M\xE0u xanh l\xE1: AUC",
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("sub", { children: "24" }),
-            " trong kho\u1EA3ng an to\xE0n v\xE0 hi\u1EC7u qu\u1EA3 (400 - 600 mg\xB7h/L)."
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "p-2.5 bg-slate-50 dark:bg-slate-900/70 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 flex flex-wrap items-center justify-between gap-2", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "flex items-center gap-1.5", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_lucide_react3.CheckCircle2, { className: "w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
+              "Xanh l\xE1: AUC",
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("sub", { children: "24" }),
+              " \u0111\u1EA1t \u0111\xEDch an to\xE0n (400 \u2013 600 mg\xB7h/L)."
+            ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "flex items-center gap-1", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_lucide_react3.Sparkles, { className: "w-3.5 h-3.5 text-amber-600" }),
-            "T\xF4 v\xE0ng: Ch\u1EBF \u0111\u1ED9 t\u1ED1i \u01B0u ClinCalc (Preferred Dose) c\xE2n b\u1EB1ng AUC ~500 v\xE0 ti\u1EC7n d\u1EE5ng l\xE2m s\xE0ng."
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "flex items-center gap-1.5", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_lucide_react3.ShieldCheck, { className: "w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Nh\xE3n \u01AFu ti\xEAn: Ch\u1EBF \u0111\u1ED9 t\u1ED1i \u01B0u ClinCalc c\xE2n b\u1EB1ng AUC ~500." })
           ] })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "mt-3.5 px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 text-[11px] text-slate-600 flex flex-wrap items-center justify-between gap-2", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "mt-4 px-3.5 py-2.5 bg-slate-50 dark:bg-[#0b1120] rounded-xl border border-slate-200 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-300 flex flex-wrap items-center justify-between gap-2", children: [
         /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "flex items-center gap-3 flex-wrap", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "flex items-center gap-1 font-medium text-slate-700", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "\u{1F4A7} Pha lo\xE3ng:" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("strong", { className: "text-slate-900", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "flex items-center gap-1.5 font-medium text-slate-700 dark:text-slate-300", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_lucide_react3.Droplet, { className: "w-3.5 h-3.5 text-teal-600 dark:text-teal-400 shrink-0" }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Pha lo\xE3ng:" }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("strong", { className: "text-slate-900 dark:text-slate-100 font-mono tabular-nums", children: [
               "\u2264 5 mg/mL (\u2265 ",
               recommendedVolumeMl,
               " mL)"
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "text-slate-300", children: "\u2022" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "flex items-center gap-1 font-medium text-slate-700", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "\u23F1\uFE0F T\u1ED1c \u0111\u1ED9:" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { className: "text-slate-900", children: "\u2264 10 mg/ph\xFAt (\u2265 60 ph\xFAt/1.000 mg)" })
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "text-slate-300 dark:text-slate-700", children: "\xB7" }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "flex items-center gap-1.5 font-medium text-slate-700 dark:text-slate-300", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_lucide_react3.Clock, { className: "w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400 shrink-0" }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "T\u1ED1c \u0111\u1ED9:" }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { className: "text-slate-900 dark:text-slate-100 font-mono tabular-nums", children: "\u2264 10 mg/ph\xFAt (\u2265 60 ph\xFAt/1.000 mg)" })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "text-slate-500 font-mono text-[10px]", children: dosing.recommendationSource })
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "text-slate-500 dark:text-slate-400 font-mono text-[10px]", children: dosing.recommendationSource })
       ] })
     ] });
   };
@@ -72681,26 +73614,26 @@
     const targetBandHeight = Math.abs(targetBandBottom - targetBandTop);
     const toxicY = isContinuous ? getY(25) : getY(20);
     const hoveredPoint = hoverIndex !== null && points[hoverIndex] ? points[hoverIndex] : null;
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "bg-white rounded-xl border border-slate-200/90 shadow-2xs p-3.5 sm:p-4 mt-3", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "flex flex-col sm:flex-row sm:items-center justify-between pb-2 mb-2.5 border-b border-slate-100 gap-2", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "flex items-center gap-2", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "w-7 h-7 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center shrink-0", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_lucide_react4.Activity, { className: "w-3.5 h-3.5" }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h3", { className: "text-xs sm:text-sm font-bold text-slate-900 tracking-tight flex items-center gap-1.5", children: "\u0110\u01B0\u1EDDng cong D\u01B0\u1EE3c \u0111\u1ED9ng h\u1ECDc & Di\u1EC7n t\xEDch d\u01B0\u1EDBi \u0111\u01B0\u1EDDng cong (AUC/MIC)" }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "text-[11px] text-slate-500", children: "M\xF4 ph\u1ECFng n\u1ED3ng \u0111\u1ED9 vancomycin 24 gi\u1EDD d\u1EF1a tr\xEAn th\xF4ng s\u1ED1 TDM th\u1EF1c t\u1EBF" })
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "bg-white dark:bg-[#0e1726] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-3.5 sm:p-4 mt-3 transition-colors", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "flex flex-col sm:flex-row sm:items-center justify-between pb-2.5 mb-2.5 border-b border-slate-100 dark:border-slate-800 gap-2", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "flex items-center gap-2 min-w-0", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "w-7 h-7 rounded-lg bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-400 border border-teal-100 dark:border-teal-800/70 flex items-center justify-center shrink-0", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_lucide_react4.Activity, { className: "w-3.5 h-3.5" }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "min-w-0", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h3", { className: "text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 tracking-tight", children: "\u0110\u01B0\u1EDDng cong D\u01B0\u1EE3c \u0111\u1ED9ng h\u1ECDc & AUC/MIC" }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "text-[11px] text-slate-500 dark:text-slate-400", children: "M\xF4 ph\u1ECFng n\u1ED3ng \u0111\u1ED9 vancomycin 24 gi\u1EDD d\u1EF1a tr\xEAn th\xF4ng s\u1ED1 TDM th\u1EF1c t\u1EBF" })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "flex items-center gap-2", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "flex items-baseline gap-1 bg-slate-50 border border-slate-200/80 px-2.5 py-1 rounded-lg", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "text-[10px] text-slate-500 font-medium", children: "AUC24/MIC:" }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "text-xs font-bold font-mono text-slate-900", children: aucMicRatio }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "text-[9px] text-slate-400", children: "mg\xB7h/L" })
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "flex items-center gap-2 shrink-0 flex-wrap", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "flex items-baseline gap-1 bg-slate-50 dark:bg-[#0b1120] border border-slate-200/80 dark:border-slate-700 px-2.5 py-1 rounded-lg", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "text-[10px] text-slate-500 dark:text-slate-400 font-medium", children: "AUC24/MIC:" }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "text-xs font-bold font-mono tabular-nums text-slate-900 dark:text-slate-100", children: aucMicRatio }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "text-[9px] text-slate-400 dark:text-slate-500", children: "mg\xB7h/L" })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
             "span",
             {
-              className: `px-2 py-0.5 rounded-md text-[10px] font-bold border tracking-tight ${isTarget ? "bg-emerald-50 text-emerald-700 border-emerald-300" : isLow ? "bg-amber-50 text-amber-800 border-amber-300" : "bg-rose-50 text-rose-700 border-rose-300"}`,
-              children: isTarget ? "\u2713 \u0110\u1EA0T \u0110\xCDCH (400 - 600)" : isLow ? "\u26A0\uFE0F D\u01AF\u1EDAI \u0110\xCDCH (<400)" : "\u26D4 V\u01AF\u1EE2T \u0110\xCDCH (>600)"
+              className: `px-2 py-0.5 rounded-md text-[10px] font-bold border tracking-tight whitespace-nowrap ${isTarget ? "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800" : isLow ? "bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-800" : "bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border-rose-300 dark:border-rose-800"}`,
+              children: isTarget ? "\u0110\u1EA0T \u0110\xCDCH (400 \u2013 600)" : isLow ? "D\u01AF\u1EDAI \u0110\xCDCH (< 400)" : "V\u01AF\u1EE2T \u0110\xCDCH (> 600)"
             }
           )
         ] })
@@ -72723,25 +73656,67 @@
             },
             children: [
               /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("linearGradient", { id: "pkGradient", x1: "0", y1: "0", x2: "0", y2: "1", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("stop", { offset: "0%", stopColor: "#0d9488", stopOpacity: 0.35 }),
-                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("stop", { offset: "90%", stopColor: "#0d9488", stopOpacity: 0.03 })
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("stop", { offset: "0%", stopColor: "#14b8a6", stopOpacity: 0.32 }),
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("stop", { offset: "92%", stopColor: "#14b8a6", stopOpacity: 0.02 })
               ] }) }),
               [0, 10, 20, 30, 40].map((c) => {
                 if (c > maxConc) return null;
                 const y = getY(c);
                 return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("g", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("line", { x1: padLeft, y1: y, x2: width - padRight, y2: y, stroke: "#f1f5f9", strokeWidth: 1 }),
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("text", { x: padLeft - 6, y: y + 3, textAnchor: "end", fontSize: 9, fill: "#94a3b8", fontFamily: "monospace", children: c })
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                    "line",
+                    {
+                      x1: padLeft,
+                      y1: y,
+                      x2: width - padRight,
+                      y2: y,
+                      className: "stroke-slate-200/80 dark:stroke-slate-700/60",
+                      strokeWidth: 1
+                    }
+                  ),
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                    "text",
+                    {
+                      x: padLeft - 6,
+                      y: y + 3,
+                      textAnchor: "end",
+                      fontSize: 9,
+                      className: "fill-slate-500 dark:fill-slate-400",
+                      fontFamily: "monospace",
+                      children: c
+                    }
+                  )
                 ] }, `grid-${c}`);
               }),
               [0, 4, 8, 12, 16, 20, 24].map((t) => {
                 const x = getX(t);
                 return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("g", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("line", { x1: x, y1: padTop, x2: x, y2: baseY, stroke: "#f8fafc", strokeWidth: 1 }),
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("text", { x, y: baseY + 14, textAnchor: "middle", fontSize: 9, fill: "#94a3b8", fontFamily: "monospace", children: [
-                    t,
-                    "h"
-                  ] })
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                    "line",
+                    {
+                      x1: x,
+                      y1: padTop,
+                      x2: x,
+                      y2: baseY,
+                      className: "stroke-slate-100 dark:stroke-slate-800/70",
+                      strokeWidth: 1
+                    }
+                  ),
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+                    "text",
+                    {
+                      x,
+                      y: baseY + 14,
+                      textAnchor: "middle",
+                      fontSize: 9,
+                      className: "fill-slate-500 dark:fill-slate-400",
+                      fontFamily: "monospace",
+                      children: [
+                        t,
+                        "h"
+                      ]
+                    }
+                  )
                 ] }, `time-${t}`);
               }),
               /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
@@ -72752,11 +73727,11 @@
                   width: innerW,
                   height: targetBandHeight,
                   fill: "#10b981",
-                  fillOpacity: 0.08,
+                  fillOpacity: 0.12,
                   stroke: "#10b981",
                   strokeWidth: 1,
                   strokeDasharray: "3 3",
-                  strokeOpacity: 0.3
+                  strokeOpacity: 0.45
                 }
               ),
               /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
@@ -72766,7 +73741,7 @@
                   y: targetBandTop + 11,
                   textAnchor: "end",
                   fontSize: 8.5,
-                  fill: "#059669",
+                  className: "fill-emerald-700 dark:fill-emerald-400",
                   fontWeight: 600,
                   children: isContinuous ? "V\xF9ng \u0111\xEDch Css: 20\u201325 mg/L" : "V\xF9ng \u0111\xEDch C_\u0111\xE1y: 10\u201315 mg/L"
                 }
@@ -72790,20 +73765,30 @@
                   y: toxicY - 3,
                   textAnchor: "end",
                   fontSize: 8,
-                  fill: "#e11d48",
+                  className: "fill-rose-600 dark:fill-rose-400",
                   fontWeight: 600,
                   children: isContinuous ? "Ng\u01B0\u1EE1ng \u0111\u1ED9c t\xEDnh >25" : "Nguy c\u01A1 AKI (\u0110\xE1y >20)"
                 }
               ),
               /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("path", { d: areaD, fill: "url(#pkGradient)" }),
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("path", { d: pathD, fill: "none", stroke: "#0d9488", strokeWidth: 2.2, strokeLinecap: "round", strokeLinejoin: "round" }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                "path",
+                {
+                  d: pathD,
+                  fill: "none",
+                  className: "stroke-teal-600 dark:stroke-teal-400",
+                  strokeWidth: 2.2,
+                  strokeLinecap: "round",
+                  strokeLinejoin: "round"
+                }
+              ),
               points.map((p, idx) => {
                 if (p.isPeakSample && idx > 0 && idx < points.length - 2) {
                   const x = getX(p.time);
                   const y = getY(p.conc);
                   return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("g", { children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("circle", { cx: x, cy: y, r: 4.5, fill: "#0d9488", stroke: "#ffffff", strokeWidth: 2 }),
-                    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("text", { x, y: y - 8, textAnchor: "middle", fontSize: 8, fontWeight: 700, fill: "#0f766e", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("circle", { cx: x, cy: y, r: 4.5, className: "fill-teal-600 dark:fill-teal-400 stroke-white dark:stroke-slate-900", strokeWidth: 2 }),
+                    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("text", { x, y: y - 8, textAnchor: "middle", fontSize: 8, fontWeight: 700, className: "fill-teal-800 dark:fill-teal-300", children: [
                       "\u0110\u1EC9nh: ",
                       p.conc
                     ] })
@@ -72813,8 +73798,8 @@
                   const x = getX(p.time);
                   const y = getY(p.conc);
                   return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("g", { children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("circle", { cx: x, cy: y, r: 4.5, fill: "#4338ca", stroke: "#ffffff", strokeWidth: 2 }),
-                    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("text", { x, y: y + 12, textAnchor: "middle", fontSize: 8, fontWeight: 700, fill: "#4338ca", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("circle", { cx: x, cy: y, r: 4.5, className: "fill-indigo-600 dark:fill-indigo-400 stroke-white dark:stroke-slate-900", strokeWidth: 2 }),
+                    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("text", { x, y: y + 12, textAnchor: "middle", fontSize: 8, fontWeight: 700, className: "fill-indigo-700 dark:fill-indigo-300", children: [
                       "\u0110\xE1y: ",
                       p.conc
                     ] })
@@ -72830,7 +73815,7 @@
                     y1: padTop,
                     x2: getX(hoveredPoint.time),
                     y2: baseY,
-                    stroke: "#64748b",
+                    className: "stroke-slate-400 dark:stroke-slate-500",
                     strokeWidth: 1,
                     strokeDasharray: "2 2"
                   }
@@ -72841,8 +73826,7 @@
                     cx: getX(hoveredPoint.time),
                     cy: getY(hoveredPoint.conc),
                     r: 5,
-                    fill: "#0d9488",
-                    stroke: "#ffffff",
+                    className: "fill-teal-600 dark:fill-teal-400 stroke-white dark:stroke-slate-900",
                     strokeWidth: 2
                   }
                 )
@@ -72853,7 +73837,7 @@
         hoveredPoint && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
           "div",
           {
-            className: "absolute pointer-events-none bg-slate-900/95 text-white px-2.5 py-1.5 rounded-lg text-[10px] shadow-lg border border-slate-700 z-10 transition-all",
+            className: "absolute pointer-events-none bg-slate-900/95 text-white px-2.5 py-1.5 rounded-lg text-[10px] shadow-lg border border-slate-700 z-10",
             style: {
               left: `${Math.min(80, Math.max(10, hoveredPoint.time / 24 * 100))}%`,
               top: "15px"
@@ -72864,7 +73848,7 @@
                 hoveredPoint.time,
                 "h"
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "font-mono text-xs font-bold text-white", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "font-mono tabular-nums text-xs font-bold text-white", children: [
                 "N\u1ED3ng \u0111\u1ED9: ",
                 hoveredPoint.conc,
                 " mg/L"
@@ -72874,18 +73858,18 @@
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "mt-2 pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-500", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-500 dark:text-slate-400", children: [
         /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "flex items-center gap-3", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "flex items-center gap-1", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "flex items-center gap-1.5", children: [
             /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "w-2.5 h-2.5 rounded-xs bg-emerald-500/20 border border-emerald-500" }),
             "Kho\u1EA3ng n\u1ED3ng \u0111\u1ED9 m\u1EE5c ti\xEAu"
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "flex items-center gap-1", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "flex items-center gap-1.5", children: [
             /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "w-2.5 h-0.5 bg-rose-500" }),
             "Ng\u01B0\u1EE1ng \u0111\u1ED9c th\u1EADn (AKI)"
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "text-slate-400 italic", children: "* Di\u1EC7n t\xEDch t\xF4 m\xE0u ph\u1EA3n \xE1nh t\xEDch ph\xE2n AUC24 (M\u1EE5c ti\xEAu 400 \u2013 600 mg\xB7h/L)" })
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "text-slate-400 dark:text-slate-500 italic", children: "* Di\u1EC7n t\xEDch t\xF4 m\xE0u ph\u1EA3n \xE1nh t\xEDch ph\xE2n AUC24 (M\u1EE5c ti\xEAu 400 \u2013 600 mg\xB7h/L)" })
       ] })
     ] });
   };
@@ -73104,26 +74088,23 @@
     const getAttainmentColor = (att, hasToxicWarning) => {
       if (hasToxicWarning || att === "supratherapeutic") {
         return {
-          bg: "bg-rose-50 border-rose-300 text-rose-950",
+          bg: "bg-rose-50/80 dark:bg-rose-950/25 border-rose-300 dark:border-rose-800/80 text-rose-950 dark:text-rose-100",
           badge: "bg-rose-600 text-white",
-          text: "text-rose-700",
-          label: "V\u01AF\u1EE2T NG\u01AF\u1EE0NG AN TO\xC0N (AUC > 600 mg\xB7h/L ho\u1EB7c \u0110\xE1y \u2265 20)",
-          actionDesc: "Nguy c\u01A1 \u0111\u1ED9c t\xEDnh th\u1EADn (AKI) t\u0103ng cao! C\u1EA7n t\u1EA1m ng\u1EEBng li\u1EC1u v\xE0 gi\u1EA3m ph\xE1c \u0111\u1ED3 \u0111i\u1EC1u tr\u1ECB."
+          label: "V\u01AF\u1EE2T NG\u01AF\u1EE0NG AN TO\xC0N (AUC > 600 ho\u1EB7c \u0110\xE1y \u2265 20)",
+          actionDesc: "Nguy c\u01A1 \u0111\u1ED9c t\xEDnh th\u1EADn (AKI) t\u0103ng cao. C\u1EA7n t\u1EA1m ng\u1EEBng li\u1EC1u v\xE0 gi\u1EA3m ph\xE1c \u0111\u1ED3 \u0111i\u1EC1u tr\u1ECB."
         };
       }
       if (att === "target") {
         return {
-          bg: "bg-emerald-50 border-emerald-300 text-emerald-950",
+          bg: "bg-emerald-50/80 dark:bg-emerald-950/25 border-emerald-300 dark:border-emerald-800/80 text-emerald-950 dark:text-emerald-100",
           badge: "bg-emerald-600 text-white",
-          text: "text-emerald-700",
-          label: "\u0110\u1EA0T \u0110\xCDCH \u0110I\u1EC0U TR\u1ECA (AUC 400 - 600 mg\xB7h/L)",
+          label: "\u0110\u1EA0T \u0110\xCDCH \u0110I\u1EC0U TR\u1ECA (AUC 400 \u2013 600 mg\xB7h/L)",
           actionDesc: "N\u1ED3ng \u0111\u1ED9 vancomycin t\u1ED1i \u01B0u v\u1EC1 hi\u1EC7u qu\u1EA3 di\u1EC7t khu\u1EA9n v\xE0 an to\xE0n th\u1EADn. Ti\u1EBFp t\u1EE5c duy tr\xEC ph\xE1c \u0111\u1ED3."
         };
       }
       return {
-        bg: "bg-amber-50 border-amber-300 text-amber-950",
-        badge: "bg-amber-500 text-white",
-        text: "text-amber-700",
+        bg: "bg-amber-50/80 dark:bg-amber-950/25 border-amber-300 dark:border-amber-800/80 text-amber-950 dark:text-amber-100",
+        badge: "bg-amber-600 text-white",
         label: "D\u01AF\u1EDAI M\u1EE4C TI\xCAU (AUC < 400 mg\xB7h/L)",
         actionDesc: "Nguy c\u01A1 th\u1EA5t b\u1EA1i \u0111i\u1EC1u tr\u1ECB ho\u1EB7c ch\u1ECDn l\u1ECDc ch\u1EE7ng vi khu\u1EA9n kh\xE1ng thu\u1ED1c. C\u1EA7n t\u0103ng li\u1EC1u."
       };
@@ -73134,29 +74115,29 @@
     const statusStyle = getAttainmentColor(tdmResult.targetAttainment, hasToxicity);
     const preferredRegimen = tdmResult.preferredAdjustedRegimen || tdmResult.adjustedRegimens?.find((r) => r.isPreferred) || (tdmResult.adjustedRegimens && tdmResult.adjustedRegimens.length > 0 ? tdmResult.adjustedRegimens[0] : void 0);
     const hasResults = tdmResult.auc24 > 0;
-    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { id: "tdm-calculator-card", className: "bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-4", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 gap-2.5", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-center gap-2.5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0 border border-indigo-100 shadow-2xs", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.Activity, { className: "w-5 h-5" }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-center gap-2", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h2", { className: "text-sm sm:text-base font-extrabold text-slate-900 tracking-tight", children: "Hi\u1EC7u Ch\u1EC9nh Li\u1EC1u Vancomycin D\u1EF1a Tr\xEAn N\u1ED3ng \u0110\u1ED9 (TDM)" }),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800", children: "ASHP/IDSA 2020" })
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { id: "tdm-calculator-card", className: "bg-white dark:bg-[#111c2e] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-4 sm:p-5 space-y-4 transition-colors", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex flex-col gap-3 pb-3.5 border-b border-slate-100 dark:border-slate-800", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "flex items-start justify-between gap-2.5 flex-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-center gap-2.5 min-w-0", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "w-8 h-8 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-400 border border-teal-100 dark:border-teal-800/70 flex items-center justify-center shrink-0", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.Activity, { className: "w-4 h-4" }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "min-w-0", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-center gap-2 flex-wrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h2", { className: "text-sm sm:text-base font-extrabold text-slate-900 dark:text-slate-100 tracking-tight", children: "Hi\u1EC7u Ch\u1EC9nh Li\u1EC1u Theo N\u1ED3ng \u0110\u1ED9 (TDM)" }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[10px] font-bold px-2 py-0.5 rounded bg-teal-100 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 border border-teal-200/70 dark:border-teal-800/70 whitespace-nowrap", children: "ASHP/IDSA 2020" })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "text-xs text-slate-500 mt-0.5", children: [
-              "\u0110\xEDch \u0111i\u1EC1u tr\u1ECB t\u1ED1i \u01B0u: AUC24 / MIC = ",
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { className: "text-slate-700", children: "400 \u2013 600 mg\xB7h/L" }),
-              " (gi\u1EA3m t\u1ED1i \u0111a nguy c\u01A1 suy th\u1EADn c\u1EA5p AKI)"
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "text-xs text-slate-500 dark:text-slate-400 mt-0.5", children: [
+              "\u0110\xEDch t\u1ED1i \u01B0u: AUC24/MIC = ",
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { className: "text-slate-700 dark:text-slate-200 font-mono tabular-nums", children: "400 \u2013 600 mg\xB7h/L" }),
+              " (gi\u1EA3m t\u1ED1i \u0111a nguy c\u01A1 AKI)"
             ] })
           ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex bg-slate-100 p-1 rounded-xl text-xs font-semibold border border-slate-200/80 self-start sm:self-auto overflow-x-auto max-w-full", children: [
+        ] }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex bg-slate-100 dark:bg-[#0b1120] p-1 rounded-xl text-xs font-semibold border border-slate-200/80 dark:border-slate-800 overflow-x-auto no-scrollbar", children: [
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
             "button",
             {
               type: "button",
               onClick: () => handleSelectMode("bayesian_single"),
-              className: `px-2.5 py-1.5 rounded-lg transition-all cursor-pointer whitespace-nowrap text-xs ${!isContinuous && intermittentMethod === "bayesian_single" ? "bg-white text-teal-950 shadow-xs font-extrabold ring-1 ring-slate-200" : "text-slate-600 hover:text-slate-900"}`,
+              className: `flex-1 px-3 py-1.5 rounded-lg transition-all cursor-pointer whitespace-nowrap text-xs ${!isContinuous && intermittentMethod === "bayesian_single" ? "bg-white dark:bg-slate-800 text-teal-900 dark:text-teal-300 shadow-2xs font-bold" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"}`,
               children: "Bayesian 1 M\u1EABu (Chu\u1EA9n)"
             }
           ),
@@ -73165,8 +74146,8 @@
             {
               type: "button",
               onClick: () => handleSelectMode("two_point"),
-              className: `px-2.5 py-1.5 rounded-lg transition-all cursor-pointer whitespace-nowrap text-xs ${!isContinuous && intermittentMethod === "two_point" ? "bg-white text-indigo-950 shadow-xs font-extrabold ring-1 ring-indigo-200" : "text-slate-600 hover:text-slate-900"}`,
-              children: "2 M\u1EABu (\u0110\u1EC9nh - \u0110\xE1y)"
+              className: `flex-1 px-3 py-1.5 rounded-lg transition-all cursor-pointer whitespace-nowrap text-xs ${!isContinuous && intermittentMethod === "two_point" ? "bg-white dark:bg-slate-800 text-indigo-900 dark:text-indigo-300 shadow-2xs font-bold" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"}`,
+              children: "2 M\u1EABu (\u0110\u1EC9nh \u2013 \u0110\xE1y)"
             }
           ),
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
@@ -73174,83 +74155,92 @@
             {
               type: "button",
               onClick: () => handleSelectMode("continuous"),
-              className: `px-2.5 py-1.5 rounded-lg transition-all cursor-pointer whitespace-nowrap text-xs ${isContinuous ? "bg-white text-teal-950 shadow-xs font-extrabold ring-1 ring-teal-200" : "text-slate-600 hover:text-slate-900"}`,
+              className: `flex-1 px-3 py-1.5 rounded-lg transition-all cursor-pointer whitespace-nowrap text-xs ${isContinuous ? "bg-white dark:bg-slate-800 text-teal-900 dark:text-teal-300 shadow-2xs font-bold" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"}`,
               children: "Truy\u1EC1n Li\xEAn T\u1EE5c (CIV)"
             }
           )
         ] })
       ] }),
-      patient && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex flex-wrap items-center justify-between gap-2 p-2.5 bg-slate-50 rounded-xl border border-slate-200/80 text-xs", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-center gap-2 text-slate-700 font-medium", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.User, { className: "w-3.5 h-3.5 text-indigo-600 shrink-0" }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "font-bold text-slate-900", children: patient.name || patient.id }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-slate-400", children: "\u2022" }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { children: [
+      patient && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex flex-wrap items-center justify-between gap-2 p-2.5 bg-slate-50 dark:bg-[#0b1120] rounded-xl border border-slate-200/80 dark:border-slate-800 text-xs", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-center gap-2 flex-wrap text-slate-700 dark:text-slate-300 font-medium", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.User, { className: "w-3.5 h-3.5 text-teal-600 dark:text-teal-400 shrink-0" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "font-bold text-slate-900 dark:text-slate-100", children: patient.name || patient.id }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-slate-400 dark:text-slate-600", children: "\xB7" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "tabular-nums", children: [
             patient.age,
             " tu\u1ED5i (",
             patient.gender === "male" ? "Nam" : "N\u1EEF",
             ")"
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-slate-400", children: "\u2022" }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-slate-400 dark:text-slate-600", children: "\xB7" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "font-mono tabular-nums", children: [
             patient.weight,
             " kg"
           ] }),
           renal && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-slate-400", children: "\u2022" }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-slate-400 dark:text-slate-600", children: "\xB7" }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "font-mono tabular-nums", children: [
               "CrCl: ",
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { className: "text-indigo-900", children: renal.crcl }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { className: "text-teal-800 dark:text-teal-300", children: renal.crcl }),
               " mL/ph\xFAt"
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-slate-400", children: "\u2022" }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-slate-400 dark:text-slate-600", children: "\xB7" }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "font-mono tabular-nums", children: [
               "SCr: ",
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { children: patient.scrValue }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: patient.scrValue }),
               " ",
               patient.scrUnit === "umol_L" ? "\xB5mol/L" : "mg/dL"
             ] })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-center gap-1.5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[11px] text-slate-500 font-semibold", children: "MIC:" }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "px-1.5 py-0.5 rounded bg-white border border-slate-200 font-mono font-bold text-slate-800 text-[11px]", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-center gap-1.5 shrink-0", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[11px] text-slate-500 dark:text-slate-400 font-semibold", children: "MIC:" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono tabular-nums font-bold text-slate-800 dark:text-slate-100 text-[11px]", children: [
             mic,
             " mg/L"
           ] })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex flex-wrap items-center justify-between gap-2 p-2.5 bg-indigo-50/40 rounded-xl border border-indigo-100 text-xs", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "text-[11px] font-bold text-indigo-950 flex items-center gap-1.5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.Sparkles, { className: "w-3.5 h-3.5 text-amber-500" }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "K\u1ECBch b\u1EA3n th\u1EED nghi\u1EC7m nhanh:" })
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex flex-wrap items-center justify-between gap-2 p-2.5 bg-slate-50/90 dark:bg-slate-900/60 rounded-xl border border-slate-200/80 dark:border-slate-800 text-xs", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "text-[11px] font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.FlaskConical, { className: "w-3.5 h-3.5 text-teal-600 dark:text-teal-400 shrink-0" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "K\u1ECBch b\u1EA3n TDM m\u1EABu:" })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex flex-wrap items-center gap-1.5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
             "button",
             {
               type: "button",
               onClick: () => loadPreset("optimal"),
-              className: "px-2.5 py-1 bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-lg font-bold text-[11px] transition-all cursor-pointer shadow-2xs",
-              children: "\u{1F3AF} \u0110\u1EA1t \u0111\xEDch (AUC ~500)"
+              className: "px-2.5 py-1 bg-white dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 rounded-lg font-semibold text-[11px] transition-colors cursor-pointer flex items-center gap-1 whitespace-nowrap",
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.Target, { className: "w-3 h-3 shrink-0" }),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "\u0110\u1EA1t \u0111\xEDch (~500)" })
+              ]
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
             "button",
             {
               type: "button",
               onClick: () => loadPreset("low"),
-              className: "px-2.5 py-1 bg-white hover:bg-amber-50 text-amber-800 border border-amber-200 rounded-lg font-bold text-[11px] transition-all cursor-pointer shadow-2xs",
-              children: "\u26A0\uFE0F D\u01B0\u1EDBi \u0111\xEDch (< 400)"
+              className: "px-2.5 py-1 bg-white dark:bg-slate-800 hover:bg-amber-50 dark:hover:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70 rounded-lg font-semibold text-[11px] transition-colors cursor-pointer flex items-center gap-1 whitespace-nowrap",
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.AlertTriangle, { className: "w-3 h-3 shrink-0" }),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "D\u01B0\u1EDBi \u0111\xEDch (< 400)" })
+              ]
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
             "button",
             {
               type: "button",
               onClick: () => loadPreset("toxic"),
-              className: "px-2.5 py-1 bg-white hover:bg-rose-50 text-rose-800 border border-rose-200 rounded-lg font-bold text-[11px] transition-all cursor-pointer shadow-2xs",
-              children: "\u{1F6A8} Nguy c\u01A1 \u0111\u1ED9c th\u1EADn (\u0110\xE1y > 20)"
+              className: "px-2.5 py-1 bg-white dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/50 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70 rounded-lg font-semibold text-[11px] transition-colors cursor-pointer flex items-center gap-1 whitespace-nowrap",
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.ShieldAlert, { className: "w-3 h-3 shrink-0" }),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "\u0110\u1ED9c th\u1EADn (\u0110\xE1y > 20)" })
+              ]
             }
           ),
           /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
@@ -73258,10 +74248,10 @@
             {
               type: "button",
               onClick: () => loadPreset("clear"),
-              className: "px-2 py-1 bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 rounded-lg font-medium text-[11px] transition-all cursor-pointer flex items-center gap-1",
+              className: "px-2 py-1 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-lg font-medium text-[11px] transition-colors cursor-pointer flex items-center gap-1 whitespace-nowrap",
               title: "X\xF3a tr\u1EAFng \u0111\u1EC3 t\u1EF1 nh\u1EADp",
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.RotateCcw, { className: "w-3 h-3" }),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.RotateCcw, { className: "w-3 h-3 shrink-0" }),
                 /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "X\xF3a" })
               ]
             }
@@ -73269,18 +74259,18 @@
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "space-y-3", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-center justify-between text-xs font-bold text-slate-700", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-center justify-between gap-2 text-xs font-bold text-slate-700 dark:text-slate-200", children: [
           /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "flex items-center gap-1.5 uppercase tracking-wide", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "w-4 h-4 rounded-full bg-slate-900 text-white flex items-center justify-center text-[10px]", children: "1" }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "w-5 h-5 rounded-md bg-slate-900 dark:bg-teal-600 text-white flex items-center justify-center text-[10px] font-mono", children: "1" }),
             /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "Th\xF4ng tin ph\xE1c \u0111\u1ED3 & N\u1ED3ng \u0111\u1ED9 x\xE9t nghi\u1EC7m" })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-slate-400 font-normal", children: "ASHP/IDSA 2020 Standard" })
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[11px] text-slate-400 dark:text-slate-500 font-normal hidden sm:inline", children: "ASHP/IDSA 2020 Standard" })
         ] }),
         isContinuous ? (
           /* TRUYỀN LIÊN TỤC (CIV) */
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-3", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-3", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "p-3.5 bg-slate-50 dark:bg-[#0b1120] rounded-xl border border-slate-200 dark:border-slate-800 space-y-3", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-3", children: [
             /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { className: "block text-xs font-bold text-slate-800 mb-1", children: "Li\u1EC1u truy\u1EC1n li\xEAn t\u1EE5c hi\u1EC7n t\u1EA1i:" }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { className: "block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1", children: "Li\u1EC1u truy\u1EC1n li\xEAn t\u1EE5c hi\u1EC7n t\u1EA1i:" }),
               /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "relative", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                   "input",
@@ -73302,21 +74292,21 @@
                       }
                     },
                     placeholder: "2000",
-                    className: "w-full h-9 px-3 text-xs font-bold font-mono bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 outline-none"
+                    className: "w-full h-9 pl-3 pr-16 text-xs font-bold font-mono tabular-nums bg-white dark:bg-[#111c2e] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 dark:focus:border-teal-400 outline-none"
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "absolute right-3 top-2.5 text-xs text-slate-400 font-semibold", children: "mg/24h" })
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "absolute right-3 top-2.5 text-xs text-slate-400 dark:text-slate-500 font-semibold pointer-events-none", children: "mg/24h" })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "text-[11px] text-slate-500 mt-1", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "text-[11px] text-slate-500 dark:text-slate-400 mt-1", children: [
                 "T\u1ED1c \u0111\u1ED9 truy\u1EC1n: ",
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("strong", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("strong", { className: "font-mono tabular-nums text-slate-800 dark:text-slate-200", children: [
                   (Number(rawContDailyDose || 2e3) / 24).toFixed(1),
                   " mg/gi\u1EDD"
                 ] })
               ] })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { className: "block text-xs font-bold text-slate-800 mb-1", children: "N\u1ED3ng \u0111\u1ED9 \u1ED5n \u0111\u1ECBnh \u0111o \u0111\u01B0\u1EE3c (C_ss):" }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { className: "block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1", children: "N\u1ED3ng \u0111\u1ED9 \u1ED5n \u0111\u1ECBnh \u0111o \u0111\u01B0\u1EE3c (C_ss):" }),
               /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "relative", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                   "input",
@@ -73339,14 +74329,14 @@
                       }
                     },
                     placeholder: "VD: 22.5",
-                    className: "w-full h-9 px-3 text-xs font-bold font-mono bg-white border border-teal-400 rounded-xl focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 outline-none"
+                    className: "w-full h-9 pl-3 pr-12 text-xs font-bold font-mono tabular-nums bg-white dark:bg-[#111c2e] text-slate-900 dark:text-slate-100 border border-teal-400 dark:border-teal-700 rounded-xl focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 dark:focus:border-teal-400 outline-none"
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "absolute right-3 top-2.5 text-xs text-slate-400 font-semibold", children: "mg/L" })
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "absolute right-3 top-2.5 text-xs text-slate-400 dark:text-slate-500 font-semibold pointer-events-none", children: "mg/L" })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "text-[11px] text-slate-500 mt-1", children: [
-                "L\u1EA5y m\u1EABu sau \u2265 24h truy\u1EC1n li\xEAn t\u1EE5c (Kho\u1EA3ng \u0111\xEDch t\u1ED1i \u01B0u: ",
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { className: "text-teal-700", children: "20 \u2013 25 mg/L" }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "text-[11px] text-slate-500 dark:text-slate-400 mt-1", children: [
+                "L\u1EA5y m\u1EABu sau \u2265 24h truy\u1EC1n li\xEAn t\u1EE5c (\u0110\xEDch: ",
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { className: "text-teal-700 dark:text-teal-400 font-mono", children: "20 \u2013 25 mg/L" }),
                 ")."
               ] })
             ] })
@@ -73354,9 +74344,9 @@
         ) : (
           /* TRUYỀN NGẮT QUÃNG (Bayesian 1 mẫu hoặc 2 mẫu) */
           /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "space-y-3", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3 bg-slate-50 rounded-xl border border-slate-200/90 text-xs", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3 bg-slate-50 dark:bg-[#0b1120] rounded-xl border border-slate-200/90 dark:border-slate-800 text-xs", children: [
               /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { className: "block text-[11px] font-bold text-slate-700 mb-1", children: "Li\u1EC1u \u0111ang d\xF9ng:" }),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { className: "block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1", children: "Li\u1EC1u \u0111ang d\xF9ng:" }),
                 /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "relative", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                     "input",
@@ -73373,14 +74363,14 @@
                         }
                       },
                       placeholder: "1000",
-                      className: "w-full h-9 px-3 pr-8 text-xs font-mono font-bold bg-white border border-slate-300 rounded-lg outline-none focus:border-teal-600 shadow-2xs"
+                      className: "w-full h-9 pl-3 pr-9 text-xs font-mono tabular-nums font-bold bg-white dark:bg-[#111c2e] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg outline-none focus:border-teal-600 dark:focus:border-teal-400"
                     }
                   ),
-                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "absolute right-2.5 top-2.5 text-[10px] font-bold text-slate-400", children: "mg" })
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "absolute right-2.5 top-2.5 text-[10px] font-bold text-slate-400 dark:text-slate-500 pointer-events-none", children: "mg" })
                 ] })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { className: "block text-[11px] font-bold text-slate-700 mb-1", children: "Kho\u1EA3ng c\xE1ch li\u1EC1u:" }),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { className: "block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1", children: "Kho\u1EA3ng c\xE1ch li\u1EC1u:" }),
                 /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
                   "select",
                   {
@@ -73390,20 +74380,20 @@
                       setRawInterval(val);
                       onChange({ currentIntervalHours: Number(val) });
                     },
-                    className: "w-full h-9 px-2.5 text-xs font-bold bg-white border border-slate-300 rounded-lg outline-none cursor-pointer focus:border-teal-600 shadow-2xs",
+                    className: "w-full h-9 px-2.5 text-xs font-bold bg-white dark:bg-[#111c2e] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg outline-none cursor-pointer focus:border-teal-600 dark:focus:border-teal-400",
                     children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "8", children: "M\u1ED7i 8 gi\u1EDD (q8h)" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "12", children: "M\u1ED7i 12 gi\u1EDD (q12h)" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "18", children: "M\u1ED7i 18 gi\u1EDD (q18h)" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "24", children: "M\u1ED7i 24 gi\u1EDD (q24h)" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "36", children: "M\u1ED7i 36 gi\u1EDD (q36h)" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "48", children: "M\u1ED7i 48 gi\u1EDD (q48h)" })
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "8", className: "bg-white dark:bg-slate-900", children: "M\u1ED7i 8 gi\u1EDD (q8h)" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "12", className: "bg-white dark:bg-slate-900", children: "M\u1ED7i 12 gi\u1EDD (q12h)" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "18", className: "bg-white dark:bg-slate-900", children: "M\u1ED7i 18 gi\u1EDD (q18h)" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "24", className: "bg-white dark:bg-slate-900", children: "M\u1ED7i 24 gi\u1EDD (q24h)" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "36", className: "bg-white dark:bg-slate-900", children: "M\u1ED7i 36 gi\u1EDD (q36h)" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "48", className: "bg-white dark:bg-slate-900", children: "M\u1ED7i 48 gi\u1EDD (q48h)" })
                     ]
                   }
                 )
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { className: "block text-[11px] font-bold text-slate-700 mb-1", children: "Th\u1EDDi gian truy\u1EC1n:" }),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { className: "block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1", children: "Th\u1EDDi gian truy\u1EC1n:" }),
                 /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "relative", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                     "input",
@@ -73422,24 +74412,24 @@
                         }
                       },
                       placeholder: "1.5",
-                      className: "w-full h-9 px-3 pr-9 text-xs font-mono font-bold bg-white border border-slate-300 rounded-lg outline-none focus:border-teal-600 shadow-2xs"
+                      className: "w-full h-9 pl-3 pr-9 text-xs font-mono tabular-nums font-bold bg-white dark:bg-[#111c2e] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg outline-none focus:border-teal-600 dark:focus:border-teal-400"
                     }
                   ),
-                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "absolute right-2.5 top-2.5 text-[10px] font-bold text-slate-400", children: "gi\u1EDD" })
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "absolute right-2.5 top-2.5 text-[10px] font-bold text-slate-400 dark:text-slate-500 pointer-events-none", children: "gi\u1EDD" })
                 ] })
               ] })
             ] }),
-            intermittentMethod === "bayesian_single" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p-3.5 rounded-2xl border border-teal-200 bg-teal-50/40 space-y-3", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-2 border-b border-teal-200/60", children: [
+            intermittentMethod === "bayesian_single" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p-3.5 rounded-xl border border-teal-200 dark:border-teal-800/70 bg-teal-50/40 dark:bg-teal-950/20 space-y-3", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 pb-2 border-b border-teal-200/60 dark:border-teal-800/60", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-center gap-2", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "w-6 h-6 rounded-lg bg-teal-600 text-white flex items-center justify-center text-xs shadow-2xs font-bold shrink-0", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.FlaskConical, { className: "w-3.5 h-3.5" }) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-xs font-bold text-teal-950", children: "\u0110\u1ECBnh l\u01B0\u1EE3ng TDM M\u1EABu \u0110\xE1y (Bayesian Single-Sample)" })
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "w-6 h-6 rounded-lg bg-teal-600 text-white flex items-center justify-center shrink-0", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.FlaskConical, { className: "w-3.5 h-3.5" }) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-xs font-bold text-teal-950 dark:text-teal-100", children: "\u0110\u1ECBnh l\u01B0\u1EE3ng TDM M\u1EABu \u0110\xE1y (Bayesian Single-Sample)" })
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[10px] text-teal-800 bg-teal-100 px-2 py-0.5 rounded font-bold self-start sm:self-auto", children: "Khuy\u1EBFn ngh\u1ECB: R\xFAt m\xE1u tr\u01B0\u1EDBc c\u1EEF \u2264 30 ph\xFAt (C_trough)" })
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[10px] text-teal-800 dark:text-teal-200 bg-teal-100 dark:bg-teal-900/60 px-2 py-0.5 rounded font-bold self-start sm:self-auto", children: "R\xFAt m\xE1u tr\u01B0\u1EDBc c\u1EEF \u2264 30 ph\xFAt (C_trough)" })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "grid grid-cols-1 sm:grid-cols-3 gap-3 items-start", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { className: "block text-[11px] font-bold text-teal-950 mb-1", children: "N\u1ED3ng \u0111\u1ED9 \u0111\xE1y \u0111o \u0111\u01B0\u1EE3c (C_trough):" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { className: "block text-[11px] font-bold text-teal-950 dark:text-teal-200 mb-1", children: "N\u1ED3ng \u0111\u1ED9 \u0111\xE1y \u0111o \u0111\u01B0\u1EE3c (C_trough):" }),
                   /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "relative", children: [
                     /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                       "input",
@@ -73468,71 +74458,71 @@
                           }
                         },
                         placeholder: "VD: 11.5",
-                        className: "w-full h-10 px-3 pr-12 text-base font-black font-mono bg-white border border-teal-300 rounded-xl focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 outline-none shadow-2xs"
+                        className: "w-full h-10 pl-3 pr-12 text-base font-black font-mono tabular-nums bg-white dark:bg-[#0b1120] text-slate-900 dark:text-slate-50 border border-teal-300 dark:border-teal-700 rounded-xl focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 dark:focus:border-teal-400 outline-none"
                       }
                     ),
-                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "absolute right-3 top-2.5 text-xs text-slate-400 font-bold", children: "mg/L" })
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "absolute right-3 top-2.5 text-xs text-slate-400 dark:text-slate-500 font-bold pointer-events-none", children: "mg/L" })
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[10px] text-teal-800 mt-1 font-semibold block", children: "Kho\u1EA3ng \u0111\xEDch an to\xE0n: 10 \u2013 15 mg/L" })
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[10px] text-teal-800 dark:text-teal-300 mt-1 font-semibold block", children: "Kho\u1EA3ng \u0111\xEDch an to\xE0n: 10 \u2013 15 mg/L" })
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { className: "block text-[11px] font-bold text-teal-950 mb-1", children: "Th\u1EDDi \u0111i\u1EC3m r\xFAt m\xE1u \u0111\xE1y:" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { className: "block text-[11px] font-bold text-teal-950 dark:text-teal-200 mb-1", children: "Th\u1EDDi \u0111i\u1EC3m r\xFAt m\xE1u \u0111\xE1y:" }),
                   /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "relative", children: [
                     /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
                       "select",
                       {
                         value: tdmInput.troughTimeBeforeNextHours ?? 0.5,
                         onChange: (e) => onChange({ troughTimeBeforeNextHours: Number(e.target.value) }),
-                        className: "w-full h-10 pl-8 pr-7 bg-white border border-teal-300 rounded-xl font-bold text-xs text-slate-800 cursor-pointer outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 appearance-none shadow-2xs",
+                        className: "w-full h-10 pl-8 pr-7 bg-white dark:bg-[#0b1120] border border-teal-300 dark:border-teal-700 rounded-xl font-bold text-xs text-slate-800 dark:text-slate-100 cursor-pointer outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 dark:focus:border-teal-400 appearance-none",
                         children: [
-                          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "0.5", children: "Tr\u01B0\u1EDBc c\u1EEF k\u1EBF \u2264 30 ph\xFAt (Chu\u1EA9n)" }),
-                          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "1", children: "Tr\u01B0\u1EDBc c\u1EEF k\u1EBF 1.0 gi\u1EDD" }),
-                          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "1.5", children: "Tr\u01B0\u1EDBc c\u1EEF k\u1EBF 1.5 gi\u1EDD" }),
-                          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "2", children: "Tr\u01B0\u1EDBc c\u1EEF k\u1EBF 2.0 gi\u1EDD" })
+                          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "0.5", className: "bg-white dark:bg-slate-900", children: "Tr\u01B0\u1EDBc c\u1EEF k\u1EBF \u2264 30 ph\xFAt (Chu\u1EA9n)" }),
+                          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "1", className: "bg-white dark:bg-slate-900", children: "Tr\u01B0\u1EDBc c\u1EEF k\u1EBF 1.0 gi\u1EDD" }),
+                          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "1.5", className: "bg-white dark:bg-slate-900", children: "Tr\u01B0\u1EDBc c\u1EEF k\u1EBF 1.5 gi\u1EDD" }),
+                          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "2", className: "bg-white dark:bg-slate-900", children: "Tr\u01B0\u1EDBc c\u1EEF k\u1EBF 2.0 gi\u1EDD" })
                         ]
                       }
                     ),
-                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.Clock, { className: "w-4 h-4 text-teal-600 absolute left-2.5 top-3 pointer-events-none" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.Clock, { className: "w-4 h-4 text-teal-600 dark:text-teal-400 absolute left-2.5 top-3 pointer-events-none" }),
                     /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.ChevronDown, { className: "w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-3.5 pointer-events-none" })
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "text-[10px] text-slate-500 mt-1 font-medium block truncate", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "text-[10px] text-slate-500 dark:text-slate-400 mt-1 font-medium block truncate", children: [
                     "Gi\u1EDD th\u1EE9 ",
-                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { className: "text-slate-800 font-mono", children: Math.max(0, Number(rawInterval || 12) - (tdmInput.troughTimeBeforeNextHours ?? 0.5)).toFixed(1) }),
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { className: "text-slate-800 dark:text-slate-200 font-mono tabular-nums", children: Math.max(0, Number(rawInterval || 12) - (tdmInput.troughTimeBeforeNextHours ?? 0.5)).toFixed(1) }),
                     " c\u1EE7a c\u1EEF li\u1EC1u"
                   ] })
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { className: "block text-[11px] font-bold text-teal-950 mb-1", children: "M\u1EABu thu\u1ED9c c\u1EEF li\u1EC1u:" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { className: "block text-[11px] font-bold text-teal-950 dark:text-teal-200 mb-1", children: "M\u1EABu thu\u1ED9c c\u1EEF li\u1EC1u:" }),
                   /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "relative", children: [
                     /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
                       "select",
                       {
                         value: tdmInput.singleDoseNumber || 2,
                         onChange: (e) => onChange({ singleDoseNumber: Number(e.target.value) }),
-                        className: "w-full h-10 px-3 pr-7 bg-white border border-teal-300 rounded-xl font-bold text-xs text-slate-800 cursor-pointer outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 appearance-none shadow-2xs",
+                        className: "w-full h-10 px-3 pr-7 bg-white dark:bg-[#0b1120] border border-teal-300 dark:border-teal-700 rounded-xl font-bold text-xs text-slate-800 dark:text-slate-100 cursor-pointer outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 dark:focus:border-teal-400 appearance-none",
                         children: [
-                          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "1", children: "C\u1EEF 1 (kh\u1EDFi \u0111\u1EA7u)" }),
-                          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "2", children: "C\u1EEF 2 (khuy\xEAn d\xF9ng trong 24h \u0111\u1EA7u)" }),
-                          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "3", children: "C\u1EEF 3 (sau 24\u201336h)" }),
-                          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "4", children: "C\u1EEF 4+ (\u0111\xE3 \u0111\u1EA1t \u1ED5n \u0111\u1ECBnh)" })
+                          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "1", className: "bg-white dark:bg-slate-900", children: "C\u1EEF 1 (kh\u1EDFi \u0111\u1EA7u)" }),
+                          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "2", className: "bg-white dark:bg-slate-900", children: "C\u1EEF 2 (khuy\xEAn d\xF9ng trong 24h \u0111\u1EA7u)" }),
+                          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "3", className: "bg-white dark:bg-slate-900", children: "C\u1EEF 3 (sau 24\u201336h)" }),
+                          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "4", className: "bg-white dark:bg-slate-900", children: "C\u1EEF 4+ (\u0111\xE3 \u0111\u1EA1t \u1ED5n \u0111\u1ECBnh)" })
                         ]
                       }
                     ),
                     /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.ChevronDown, { className: "w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-3.5 pointer-events-none" })
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[10px] text-slate-500 mt-1 font-medium block", children: "Khuy\u1EBFn c\xE1o ASHP: L\u1EA5y tr\u01B0\u1EDBc c\u1EEF 2 ho\u1EB7c 3" })
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[10px] text-slate-500 dark:text-slate-400 mt-1 font-medium block", children: "Khuy\u1EBFn c\xE1o ASHP: L\u1EA5y tr\u01B0\u1EDBc c\u1EEF 2 ho\u1EB7c 3" })
                 ] })
               ] })
             ] }) : (
               /* 2 MẪU (ĐỈNH & ĐÁY) */
               /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-3", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p-3 bg-teal-50/50 rounded-xl border border-teal-200 space-y-2", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-center justify-between", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "text-xs font-bold text-teal-900 flex items-center gap-1", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.FlaskConical, { className: "w-3.5 h-3.5 text-teal-700" }),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p-3 bg-teal-50/40 dark:bg-teal-950/20 rounded-xl border border-teal-200 dark:border-teal-800/70 space-y-2", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-center justify-between gap-2", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "text-xs font-bold text-teal-900 dark:text-teal-200 flex items-center gap-1", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.FlaskConical, { className: "w-3.5 h-3.5 text-teal-700 dark:text-teal-400 shrink-0" }),
                       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "N\u1ED3ng \u0111\u1ED9 \u0110\u1EC9nh (C_peak)" })
                     ] }),
-                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[10px] text-teal-700 font-medium", children: "1-2h sau khi h\u1EBFt truy\u1EC1n" })
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[10px] text-teal-700 dark:text-teal-400 font-medium", children: "1\u20132h sau truy\u1EC1n" })
                   ] }),
                   /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "relative", children: [
                     /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
@@ -73554,19 +74544,19 @@
                           }
                         },
                         placeholder: "VD: 28.5",
-                        className: "w-full h-9 px-3 text-sm font-bold font-mono bg-white border border-teal-400 rounded-xl outline-none"
+                        className: "w-full h-9 pl-3 pr-12 text-sm font-bold font-mono tabular-nums bg-white dark:bg-[#0b1120] text-slate-900 dark:text-slate-100 border border-teal-400 dark:border-teal-700 rounded-xl outline-none focus:border-teal-600 dark:focus:border-teal-400"
                       }
                     ),
-                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "absolute right-3 top-2.5 text-xs text-slate-400", children: "mg/L" })
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "absolute right-3 top-2.5 text-xs text-slate-400 dark:text-slate-500 pointer-events-none", children: "mg/L" })
                   ] })
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p-3 bg-indigo-50/50 rounded-xl border border-indigo-200 space-y-2", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-center justify-between", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "text-xs font-bold text-indigo-900 flex items-center gap-1", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.Clock, { className: "w-3.5 h-3.5 text-indigo-700" }),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p-3 bg-indigo-50/40 dark:bg-indigo-950/20 rounded-xl border border-indigo-200 dark:border-indigo-800/70 space-y-2", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-center justify-between gap-2", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "text-xs font-bold text-indigo-900 dark:text-indigo-200 flex items-center gap-1", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.Clock, { className: "w-3.5 h-3.5 text-indigo-700 dark:text-indigo-400 shrink-0" }),
                       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "N\u1ED3ng \u0111\u1ED9 \u0110\xE1y (C_trough)" })
                     ] }),
-                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[10px] text-indigo-700 font-medium", children: "\u2264 30p tr\u01B0\u1EDBc c\u1EEF ti\u1EBFp theo" })
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[10px] text-indigo-700 dark:text-indigo-400 font-medium", children: "\u2264 30p tr\u01B0\u1EDBc c\u1EEF sau" })
                   ] }),
                   /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "relative", children: [
                     /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
@@ -73588,10 +74578,10 @@
                           }
                         },
                         placeholder: "VD: 11.5",
-                        className: "w-full h-9 px-3 text-sm font-bold font-mono bg-white border border-indigo-400 rounded-xl outline-none"
+                        className: "w-full h-9 pl-3 pr-12 text-sm font-bold font-mono tabular-nums bg-white dark:bg-[#0b1120] text-slate-900 dark:text-slate-100 border border-indigo-400 dark:border-indigo-700 rounded-xl outline-none focus:border-indigo-600 dark:focus:border-indigo-400"
                       }
                     ),
-                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "absolute right-3 top-2.5 text-xs text-slate-400", children: "mg/L" })
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "absolute right-3 top-2.5 text-xs text-slate-400 dark:text-slate-500 pointer-events-none", children: "mg/L" })
                   ] })
                 ] })
               ] })
@@ -73599,76 +74589,76 @@
           ] })
         )
       ] }),
-      hasResults ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: `p-4 rounded-xl border ${statusStyle.bg} transition-all space-y-3.5`, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-center justify-between text-xs font-bold", children: [
+      hasResults ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: `p-4 rounded-xl border ${statusStyle.bg} transition-colors space-y-3.5`, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex flex-wrap items-center justify-between gap-2 text-xs font-bold", children: [
           /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "flex items-center gap-1.5 uppercase tracking-wide", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "w-4 h-4 rounded-full bg-slate-900 text-white flex items-center justify-center text-[10px]", children: "2" }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "w-5 h-5 rounded-md bg-slate-900 dark:bg-teal-600 text-white flex items-center justify-center text-[10px] font-mono", children: "2" }),
             /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "\u0110\xE1nh gi\xE1 AUC24 & M\u1EE9c \u0111\u1ED9 an to\xE0n" })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: `px-2.5 py-0.5 rounded-full text-xs font-black ${statusStyle.badge}`, children: statusStyle.label })
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: `px-2.5 py-0.5 rounded-md text-[11px] font-bold ${statusStyle.badge}`, children: statusStyle.label })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white/90 p-3.5 rounded-xl border border-slate-200/80", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-[#0e1726] p-3.5 rounded-xl border border-slate-200/90 dark:border-slate-800", children: [
           /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-xs text-slate-500 font-semibold block", children: "AUC24 th\u1EF1c t\u1EBF \u01B0\u1EDBc t\xEDnh:" }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-baseline gap-2 mt-0.5", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-3xl font-black font-mono text-slate-900", children: tdmResult.auc24 }),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-xs font-bold text-slate-600", children: "mg\xB7h/L" }),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "text-xs text-slate-500 ml-1", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-xs text-slate-500 dark:text-slate-400 font-semibold block", children: "AUC24 th\u1EF1c t\u1EBF \u01B0\u1EDBc t\xEDnh:" }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-baseline gap-2 mt-0.5 flex-wrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-3xl font-black font-mono tabular-nums text-slate-900 dark:text-slate-50", children: tdmResult.auc24 }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-xs font-bold text-slate-600 dark:text-slate-300", children: "mg\xB7h/L" }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "text-xs text-slate-500 dark:text-slate-400", children: [
                 "(AUC24/MIC = ",
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { className: "font-mono text-slate-800", children: Math.round(tdmResult.auc24 / Math.max(0.1, mic)) }),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { className: "font-mono tabular-nums text-slate-800 dark:text-slate-100", children: Math.round(tdmResult.auc24 / Math.max(0.1, mic)) }),
                 ")"
               ] })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "text-xs text-slate-700 mt-1 font-medium", children: statusStyle.actionDesc })
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "text-xs text-slate-700 dark:text-slate-300 mt-1 font-medium leading-relaxed", children: statusStyle.actionDesc })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs border-t sm:border-t-0 sm:border-l border-slate-200/80 pt-2 sm:pt-0 sm:pl-3", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs border-t sm:border-t-0 sm:border-l border-slate-200/80 dark:border-slate-800 pt-2.5 sm:pt-0 sm:pl-3.5 shrink-0", children: [
             /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-slate-400 block text-[10px] uppercase font-bold", children: "CL (Thanh th\u1EA3i)" }),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "font-mono font-bold text-slate-800", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-slate-400 dark:text-slate-500 block text-[10px] uppercase font-bold", children: "CL" }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "font-mono tabular-nums font-bold text-slate-800 dark:text-slate-100 whitespace-nowrap", children: [
                 tdmResult.clEstimated || "-",
                 " L/h"
               ] })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-slate-400 block text-[10px] uppercase font-bold", children: "Vd (Ph\xE2n b\u1ED1)" }),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "font-mono font-bold text-slate-800", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-slate-400 dark:text-slate-500 block text-[10px] uppercase font-bold", children: "Vd" }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "font-mono tabular-nums font-bold text-slate-800 dark:text-slate-100 whitespace-nowrap", children: [
                 tdmResult.vdEstimated || "-",
                 " L"
               ] })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-slate-400 block text-[10px] uppercase font-bold", children: "t\xBD (B\xE1n th\u1EA3i)" }),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "font-mono font-bold text-slate-800", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-slate-400 dark:text-slate-500 block text-[10px] uppercase font-bold", children: "t\xBD" }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "font-mono tabular-nums font-bold text-slate-800 dark:text-slate-100 whitespace-nowrap", children: [
                 tdmResult.halfLifeHours || "-",
                 " gi\u1EDD"
               ] })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-slate-400 block text-[10px] uppercase font-bold", children: isContinuous ? "C_ss \u0111o \u0111\u01B0\u1EE3c" : "C_trough d\u1EF1 ki\u1EBFn" }),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: `font-mono font-bold ${(tdmResult.cMinEstimated || 0) >= 20 ? "text-rose-600" : "text-slate-800"}`, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-slate-400 dark:text-slate-500 block text-[10px] uppercase font-bold", children: isContinuous ? "C_ss" : "C_trough" }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: `font-mono tabular-nums font-bold whitespace-nowrap ${(tdmResult.cMinEstimated || 0) >= 20 ? "text-rose-600 dark:text-rose-400" : "text-slate-800 dark:text-slate-100"}`, children: [
                 tdmResult.cMinEstimated || "-",
                 " mg/L"
               ] })
             ] })
           ] })
         ] }),
-        hasToxicity && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p-3.5 rounded-xl bg-rose-100 border border-rose-300 text-rose-950 space-y-1.5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-center gap-2 font-black text-xs text-rose-900", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.ShieldAlert, { className: "w-4 h-4 text-rose-600 shrink-0" }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "C\u1EA2NH B\xC1O NGUY C\u01A0 \u0110\u1ED8C T\xCDNH TH\u1EACN (AKI): N\u1ED2NG \u0110\u1ED8 V\u01AF\u1EE2T NG\u01AF\u1EE0NG AN TO\xC0N!" })
+        hasToxicity && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p-3.5 rounded-xl bg-rose-100/90 dark:bg-rose-950/50 border border-rose-300 dark:border-rose-800 text-rose-950 dark:text-rose-100 space-y-2", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-center gap-2 font-black text-xs text-rose-900 dark:text-rose-200", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.ShieldAlert, { className: "w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "C\u1EA2NH B\xC1O NGUY C\u01A0 \u0110\u1ED8C T\xCDNH TH\u1EACN (AKI): N\u1ED2NG \u0110\u1ED8 V\u01AF\u1EE2T NG\u01AF\u1EE0NG AN TO\xC0N" })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "text-xs text-rose-900 leading-tight", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "text-xs text-rose-900 dark:text-rose-200 leading-relaxed", children: [
             "N\u1ED3ng \u0111\u1ED9 \u0111\xE1y \u0111o \u0111\u01B0\u1EE3c ",
             /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { children: "\u2265 20 mg/L" }),
             " ho\u1EB7c AUC24 ",
             /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { children: "> 600 mg\xB7h/L" }),
             ". C\u1EA7n t\u1EA1m ng\u1EEBng li\u1EC1u v\xE0 \u0111i\u1EC1u ch\u1EC9nh l\u1EA1i ph\xE1c \u0111\u1ED3."
           ] }),
-          tdmResult.holdDoseHours && tdmResult.holdDoseHours > 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p-2 bg-white rounded-lg border border-rose-200 text-xs text-rose-900 font-bold flex items-center gap-1.5", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.Clock, { className: "w-3.5 h-3.5 text-rose-600 shrink-0" }),
+          tdmResult.holdDoseHours && tdmResult.holdDoseHours > 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p-2.5 bg-white dark:bg-[#0b1120] rounded-lg border border-rose-200 dark:border-rose-800/80 text-xs text-rose-900 dark:text-rose-200 font-bold flex items-center gap-2", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.Clock, { className: "w-3.5 h-3.5 text-rose-600 dark:text-rose-400 shrink-0" }),
             /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { children: [
-              "Ch\u1EC9 \u0111\u1ECBnh T\u1EA1m ng\u1EEBng li\u1EC1u (Hold Dose): Ng\u01B0ng trong ",
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "underline font-black text-rose-700", children: [
+              "Ch\u1EC9 \u0111\u1ECBnh t\u1EA1m ng\u1EEBng li\u1EC1u (Hold Dose): Ng\u01B0ng trong ",
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "underline font-black font-mono text-rose-700 dark:text-rose-300", children: [
                 tdmResult.holdDoseHours,
                 " gi\u1EDD"
               ] }),
@@ -73677,31 +74667,31 @@
           ] })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "space-y-3 pt-1", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "flex items-center justify-between text-xs font-bold text-slate-800", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "flex items-center gap-1.5 uppercase tracking-wide", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "w-4 h-4 rounded-full bg-slate-900 text-white flex items-center justify-center text-[10px]", children: "3" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "flex items-center justify-between text-xs font-bold text-slate-800 dark:text-slate-100", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "flex items-center gap-1.5 uppercase tracking-wide", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "w-5 h-5 rounded-md bg-slate-900 dark:bg-teal-600 text-white flex items-center justify-center text-[10px] font-mono", children: "3" }),
             /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "Ph\u01B0\u01A1ng \xE1n ch\u1EC9nh li\u1EC1u t\u1ED1i \u01B0u & K\u1EBF ho\u1EA1ch ti\u1EBFp theo" })
           ] }) }),
-          preferredRegimen && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p-3.5 bg-white rounded-xl border-2 border-emerald-500 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3", children: [
+          preferredRegimen && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p-3.5 bg-white dark:bg-[#0e1726] rounded-xl border-2 border-emerald-500 dark:border-emerald-600 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3", children: [
             /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "space-y-1", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-center gap-2", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "px-2 py-0.5 rounded text-[10px] font-black bg-emerald-100 text-emerald-800 uppercase tracking-wide", children: "Ph\xE1c \u0110\u1ED3 \u0110\u1EC1 Xu\u1EA5t T\u1ED1i \u01AFu" }),
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "text-xs font-bold text-slate-600", children: [
-                  "T\u1ED5ng li\u1EC1u: ",
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-center gap-2 flex-wrap", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 uppercase tracking-wide", children: "Ph\xE1c \u0110\u1ED3 \u0110\u1EC1 Xu\u1EA5t T\u1ED1i \u01AFu" }),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "text-xs font-semibold font-mono tabular-nums text-slate-600 dark:text-slate-300", children: [
+                  "T\u1ED5ng: ",
                   preferredRegimen.dailyDoseMg,
                   " mg/24h"
                 ] })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "text-base font-black text-slate-900", children: isContinuous ? `T\u1ED1c \u0111\u1ED9: ${preferredRegimen.doseMg} mg/gi\u1EDD (T\u1ED5ng: ${preferredRegimen.dailyDoseMg} mg/24h)` : `${preferredRegimen.doseMg} mg m\u1ED7i ${preferredRegimen.intervalHours} gi\u1EDD (q${preferredRegimen.intervalHours}h)` }),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "text-xs text-slate-600", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "text-base font-black font-mono tabular-nums text-slate-900 dark:text-slate-50", children: isContinuous ? `T\u1ED1c \u0111\u1ED9: ${preferredRegimen.doseMg} mg/gi\u1EDD (${preferredRegimen.dailyDoseMg} mg/24h)` : `${preferredRegimen.doseMg} mg m\u1ED7i ${preferredRegimen.intervalHours} gi\u1EDD (q${preferredRegimen.intervalHours}h)` }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "text-xs text-slate-600 dark:text-slate-300 font-mono tabular-nums", children: [
                 "D\u1EF1 ki\u1EBFn AUC24: ",
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("strong", { className: "text-slate-900", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("strong", { className: "text-slate-900 dark:text-slate-100", children: [
                   preferredRegimen.auc24,
                   " mg\xB7h/L"
                 ] }),
-                " \u2022 ",
-                isContinuous ? "N\u1ED3ng \u0111\u1ED9 Css" : "N\u1ED3ng \u0111\u1ED9 \u0111\xE1y",
+                " \xB7 ",
+                isContinuous ? "Css" : "\u0110\xE1y",
                 ": ",
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("strong", { className: "text-slate-900", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("strong", { className: "text-slate-900 dark:text-slate-100", children: [
                   preferredRegimen.cTrough,
                   " mg/L"
                 ] })
@@ -73712,21 +74702,21 @@
               {
                 type: "button",
                 onClick: () => onApplyAdjustment(preferredRegimen.doseMg, preferredRegimen.intervalHours),
-                className: "px-4 py-2 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-xs rounded-xl shadow-xs transition-all flex items-center justify-center gap-1.5 shrink-0 cursor-pointer",
+                className: "px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition-colors flex items-center justify-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap",
                 children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.Check, { className: "w-4 h-4" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.Check, { className: "w-4 h-4 shrink-0" }),
                   /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "\xC1p D\u1EE5ng Ph\xE1c \u0110\u1ED3 N\xE0y" })
                 ]
               }
             )
           ] }),
           tdmResult.adjustedRegimens && tdmResult.adjustedRegimens.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "space-y-1.5", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[11px] font-bold text-slate-700 block", children: "B\u1EA3ng so s\xE1nh c\xE1c ph\u01B0\u01A1ng \xE1n li\u1EC1u kh\u1EA3 thi (Candidate Regimens):" }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-2xs", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("table", { className: "w-full text-left text-xs border-collapse min-w-[560px]", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("thead", { className: "bg-slate-50 text-[10px] text-slate-500 font-bold uppercase tracking-wider border-b border-slate-200", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("tr", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[11px] font-bold text-slate-700 dark:text-slate-200 block", children: "B\u1EA3ng so s\xE1nh c\xE1c ph\u01B0\u01A1ng \xE1n li\u1EC1u kh\u1EA3 thi (Candidate Regimens):" }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0e1726]", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("table", { className: "w-full text-left text-xs border-collapse min-w-[560px]", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("thead", { className: "bg-slate-50 dark:bg-slate-800/90 text-[10px] text-slate-600 dark:text-slate-300 font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-700", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("tr", { children: [
                 /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("th", { className: "py-2.5 px-3", children: [
                   "Ph\xE1c \u0111\u1ED3 (",
-                  isContinuous ? "T\u1ED1c \u0111\u1ED9 mg/h" : "Li\u1EC1u x C\u1EEF",
+                  isContinuous ? "mg/h" : "Li\u1EC1u \xD7 C\u1EEF",
                   ")"
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("th", { className: "py-2.5 px-2.5", children: "T\u1ED5ng 24h" }),
@@ -73735,7 +74725,7 @@
                 /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("th", { className: "py-2.5 px-2.5", children: "\u0110\xE1nh gi\xE1" }),
                 /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("th", { className: "py-2.5 px-3 text-right", children: "Thao t\xE1c" })
               ] }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("tbody", { className: "divide-y divide-slate-100", children: tdmResult.adjustedRegimens.map((opt, idx) => {
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("tbody", { className: "divide-y divide-slate-100 dark:divide-slate-800/80", children: tdmResult.adjustedRegimens.map((opt, idx) => {
                 const isRec = opt.isPreferred ?? opt.isRecommended;
                 const troughVal = opt.cTrough ?? opt.predictedTrough;
                 const aucVal = opt.auc24 ?? opt.predictedAuc24;
@@ -73745,33 +74735,32 @@
                 return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
                   "tr",
                   {
-                    className: `hover:bg-slate-50/80 transition-colors ${isRec ? "bg-emerald-50/50 font-semibold" : ""}`,
+                    className: `hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors ${isRec ? "bg-emerald-50/50 dark:bg-emerald-950/25 font-semibold" : ""}`,
                     children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("td", { className: "py-2.5 px-3 font-mono font-bold text-slate-900", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-center gap-1.5", children: [
-                        isRec && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "w-2 h-2 rounded-full bg-emerald-600 shrink-0" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("td", { className: "py-2.5 px-3 font-mono tabular-nums font-bold text-slate-900 dark:text-slate-100 whitespace-nowrap", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-center gap-1.5", children: [
                         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: isContinuous ? `${opt.doseMg} mg/gi\u1EDD` : `${opt.doseMg} mg q${opt.intervalHours}h` }),
-                        isRec && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[9px] font-bold text-emerald-800 bg-emerald-100 px-1 py-0.2 rounded", children: "\u01AFu ti\xEAn" })
+                        isRec && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[10px] font-bold font-sans text-emerald-800 dark:text-emerald-200 bg-emerald-100 dark:bg-emerald-900/60 px-1.5 py-0.5 rounded", children: "\u01AFu ti\xEAn" })
                       ] }) }),
-                      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("td", { className: "py-2.5 px-2.5 font-mono text-slate-600", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("td", { className: "py-2.5 px-2.5 font-mono tabular-nums text-slate-600 dark:text-slate-300 whitespace-nowrap", children: [
                         opt.dailyDoseMg,
                         " mg"
                       ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("td", { className: `py-2.5 px-2.5 font-mono ${isHighTrough ? "text-rose-600 font-bold" : "text-slate-700"}`, children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("td", { className: `py-2.5 px-2.5 font-mono tabular-nums whitespace-nowrap ${isHighTrough ? "text-rose-600 dark:text-rose-400 font-bold" : "text-slate-700 dark:text-slate-300"}`, children: [
                         troughVal,
                         " mg/L"
                       ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("td", { className: "py-2.5 px-2.5 font-mono font-bold text-slate-900", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("td", { className: "py-2.5 px-2.5 font-mono tabular-nums font-bold text-slate-900 dark:text-slate-100 whitespace-nowrap", children: [
                         aucVal,
                         " ",
-                        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[10px] font-normal text-slate-400", children: "mg\xB7h/L" })
+                        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[10px] font-normal text-slate-400 dark:text-slate-500", children: "mg\xB7h/L" })
                       ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("td", { className: "py-2.5 px-2.5", children: isTarget ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[10px] font-bold text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded", children: "\u0110\u1EA1t \u0111\xEDch" }) : isSub ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[10px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded", children: "D\u01B0\u1EDBi \u0111\xEDch" }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[10px] font-bold text-rose-800 bg-rose-100 px-1.5 py-0.5 rounded", children: "Qu\xE1 li\u1EC1u" }) }),
-                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("td", { className: "py-2.5 px-3 text-right", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("td", { className: "py-2.5 px-2.5 whitespace-nowrap", children: isTarget ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[10px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded", children: "\u0110\u1EA1t \u0111\xEDch" }) : isSub ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[10px] font-bold text-amber-800 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/60 px-1.5 py-0.5 rounded", children: "D\u01B0\u1EDBi \u0111\xEDch" }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[10px] font-bold text-rose-800 dark:text-rose-300 bg-rose-100 dark:bg-rose-950/60 px-1.5 py-0.5 rounded", children: "Qu\xE1 li\u1EC1u" }) }),
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("td", { className: "py-2.5 px-3 text-right whitespace-nowrap", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                         "button",
                         {
                           type: "button",
                           onClick: () => onApplyAdjustment(opt.doseMg, opt.intervalHours),
-                          className: `px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer transition-all active:scale-95 ${isRec ? "bg-emerald-600 text-white hover:bg-emerald-700 shadow-2xs" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`,
+                          className: `px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer transition-colors ${isRec ? "bg-emerald-600 text-white hover:bg-emerald-700" : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700"}`,
                           children: "\xC1p d\u1EE5ng"
                         }
                       ) })
@@ -73782,41 +74771,41 @@
               }) })
             ] }) })
           ] }),
-          tdmResult.monitoringPlan && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p-3 bg-slate-100 rounded-xl border border-slate-200 text-xs text-slate-700 flex items-start gap-2", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.Calendar, { className: "w-4 h-4 text-indigo-600 shrink-0 mt-0.5" }),
+          tdmResult.monitoringPlan && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p-3 bg-white/80 dark:bg-[#0b1120] rounded-xl border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 flex items-start gap-2", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.Calendar, { className: "w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0 mt-0.5" }),
             /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "font-bold text-slate-900", children: "K\u1EBF ho\u1EA1ch theo d\xF5i TDM ti\u1EBFp theo: " }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "font-bold text-slate-900 dark:text-slate-100", children: "K\u1EBF ho\u1EA1ch theo d\xF5i TDM ti\u1EBFp theo: " }),
               /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: tdmResult.monitoringPlan })
             ] })
           ] })
         ] })
       ] }) : (
         /* Empty State */
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p-5 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-2", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "w-8 h-8 rounded-full bg-slate-200 text-slate-500 mx-auto flex items-center justify-center", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.Info, { className: "w-4 h-4" }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "text-xs font-bold text-slate-700", children: "Ch\u01B0a c\xF3 n\u1ED3ng \u0111\u1ED9 vancomycin x\xE9t nghi\u1EC7m" }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "text-[11px] text-slate-500 max-w-md mx-auto", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p-5 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-2", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 mx-auto flex items-center justify-center", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.Info, { className: "w-4 h-4" }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "text-xs font-bold text-slate-700 dark:text-slate-200", children: "Ch\u01B0a c\xF3 n\u1ED3ng \u0111\u1ED9 vancomycin x\xE9t nghi\u1EC7m" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "text-[11px] text-slate-500 dark:text-slate-400 max-w-md mx-auto leading-relaxed", children: [
             "Nh\u1EADp n\u1ED3ng \u0111\u1ED9 \u0111\xE1y C_trough (ho\u1EB7c C_ss n\u1EBFu truy\u1EC1n li\xEAn t\u1EE5c) \u1EDF B\u01B0\u1EDBc 1 \u1EDF tr\xEAn, ho\u1EB7c ch\u1ECDn m\u1ED9t ",
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { children: "K\u1ECBch b\u1EA3n th\u1EED nghi\u1EC7m nhanh" }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { className: "text-slate-700 dark:text-slate-200", children: "K\u1ECBch b\u1EA3n TDM m\u1EABu" }),
             " \u0111\u1EC3 h\u1EC7 th\u1ED1ng t\u1EF1 \u0111\u1ED9ng t\xEDnh to\xE1n AUC24 v\xE0 \u0111\u1EC1 xu\u1EA5t ph\xE1c \u0111\u1ED3 hi\u1EC7u ch\u1EC9nh."
           ] })
         ] })
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-center justify-between border-t border-slate-100 pt-2.5", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 dark:border-slate-800 pt-2.5", children: [
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
           "button",
           {
             type: "button",
             onClick: () => setShowChart(!showChart),
-            className: "text-xs font-bold text-teal-700 hover:text-teal-800 flex items-center gap-1.5 px-2.5 py-1 rounded-lg hover:bg-teal-50 transition-all cursor-pointer",
+            className: "text-xs font-bold text-teal-700 dark:text-teal-400 hover:text-teal-800 dark:hover:text-teal-300 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-teal-50 dark:hover:bg-teal-950/50 transition-colors cursor-pointer",
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.LineChart, { className: "w-3.5 h-3.5" }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.LineChart, { className: "w-3.5 h-3.5 shrink-0" }),
               /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: showChart ? "Thu g\u1ECDn bi\u1EC3u \u0111\u1ED3 d\u01B0\u1EE3c \u0111\u1ED9ng h\u1ECDc" : "Xem bi\u1EC3u \u0111\u1ED3 n\u1ED3ng \u0111\u1ED9 theo th\u1EDDi gian (AUC/MIC)" }),
-              showChart ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.ChevronUp, { className: "w-3 h-3" }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.ChevronDown, { className: "w-3 h-3" })
+              showChart ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.ChevronUp, { className: "w-3.5 h-3.5" }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_lucide_react5.ChevronDown, { className: "w-3.5 h-3.5" })
             ]
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[10px] text-slate-400 font-medium", children: "M\xF4 h\xECnh PK 1-ng\u0103n & 2-ng\u0103n chu\u1EA9n ASHP 2020" })
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[10px] text-slate-400 dark:text-slate-500 font-medium", children: "M\xF4 h\xECnh PK 1-ng\u0103n & 2-ng\u0103n chu\u1EA9n ASHP 2020" })
       ] }),
       showChart && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
         VancomycinPkChart,
@@ -73882,78 +74871,79 @@
         });
       });
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "bg-white rounded-xl border border-slate-200/90 shadow-2xs p-3.5 sm:p-4 transition-all", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-slate-100", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "flex items-center gap-2", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(import_lucide_react6.ShieldAlert, { className: "w-3.5 h-3.5" }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h2", { className: "text-xs sm:text-sm font-bold text-slate-900 tracking-tight", children: "An to\xE0n & Ki\u1EC3m so\xE1t Nguy c\u01A1 AKI" }) })
+    return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "bg-white dark:bg-[#111c2e] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-4 transition-colors", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-100 dark:border-slate-800", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "flex items-center gap-2 min-w-0", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "w-7 h-7 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-100 dark:border-rose-900/60 flex items-center justify-center shrink-0", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(import_lucide_react6.ShieldAlert, { className: "w-3.5 h-3.5" }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h2", { className: "text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 tracking-tight truncate", children: "An to\xE0n & Ki\u1EC3m so\xE1t Nguy c\u01A1 AKI" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "flex items-center gap-1.5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: `px-2 py-0.5 rounded-md text-[10px] font-semibold tracking-tight ${riskFactors.length > 0 ? "bg-amber-50 text-amber-800 border border-amber-200/60" : "bg-emerald-50 text-emerald-700 border border-emerald-200/60"}`, children: riskFactors.length > 0 ? `${riskFactors.length} y\u1EBFu t\u1ED1 nguy c\u01A1` : "Nguy c\u01A1 c\u01A1 b\u1EA3n" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "flex items-center gap-1.5 shrink-0", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: `px-2 py-0.5 rounded-md text-[10px] font-bold tracking-tight whitespace-nowrap ${riskFactors.length > 0 ? "bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/70" : "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/70"}`, children: riskFactors.length > 0 ? `${riskFactors.length} y\u1EBFu t\u1ED1 nguy c\u01A1` : "Nguy c\u01A1 c\u01A1 b\u1EA3n" }),
           /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
             "button",
             {
               type: "button",
               onClick: () => setShowGuidelines(!showGuidelines),
-              className: "p-1 text-slate-400 hover:text-slate-600 rounded hover:bg-slate-100 transition-all",
+              className: "p-1 text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 rounded hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer",
               title: "Xem ti\xEAu chu\u1EA9n KDIGO & Ng\u01B0\u1EE1ng \u0111\u1ED9c t\xEDnh",
+              "aria-label": "M\u1EDF r\u1ED9ng ti\xEAu chu\u1EA9n KDIGO",
               children: showGuidelines ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(import_lucide_react6.ChevronUp, { className: "w-3.5 h-3.5" }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(import_lucide_react6.ChevronDown, { className: "w-3.5 h-3.5" })
             }
           )
         ] })
       ] }),
-      riskFactors.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "space-y-1.5 mb-2", children: riskFactors.map((r, i) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
+      riskFactors.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "space-y-2 mb-2.5", children: riskFactors.map((r, i) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
         "div",
         {
-          className: `p-2 rounded-lg border text-xs flex items-start gap-2 transition-all ${r.highRisk ? "bg-rose-50/50 border-rose-200/70 text-rose-950" : "bg-amber-50/50 border-amber-200/70 text-amber-950"}`,
+          className: `p-2.5 rounded-xl border text-xs flex items-start gap-2 transition-colors ${r.highRisk ? "bg-rose-50/70 dark:bg-rose-950/30 border-rose-200/80 dark:border-rose-900/60 text-rose-950 dark:text-rose-100" : "bg-amber-50/70 dark:bg-amber-950/30 border-amber-200/80 dark:border-amber-900/60 text-amber-950 dark:text-amber-100"}`,
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(import_lucide_react6.AlertTriangle, { className: `w-3.5 h-3.5 shrink-0 mt-0.5 ${r.highRisk ? "text-rose-600" : "text-amber-600"}` }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(import_lucide_react6.AlertTriangle, { className: `w-3.5 h-3.5 shrink-0 mt-0.5 ${r.highRisk ? "text-rose-600 dark:text-rose-400" : "text-amber-600 dark:text-amber-400"}` }),
             /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "min-w-0 flex-1", children: [
               /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "font-semibold text-[11px] block", children: r.title }),
-              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "text-[10px] text-slate-600 leading-tight mt-0.5", children: r.desc })
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "text-[11px] text-slate-600 dark:text-slate-300 leading-snug mt-0.5", children: r.desc })
             ] })
           ]
         },
         i
-      )) }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "p-2 rounded-lg bg-emerald-50/50 border border-emerald-200/60 text-[11px] text-emerald-800 flex items-center gap-2 mb-2", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(import_lucide_react6.CheckCircle2, { className: "w-3.5 h-3.5 text-emerald-600 shrink-0" }),
+      )) }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "p-2.5 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900/60 text-[11px] text-emerald-900 dark:text-emerald-200 flex items-center gap-2 mb-2.5", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(import_lucide_react6.CheckCircle2, { className: "w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" }),
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "Ch\u01B0a ghi nh\u1EADn y\u1EBFu t\u1ED1 \u0111\u1ED9c th\u1EADn ph\u1ED1i h\u1EE3p. Theo d\xF5i SCr \u0111\u1ECBnh k\u1EF3 m\u1ED7i 48h." })
       ] }),
-      showGuidelines ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px] mt-2 pt-2 border-t border-slate-100", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "p-2 bg-slate-50/80 rounded-lg border border-slate-200/60", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("strong", { className: "font-semibold text-slate-800 flex items-center gap-1 mb-0.5", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(import_lucide_react6.Info, { className: "w-3 h-3 text-teal-600" }),
+      showGuidelines ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] mt-2 pt-2.5 border-t border-slate-100 dark:border-slate-800", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "p-2.5 bg-slate-50 dark:bg-[#0b1120] rounded-xl border border-slate-200/70 dark:border-slate-800", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("strong", { className: "font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-1 mb-1", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(import_lucide_react6.Info, { className: "w-3 h-3 text-teal-600 dark:text-teal-400 shrink-0" }),
             " Ti\xEAu chu\u1EA9n AKI (KDIGO):"
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("p", { className: "text-slate-600 leading-tight", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("p", { className: "text-slate-600 dark:text-slate-300 leading-snug", children: [
             "SCr t\u0103ng ",
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("strong", { children: "\u2265 0.3 mg/dL" }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "\u2265 0.3 mg/dL" }),
             " (\u2265 26.5 \xB5mol/L) trong 48h, ho\u1EB7c t\u0103ng ",
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("strong", { children: "\u2265 50%" }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "\u2265 50%" }),
             " so v\u1EDBi n\u1EC1n trong 7 ng\xE0y."
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "p-2 bg-slate-50/80 rounded-lg border border-slate-200/60", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("strong", { className: "font-semibold text-slate-800 flex items-center gap-1 mb-0.5", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(import_lucide_react6.Flame, { className: "w-3 h-3 text-rose-500" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "p-2.5 bg-slate-50 dark:bg-[#0b1120] rounded-xl border border-slate-200/70 dark:border-slate-800", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("strong", { className: "font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-1 mb-1", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(import_lucide_react6.Flame, { className: "w-3 h-3 text-rose-500 dark:text-rose-400 shrink-0" }),
             " Ng\u01B0\u1EE1ng \u0111\u1ED9c t\xEDnh:"
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("p", { className: "text-slate-600 leading-tight", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("p", { className: "text-slate-600 dark:text-slate-300 leading-snug", children: [
             "Nguy c\u01A1 AKI t\u0103ng g\u1EA5p 3\u20134 l\u1EA7n khi ",
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("strong", { children: "AUC24 > 600 \u2013 800 mg\xB7h/L" }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "AUC24 > 600 \u2013 800 mg\xB7h/L" }),
             " ho\u1EB7c n\u1ED3ng \u0111\u1ED9 \u0111\xE1y ",
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("strong", { children: "Trough > 15 \u2013 20 mg/L" }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "Trough > 15 \u2013 20 mg/L" }),
             "."
           ] })
         ] })
-      ] }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "flex items-center justify-between text-[10px] text-slate-400 pt-1", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "Ti\xEAu chu\u1EA9n KDIGO: SCr t\u0103ng \u2265 0.3 mg/dL ho\u1EB7c \u2265 50%" }),
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 pt-1", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "truncate", children: "Ti\xEAu chu\u1EA9n KDIGO: SCr t\u0103ng \u2265 0.3 mg/dL ho\u1EB7c \u2265 50%" }),
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
           "button",
           {
             type: "button",
             onClick: () => setShowGuidelines(true),
-            className: "text-teal-700 font-medium hover:underline",
+            className: "text-teal-700 dark:text-teal-400 font-semibold hover:underline shrink-0 cursor-pointer",
             children: "Chi ti\u1EBFt \u2192"
           }
         )
@@ -75044,29 +76034,30 @@
   }) => {
     const [activeTab, setActiveTab] = (0, import_react6.useState)("camau");
     if (!isOpen) return null;
-    return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/65 backdrop-blur-xs", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "bg-white dark:bg-[#111c2e] rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden transition-colors", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-[#0e1726]", children: [
         /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex items-center gap-2", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_lucide_react7.BookOpen, { className: "w-5 h-5 text-teal-700" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { className: "font-bold text-slate-900 text-sm sm:text-base", children: "T\xE0i li\u1EC7u & H\u01B0\u1EDBng d\u1EABn L\xE2m s\xE0ng Tham chi\u1EBFu" })
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_lucide_react7.BookOpen, { className: "w-5 h-5 text-teal-700 dark:text-teal-400 shrink-0" }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { className: "font-bold text-slate-900 dark:text-slate-100 text-sm sm:text-base", children: "T\xE0i li\u1EC7u & H\u01B0\u1EDBng d\u1EABn L\xE2m s\xE0ng Tham chi\u1EBFu" })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
           "button",
           {
             type: "button",
             onClick: onClose,
-            className: "p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-200 rounded-lg transition-all",
+            "aria-label": "\u0110\xF3ng",
+            className: "p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer",
             children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_lucide_react7.X, { className: "w-5 h-5" })
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex border-b border-slate-200 px-4 bg-white overflow-x-auto text-xs font-semibold", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex border-b border-slate-200 dark:border-slate-800 px-4 bg-white dark:bg-[#111c2e] overflow-x-auto text-xs font-semibold no-scrollbar", children: [
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
           "button",
           {
             type: "button",
             onClick: () => setActiveTab("camau"),
-            className: `py-2.5 px-3 border-b-2 whitespace-nowrap transition-all ${activeTab === "camau" ? "border-teal-600 text-teal-700" : "border-transparent text-slate-500 hover:text-slate-800"}`,
+            className: `py-2.5 px-3 border-b-2 whitespace-nowrap transition-colors cursor-pointer ${activeTab === "camau" ? "border-teal-600 dark:border-teal-400 text-teal-700 dark:text-teal-300" : "border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"}`,
             children: "B\u1EA3ng 2 BV\u0110K C\xE0 Mau"
           }
         ),
@@ -75075,7 +76066,7 @@
           {
             type: "button",
             onClick: () => setActiveTab("ashp"),
-            className: `py-2.5 px-3 border-b-2 whitespace-nowrap transition-all ${activeTab === "ashp" ? "border-teal-600 text-teal-700" : "border-transparent text-slate-500 hover:text-slate-800"}`,
+            className: `py-2.5 px-3 border-b-2 whitespace-nowrap transition-colors cursor-pointer ${activeTab === "ashp" ? "border-teal-600 dark:border-teal-400 text-teal-700 dark:text-teal-300" : "border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"}`,
             children: "\u0110\u1ED3ng thu\u1EADn ASHP/IDSA 2020"
           }
         ),
@@ -75084,7 +76075,7 @@
           {
             type: "button",
             onClick: () => setActiveTab("zhang"),
-            className: `py-2.5 px-3 border-b-2 whitespace-nowrap transition-all ${activeTab === "zhang" ? "border-teal-600 text-teal-700" : "border-transparent text-slate-500 hover:text-slate-800"}`,
+            className: `py-2.5 px-3 border-b-2 whitespace-nowrap transition-colors cursor-pointer ${activeTab === "zhang" ? "border-teal-600 dark:border-teal-400 text-teal-700 dark:text-teal-300" : "border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"}`,
             children: "B\xE9o ph\xEC (Zhang 2024)"
           }
         ),
@@ -75093,134 +76084,134 @@
           {
             type: "button",
             onClick: () => setActiveTab("formulas"),
-            className: `py-2.5 px-3 border-b-2 whitespace-nowrap transition-all ${activeTab === "formulas" ? "border-teal-600 text-teal-700" : "border-transparent text-slate-500 hover:text-slate-800"}`,
+            className: `py-2.5 px-3 border-b-2 whitespace-nowrap transition-colors cursor-pointer ${activeTab === "formulas" ? "border-teal-600 dark:border-teal-400 text-teal-700 dark:text-teal-300" : "border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"}`,
             children: "C\xF4ng th\u1EE9c D\u01B0\u1EE3c \u0111\u1ED9ng h\u1ECDc"
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "p-4 sm:p-5 overflow-y-auto text-xs text-slate-700 space-y-4", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "p-4 sm:p-5 overflow-y-auto text-xs text-slate-700 dark:text-slate-300 space-y-4", children: [
         activeTab === "camau" && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "space-y-3", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "p-3 bg-teal-50/60 border border-teal-200 rounded-xl text-teal-950", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h4", { className: "font-bold text-sm text-teal-900 mb-1", children: "B\u1EA3ng 2: Hi\u1EC7u ch\u1EC9nh li\u1EC1u Vancomycin theo CrCl (BV\u0110K C\xE0 Mau & D\u01B0\u1EE3c th\u01B0 QG 2015)" }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "text-slate-600", children: "\xC1p d\u1EE5ng hi\u1EC7u ch\u1EC9nh t\u1ED5ng li\u1EC1u vancomycin trong 24 gi\u1EDD d\u1EF1a tr\xEAn \u0111\u1ED9 thanh th\u1EA3i creatinin (CrCl) t\xEDnh theo Cockcroft-Gault." })
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "p-3 bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800/70 rounded-xl", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h4", { className: "font-bold text-sm text-teal-900 dark:text-teal-200 mb-1", children: "B\u1EA3ng 2: Hi\u1EC7u ch\u1EC9nh li\u1EC1u Vancomycin theo CrCl (BV\u0110K C\xE0 Mau & D\u01B0\u1EE3c th\u01B0 QG 2015)" }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "text-slate-600 dark:text-slate-300", children: "\xC1p d\u1EE5ng hi\u1EC7u ch\u1EC9nh t\u1ED5ng li\u1EC1u vancomycin trong 24 gi\u1EDD d\u1EF1a tr\xEAn \u0111\u1ED9 thanh th\u1EA3i creatinin (CrCl) t\xEDnh theo Cockcroft-Gault." })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "overflow-x-auto border border-slate-200 rounded-xl shadow-2xs", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("table", { className: "w-full text-center border-collapse", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("tr", { className: "bg-slate-100 text-slate-800 font-semibold border-b border-slate-200", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("th", { className: "py-2 px-3 text-left", children: "\u0110\u1ED9 thanh th\u1EA3i Creatinin (CrCl, mL/ph\xFAt)" }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("th", { className: "py-2 px-3", children: "Li\u1EC1u Vancomycin khuy\u1EBFn c\xE1o (mg/24h)" }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("th", { className: "py-2 px-3 text-right", children: "C\xE1ch ph\xE2n li\u1EC1u th\u1EF1c h\xE0nh" })
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("table", { className: "w-full text-center border-collapse", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("tr", { className: "bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 font-semibold border-b border-slate-200 dark:border-slate-700", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("th", { className: "py-2.5 px-3 text-left", children: "\u0110\u1ED9 thanh th\u1EA3i Creatinin (CrCl, mL/ph\xFAt)" }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("th", { className: "py-2.5 px-3", children: "Li\u1EC1u khuy\u1EBFn c\xE1o (mg/24h)" }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("th", { className: "py-2.5 px-3 text-right", children: "C\xE1ch ph\xE2n li\u1EC1u th\u1EF1c h\xE0nh" })
             ] }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("tbody", { className: "divide-y divide-slate-100 font-mono", children: CA_MAU_TABLE_2.map((item) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("tr", { className: "hover:bg-slate-50", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("td", { className: "py-2 px-3 text-left font-bold text-slate-900", children: item.crcl }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("td", { className: "py-2 px-3 text-teal-700 font-bold", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("tbody", { className: "divide-y divide-slate-100 dark:divide-slate-800 font-mono tabular-nums", children: CA_MAU_TABLE_2.map((item) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("tr", { className: "hover:bg-slate-50 dark:hover:bg-slate-800/40", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("td", { className: "py-2 px-3 text-left font-bold text-slate-900 dark:text-slate-100", children: item.crcl }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("td", { className: "py-2 px-3 text-teal-700 dark:text-teal-400 font-bold", children: [
                 item.dailyDoseMg,
                 " mg"
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("td", { className: "py-2 px-3 text-right text-slate-600 font-sans", children: item.crcl >= 70 ? "Chia m\u1ED7i 12h" : item.crcl >= 40 ? "D\xF9ng 1 l\u1EA7n/24h" : "M\u1ED7i 36 - 48h ho\u1EB7c theo TDM" })
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("td", { className: "py-2 px-3 text-right text-slate-600 dark:text-slate-300 font-sans", children: item.crcl >= 70 ? "Chia m\u1ED7i 12h" : item.crcl >= 40 ? "D\xF9ng 1 l\u1EA7n/24h" : "M\u1ED7i 36 \u2013 48h ho\u1EB7c theo TDM" })
             ] }, item.crcl)) })
           ] }) })
         ] }),
         activeTab === "ashp" && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "space-y-3 leading-relaxed", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "p-3 bg-slate-50 border border-slate-200 rounded-xl", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h4", { className: "font-bold text-slate-900 text-sm mb-1", children: "Khuy\u1EBFn c\xE1o ch\xEDnh ASHP/IDSA/PIDS/SIDP 2020" }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "text-slate-600", children: "H\u01B0\u1EDBng d\u1EABn \u0111\u1ED3ng thu\u1EADn \u0111i\u1EC1u tr\u1ECB v\xE0 gi\xE1m s\xE1t n\u1ED3ng \u0111\u1ED9 Vancomycin cho nhi\u1EC5m khu\u1EA9n n\u1EB7ng do MRSA." })
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "p-3 bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 rounded-xl", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h4", { className: "font-bold text-slate-900 dark:text-slate-100 text-sm mb-1", children: "Khuy\u1EBFn c\xE1o ch\xEDnh ASHP/IDSA/PIDS/SIDP 2020" }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "text-slate-600 dark:text-slate-400", children: "H\u01B0\u1EDBng d\u1EABn \u0111\u1ED3ng thu\u1EADn \u0111i\u1EC1u tr\u1ECB v\xE0 gi\xE1m s\xE1t n\u1ED3ng \u0111\u1ED9 Vancomycin cho nhi\u1EC5m khu\u1EA9n n\u1EB7ng do MRSA." })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-3", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "p-3 bg-white border border-slate-200 rounded-xl", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h5", { className: "font-bold text-teal-800 mb-1", children: "1. M\u1EE5c ti\xEAu PK/PD" }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "p-3 bg-white dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 rounded-xl", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h5", { className: "font-bold text-teal-800 dark:text-teal-300 mb-1", children: "1. M\u1EE5c ti\xEAu PK/PD" }),
               /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("p", { children: [
                 "M\u1EE5c ti\xEAu: ",
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: "AUC24/MIC = 400 - 600 mg\xB7h/L" }),
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "AUC24/MIC = 400 \u2013 600 mg\xB7h/L" }),
                 " (gi\u1EA3 \u0111\u1ECBnh MIC = 1 mg/L). ",
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: "KH\xD4NG" }),
-                " c\xF2n khuy\u1EBFn c\xE1o duy tr\xEC n\u1ED3ng \u0111\u1ED9 \u0111\xE1y 15 - 20 mg/L v\xEC kh\xF4ng ph\u1EA3n \xE1nh \u0111\xFAng AUC v\xE0 l\xE0m t\u0103ng t\u1EF7 l\u1EC7 t\u1ED5n th\u01B0\u01A1ng th\u1EADn c\u1EA5p AKI."
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "KH\xD4NG" }),
+                " c\xF2n khuy\u1EBFn c\xE1o duy tr\xEC n\u1ED3ng \u0111\u1ED9 \u0111\xE1y 15 \u2013 20 mg/L v\xEC kh\xF4ng ph\u1EA3n \xE1nh \u0111\xFAng AUC v\xE0 l\xE0m t\u0103ng t\u1EF7 l\u1EC7 t\u1ED5n th\u01B0\u01A1ng th\u1EADn c\u1EA5p AKI."
               ] })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "p-3 bg-white border border-slate-200 rounded-xl", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h5", { className: "font-bold text-teal-800 mb-1", children: "2. Li\u1EC1u n\u1EA1p (Loading Dose)" }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "p-3 bg-white dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 rounded-xl", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h5", { className: "font-bold text-teal-800 dark:text-teal-300 mb-1", children: "2. Li\u1EC1u n\u1EA1p (Loading Dose)" }),
               /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("p", { children: [
                 "Ng\u01B0\u1EDDi b\u1EC7nh n\u1EB7ng, ICU: Li\u1EC1u n\u1EA1p ",
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: "20 - 35 mg/kg" }),
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "20 \u2013 35 mg/kg" }),
                 " (t\u1ED1i \u0111a 3000 mg). \u1EDE b\u1EC7nh nh\xE2n b\xE9o ph\xEC: ",
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: "20 - 25 mg/kg" }),
-                " (t\u1ED1i \u0111a 3000 mg). Th\u1EDDi gian truy\u1EC1n t\u1ED1i thi\u1EC3u 2 - 3 gi\u1EDD."
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "20 \u2013 25 mg/kg" }),
+                " (t\u1ED1i \u0111a 3000 mg). Th\u1EDDi gian truy\u1EC1n t\u1ED1i thi\u1EC3u 2 \u2013 3 gi\u1EDD."
               ] })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "p-3 bg-white border border-slate-200 rounded-xl", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h5", { className: "font-bold text-teal-800 mb-1", children: "3. Th\u1EA9m ph\xE2n m\xE1u (IHD)" }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "p-3 bg-white dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 rounded-xl", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h5", { className: "font-bold text-teal-800 dark:text-teal-300 mb-1", children: "3. Th\u1EA9m ph\xE2n m\xE1u (IHD)" }),
               /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("p", { children: [
                 "M\xE0ng l\u1ECDc th\xF4ng l\u01B0\u1EE3ng cao: Li\u1EC1u n\u1EA1p ",
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: "25 mg/kg" }),
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "25 mg/kg" }),
                 ", li\u1EC1u duy tr\xEC ",
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: "10 mg/kg" }),
-                " sau m\u1ED7i bu\u1ED5i l\u1ECDc (ho\u1EB7c 10-15 mg/kg trong l\xFAc l\u1ECDc). N\u1ED3ng \u0111\u1ED9 tr\u01B0\u1EDBc l\u1ECDc (predialysis) m\u1EE5c ti\xEAu: ",
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: "15 - 20 mg/L" }),
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "10 mg/kg" }),
+                " sau m\u1ED7i bu\u1ED5i l\u1ECDc (ho\u1EB7c 10\u201315 mg/kg trong l\xFAc l\u1ECDc). N\u1ED3ng \u0111\u1ED9 tr\u01B0\u1EDBc l\u1ECDc m\u1EE5c ti\xEAu: ",
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "15 \u2013 20 mg/L" }),
                 "."
               ] })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "p-3 bg-white border border-slate-200 rounded-xl", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h5", { className: "font-bold text-teal-800 mb-1", children: "4. L\u1ECDc m\xE1u li\xEAn t\u1EE5c (CRRT)" }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "p-3 bg-white dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 rounded-xl", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h5", { className: "font-bold text-teal-800 dark:text-teal-300 mb-1", children: "4. L\u1ECDc m\xE1u li\xEAn t\u1EE5c (CRRT)" }),
               /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("p", { children: [
                 "Li\u1EC1u n\u1EA1p ",
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: "20 - 25 mg/kg" }),
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "20 \u2013 25 mg/kg" }),
                 ". Li\u1EC1u duy tr\xEC ",
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: "7.5 - 10 mg/kg m\u1ED7i 12 gi\u1EDD" }),
-                " (v\u1EDBi li\u1EC1u d\u1ECBch 20-25 mL/kg/h) ho\u1EB7c truy\u1EC1n li\xEAn t\u1EE5c \u0111\u1EC3 \u0111\u1EA1t Css 20 - 25 mg/L."
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "7.5 \u2013 10 mg/kg m\u1ED7i 12 gi\u1EDD" }),
+                " (v\u1EDBi li\u1EC1u d\u1ECBch 20\u201325 mL/kg/h) ho\u1EB7c truy\u1EC1n li\xEAn t\u1EE5c \u0111\u1EC3 \u0111\u1EA1t Css 20 \u2013 25 mg/L."
               ] })
             ] })
           ] })
         ] }),
         activeTab === "zhang" && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "space-y-3", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "p-3 bg-amber-50/70 border border-amber-200 rounded-xl text-amber-950", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h4", { className: "font-bold text-amber-900 text-sm mb-1", children: "M\xF4 h\xECnh Zhang et al. (Clin Pharmacokinet 2024) cho B\u1EC7nh nh\xE2n Th\u1EEBa c\xE2n & B\xE9o ph\xEC" }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "text-slate-600", children: "D\u1EEF li\u1EC7u t\u1EEB 230 b\u1EC7nh nh\xE2n th\u1EEBa c\xE2n/b\xE9o ph\xEC (BMI \u2265 25) t\u1EA1i khoa th\u01B0\u1EDDng v\xE0 ICU, h\u01B0\u1EDBng t\u1EDBi \u0111\xEDch AUC 400 - 600 mg\xB7h/L." })
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "p-3 bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 rounded-xl", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h4", { className: "font-bold text-amber-900 dark:text-amber-200 text-sm mb-1", children: "M\xF4 h\xECnh Zhang et al. (Clin Pharmacokinet 2024) cho B\u1EC7nh nh\xE2n Th\u1EEBa c\xE2n & B\xE9o ph\xEC" }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "text-slate-600 dark:text-slate-300", children: "D\u1EEF li\u1EC7u t\u1EEB 230 b\u1EC7nh nh\xE2n th\u1EEBa c\xE2n/b\xE9o ph\xEC (BMI \u2265 25) t\u1EA1i khoa th\u01B0\u1EDDng v\xE0 ICU, h\u01B0\u1EDBng t\u1EDBi \u0111\xEDch AUC 400 \u2013 600 mg\xB7h/L." })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "space-y-2 text-slate-700", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "space-y-2 text-slate-700 dark:text-slate-300 leading-relaxed", children: [
             /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("p", { children: [
               "\u2022 ",
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: "Chi\u1EBFn l\u01B0\u1EE3c 2 li\u1EC1u n\u1EA1p:" }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "Chi\u1EBFn l\u01B0\u1EE3c 2 li\u1EC1u n\u1EA1p:" }),
               " Nghi\xEAn c\u1EE9u khuy\u1EBFn ngh\u1ECB c\u1EA7n 2 li\u1EC1u n\u1EA1p trong 48h \u0111\u1EA7u (cho c\u1EA3 truy\u1EC1n ng\u1EAFt qu\xE3ng l\u1EABn li\xEAn t\u1EE5c) \u0111\u1EC3 \u0111\u1EA1t \u0111\xEDch AUC s\u1EDBm t\u1EEB ng\xE0y 1."
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("p", { children: [
               "\u2022 ",
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: "Truy\u1EC1n li\xEAn t\u1EE5c:" }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "Truy\u1EC1n li\xEAn t\u1EE5c:" }),
               " Ng\xE0y 1 li\u1EC1u n\u1EA1p 1500 mg/2h; Ng\xE0y 2 b\u1ED5 sung 750 mg/2h tr\u01B0\u1EDBc khi ti\u1EBFp t\u1EE5c truy\u1EC1n duy tr\xEC."
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("p", { children: [
               "\u2022 ",
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: "Hi\u1EC7u ch\u1EC9nh ICU:" }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "Hi\u1EC7u ch\u1EC9nh ICU:" }),
               " \u0110\u1ED9 thanh th\u1EA3i Vancomycin \u1EDF b\u1EC7nh nh\xE2n ICU gi\u1EA3m trung b\xECnh 15.5% so v\u1EDBi khoa th\u01B0\u1EDDng (do bi\u1EBFn \u0111\u1ED9ng huy\u1EBFt \u0111\u1ED9ng v\xE0 suy gi\u1EA3m vi tu\u1EA7n ho\xE0n th\u1EADn)."
             ] })
           ] })
         ] }),
         activeTab === "formulas" && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "space-y-3 font-mono", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "p-3 bg-slate-50 border border-slate-200 rounded-xl font-sans", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h4", { className: "font-bold text-slate-900 text-sm mb-1", children: "C\xE1c c\xF4ng th\u1EE9c t\xEDnh to\xE1n l\xE2m s\xE0ng chu\u1EA9n" }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "p-3 bg-white border border-slate-200 rounded-xl space-y-2 text-slate-800", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: "1. Cockcroft-Gault CrCl (mL/ph\xFAt):" }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("p", { className: "bg-slate-100 p-2 rounded text-[11px]", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "p-3 bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 rounded-xl font-sans", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h4", { className: "font-bold text-slate-900 dark:text-slate-100 text-sm", children: "C\xE1c c\xF4ng th\u1EE9c t\xEDnh to\xE1n l\xE2m s\xE0ng chu\u1EA9n" }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "p-3.5 bg-white dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 rounded-xl space-y-2.5 text-slate-800 dark:text-slate-200", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "font-sans", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "1. Cockcroft-Gault CrCl (mL/ph\xFAt):" }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("p", { className: "bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2.5 rounded-lg text-[11px] leading-relaxed", children: [
               "CrCl = [(140 - Tu\u1ED5i) \xD7 C\xE2n n\u1EB7ng (kg)] / [72 \xD7 SCr (mg/dL)] \xD7 (0.85 n\u1EBFu N\u1EEF)",
               /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("br", {}),
               "Ho\u1EB7c: [(140 - Tu\u1ED5i) \xD7 C\xE2n n\u1EB7ng (kg)] / [0.815 \xD7 SCr (\xB5mol/L)] \xD7 (0.85 n\u1EBFu N\u1EEF)"
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "pt-2", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: "2. D\u01B0\u1EE3c \u0111\u1ED9ng h\u1ECDc 2 \u0111i\u1EC3m (Pai & Rodvold 2014):" }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("p", { className: "bg-slate-100 p-2 rounded text-[11px]", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "pt-1 font-sans", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "2. D\u01B0\u1EE3c \u0111\u1ED9ng h\u1ECDc 2 \u0111i\u1EC3m (Pai & Rodvold 2014):" }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("p", { className: "bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2.5 rounded-lg text-[11px] leading-relaxed", children: [
               "k_el = [ln(C_peak) - ln(C_trough)] / \u0394t",
               /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("br", {}),
               "t\xBD = 0.693 / k_el",
               /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("br", {}),
               "AUC24 = [AUC_infusion + AUC_elimination] \xD7 (24 / \u03C4)"
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "pt-2", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: "3. T\u1ED1c \u0111\u1ED9 truy\u1EC1n an to\xE0n:" }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "bg-slate-100 p-2 rounded text-[11px]", children: "T\u1ED1c \u0111\u1ED9 t\u1ED1i \u0111a \u2264 10 - 15 mg/ph\xFAt (\u2265 60 ph\xFAt cho m\u1ED7i 1000 mg) \u0111\u1EC3 ph\xF2ng h\u1ED9i ch\u1EE9ng Red Man." })
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "pt-1 font-sans", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "3. T\u1ED1c \u0111\u1ED9 truy\u1EC1n an to\xE0n:" }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2.5 rounded-lg text-[11px] leading-relaxed", children: "T\u1ED1c \u0111\u1ED9 t\u1ED1i \u0111a \u2264 10 \u2013 15 mg/ph\xFAt (\u2265 60 ph\xFAt cho m\u1ED7i 1000 mg) \u0111\u1EC3 ph\xF2ng h\u1ED9i ch\u1EE9ng Red Man." })
           ] })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "px-5 py-3 border-t border-slate-200 bg-slate-50 flex justify-end", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "px-5 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0e1726] flex justify-end", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
         "button",
         {
           type: "button",
           onClick: onClose,
-          className: "px-4 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-xl transition-all",
+          className: "px-4 py-2 text-xs font-semibold text-white bg-slate-900 dark:bg-teal-600 hover:bg-slate-800 dark:hover:bg-teal-700 rounded-xl transition-colors cursor-pointer",
           children: "\u0110\xF3ng"
         }
       ) })
@@ -75246,22 +76237,22 @@
       hour: "2-digit",
       minute: "2-digit"
     });
-    return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex justify-center p-2 sm:p-4 print:p-0 print:bg-white print:static print:inset-auto", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "bg-white w-full max-w-4xl rounded-2xl shadow-2xl border border-slate-200 print:border-none print:shadow-none print:max-w-none flex flex-col my-auto", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "px-5 py-3 border-b border-slate-200 bg-slate-50 rounded-t-2xl flex items-center justify-between print:hidden", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "flex items-center gap-2", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(import_lucide_react8.Printer, { className: "w-5 h-5 text-teal-600" }),
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "font-bold text-slate-800 text-sm", children: "Xem tr\u01B0\u1EDBc Phi\u1EBFu Khuy\u1EBFn c\xE1o D\u01B0\u1EE3c l\xE2m s\xE0ng (A4)" })
+    return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "fixed inset-0 z-50 overflow-y-auto bg-slate-900/70 backdrop-blur-xs flex justify-center p-2 sm:p-4 print:p-0 print:bg-white print:static print:inset-auto", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "bg-white w-full max-w-4xl rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 print:border-none print:shadow-none print:max-w-none flex flex-col my-auto overflow-hidden", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#111c2e] flex items-center justify-between gap-2 print:hidden", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "flex items-center gap-2 min-w-0", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(import_lucide_react8.Printer, { className: "w-5 h-5 text-teal-600 dark:text-teal-400 shrink-0" }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "font-bold text-slate-800 dark:text-slate-100 text-sm truncate", children: "Xem tr\u01B0\u1EDBc Phi\u1EBFu Khuy\u1EBFn c\xE1o D\u01B0\u1EE3c l\xE2m s\xE0ng (A4)" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "flex items-center gap-2", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "flex items-center gap-2 shrink-0", children: [
           /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(
             "button",
             {
               type: "button",
               onClick: onExportPdf,
-              className: "px-3 py-1.5 text-xs font-semibold text-teal-700 bg-teal-50 hover:bg-teal-100 rounded-lg border border-teal-200 flex items-center gap-1.5",
+              className: "px-3 py-1.5 text-xs font-semibold text-teal-700 dark:text-teal-200 bg-teal-50 dark:bg-teal-950/60 hover:bg-teal-100 dark:hover:bg-teal-900/70 rounded-lg border border-teal-200 dark:border-teal-800 flex items-center gap-1.5 cursor-pointer whitespace-nowrap",
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(import_lucide_react8.Download, { className: "w-4 h-4" }),
-                "T\u1EA3i file PDF"
+                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(import_lucide_react8.Download, { className: "w-4 h-4 shrink-0" }),
+                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: "T\u1EA3i file PDF" })
               ]
             }
           ),
@@ -75270,10 +76261,10 @@
             {
               type: "button",
               onClick: () => window.print(),
-              className: "px-3 py-1.5 text-xs font-semibold text-white bg-teal-600 hover:bg-teal-700 rounded-lg flex items-center gap-1.5",
+              className: "px-3 py-1.5 text-xs font-semibold text-white bg-teal-600 hover:bg-teal-700 rounded-lg flex items-center gap-1.5 cursor-pointer whitespace-nowrap",
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(import_lucide_react8.Printer, { className: "w-4 h-4" }),
-                "In tr\u1EF1c ti\u1EBFp"
+                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(import_lucide_react8.Printer, { className: "w-4 h-4 shrink-0" }),
+                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: "In tr\u1EF1c ti\u1EBFp" })
               ]
             }
           ),
@@ -75282,13 +76273,14 @@
             {
               type: "button",
               onClick: onClose,
-              className: "p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-200",
+              "aria-label": "\u0110\xF3ng",
+              className: "p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-100 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer",
               children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(import_lucide_react8.X, { className: "w-5 h-5" })
             }
           )
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "p-6 sm:p-8 text-slate-900 font-sans text-xs space-y-4 print:p-0", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "p-6 sm:p-8 bg-white text-slate-900 font-sans text-xs space-y-4 print:p-0", children: [
         /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "border-b-2 border-slate-900 pb-3 flex justify-between items-start", children: [
           /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { children: [
             /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h1", { className: "text-base font-bold uppercase tracking-tight text-slate-900", children: "PHI\u1EBEU H\u1ED6 TR\u1EE2 QUY\u1EBET \u0110\u1ECANH LI\u1EC0U VANCOMYCIN (CDSS)" }),
@@ -75386,7 +76378,7 @@
               /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("strong", { children: patient.indication === "severe_mrsa" ? "Nhi\u1EC5m khu\u1EA9n n\u1EB7ng do MRSA" : "Nhi\u1EC5m khu\u1EA9n kh\xE1c" })
             ] }),
             patient.concomitantNephrotoxins.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("p", { className: "col-span-3 text-red-700 font-semibold", children: [
-              "\u26A0\uFE0F Thu\u1ED1c \u0111\u1ED9c th\u1EADn d\xF9ng k\xE8m: ",
+              "C\u1EA3nh b\xE1o thu\u1ED1c \u0111\u1ED9c th\u1EADn d\xF9ng k\xE8m: ",
               patient.concomitantNephrotoxins.join(", ")
             ] })
           ] })
@@ -75573,13 +76565,13 @@
   }) => {
     const [activeSection, setActiveSection] = (0, import_react7.useState)("flow");
     if (!isOpen) return null;
-    return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-linear-to-r from-teal-50 to-cyan-50", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "flex items-center gap-2.5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "w-9 h-9 rounded-xl bg-teal-600 text-white flex items-center justify-center shadow-xs", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_lucide_react9.GraduationCap, { className: "w-5 h-5" }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { className: "font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2", children: "H\u01B0\u1EDBng d\u1EABn Qu\u1EA3n l\xFD Li\u1EC1u Vancomycin cho B\xE1c s\u0129 m\u1EDBi" }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "text-[11px] text-slate-500", children: "T\u1ED5ng h\u1EE3p ki\u1EBFn th\u1EE9c c\u1ED1t l\xF5i d\u1EF1a tr\xEAn ASHP/IDSA 2020, BV\u0110K C\xE0 Mau & Zhang 2024" })
+    return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/65 backdrop-blur-xs", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "bg-white dark:bg-[#111c2e] rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden transition-colors", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-teal-50/70 dark:bg-[#0e1726]", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "flex items-center gap-2.5 min-w-0", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "w-9 h-9 rounded-xl bg-teal-600 text-white flex items-center justify-center shrink-0", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_lucide_react9.GraduationCap, { className: "w-5 h-5" }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "min-w-0", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { className: "font-bold text-slate-900 dark:text-slate-100 text-sm sm:text-base truncate", children: "H\u01B0\u1EDBng d\u1EABn Qu\u1EA3n l\xFD Li\u1EC1u Vancomycin cho B\xE1c s\u0129 m\u1EDBi" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "text-[11px] text-slate-600 dark:text-slate-400 truncate", children: "T\u1ED5ng h\u1EE3p ki\u1EBFn th\u1EE9c c\u1ED1t l\xF5i d\u1EF1a tr\xEAn ASHP/IDSA 2020, BV\u0110K C\xE0 Mau & Zhang 2024" })
           ] })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
@@ -75587,19 +76579,20 @@
           {
             type: "button",
             onClick: onClose,
-            className: "p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-200/80 rounded-lg transition-all",
+            className: "p-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-200/80 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer shrink-0",
             title: "\u0110\xF3ng",
+            "aria-label": "\u0110\xF3ng",
             children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_lucide_react9.X, { className: "w-5 h-5" })
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "flex border-b border-slate-200 px-4 bg-white overflow-x-auto text-xs font-semibold no-scrollbar", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "flex border-b border-slate-200 dark:border-slate-800 px-4 bg-white dark:bg-[#111c2e] overflow-x-auto text-xs font-semibold no-scrollbar", children: [
         /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
           "button",
           {
             type: "button",
             onClick: () => setActiveSection("flow"),
-            className: `py-2.5 px-3 border-b-2 whitespace-nowrap transition-all flex items-center gap-1.5 ${activeSection === "flow" ? "border-teal-600 text-teal-700" : "border-transparent text-slate-500 hover:text-slate-800"}`,
+            className: `py-2.5 px-3 border-b-2 whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer ${activeSection === "flow" ? "border-teal-600 dark:border-teal-400 text-teal-700 dark:text-teal-300" : "border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"}`,
             children: [
               /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_lucide_react9.CheckCircle2, { className: "w-3.5 h-3.5" }),
               "Quy tr\xECnh 5 B\u01B0\u1EDBc"
@@ -75611,7 +76604,7 @@
           {
             type: "button",
             onClick: () => setActiveSection("dosing"),
-            className: `py-2.5 px-3 border-b-2 whitespace-nowrap transition-all flex items-center gap-1.5 ${activeSection === "dosing" ? "border-teal-600 text-teal-700" : "border-transparent text-slate-500 hover:text-slate-800"}`,
+            className: `py-2.5 px-3 border-b-2 whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer ${activeSection === "dosing" ? "border-teal-600 dark:border-teal-400 text-teal-700 dark:text-teal-300" : "border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"}`,
             children: [
               /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_lucide_react9.Pill, { className: "w-3.5 h-3.5" }),
               "Li\u1EC1u n\u1EA1p & Duy tr\xEC"
@@ -75623,7 +76616,7 @@
           {
             type: "button",
             onClick: () => setActiveSection("tdm"),
-            className: `py-2.5 px-3 border-b-2 whitespace-nowrap transition-all flex items-center gap-1.5 ${activeSection === "tdm" ? "border-teal-600 text-teal-700" : "border-transparent text-slate-500 hover:text-slate-800"}`,
+            className: `py-2.5 px-3 border-b-2 whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer ${activeSection === "tdm" ? "border-teal-600 dark:border-teal-400 text-teal-700 dark:text-teal-300" : "border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"}`,
             children: [
               /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_lucide_react9.Clock, { className: "w-3.5 h-3.5" }),
               "Nguy\xEAn t\u1EAFc V\xE0ng TDM"
@@ -75635,7 +76628,7 @@
           {
             type: "button",
             onClick: () => setActiveSection("infusion"),
-            className: `py-2.5 px-3 border-b-2 whitespace-nowrap transition-all flex items-center gap-1.5 ${activeSection === "infusion" ? "border-teal-600 text-teal-700" : "border-transparent text-slate-500 hover:text-slate-800"}`,
+            className: `py-2.5 px-3 border-b-2 whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer ${activeSection === "infusion" ? "border-teal-600 dark:border-teal-400 text-teal-700 dark:text-teal-300" : "border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"}`,
             children: [
               /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_lucide_react9.Droplet, { className: "w-3.5 h-3.5" }),
               "An to\xE0n & Pha truy\u1EC1n"
@@ -75647,7 +76640,7 @@
           {
             type: "button",
             onClick: () => setActiveSection("aki"),
-            className: `py-2.5 px-3 border-b-2 whitespace-nowrap transition-all flex items-center gap-1.5 ${activeSection === "aki" ? "border-teal-600 text-teal-700" : "border-transparent text-slate-500 hover:text-slate-800"}`,
+            className: `py-2.5 px-3 border-b-2 whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer ${activeSection === "aki" ? "border-teal-600 dark:border-teal-400 text-teal-700 dark:text-teal-300" : "border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"}`,
             children: [
               /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_lucide_react9.ShieldAlert, { className: "w-3.5 h-3.5" }),
               "\u0110\u1ED9c t\xEDnh Th\u1EADn & AKI"
@@ -75655,191 +76648,171 @@
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-4 sm:p-6 overflow-y-auto text-xs text-slate-700 space-y-4", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-4 sm:p-6 overflow-y-auto text-xs text-slate-700 dark:text-slate-300 space-y-4", children: [
         activeSection === "flow" && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "space-y-3", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-3 bg-teal-50 border border-teal-200 rounded-xl", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h4", { className: "font-bold text-sm text-teal-900 mb-0.5", children: "Quy tr\xECnh 5 b\u01B0\u1EDBc th\u1EF1c h\xE0nh l\xE2m s\xE0ng cho B\xE1c s\u0129 \u0111i\u1EC1u tr\u1ECB" }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "text-slate-600", children: "Th\u1EF1c hi\u1EC7n tu\u1EA7n t\u1EF1 \u0111\u1EC3 b\u1EA3o \u0111\u1EA3m t\u1ED1i \u01B0u h\xF3a di\u1EC7t khu\u1EA9n v\xE0 gi\u1EA3m thi\u1EC3u t\u1ED1i \u0111a \u0111\u1ED9c t\xEDnh th\u1EADn." })
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-3 bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800/70 rounded-xl", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h4", { className: "font-bold text-sm text-teal-900 dark:text-teal-200 mb-0.5", children: "Quy tr\xECnh 5 b\u01B0\u1EDBc th\u1EF1c h\xE0nh l\xE2m s\xE0ng cho B\xE1c s\u0129 \u0111i\u1EC1u tr\u1ECB" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "text-slate-600 dark:text-slate-300", children: "Th\u1EF1c hi\u1EC7n tu\u1EA7n t\u1EF1 \u0111\u1EC3 b\u1EA3o \u0111\u1EA3m t\u1ED1i \u01B0u h\xF3a di\u1EC7t khu\u1EA9n v\xE0 gi\u1EA3m thi\u1EC3u t\u1ED1i \u0111a \u0111\u1ED9c t\xEDnh th\u1EADn." })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "grid grid-cols-1 md:grid-cols-5 gap-2.5", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-3 rounded-xl border border-slate-200 bg-white space-y-1.5", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "w-6 h-6 rounded-full bg-teal-600 text-white font-bold text-xs flex items-center justify-center", children: "1" }),
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "block text-slate-900 font-semibold text-xs", children: "\u0110\xFAng Ch\u1EC9 \u0110\u1ECBnh" }),
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "text-[11px] text-slate-600 leading-relaxed", children: "Nhi\u1EC5m khu\u1EA9n n\u1EB7ng nghi ng\u1EDD/x\xE1c \u0111\u1ECBnh do MRSA (vi\xEAm ph\u1ED5i, nhi\u1EC5m khu\u1EA9n huy\u1EBFt, vi\xEAm n\u1ED9i t\xE2m m\u1EA1c, vi\xEAm x\u01B0\u01A1ng t\u1EE7y, vi\xEAm m\xE0ng n\xE3o). Kh\xF4ng d\xF9ng th\u01B0\u1EDDng quy cho MSSA hay d\u1EF1 ph\xF2ng ngo\u1EA1i khoa th\xF4ng th\u01B0\u1EDDng." })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-3 rounded-xl border border-slate-200 bg-white space-y-1.5", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "w-6 h-6 rounded-full bg-teal-600 text-white font-bold text-xs flex items-center justify-center", children: "2" }),
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "block text-slate-900 font-semibold text-xs", children: "\u0110\xE1nh Gi\xE1 Th\u1EADn & C\xE2n N\u1EB7ng" }),
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "text-[11px] text-slate-600 leading-relaxed", children: "T\xEDnh CrCl b\u1EB1ng c\xF4ng th\u1EE9c Cockcroft-Gault. X\xE1c \u0111\u1ECBnh BMI: n\u1EBFu b\xE9o ph\xEC (BMI \u2265 30), t\xEDnh th\xEAm c\xE2n n\u1EB7ng hi\u1EC7u ch\u1EC9nh (ABW) \u0111\u1EC3 t\xEDnh CrCl chu\u1EA9n x\xE1c." })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-3 rounded-xl border border-slate-200 bg-white space-y-1.5", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "w-6 h-6 rounded-full bg-teal-600 text-white font-bold text-xs flex items-center justify-center", children: "3" }),
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "block text-slate-900 font-semibold text-xs", children: "Cho Li\u1EC1u N\u1EA1p" }),
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("p", { className: "text-[11px] text-slate-600 leading-relaxed", children: [
-                "B\u1EC7nh nh\xE2n n\u1EB7ng, ICU: Li\u1EC1u n\u1EA1p ",
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "20 - 35 mg/kg TBW" }),
-                " (t\u1ED1i \u0111a 3000 mg; \u1EDF b\xE9o ph\xEC 20-25 mg/kg) \u0111\u1EC3 \u0111\u1EA1t n\u1ED3ng \u0111\u1ED9 m\u1EE5c ti\xEAu ngay trong 24-48 gi\u1EDD \u0111\u1EA7u."
-              ] })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-3 rounded-xl border border-slate-200 bg-white space-y-1.5", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "w-6 h-6 rounded-full bg-teal-600 text-white font-bold text-xs flex items-center justify-center", children: "4" }),
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "block text-slate-900 font-semibold text-xs", children: "Li\u1EC1u Duy Tr\xEC" }),
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "text-[11px] text-slate-600 leading-relaxed", children: "B\u1EAFt \u0111\u1EA7u li\u1EC1u duy tr\xEC t\u1EA1i c\u1EEF ti\u1EBFp theo. Ch\u1EE9c n\u0103ng th\u1EADn b\xECnh th\u01B0\u1EDDng: 15-20 mg/kg q8-12h ho\u1EB7c truy\u1EC1n li\xEAn t\u1EE5c 30-40 mg/kg/ng\xE0y. Suy th\u1EADn: ch\u1EC9nh theo B\u1EA3ng 2 C\xE0 Mau." })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-3 rounded-xl border border-slate-200 bg-white space-y-1.5", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "w-6 h-6 rounded-full bg-teal-600 text-white font-bold text-xs flex items-center justify-center", children: "5" }),
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "block text-slate-900 font-semibold text-xs", children: "L\u1EADp L\u1ECBch TDM" }),
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("p", { className: "text-[11px] text-slate-600 leading-relaxed", children: [
-                "L\u1EA5y m\u1EABu TDM trong 24 - 48h \u0111\u1EA7u (2 m\u1EABu: \u0110\u1EC9nh sau truy\u1EC1n 1-2h v\xE0 \u0110\xE1y tr\u01B0\u1EDBc li\u1EC1u sau). Nh\u1EAFm m\u1EE5c ti\xEAu ",
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "AUC24 = 400 - 600 mg\xB7h/L" }),
-                "."
-              ] })
-            ] })
-          ] })
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "grid grid-cols-1 md:grid-cols-5 gap-2.5", children: [
+            {
+              step: 1,
+              title: "\u0110\xFAng Ch\u1EC9 \u0110\u1ECBnh",
+              body: "Nhi\u1EC5m khu\u1EA9n n\u1EB7ng nghi ng\u1EDD/x\xE1c \u0111\u1ECBnh do MRSA (vi\xEAm ph\u1ED5i, nhi\u1EC5m khu\u1EA9n huy\u1EBFt, vi\xEAm n\u1ED9i t\xE2m m\u1EA1c, vi\xEAm x\u01B0\u01A1ng t\u1EE7y, vi\xEAm m\xE0ng n\xE3o). Kh\xF4ng d\xF9ng th\u01B0\u1EDDng quy cho MSSA."
+            },
+            {
+              step: 2,
+              title: "\u0110\xE1nh Gi\xE1 Th\u1EADn & C\xE2n N\u1EB7ng",
+              body: "T\xEDnh CrCl b\u1EB1ng Cockcroft-Gault. X\xE1c \u0111\u1ECBnh BMI: n\u1EBFu b\xE9o ph\xEC (BMI \u2265 30), t\xEDnh th\xEAm c\xE2n n\u1EB7ng hi\u1EC7u ch\u1EC9nh (ABW) \u0111\u1EC3 \u01B0\u1EDBc t\xEDnh CrCl chu\u1EA9n x\xE1c."
+            },
+            {
+              step: 3,
+              title: "Cho Li\u1EC1u N\u1EA1p",
+              body: "B\u1EC7nh nh\xE2n n\u1EB7ng, ICU: Li\u1EC1u n\u1EA1p 20 \u2013 35 mg/kg TBW (t\u1ED1i \u0111a 3000 mg; b\xE9o ph\xEC 20\u201325 mg/kg) \u0111\u1EC3 \u0111\u1EA1t n\u1ED3ng \u0111\u1ED9 m\u1EE5c ti\xEAu ngay trong 24\u201348 gi\u1EDD \u0111\u1EA7u."
+            },
+            {
+              step: 4,
+              title: "Li\u1EC1u Duy Tr\xEC",
+              body: "Ch\u1EE9c n\u0103ng th\u1EADn b\xECnh th\u01B0\u1EDDng: 15\u201320 mg/kg q8\u201312h ho\u1EB7c truy\u1EC1n li\xEAn t\u1EE5c 30\u201340 mg/kg/ng\xE0y. Suy th\u1EADn: hi\u1EC7u ch\u1EC9nh theo B\u1EA3ng 2 BV\u0110K C\xE0 Mau."
+            },
+            {
+              step: 5,
+              title: "L\u1EADp L\u1ECBch TDM",
+              body: "L\u1EA5y m\u1EABu TDM trong 24 \u2013 48h \u0111\u1EA7u (Bayesian 1 m\u1EABu ho\u1EB7c 2 m\u1EABu \u0110\u1EC9nh\u2013\u0110\xE1y). Nh\u1EAFm m\u1EE5c ti\xEAu AUC24 = 400 \u2013 600 mg\xB7h/L."
+            }
+          ].map((item) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b1120] space-y-1.5", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "w-6 h-6 rounded-md bg-teal-600 text-white font-bold font-mono text-xs flex items-center justify-center", children: item.step }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "block text-slate-900 dark:text-slate-100 font-semibold text-xs", children: item.title }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed", children: item.body })
+          ] }, item.step)) })
         ] }),
         activeSection === "dosing" && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "space-y-3", children: [
           /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-3", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-3.5 bg-white border border-teal-200 rounded-xl space-y-2", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("h4", { className: "font-bold text-teal-900 text-xs uppercase flex items-center gap-1.5", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_lucide_react9.Pill, { className: "w-4 h-4 text-teal-600" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-3.5 bg-white dark:bg-[#0b1120] border border-teal-200 dark:border-teal-800/70 rounded-xl space-y-2", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("h4", { className: "font-bold text-teal-900 dark:text-teal-300 text-xs uppercase flex items-center gap-1.5", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_lucide_react9.Pill, { className: "w-4 h-4 text-teal-600 dark:text-teal-400" }),
                 " 1. Li\u1EC1u N\u1EA1p (Loading Dose)"
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("ul", { className: "space-y-1 text-slate-700 leading-relaxed list-disc list-inside", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("ul", { className: "space-y-1 text-slate-700 dark:text-slate-300 leading-relaxed list-disc list-inside", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("li", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "M\u1EE5c \u0111\xEDch:" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "M\u1EE5c \u0111\xEDch:" }),
                   " \u0110\u1EA1t n\u1ED3ng \u0111\u1ED9 hi\u1EC7u qu\u1EA3 trong 24h \u0111\u1EA7u, tr\xE1nh d\u01B0\u1EDBi ng\u01B0\u1EE1ng \u0111i\u1EC1u tr\u1ECB trong giai \u0111o\u1EA1n nguy k\u1ECBch."
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("li", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "Li\u1EC1u ng\u01B0\u1EDDi l\u1EDBn th\xF4ng th\u01B0\u1EDDng / ICU:" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "Ng\u01B0\u1EDDi l\u1EDBn th\xF4ng th\u01B0\u1EDDng / ICU:" }),
                   " 20 \u2013 35 mg/kg TBW (t\xEDnh theo c\xE2n n\u1EB7ng th\u1EF1c t\u1EBF)."
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("li", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "B\u1EC7nh nh\xE2n b\xE9o ph\xEC (BMI \u2265 30):" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "B\xE9o ph\xEC (BMI \u2265 30):" }),
                   " 20 \u2013 25 mg/kg TBW (ASHP 2020 Rec 12)."
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("li", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "Gi\u1EDBi h\u1EA1n tr\u1EA7n an to\xE0n:" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "Gi\u1EDBi h\u1EA1n tr\u1EA7n an to\xE0n:" }),
                   " C\u1EAFt li\u1EC1u t\u1ED1i \u0111a t\u1EA1i ",
                   /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "3000 mg" }),
                   "."
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("li", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "Tr\u1EBB em & s\u01A1 sinh:" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "Tr\u1EBB em & s\u01A1 sinh:" }),
                   " Ch\u01B0a \u0111\u1EE7 d\u1EEF li\u1EC7u khuy\u1EBFn c\xE1o li\u1EC1u n\u1EA1p th\u01B0\u1EDDng quy \u1EDF tr\u1EBB kh\xF4ng b\xE9o ph\xEC; tr\u1EBB b\xE9o ph\xEC c\xF3 th\u1EC3 c\xE2n nh\u1EAFc 20 mg/kg."
                 ] })
               ] })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-3.5 bg-white border border-cyan-200 rounded-xl space-y-2", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("h4", { className: "font-bold text-cyan-900 text-xs uppercase flex items-center gap-1.5", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_lucide_react9.Clock, { className: "w-4 h-4 text-cyan-600" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-3.5 bg-white dark:bg-[#0b1120] border border-cyan-200 dark:border-cyan-800/70 rounded-xl space-y-2", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("h4", { className: "font-bold text-cyan-900 dark:text-cyan-300 text-xs uppercase flex items-center gap-1.5", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_lucide_react9.Clock, { className: "w-4 h-4 text-cyan-600 dark:text-cyan-400" }),
                 " 2. Li\u1EC1u Duy Tr\xEC (Maintenance Dose)"
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("ul", { className: "space-y-1 text-slate-700 leading-relaxed list-disc list-inside", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("ul", { className: "space-y-1 text-slate-700 dark:text-slate-300 leading-relaxed list-disc list-inside", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("li", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "Th\u1EADn b\xECnh th\u01B0\u1EDDng:" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "Th\u1EADn b\xECnh th\u01B0\u1EDDng:" }),
                   " 15 \u2013 20 mg/kg m\u1ED7i 8 \u2013 12 gi\u1EDD."
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("li", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "B\u1EC7nh nh\xE2n t\u0103ng thanh th\u1EA3i th\u1EADn (ARC, eGFR > 130):" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "T\u0103ng thanh th\u1EA3i th\u1EADn (ARC, eGFR > 130):" }),
                   " Th\u01B0\u1EDDng c\u1EA7n kho\u1EA3ng c\xE1ch li\u1EC1u ng\u1EAFn h\u01A1n (m\u1ED7i 8 gi\u1EDD)."
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("li", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "B\xE9o ph\xEC:" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "B\xE9o ph\xEC:" }),
                   " T\u1ED5ng li\u1EC1u duy tr\xEC hi\u1EBFm khi v\u01B0\u1EE3t qu\xE1 ",
                   /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "4500 mg/ng\xE0y" }),
-                  " (do \u0111\u1ED9 thanh th\u1EA3i vancomycin hi\u1EBFm khi qu\xE1 9 L/h)."
+                  "."
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("li", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "Truy\u1EC1n li\xEAn t\u1EE5c (CIV):" }),
-                  " 30 \u2013 40 mg/kg/24h (t\u1ED1i \u0111a 60 mg/kg/ng\xE0y). T\u1ED1c \u0111\u1ED9 truy\u1EC1n (mg/h) = Li\u1EC1u 24h / 24. M\u1EE5c ti\xEAu Css = 20 \u2013 25 mg/L."
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "Truy\u1EC1n li\xEAn t\u1EE5c (CIV):" }),
+                  " 30 \u2013 40 mg/kg/24h (t\u1ED1i \u0111a 60 mg/kg/ng\xE0y). M\u1EE5c ti\xEAu Css = 20 \u2013 25 mg/L."
                 ] })
               ] })
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-3 bg-slate-50 border border-slate-200 rounded-xl", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h4", { className: "font-bold text-slate-900 text-xs mb-1.5", children: "T\xF3m t\u1EAFt hi\u1EC7u ch\u1EC9nh li\u1EC1u theo ch\u1EE9c n\u0103ng th\u1EADn (B\u1EA3ng 2 BV\u0110K C\xE0 Mau):" }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-[11px] font-mono", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-2 bg-white rounded border border-slate-200", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "text-slate-500 block font-sans", children: "CrCl > 80" }),
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-teal-700", children: "1235 - 1545 mg/24h" }),
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "text-slate-400 block text-[10px] font-sans", children: "Chia q12h" })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-2 bg-white rounded border border-slate-200", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "text-slate-500 block font-sans", children: "CrCl 50 - 70" }),
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-teal-700", children: "770 - 1080 mg/24h" }),
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "text-slate-400 block text-[10px] font-sans", children: "Chia q12h ho\u1EB7c q24h" })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-2 bg-white rounded border border-slate-200", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "text-slate-500 block font-sans", children: "CrCl 30 - 40" }),
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-teal-700", children: "465 - 620 mg/24h" }),
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "text-slate-400 block text-[10px] font-sans", children: "M\u1ED7i 24h" })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-2 bg-white rounded border border-slate-200", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "text-slate-500 block font-sans", children: "CrCl 10 - 20" }),
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-teal-700", children: "155 - 310 mg/24h" }),
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "text-slate-400 block text-[10px] font-sans", children: "M\u1ED7i 36 - 48h" })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-2 bg-white rounded border border-slate-200", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "text-slate-500 block font-sans", children: "L\u1ECDc IHD" }),
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-blue-700", children: "10 mg/kg" }),
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "text-slate-400 block text-[10px] font-sans", children: "Sau m\u1ED7i bu\u1ED5i l\u1ECDc" })
-              ] })
-            ] })
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-3 bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 rounded-xl", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h4", { className: "font-bold text-slate-900 dark:text-slate-100 text-xs mb-2", children: "T\xF3m t\u1EAFt hi\u1EC7u ch\u1EC9nh li\u1EC1u theo ch\u1EE9c n\u0103ng th\u1EADn (B\u1EA3ng 2 BV\u0110K C\xE0 Mau):" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-[11px] font-mono tabular-nums", children: [
+              { crcl: "CrCl > 80", dose: "1235 \u2013 1545 mg/24h", freq: "Chia q12h", color: "text-teal-700 dark:text-teal-400" },
+              { crcl: "CrCl 50 \u2013 70", dose: "770 \u2013 1080 mg/24h", freq: "Chia q12h / q24h", color: "text-teal-700 dark:text-teal-400" },
+              { crcl: "CrCl 30 \u2013 40", dose: "465 \u2013 620 mg/24h", freq: "M\u1ED7i 24h", color: "text-teal-700 dark:text-teal-400" },
+              { crcl: "CrCl 10 \u2013 20", dose: "155 \u2013 310 mg/24h", freq: "M\u1ED7i 36 \u2013 48h", color: "text-teal-700 dark:text-teal-400" },
+              { crcl: "L\u1ECDc IHD", dose: "10 mg/kg", freq: "Sau m\u1ED7i bu\u1ED5i l\u1ECDc", color: "text-blue-700 dark:text-blue-400" }
+            ].map((b) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-2 bg-white dark:bg-[#111c2e] rounded-lg border border-slate-200 dark:border-slate-800", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "text-slate-500 dark:text-slate-400 block font-sans", children: b.crcl }),
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: b.color, children: b.dose }),
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "text-slate-400 dark:text-slate-500 block text-[10px] font-sans", children: b.freq })
+            ] }, b.crcl)) })
           ] })
         ] }),
         activeSection === "tdm" && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "space-y-3", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-3.5 bg-rose-50 border border-rose-200 rounded-xl text-rose-950", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("h4", { className: "font-bold text-rose-900 text-xs flex items-center gap-1.5 uppercase mb-1", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_lucide_react9.AlertTriangle, { className: "w-4 h-4 text-rose-600" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-3.5 bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/70 rounded-xl text-rose-950 dark:text-rose-100", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("h4", { className: "font-bold text-rose-900 dark:text-rose-300 text-xs flex items-center gap-1.5 uppercase mb-1", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_lucide_react9.AlertTriangle, { className: "w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" }),
               " \u0110i\u1EC3m thay \u0111\u1ED5i c\u1ED1t l\xF5i trong h\u01B0\u1EDBng d\u1EABn ASHP 2020:"
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("p", { className: "leading-relaxed", children: [
               /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "KH\xD4NG C\xD2N KHUY\u1EBEN C\xC1O" }),
-              " nh\u1EAFm m\u1EE5c ti\xEAu n\u1ED3ng \u0111\u1ED9 \u0111\xE1y (Trough) 15 - 20 mg/L n\u1EEFa! N\u1ED3ng \u0111\u1ED9 \u0111\xE1y 15 - 20 mg/L th\u01B0\u1EDDng d\u1EABn t\u1EDBi AUC24 v\u01B0\u1EE3t 600 mg\xB7h/L v\xE0 l\xE0m t\u0103ng nguy c\u01A1 t\u1ED5n th\u01B0\u01A1ng th\u1EADn c\u1EA5p AKI g\u1EA5p 3\u20134 l\u1EA7n m\xE0 kh\xF4ng c\u1EA3i thi\u1EC7n t\u1EF7 l\u1EC7 kh\u1ECFi b\u1EC7nh."
+              " nh\u1EAFm m\u1EE5c ti\xEAu n\u1ED3ng \u0111\u1ED9 \u0111\xE1y (Trough) 15 \u2013 20 mg/L. N\u1ED3ng \u0111\u1ED9 \u0111\xE1y 15 \u2013 20 mg/L th\u01B0\u1EDDng d\u1EABn t\u1EDBi AUC24 v\u01B0\u1EE3t 600 mg\xB7h/L v\xE0 l\xE0m t\u0103ng nguy c\u01A1 t\u1ED5n th\u01B0\u01A1ng th\u1EADn c\u1EA5p AKI g\u1EA5p 3\u20134 l\u1EA7n m\xE0 kh\xF4ng c\u1EA3i thi\u1EC7n t\u1EF7 l\u1EC7 kh\u1ECFi b\u1EC7nh."
             ] })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-3", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-3 bg-white border border-slate-200 rounded-xl space-y-2", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h4", { className: "font-bold text-teal-800 text-xs", children: "M\u1EE5c ti\xEAu PK/PD chu\u1EA9n:" }),
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("ul", { className: "space-y-1.5 text-slate-700 list-disc list-inside", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-3.5 bg-white dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 rounded-xl space-y-2", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h4", { className: "font-bold text-teal-800 dark:text-teal-300 text-xs", children: "M\u1EE5c ti\xEAu PK/PD chu\u1EA9n:" }),
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("ul", { className: "space-y-1.5 text-slate-700 dark:text-slate-300 list-disc list-inside leading-relaxed", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("li", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "Kho\u1EA3ng \u0111\xEDch:" }),
-                  " ",
-                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "AUC24 / MIC = 400 - 600 mg\xB7h/L" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "Kho\u1EA3ng \u0111\xEDch:" }),
+                  " AUC24 / MIC = ",
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "400 \u2013 600 mg\xB7h/L" }),
                   " (gi\u1EA3 \u0111\u1ECBnh MIC = 1 mg/L)."
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("li", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "N\u1EBFu MIC = 2 mg/L:" }),
-                  " Kh\xF4ng t\u0103ng g\u1EA5p \u0111\xF4i li\u1EC1u vancomycin v\xEC AUC24 > 800 mg\xB7h/L g\xE2y \u0111\u1ED9c t\xEDnh th\u1EADn n\u1EB7ng. N\xEAn c\xE2n nh\u1EAFc \u0111\u1ED5i kh\xE1ng sinh thay th\u1EBF (Daptomycin, Linezolid)."
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "N\u1EBFu MIC = 2 mg/L:" }),
+                  " Kh\xF4ng t\u0103ng g\u1EA5p \u0111\xF4i li\u1EC1u v\xEC AUC24 > 800 mg\xB7h/L g\xE2y \u0111\u1ED9c t\xEDnh th\u1EADn n\u1EB7ng. C\xE2n nh\u1EAFc \u0111\u1ED5i kh\xE1ng sinh thay th\u1EBF (Daptomycin, Linezolid)."
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("li", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "N\u1EBFu ch\u1EC9 \u0111o \u0111\u01B0\u1EE3c Trough:" }),
-                  " Kho\u1EA3ng n\u1ED3ng \u0111\u1ED9 \u0111\xE1y ",
-                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "10 - 15 mg/L" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "N\u1EBFu ch\u1EC9 \u0111o \u0111\u01B0\u1EE3c Trough:" }),
+                  " Kho\u1EA3ng ",
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "10 \u2013 15 mg/L" }),
                   " th\u01B0\u1EDDng t\u01B0\u01A1ng \u0111\u01B0\u01A1ng AUC24 > 400 mg\xB7h/L v\xE0 an to\xE0n h\u01A1n cho th\u1EADn."
                 ] })
               ] })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-3 bg-white border border-slate-200 rounded-xl space-y-2", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h4", { className: "font-bold text-teal-800 text-xs", children: "C\xE1ch l\u1EA5y m\u1EABu TDM 2 \u0111i\u1EC3m:" }),
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("ul", { className: "space-y-1.5 text-slate-700 list-disc list-inside", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-3.5 bg-white dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 rounded-xl space-y-2", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h4", { className: "font-bold text-teal-800 dark:text-teal-300 text-xs", children: "C\xE1ch l\u1EA5y m\u1EABu TDM 2 \u0111i\u1EC3m:" }),
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("ul", { className: "space-y-1.5 text-slate-700 dark:text-slate-300 list-disc list-inside leading-relaxed", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("li", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "M\u1EABu \u0110\u1EC9nh (C_peak):" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "M\u1EABu \u0110\u1EC9nh (C_peak):" }),
                   " L\u1EA5y sau khi k\u1EBFt th\xFAc truy\u1EC1n thu\u1ED1c ",
                   /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "1 \u2013 2 gi\u1EDD" }),
-                  " (b\u1EAFt bu\u1ED9c ch\u1EDD qua pha ph\xE2n b\u1ED1 m\xF4)."
+                  " (ch\u1EDD qua pha ph\xE2n b\u1ED1 m\xF4)."
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("li", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "M\u1EABu \u0110\xE1y (C_trough):" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "M\u1EABu \u0110\xE1y (C_trough):" }),
                   " L\u1EA5y trong v\xF2ng ",
                   /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "30 ph\xFAt tr\u01B0\u1EDBc li\u1EC1u ti\u1EBFp theo" }),
                   "."
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("li", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "Th\u1EDDi \u0111i\u1EC3m l\xE0m TDM:" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "Th\u1EDDi \u0111i\u1EC3m l\xE0m TDM:" }),
                   " S\u1EDBm trong v\xF2ng ",
                   /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "24 \u2013 48 gi\u1EDD" }),
-                  " sau khi b\u1EAFt \u0111\u1EA7u \u0111i\u1EC1u tr\u1ECB, kh\xF4ng nh\u1EA5t thi\u1EBFt ph\u1EA3i ch\u1EDD li\u1EC1u th\u1EE9 4 n\u1EBFu d\xF9ng ph\u1EA7n m\u1EC1m ho\u1EB7c c\xF4ng th\u1EE9c b\u1EADc 1."
+                  " sau khi kh\u1EDFi tr\u1ECB."
                 ] })
               ] })
             ] })
@@ -75847,58 +76820,58 @@
         ] }),
         activeSection === "infusion" && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "space-y-3", children: [
           /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-3", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-3.5 bg-white border border-slate-200 rounded-xl space-y-2", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("h4", { className: "font-bold text-slate-900 text-xs flex items-center gap-1.5", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_lucide_react9.Droplet, { className: "w-4 h-4 text-blue-600" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-3.5 bg-white dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 rounded-xl space-y-2", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("h4", { className: "font-bold text-slate-900 dark:text-slate-100 text-xs flex items-center gap-1.5", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_lucide_react9.Droplet, { className: "w-4 h-4 text-blue-600 dark:text-blue-400" }),
                 " 1. Quy c\xE1ch Pha lo\xE3ng"
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("ul", { className: "space-y-1 text-slate-700 list-disc list-inside", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("ul", { className: "space-y-1 text-slate-700 dark:text-slate-300 list-disc list-inside leading-relaxed", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("li", { children: [
                   "N\u1ED3ng \u0111\u1ED9 dung d\u1ECBch truy\u1EC1n t\u1ED1i \u0111a: ",
-                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "\u2264 5 mg/mL" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "\u2264 5 mg/mL" }),
                   "."
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("li", { children: "Li\u1EC1u 500 mg: Pha trong \xEDt nh\u1EA5t 100 mL dung d\u1ECBch." }),
                 /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("li", { children: [
                   "Li\u1EC1u 1000 mg: Pha trong \xEDt nh\u1EA5t ",
-                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "200 mL" }),
-                  " dung d\u1ECBch (NaCl 0.9% ho\u1EB7c Glucose 5%)."
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "200 mL" }),
+                  " (NaCl 0.9% ho\u1EB7c Glucose 5%)."
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("li", { children: "Li\u1EC1u 1500 mg: Pha trong \xEDt nh\u1EA5t 300 - 500 mL." }),
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("li", { children: "\u1EDE b\u1EC7nh nh\xE2n h\u1EA1n ch\u1EBF d\u1ECBch: C\xF3 th\u1EC3 pha n\u1ED3ng \u0111\u1ED9 t\u1ED1i \u0111a 10 mg/mL qua \u0111\u01B0\u1EDDng truy\u1EC1n t\u0129nh m\u1EA1ch trung t\xE2m (CVC)." })
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("li", { children: "Li\u1EC1u 1500 mg: Pha trong \xEDt nh\u1EA5t 300 \u2013 500 mL." }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("li", { children: "H\u1EA1n ch\u1EBF d\u1ECBch: C\xF3 th\u1EC3 pha t\u1ED1i \u0111a 10 mg/mL qua t\u0129nh m\u1EA1ch trung t\xE2m (CVC)." })
               ] })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-3.5 bg-white border border-slate-200 rounded-xl space-y-2", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("h4", { className: "font-bold text-rose-900 text-xs flex items-center gap-1.5", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_lucide_react9.Flame, { className: "w-4 h-4 text-rose-600" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-3.5 bg-white dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 rounded-xl space-y-2", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("h4", { className: "font-bold text-rose-900 dark:text-rose-300 text-xs flex items-center gap-1.5", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_lucide_react9.Flame, { className: "w-4 h-4 text-rose-600 dark:text-rose-400" }),
                 " 2. H\u1ED9i ch\u1EE9ng Red Man Syndrome"
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("ul", { className: "space-y-1 text-slate-700 list-disc list-inside", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("ul", { className: "space-y-1 text-slate-700 dark:text-slate-300 list-disc list-inside leading-relaxed", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("li", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "B\u1EA3n ch\u1EA5t:" }),
-                  " Ph\u1EA3n \u1EE9ng gi\u1EA3i ph\xF3ng histamin tr\u1EF1c ti\u1EBFp do truy\u1EC1n qu\xE1 nhanh (kh\xF4ng ph\u1EA3i d\u1ECB \u1EE9ng qua IgE)."
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "B\u1EA3n ch\u1EA5t:" }),
+                  " Ph\u1EA3n \u1EE9ng gi\u1EA3i ph\xF3ng histamin tr\u1EF1c ti\u1EBFp do truy\u1EC1n qu\xE1 nhanh (kh\xF4ng ph\u1EA3i d\u1ECB \u1EE9ng IgE)."
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("li", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "T\u1ED1c \u0111\u1ED9 truy\u1EC1n an to\xE0n:" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "T\u1ED1c \u0111\u1ED9 an to\xE0n:" }),
                   " ",
                   /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "\u2264 10 mg/ph\xFAt" }),
-                  " (\u2265 60 ph\xFAt cho m\u1ED7i 1000 mg thu\u1ED1c)."
+                  " (\u2265 60 ph\xFAt cho m\u1ED7i 1000 mg)."
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("li", { children: [
                   "Li\u1EC1u > 1500 mg ho\u1EB7c li\u1EC1u n\u1EA1p c\u1EA7n truy\u1EC1n \xEDt nh\u1EA5t ",
-                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "2 \u2013 3 gi\u1EDD" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "2 \u2013 3 gi\u1EDD" }),
                   "."
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("li", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "X\u1EED tr\xED khi x\u1EA3y ra Red Man:" }),
-                  " T\u1EA1m ng\u1EEBng truy\u1EC1n, d\xF9ng kh\xE1ng histamin H1 (Diphenhydramine), truy\u1EC1n d\u1ECBch n\u1EBFu c\xF3 h\u1EA1 HA. Khi tri\u1EC7u ch\u1EE9ng h\u1EBFt, truy\u1EC1n l\u1EA1i v\u1EDBi t\u1ED1c \u0111\u1ED9 gi\u1EA3m 50%."
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "X\u1EED tr\xED:" }),
+                  " T\u1EA1m ng\u1EEBng truy\u1EC1n, d\xF9ng kh\xE1ng histamin H1 (Diphenhydramine), sau \u0111\xF3 truy\u1EC1n l\u1EA1i gi\u1EA3m 50% t\u1ED1c \u0111\u1ED9."
                 ] })
               ] })
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-950", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 rounded-xl text-amber-950 dark:text-amber-100 leading-relaxed", children: [
             /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "block font-semibold mb-1", children: "C\u1EA3nh b\xE1o T\u01B0\u01A1ng k\u1EF5 \u0111\u01B0\u1EDDng truy\u1EC1n (ASHP 2020 Rec 7):" }),
-            "Vancomycin t\u01B0\u01A1ng k\u1EF5 k\u1EBFt t\u1EE7a tr\u1EF1c ti\u1EBFp tr\xEAn c\xF9ng \u0111\u01B0\u1EDDng truy\u1EC1n (Y-site) v\u1EDBi h\u1EA7u h\u1EBFt c\xE1c Beta-lactam ph\u1ED5 r\u1ED9ng: ",
+            "Vancomycin t\u01B0\u01A1ng k\u1EF5 k\u1EBFt t\u1EE7a tr\u1EF1c ti\u1EBFp tr\xEAn c\xF9ng \u0111\u01B0\u1EDDng truy\u1EC1n (Y-site) v\u1EDBi h\u1EA7u h\u1EBFt Beta-lactam ph\u1ED5 r\u1ED9ng: ",
             /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("em", { children: "Piperacillin/Tazobactam, Cefepime, Ceftazidime, Ceftriaxone, Imipenem" }),
             " c\u0169ng nh\u01B0 ",
             /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("em", { children: "Furosemide v\xE0 Propofol" }),
@@ -75906,61 +76879,61 @@
           ] })
         ] }),
         activeSection === "aki" && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "space-y-3", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-3.5 bg-white border border-slate-200 rounded-xl space-y-2", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("h4", { className: "font-bold text-slate-900 text-xs flex items-center gap-1.5", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_lucide_react9.ShieldAlert, { className: "w-4 h-4 text-rose-600" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-3.5 bg-white dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 rounded-xl space-y-2", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("h4", { className: "font-bold text-slate-900 dark:text-slate-100 text-xs flex items-center gap-1.5", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_lucide_react9.ShieldAlert, { className: "w-4 h-4 text-rose-600 dark:text-rose-400" }),
               " \u0110\u1ECBnh ngh\u0129a T\u1ED5n th\u01B0\u01A1ng th\u1EADn c\u1EA5p (AKI) theo KDIGO"
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-2 text-slate-700", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-2.5 bg-slate-50 rounded-lg border border-slate-200", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "Ti\xEAu chu\u1EA9n 1:" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-2 text-slate-700 dark:text-slate-300", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-2.5 bg-slate-50 dark:bg-[#111c2e] rounded-lg border border-slate-200 dark:border-slate-800", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "Ti\xEAu chu\u1EA9n 1:" }),
                 " Creatinin huy\u1EBFt thanh t\u0103ng ",
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "\u2265 0.3 mg/dL" }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "\u2265 0.3 mg/dL" }),
                 " (\u2265 26.5 \xB5mol/L) trong v\xF2ng 48 gi\u1EDD."
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-2.5 bg-slate-50 rounded-lg border border-slate-200", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "Ti\xEAu chu\u1EA9n 2:" }),
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-2.5 bg-slate-50 dark:bg-[#111c2e] rounded-lg border border-slate-200 dark:border-slate-800", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "Ti\xEAu chu\u1EA9n 2:" }),
                 " Creatinin huy\u1EBFt thanh t\u0103ng ",
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "\u2265 50%" }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "\u2265 50%" }),
                 " (g\u1EA5p 1.5 l\u1EA7n) so v\u1EDBi gi\xE1 tr\u1ECB n\u1EC1n trong 7 ng\xE0y."
               ] })
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-3.5 bg-white border border-slate-200 rounded-xl space-y-2", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h4", { className: "font-bold text-slate-900 text-xs", children: "C\xE1c thu\u1ED1c c\u1EA7n l\u01B0u \xFD \u0111\u1EB7c bi\u1EC7t khi d\xF9ng chung:" }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "space-y-1.5 text-slate-700", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p-3.5 bg-white dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 rounded-xl space-y-2", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h4", { className: "font-bold text-slate-900 dark:text-slate-100 text-xs", children: "C\xE1c thu\u1ED1c c\u1EA7n l\u01B0u \xFD \u0111\u1EB7c bi\u1EC7t khi d\xF9ng chung:" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "space-y-1.5 text-slate-700 dark:text-slate-300 leading-relaxed", children: [
               /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("p", { children: [
                 "\u2022 ",
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "Piperacillin/Tazobactam:" }),
-                " T\u0103ng t\u1EF7 l\u1EC7 AKI r\xF5 r\u1EC7t trong nhi\u1EC1u ph\xE2n t\xEDch g\u1ED9p so v\u1EDBi ph\u1ED1i h\u1EE3p Vancomycin + Cefepime/Meropenem. C\u1EA7n theo d\xF5i SCr h\xE0ng ng\xE0y."
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "Piperacillin/Tazobactam:" }),
+                " T\u0103ng t\u1EF7 l\u1EC7 AKI r\xF5 r\u1EC7t so v\u1EDBi ph\u1ED1i h\u1EE3p Vancomycin + Cefepime/Meropenem. C\u1EA7n theo d\xF5i SCr h\xE0ng ng\xE0y."
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("p", { children: [
                 "\u2022 ",
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "Flucloxacillin:" }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "Flucloxacillin:" }),
                 " Th\u1EED nghi\u1EC7m CAMERA2 ghi nh\u1EADn t\u0103ng \u0111\u1ED9c t\xEDnh th\u1EADn nghi\xEAm tr\u1ECDng khi ph\u1ED1i h\u1EE3p k\xE9o d\xE0i > 7 ng\xE0y."
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("p", { children: [
                 "\u2022 ",
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "Aminoglycoside (Amikacin, Gentamicin):" }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "Aminoglycoside (Amikacin, Gentamicin):" }),
                 " T\xE1c \u0111\u1ED9ng hi\u1EC7p \u0111\u1ED3ng g\xE2y ho\u1EA1i t\u1EED \u1ED1ng th\u1EADn c\u1EA5p. C\u1EA7n gi\xE1m s\xE1t TDM c\u1EA3 hai thu\u1ED1c."
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("p", { children: [
                 "\u2022 ",
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "Thu\u1ED1c c\u1EA3n quang ti\xEAm m\u1EA1ch & Thu\u1ED1c v\u1EADn m\u1EA1ch:" }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { className: "text-slate-900 dark:text-slate-100", children: "Thu\u1ED1c c\u1EA3n quang ti\xEAm m\u1EA1ch & Thu\u1ED1c v\u1EADn m\u1EA1ch:" }),
                 " L\xE0m n\u1EB7ng th\xEAm t\xECnh tr\u1EA1ng thi\u1EBFu m\xE1u c\u1EE5c b\u1ED9 t\u1EE7y th\u1EADn."
               ] })
             ] })
           ] })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "px-5 py-3 border-t border-slate-200 bg-slate-50 flex items-center justify-between", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "text-[11px] text-slate-400 hidden sm:inline", children: "D\xE0nh cho B\xE1c s\u0129 & D\u01B0\u1EE3c s\u0129 l\xE2m s\xE0ng tham kh\u1EA3o t\u1EA1i gi\u01B0\u1EDDng b\u1EC7nh" }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "px-5 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0e1726] flex items-center justify-between", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "text-[11px] text-slate-500 dark:text-slate-400 hidden sm:inline", children: "D\xE0nh cho B\xE1c s\u0129 & D\u01B0\u1EE3c s\u0129 l\xE2m s\xE0ng tham kh\u1EA3o t\u1EA1i gi\u01B0\u1EDDng b\u1EC7nh" }),
         /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
           "button",
           {
             type: "button",
             onClick: onClose,
-            className: "px-4 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-xl transition-all ml-auto",
+            className: "px-4 py-2 text-xs font-semibold text-white bg-slate-900 dark:bg-teal-600 hover:bg-slate-800 dark:hover:bg-teal-700 rounded-xl transition-colors ml-auto cursor-pointer",
             children: "\u0110\xE3 hi\u1EC3u & \u0110\xF3ng"
           }
         )
@@ -76176,6 +77149,7 @@
   };
   function App() {
     const [patient, setPatient] = (0, import_react8.useState)(DEFAULT_PATIENT);
+    const [selectedSample, setSelectedSample] = (0, import_react8.useState)("ward_elderly");
     const [methodPreference, setMethodPreference] = (0, import_react8.useState)("intermittent");
     const [clinicalTask, setClinicalTask] = (0, import_react8.useState)("initial_dosing");
     const [mobileTab, setMobileTab] = (0, import_react8.useState)("dosing");
@@ -76241,7 +77215,12 @@
       }
       setTdmInput((prev) => ({ ...prev, ...updated }));
     };
+    const handleTaskChange = (task) => {
+      setClinicalTask(task);
+      setMobileTab(task === "initial_dosing" ? "dosing" : "tdm");
+    };
     const handleReset = () => {
+      setSelectedSample("");
       setPatient({
         ...DEFAULT_PATIENT,
         id: "BN-" + Math.random().toString(36).substring(2, 8).toUpperCase(),
@@ -76266,6 +77245,7 @@
       });
     };
     const handleLoadSample = (sampleType) => {
+      setSelectedSample(sampleType);
       if (sampleType === "obese_icu") {
         setPatient({
           id: "BN-OBESE-ICU",
@@ -76282,7 +77262,7 @@
           renalStatus: "normal_or_ckd",
           indication: "severe_mrsa",
           mic: 1,
-          concomitantNephrotoxins: ["Furosemide (L\u1EE3i ti\u1EC3u quai)", "Thu\u1ED1c v\u1EADn m\u1EA1ch"]
+          concomitantNephrotoxins: ["Furosemide (L\u1EE3i ti\u1EC3u)", "Thu\u1ED1c v\u1EADn m\u1EA1ch"]
         });
         setMethodPreference("continuous");
         setTdmInput((prev) => ({
@@ -76396,103 +77376,18 @@
       /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
         Header,
         {
+          activeTask: clinicalTask,
+          onTaskChange: handleTaskChange,
+          selectedSample,
+          onSelectSample: handleLoadSample,
           onReset: handleReset,
-          onLoadSample: () => handleLoadSample("obese_icu"),
           onExportPdf: handleExportPdf,
           onPrint: () => setIsPrintOpen(true),
           onOpenGuidelines: () => setIsGuidelinesOpen(true),
           onOpenGuide: () => setIsGuideOpen(true)
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "bg-slate-100/90 dark:bg-[#0e1726] border-b border-slate-200/80 dark:border-slate-800 px-3 sm:px-6 py-2 no-print transition-colors", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "max-w-7xl mx-auto flex items-center justify-between gap-2 overflow-x-auto text-xs no-scrollbar", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "flex items-center gap-1.5 shrink-0 text-slate-500 dark:text-slate-400 font-medium", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_lucide_react10.Sparkles, { className: "w-3.5 h-3.5 text-amber-500" }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "hidden sm:inline", children: "Ca l\xE2m s\xE0ng m\u1EABu:" })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "flex items-center gap-1.5 shrink-0", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
-            "button",
-            {
-              type: "button",
-              onClick: () => handleLoadSample("ward_elderly"),
-              className: "px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer",
-              children: "1. N\u1ED9i khoa (CrCl ~50)"
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
-            "button",
-            {
-              type: "button",
-              onClick: () => handleLoadSample("obese_icu"),
-              className: "px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer",
-              children: "2. B\xE9o ph\xEC 108kg ICU (Zhang 2024)"
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
-            "button",
-            {
-              type: "button",
-              onClick: () => handleLoadSample("ckd_camau"),
-              className: "px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer",
-              children: "3. Suy th\u1EADn CrCl 32 (B\u1EA3ng C\xE0 Mau)"
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
-            "button",
-            {
-              type: "button",
-              onClick: () => handleLoadSample("ihd"),
-              className: "px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer",
-              children: "4. Ch\u1EA1y th\u1EADn chu k\u1EF3 (IHD)"
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
-            "button",
-            {
-              type: "button",
-              onClick: () => setIsGuideOpen(true),
-              className: "px-2.5 py-1 rounded-md bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800/70 text-teal-800 dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-teal-900/70 text-[11px] font-semibold whitespace-nowrap transition-colors flex items-center gap-1 cursor-pointer",
-              children: [
-                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_lucide_react10.GraduationCap, { className: "w-3.5 h-3.5" }),
-                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: "C\u1EA9m nang B\xE1c s\u0129 m\u1EDBi" })
-              ]
-            }
-          )
-        ] })
-      ] }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("main", { className: "max-w-7xl mx-auto w-full px-3 sm:px-6 py-4 flex-1", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "flex bg-slate-200/80 dark:bg-slate-900 p-1 rounded-xl max-w-xl mx-auto mb-4 font-bold text-xs border border-slate-300/60 dark:border-slate-800 no-print", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
-            "button",
-            {
-              type: "button",
-              onClick: () => {
-                setClinicalTask("initial_dosing");
-                setMobileTab("dosing");
-              },
-              className: `flex-1 py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer ${clinicalTask === "initial_dosing" ? "bg-white dark:bg-slate-800 text-teal-900 dark:text-teal-300 shadow-2xs font-bold ring-1 ring-slate-200 dark:ring-slate-700" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"}`,
-              children: [
-                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_lucide_react10.Pill, { className: `w-4 h-4 ${clinicalTask === "initial_dosing" ? "text-teal-600 dark:text-teal-400" : "text-slate-400"}` }),
-                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: "1. T\xEDnh Li\u1EC1u Kh\u1EDFi \u0110\u1EA7u" })
-              ]
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
-            "button",
-            {
-              type: "button",
-              onClick: () => {
-                setClinicalTask("tdm_adjustment");
-                setMobileTab("tdm");
-              },
-              className: `flex-1 py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer ${clinicalTask === "tdm_adjustment" ? "bg-white dark:bg-slate-800 text-teal-900 dark:text-teal-300 shadow-2xs font-bold ring-1 ring-slate-200 dark:ring-slate-700" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"}`,
-              children: [
-                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_lucide_react10.Activity, { className: `w-4 h-4 ${clinicalTask === "tdm_adjustment" ? "text-teal-600 dark:text-teal-400" : "text-slate-400"}` }),
-                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: "2. Ch\u1EC9nh Li\u1EC1u TDM (AUC24)" })
-              ]
-            }
-          )
-        ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("main", { className: "max-w-7xl mx-auto w-full px-3 sm:px-6 py-4 sm:py-5 flex-1", children: [
         /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "md:hidden grid grid-cols-3 gap-1 bg-white dark:bg-[#111c2e] p-1 rounded-xl border border-slate-200 dark:border-slate-800 mb-4 text-xs font-semibold no-print", children: [
           /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
             "button",
@@ -76538,7 +77433,7 @@
           )
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-start", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: `lg:col-span-4 xl:col-span-4 space-y-3.5 lg:sticky lg:top-[116px] ${mobileTab === "input" ? "block" : "hidden md:block"}`, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: `lg:col-span-5 space-y-4 ${mobileTab === "input" ? "block" : "hidden md:block"}`, children: [
             /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
               PatientInputCard,
               {
@@ -76555,7 +77450,7 @@
               }
             )
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: `lg:col-span-8 xl:col-span-8 space-y-4 ${mobileTab === "dosing" || mobileTab === "tdm" ? "block" : "hidden md:block"}`, children: clinicalTask === "initial_dosing" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: `lg:col-span-7 space-y-4 ${mobileTab === "dosing" || mobileTab === "tdm" ? "block" : "hidden md:block"}`, children: clinicalTask === "initial_dosing" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
             DosingRegimenCard,
             {
               dosing,
@@ -76727,7 +77622,7 @@ html2canvas/dist/html2canvas.js:
       ***************************************************************************** *)
 
 dompurify/dist/purify.cjs.js:
-  (*! @license DOMPurify 3.5.1 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.5.1/LICENSE *)
+  (*! @license DOMPurify 3.5.2 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.5.2/LICENSE *)
   (*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE *)
 
 @babel/runtime/helpers/regenerator.js:

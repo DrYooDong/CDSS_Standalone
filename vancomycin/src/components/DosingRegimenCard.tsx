@@ -1,20 +1,15 @@
 import React, { useState } from 'react';
-import { 
-  Pill, 
-  Clock, 
-  Sparkles, 
-  Copy, 
-  Check, 
-  ShieldCheck, 
-  AlertCircle,
-  Activity,
-  Layers,
-  Info,
+import {
+  Pill,
+  Clock,
+  Copy,
+  Check,
   Table as TableIcon,
   CheckCircle2,
-  AlertTriangle,
   Filter,
-  RotateCcw
+  RotateCcw,
+  Droplet,
+  ShieldCheck
 } from 'lucide-react';
 import { InitialDosingResult, InfusionMethod, ClinCalcDosingRegimen } from '../types';
 
@@ -28,8 +23,7 @@ interface DosingRegimenCardProps {
 export const DosingRegimenCard: React.FC<DosingRegimenCardProps> = ({
   dosing,
   selectedMethod,
-  onMethodChange,
-  weightKg
+  onMethodChange
 }) => {
   const [copied, setCopied] = useState(false);
   const [selectedCustomRegimen, setSelectedCustomRegimen] = useState<ClinCalcDosingRegimen | null>(null);
@@ -78,47 +72,47 @@ export const DosingRegimenCard: React.FC<DosingRegimenCardProps> = ({
   }, [dosing.dosingGrid, onlyShowWithinGoal]);
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-4 sm:p-5 relative overflow-hidden">
+    <div className="bg-white dark:bg-[#111c2e] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-4 sm:p-5 relative overflow-hidden transition-colors">
       {/* Top Banner & Method Switch */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 mb-4 border-b border-slate-100 gap-2.5">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center font-bold">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3.5 mb-4 border-b border-slate-100 dark:border-slate-800 gap-2.5">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="w-8 h-8 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-400 border border-teal-100 dark:border-teal-800/70 flex items-center justify-center shrink-0">
             <Pill className="w-4 h-4" />
           </div>
-          <div>
-            <h2 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+          <div className="min-w-0">
+            <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 tracking-tight">
               Phác đồ Vancomycin Khuyến cáo
             </h2>
-            <p className="text-xs text-slate-500">
-              Cá thể hóa theo chuẩn ClinCalc & ASHP 2020 (Đích AUC24 = 400 - 600 mg·h/L)
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Cá thể hóa theo chuẩn ClinCalc &amp; ASHP 2020 (Đích AUC24 = 400 – 600 mg·h/L)
             </p>
           </div>
         </div>
 
         {/* Method Toggle Buttons */}
-        <div className="flex items-center gap-1.5 self-start sm:self-auto">
-          <div className="flex bg-slate-100 p-0.5 rounded-lg text-xs font-medium">
+        <div className="flex items-center gap-1.5 self-start sm:self-auto shrink-0">
+          <div className="flex bg-slate-100 dark:bg-[#0b1120] p-0.5 rounded-xl border border-slate-200/80 dark:border-slate-800 text-xs font-semibold">
             <button
               type="button"
               onClick={() => onMethodChange('intermittent')}
-              className={`px-3 py-1.5 rounded-md transition-all ${
+              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
                 selectedMethod === 'intermittent'
-                  ? 'bg-white text-slate-900 shadow-xs font-semibold'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-2xs font-bold'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
-              Truyền ngắt quãng (IIV)
+              Ngắt quãng (IIV)
             </button>
             <button
               type="button"
               onClick={() => onMethodChange('continuous')}
-              className={`px-3 py-1.5 rounded-md transition-all ${
+              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
                 selectedMethod === 'continuous'
-                  ? 'bg-teal-600 text-white shadow-xs font-semibold'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-teal-600 text-white shadow-2xs font-bold'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
-              Truyền liên tục (CIV)
+              Liên tục (CIV)
             </button>
           </div>
 
@@ -127,9 +121,10 @@ export const DosingRegimenCard: React.FC<DosingRegimenCardProps> = ({
             type="button"
             onClick={handleCopyPrescription}
             title="Sao chép y lệnh vào bộ nhớ tạm"
-            className="p-1.5 text-slate-500 hover:text-teal-700 hover:bg-teal-50 active:scale-95 rounded-lg border border-slate-200 transition-all"
+            aria-label="Sao chép y lệnh"
+            className="h-8 w-8 text-slate-600 dark:text-slate-400 hover:text-teal-700 dark:hover:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-950/50 rounded-lg border border-slate-200 dark:border-slate-700 transition-colors flex items-center justify-center cursor-pointer"
           >
-            {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+            {copied ? <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-4 h-4" />}
           </button>
         </div>
       </div>
@@ -137,14 +132,15 @@ export const DosingRegimenCard: React.FC<DosingRegimenCardProps> = ({
       {/* Primary Dosage Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
         {/* Loading Dose Card */}
-        <div className="p-4 rounded-xl border border-teal-200 bg-linear-to-b from-teal-50/70 to-white flex flex-col justify-between">
+        <div className="p-4 rounded-xl border border-teal-200 dark:border-teal-800/70 bg-teal-50/40 dark:bg-teal-950/20 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between text-xs mb-1.5">
-              <span className="font-bold text-teal-800 uppercase tracking-wide flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5 text-teal-600" /> Liều nạp (Loading Dose)
+            <div className="flex items-center justify-between gap-2 text-xs mb-1.5">
+              <span className="font-bold text-teal-800 dark:text-teal-300 uppercase tracking-wide flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400 shrink-0" />
+                <span>Liều nạp (Loading)</span>
               </span>
               {dosing.loadingDoseMg > 0 && (
-                <span className="text-[11px] font-semibold text-teal-700 bg-teal-100/80 px-2 py-0.5 rounded-full">
+                <span className="text-[11px] font-semibold font-mono tabular-nums text-teal-800 dark:text-teal-200 bg-teal-100/90 dark:bg-teal-900/60 px-2 py-0.5 rounded-md whitespace-nowrap">
                   ~{dosing.loadingDoseMgPerKg} mg/kg
                 </span>
               )}
@@ -153,28 +149,28 @@ export const DosingRegimenCard: React.FC<DosingRegimenCardProps> = ({
             {dosing.loadingDoseMg > 0 ? (
               <div className="my-2">
                 <div className="flex items-baseline gap-2">
-                  <span className="text-3xl font-extrabold text-slate-900 tracking-tight font-mono">
+                  <span className="text-3xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight font-mono tabular-nums">
                     {dosing.loadingDoseMg.toLocaleString('vi-VN')}
                   </span>
-                  <span className="text-base font-bold text-slate-600">mg</span>
+                  <span className="text-base font-bold text-slate-600 dark:text-slate-300">mg</span>
                 </div>
-                <p className="text-xs text-slate-600 mt-1">
+                <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
                   {dosing.loadingNote}
                 </p>
               </div>
             ) : (
-              <div className="my-3 py-2 text-xs text-slate-500 italic">
+              <div className="my-3 py-2 text-xs text-slate-500 dark:text-slate-400 italic">
                 {dosing.loadingNote || 'Không chỉ định liều nạp cho đối tượng này.'}
               </div>
             )}
           </div>
 
           {dosing.loadingDoseMg > 0 && (
-            <div className="pt-2.5 mt-2 border-t border-teal-100/80 flex items-center justify-between text-xs text-slate-600">
+            <div className="pt-2.5 mt-2 border-t border-teal-200/70 dark:border-teal-800/60 flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
               <span className="flex items-center gap-1">
-                <Clock className="w-3.5 h-3.5 text-slate-400" /> Thời gian truyền:
+                <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" /> Thời gian truyền:
               </span>
-              <span className="font-semibold text-slate-900 bg-white px-2 py-0.5 rounded border border-teal-100">
+              <span className="font-semibold font-mono tabular-nums text-slate-900 dark:text-slate-100 bg-white dark:bg-[#0b1120] px-2 py-0.5 rounded border border-teal-200/80 dark:border-teal-800/70 whitespace-nowrap">
                 Tối thiểu {dosing.loadingInfusionMinutes} phút
               </span>
             </div>
@@ -182,11 +178,12 @@ export const DosingRegimenCard: React.FC<DosingRegimenCardProps> = ({
         </div>
 
         {/* Maintenance Dose Card */}
-        <div className="p-4 rounded-xl border border-cyan-200 bg-linear-to-b from-cyan-50/70 to-white flex flex-col justify-between">
+        <div className="p-4 rounded-xl border border-cyan-200 dark:border-cyan-800/70 bg-cyan-50/40 dark:bg-cyan-950/20 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between text-xs mb-1.5">
-              <span className="font-bold text-cyan-800 uppercase tracking-wide flex items-center gap-1">
-                <Clock className="w-3.5 h-3.5 text-cyan-600" /> Liều duy trì (Maintenance)
+            <div className="flex items-center justify-between gap-2 text-xs mb-1.5 flex-wrap">
+              <span className="font-bold text-cyan-900 dark:text-cyan-300 uppercase tracking-wide flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400 shrink-0" />
+                <span>Liều duy trì</span>
               </span>
               <div className="flex items-center gap-1.5">
                 {selectedCustomRegimen && (
@@ -194,62 +191,62 @@ export const DosingRegimenCard: React.FC<DosingRegimenCardProps> = ({
                     type="button"
                     onClick={() => setSelectedCustomRegimen(null)}
                     title="Khôi phục liều mặc định"
-                    className="flex items-center gap-1 text-[10px] text-amber-700 bg-amber-100 hover:bg-amber-200 px-1.5 py-0.5 rounded font-medium transition-all"
+                    className="flex items-center gap-1 text-[10px] text-amber-800 dark:text-amber-200 bg-amber-100 dark:bg-amber-950/70 hover:bg-amber-200 dark:hover:bg-amber-900/80 px-1.5 py-0.5 rounded font-semibold transition-colors cursor-pointer"
                   >
                     <RotateCcw className="w-3 h-3" /> Mặc định
                   </button>
                 )}
-                <span className="text-[11px] font-semibold text-cyan-700 bg-cyan-100/80 px-2 py-0.5 rounded-full">
-                  Tổng 24h: {activeDailyMaintenanceMg.toLocaleString('vi-VN')} mg
+                <span className="text-[11px] font-semibold font-mono tabular-nums text-cyan-800 dark:text-cyan-200 bg-cyan-100/90 dark:bg-cyan-900/60 px-2 py-0.5 rounded-md whitespace-nowrap">
+                  24h: {activeDailyMaintenanceMg.toLocaleString('vi-VN')} mg
                 </span>
               </div>
             </div>
 
             {dosing.maintenanceMethod === 'continuous' ? (
               <div className="my-2">
-                <div className="flex items-baseline gap-2">
-                  <span className="text-3xl font-extrabold text-cyan-900 tracking-tight font-mono">
+                <div className="flex items-baseline gap-2 flex-wrap">
+                  <span className="text-3xl font-extrabold text-cyan-950 dark:text-cyan-100 tracking-tight font-mono tabular-nums">
                     {dosing.continuousRateMgPerHour}
                   </span>
-                  <span className="text-base font-bold text-slate-700">mg/giờ</span>
-                  <span className="text-xs text-slate-500 font-mono">
+                  <span className="text-base font-bold text-slate-700 dark:text-slate-300">mg/giờ</span>
+                  <span className="text-xs text-slate-500 dark:text-slate-400 font-mono tabular-nums">
                     ({activeDailyMaintenanceMg} mg/24h)
                   </span>
                 </div>
-                <p className="text-xs text-slate-600 mt-1">
-                  Truyền tĩnh mạch liên tục với bơm tiêm điện hoặc máy truyền dịch.
+                <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                  Truyền tĩnh mạch liên tục bằng bơm tiêm điện hoặc máy truyền dịch.
                 </p>
               </div>
             ) : (
               <div className="my-2">
-                <div className="flex items-baseline gap-2">
-                  <span className="text-3xl font-extrabold text-slate-900 tracking-tight font-mono">
+                <div className="flex items-baseline gap-2 flex-wrap">
+                  <span className="text-3xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight font-mono tabular-nums">
                     {activeDoseMg.toLocaleString('vi-VN')}
                   </span>
-                  <span className="text-base font-bold text-slate-600">mg</span>
-                  <span className="text-sm font-semibold text-cyan-700 ml-1">
+                  <span className="text-base font-bold text-slate-600 dark:text-slate-300">mg</span>
+                  <span className="text-sm font-bold text-cyan-800 dark:text-cyan-300 ml-0.5">
                     mỗi {activeIntervalHours} giờ
                   </span>
-                  {selectedCustomRegimen && (
-                    <span className="ml-auto text-[11px] font-bold text-teal-700 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-md">
-                      Bác sĩ đã chọn từ bảng
-                    </span>
-                  )}
                 </div>
-                <p className="text-xs text-slate-600 mt-1">
+                {selectedCustomRegimen && (
+                  <span className="inline-block mt-1 text-[10px] font-bold text-teal-800 dark:text-teal-200 bg-teal-100/80 dark:bg-teal-900/60 border border-teal-200 dark:border-teal-800 px-2 py-0.5 rounded">
+                    Bác sĩ đã chọn từ bảng phân liều
+                  </span>
+                )}
+                <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
                   Chia đều liều ngắt quãng qua đường truyền tĩnh mạch chậm.
                 </p>
               </div>
             )}
           </div>
 
-          <div className="pt-2.5 mt-2 border-t border-cyan-100/80 flex items-center justify-between text-xs text-slate-600">
+          <div className="pt-2.5 mt-2 border-t border-cyan-200/70 dark:border-cyan-800/60 flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
             <span className="flex items-center gap-1">
-              <Clock className="w-3.5 h-3.5 text-slate-400" /> Thời gian truyền:
+              <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" /> Thời gian truyền:
             </span>
-            <span className="font-semibold text-slate-900 bg-white px-2 py-0.5 rounded border border-cyan-100">
+            <span className="font-semibold font-mono tabular-nums text-slate-900 dark:text-slate-100 bg-white dark:bg-[#0b1120] px-2 py-0.5 rounded border border-cyan-200/80 dark:border-cyan-800/70 whitespace-nowrap">
               {dosing.maintenanceMethod === 'continuous'
-                ? 'Truyền liên tục 24/24'
+                ? 'Liên tục 24/24'
                 : `${activeInfusionMinutes} phút mỗi cữ`}
             </span>
           </div>
@@ -258,54 +255,54 @@ export const DosingRegimenCard: React.FC<DosingRegimenCardProps> = ({
 
       {/* ClinCalc Dosing Regimen Grid Table (Intermittent Mode) */}
       {selectedMethod === 'intermittent' && dosing.dosingGrid && dosing.dosingGrid.length > 0 && (
-        <div className="mt-4 border border-slate-200 rounded-xl overflow-hidden bg-white shadow-xs">
+        <div className="mt-4 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden bg-white dark:bg-[#0e1726]">
           {/* Table Header & Controls */}
-          <div className="p-3 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <h3 className="text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-1.5">
-                <TableIcon className="w-4 h-4 text-teal-600" />
-                Ma trận Phân liều ClinCalc & Dự đoán Dược động học Quần thể (ASHP 2020)
+          <div className="p-3 bg-slate-50 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="min-w-0">
+              <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
+                <TableIcon className="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0" />
+                <span>Ma trận Phân liều ClinCalc &amp; PK Quần thể (ASHP 2020)</span>
               </h3>
-              <p className="text-[11px] text-slate-500 mt-0.5">
-                Mô hình Matzke: k<sub>e</sub> = {dosing.populationPk?.ke} h⁻¹, t½ = {dosing.populationPk?.halfLifeHours}h, V<sub>d</sub> = {dosing.populationPk?.vdLiters} L ({dosing.populationPk?.vdPerKg} L/kg), CL = {dosing.populationPk?.clLitersPerHour} L/h
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 font-mono tabular-nums">
+                Matzke: k<sub>e</sub> = {dosing.populationPk?.ke} h⁻¹, t½ = {dosing.populationPk?.halfLifeHours}h, V<sub>d</sub> = {dosing.populationPk?.vdLiters} L ({dosing.populationPk?.vdPerKg} L/kg), CL = {dosing.populationPk?.clLitersPerHour} L/h
               </p>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => setOnlyShowWithinGoal(!onlyShowWithinGoal)}
-                className={`flex items-center gap-1 text-xs px-2.5 py-1 rounded-lg border transition-all ${
+                className={`flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
                   onlyShowWithinGoal
-                    ? 'bg-teal-50 border-teal-300 text-teal-800 font-medium'
-                    : 'bg-white border-slate-300 text-slate-600 hover:bg-slate-50'
+                    ? 'bg-teal-50 dark:bg-teal-950/60 border-teal-300 dark:border-teal-800 text-teal-800 dark:text-teal-200 font-semibold'
+                    : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'
                 }`}
               >
-                <Filter className="w-3 h-3" />
-                {onlyShowWithinGoal ? 'Chỉ hiện đạt đích (AUC 400-600)' : 'Hiện tất cả liều'}
+                <Filter className="w-3 h-3 shrink-0" />
+                <span>{onlyShowWithinGoal ? 'Đạt đích (AUC 400–600)' : 'Hiện tất cả liều'}</span>
               </button>
             </div>
           </div>
 
           {/* Table responsive scroll */}
           <div className="overflow-x-auto max-h-80 overflow-y-auto">
-            <table className="w-full text-xs text-left">
-              <thead className="bg-slate-100/80 text-slate-700 sticky top-0 z-10 border-b border-slate-200 uppercase font-semibold text-[10px] tracking-wider">
+            <table className="w-full text-xs text-left min-w-[680px]">
+              <thead className="bg-slate-100 dark:bg-slate-800/95 text-slate-700 dark:text-slate-300 sticky top-0 z-10 border-b border-slate-200 dark:border-slate-700 uppercase font-semibold text-[10px] tracking-wider">
                 <tr>
-                  <th className="py-2 px-3">Liều đơn</th>
-                  <th className="py-2 px-3">Khoảng cách</th>
-                  <th className="py-2 px-3">Thời gian truyền</th>
-                  <th className="py-2 px-3">Tổng 24h</th>
-                  <th className="py-2 px-3">Peak (C<sub>max</sub>)</th>
-                  <th className="py-2 px-3">Trough (C<sub>min</sub>)</th>
-                  <th className="py-2 px-3">AUC<sub>24</sub></th>
-                  <th className="py-2 px-3">AUC/MIC</th>
-                  <th className="py-2 px-3 text-right">Lựa chọn</th>
+                  <th className="py-2.5 px-3">Liều đơn</th>
+                  <th className="py-2.5 px-2.5">Khoảng cách</th>
+                  <th className="py-2.5 px-2.5">Truyền</th>
+                  <th className="py-2.5 px-2.5">Tổng 24h</th>
+                  <th className="py-2.5 px-2.5">Peak (C<sub>max</sub>)</th>
+                  <th className="py-2.5 px-2.5">Trough (C<sub>min</sub>)</th>
+                  <th className="py-2.5 px-2.5">AUC<sub>24</sub></th>
+                  <th className="py-2.5 px-2.5">AUC/MIC</th>
+                  <th className="py-2.5 px-3 text-right">Lựa chọn</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
                 {displayedGrid.map((reg, idx) => {
-                  const isCurrentActive = selectedCustomRegimen 
+                  const isCurrentActive = selectedCustomRegimen
                     ? (selectedCustomRegimen.doseMg === reg.doseMg && selectedCustomRegimen.intervalHours === reg.intervalHours)
                     : (dosing.maintenanceDoseMg === reg.doseMg && dosing.maintenanceIntervalHours === reg.intervalHours);
 
@@ -317,68 +314,68 @@ export const DosingRegimenCard: React.FC<DosingRegimenCardProps> = ({
                       onClick={() => setSelectedCustomRegimen(reg)}
                       className={`cursor-pointer transition-colors ${
                         isCurrentActive
-                          ? 'bg-teal-50/90 font-semibold text-teal-950'
+                          ? 'bg-teal-50/90 dark:bg-teal-950/45 font-semibold text-teal-950 dark:text-teal-100'
                           : isPreferred
-                          ? 'bg-amber-50/70 hover:bg-amber-100/70 text-slate-900'
-                          : 'hover:bg-slate-50 text-slate-800'
+                          ? 'bg-amber-50/70 dark:bg-amber-950/25 hover:bg-amber-100/70 dark:hover:bg-amber-950/40 text-slate-900 dark:text-slate-100'
+                          : 'hover:bg-slate-50 dark:hover:bg-slate-800/50 text-slate-800 dark:text-slate-200'
                       }`}
                     >
-                      <td className="py-2 px-3 font-mono font-bold">
+                      <td className="py-2.5 px-3 font-mono tabular-nums font-bold whitespace-nowrap">
                         {reg.doseMg} mg
                       </td>
-                      <td className="py-2 px-3">
-                        Mỗi {reg.intervalHours} giờ (Q{reg.intervalHours}h)
+                      <td className="py-2.5 px-2.5 whitespace-nowrap">
+                        Q{reg.intervalHours}h
                       </td>
-                      <td className="py-2 px-3 text-slate-600">
-                        {reg.infusionMinutes} phút
+                      <td className="py-2.5 px-2.5 font-mono tabular-nums text-slate-600 dark:text-slate-400 whitespace-nowrap">
+                        {reg.infusionMinutes}p
                       </td>
-                      <td className="py-2 px-3 font-mono">
+                      <td className="py-2.5 px-2.5 font-mono tabular-nums whitespace-nowrap">
                         {reg.dailyDoseMg} mg
                       </td>
-                      <td className="py-2 px-3 font-mono">
+                      <td className="py-2.5 px-2.5 font-mono tabular-nums whitespace-nowrap">
                         {reg.cPeak} mg/L
                       </td>
-                      <td className="py-2 px-3 font-mono">
+                      <td className="py-2.5 px-2.5 font-mono tabular-nums whitespace-nowrap">
                         <span className={`inline-flex items-center gap-1 ${
                           reg.isHighTroughRisk
-                            ? 'text-rose-700 font-bold'
+                            ? 'text-rose-700 dark:text-rose-400 font-bold'
                             : reg.cTrough < 10
-                            ? 'text-amber-700'
-                            : 'text-emerald-700 font-semibold'
+                            ? 'text-amber-700 dark:text-amber-400'
+                            : 'text-emerald-700 dark:text-emerald-400 font-semibold'
                         }`}>
                           {reg.cTrough} mg/L
                           {reg.isHighTroughRisk && (
-                            <span title="Nguy cơ độc tính thận (Trough ≥ 20)" className="text-[10px] px-1 bg-rose-100 rounded text-rose-800">
-                              Nguy cơ AKI
+                            <span title="Nguy cơ độc tính thận (Trough ≥ 20)" className="text-[10px] px-1 py-0.5 bg-rose-100 dark:bg-rose-950/70 rounded text-rose-800 dark:text-rose-200 font-sans">
+                              AKI
                             </span>
                           )}
                         </span>
                       </td>
-                      <td className="py-2 px-3 font-mono">
+                      <td className="py-2.5 px-2.5 font-mono tabular-nums whitespace-nowrap">
                         <span className={`font-bold ${
-                          reg.isWithinGoal ? 'text-emerald-700 font-extrabold' : 'text-slate-500'
+                          reg.isWithinGoal ? 'text-emerald-700 dark:text-emerald-400 font-extrabold' : 'text-slate-500 dark:text-slate-400'
                         }`}>
                           {reg.auc24}
                         </span>
                       </td>
-                      <td className="py-2 px-3 font-mono">
+                      <td className="py-2.5 px-2.5 font-mono tabular-nums whitespace-nowrap">
                         <span className={`px-1.5 py-0.5 rounded text-[11px] font-semibold ${
                           reg.isWithinGoal
-                            ? 'bg-emerald-100 text-emerald-800'
-                            : 'bg-slate-100 text-slate-600'
+                            ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
                         }`}>
                           {reg.aucMicRatio}
                         </span>
                       </td>
-                      <td className="py-2 px-3 text-right">
+                      <td className="py-2.5 px-3 text-right whitespace-nowrap">
                         {isPreferred && (
-                          <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-200 text-amber-900 mr-1.5">
-                            <Sparkles className="w-2.5 h-2.5" /> Khuyên dùng
+                          <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-200/90 dark:bg-amber-900/70 text-amber-950 dark:text-amber-200 mr-1.5">
+                            Ưu tiên
                           </span>
                         )}
                         {isCurrentActive ? (
                           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-teal-600 text-white">
-                            <Check className="w-3 h-3" /> Đang áp dụng
+                            <Check className="w-3 h-3" /> Đang dùng
                           </span>
                         ) : (
                           <button
@@ -387,7 +384,7 @@ export const DosingRegimenCard: React.FC<DosingRegimenCardProps> = ({
                               e.stopPropagation();
                               setSelectedCustomRegimen(reg);
                             }}
-                            className="px-2 py-0.5 text-[11px] rounded border border-slate-300 hover:border-teal-500 hover:bg-teal-50 text-slate-700 transition-all"
+                            className="px-2 py-0.5 text-[11px] font-semibold rounded border border-slate-300 dark:border-slate-600 hover:border-teal-500 hover:bg-teal-50 dark:hover:bg-teal-950/50 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
                           >
                             Chọn
                           </button>
@@ -400,37 +397,38 @@ export const DosingRegimenCard: React.FC<DosingRegimenCardProps> = ({
             </table>
           </div>
 
-          <div className="p-2.5 bg-slate-50 border-t border-slate-200 text-[11px] text-slate-500 flex flex-wrap items-center justify-between gap-2">
-            <span className="flex items-center gap-1">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-              Màu xanh lá: AUC<sub>24</sub> trong khoảng an toàn và hiệu quả (400 - 600 mg·h/L).
+          <div className="p-2.5 bg-slate-50 dark:bg-slate-900/70 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 flex flex-wrap items-center justify-between gap-2">
+            <span className="flex items-center gap-1.5">
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <span>Xanh lá: AUC<sub>24</sub> đạt đích an toàn (400 – 600 mg·h/L).</span>
             </span>
-            <span className="flex items-center gap-1">
-              <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-              Tô vàng: Chế độ tối ưu ClinCalc (Preferred Dose) cân bằng AUC ~500 và tiện dụng lâm sàng.
+            <span className="flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+              <span>Nhãn Ưu tiên: Chế độ tối ưu ClinCalc cân bằng AUC ~500.</span>
             </span>
           </div>
         </div>
       )}
 
       {/* Minimalist Administration & Rationale Strip */}
-      <div className="mt-3.5 px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 text-[11px] text-slate-600 flex flex-wrap items-center justify-between gap-2">
+      <div className="mt-4 px-3.5 py-2.5 bg-slate-50 dark:bg-[#0b1120] rounded-xl border border-slate-200 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-300 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-3 flex-wrap">
-          <span className="flex items-center gap-1 font-medium text-slate-700">
-            <span>💧 Pha loãng:</span>
-            <strong className="text-slate-900">≤ 5 mg/mL (≥ {recommendedVolumeMl} mL)</strong>
+          <span className="flex items-center gap-1.5 font-medium text-slate-700 dark:text-slate-300">
+            <Droplet className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400 shrink-0" />
+            <span>Pha loãng:</span>
+            <strong className="text-slate-900 dark:text-slate-100 font-mono tabular-nums">≤ 5 mg/mL (≥ {recommendedVolumeMl} mL)</strong>
           </span>
-          <span className="text-slate-300">•</span>
-          <span className="flex items-center gap-1 font-medium text-slate-700">
-            <span>⏱️ Tốc độ:</span>
-            <strong className="text-slate-900">≤ 10 mg/phút (≥ 60 phút/1.000 mg)</strong>
+          <span className="text-slate-300 dark:text-slate-700">·</span>
+          <span className="flex items-center gap-1.5 font-medium text-slate-700 dark:text-slate-300">
+            <Clock className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400 shrink-0" />
+            <span>Tốc độ:</span>
+            <strong className="text-slate-900 dark:text-slate-100 font-mono tabular-nums">≤ 10 mg/phút (≥ 60 phút/1.000 mg)</strong>
           </span>
         </div>
-        <div className="text-slate-500 font-mono text-[10px]">
+        <div className="text-slate-500 dark:text-slate-400 font-mono text-[10px]">
           {dosing.recommendationSource}
         </div>
       </div>
     </div>
   );
 };
-

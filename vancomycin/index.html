@@ -40,7 +40,7 @@
 
     <script type="module" src="./src/main.tsx"></script>
   </head>
-  <body class="cdss-legacy-dark bg-[#f4f7f9] dark:bg-[#0b1120] text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-teal-600 selection:text-white">
+  <body class="bg-[#f4f7f9] dark:bg-[#0b1120] text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-teal-600 selection:text-white">
     <!-- CliniPortal Master Navigation Bar -->
     <header class="cdss-portal-navbar">
       <div class="cdss-portal-nav-breadcrumbs">
@@ -66,19 +66,21 @@
     <!-- Mount Point for Full React Application -->
     <div id="root"></div>
 
-    <!-- Offline file:/// Fallback Loader -->
+    <!-- Offline file:/// Fallback Loader (Strictly file: protocol only to prevent racing with Vite ESM over HTTP) -->
     <script>
-      document.addEventListener('DOMContentLoaded', () => {
-        setTimeout(() => {
-          const rootEl = document.getElementById('root');
-          if (rootEl && rootEl.children.length === 0) {
-            console.info('Module blocked or pending under file:///, activating standalone IIFE bundle...');
-            const s = document.createElement('script');
-            s.src = './assets/vancomycin-app.iife.js?v=' + Date.now();
-            document.body.appendChild(s);
-          }
-        }, 300);
-      });
+      if (window.location.protocol === 'file:') {
+        document.addEventListener('DOMContentLoaded', () => {
+          setTimeout(() => {
+            const rootEl = document.getElementById('root');
+            if (rootEl && rootEl.children.length === 0) {
+              console.info('Module blocked under file:///, activating standalone IIFE bundle...');
+              const s = document.createElement('script');
+              s.src = './assets/vancomycin-app.iife.js?v=' + Date.now();
+              document.body.appendChild(s);
+            }
+          }, 300);
+        });
+      }
     </script>
   </body>
 </html>

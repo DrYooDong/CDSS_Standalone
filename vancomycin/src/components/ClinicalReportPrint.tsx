@@ -30,45 +30,46 @@ export const ClinicalReportPrint: React.FC<ClinicalReportPrintProps> = ({
   });
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex justify-center p-2 sm:p-4 print:p-0 print:bg-white print:static print:inset-auto">
-      <div className="bg-white w-full max-w-4xl rounded-2xl shadow-2xl border border-slate-200 print:border-none print:shadow-none print:max-w-none flex flex-col my-auto">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/70 backdrop-blur-xs flex justify-center p-2 sm:p-4 print:p-0 print:bg-white print:static print:inset-auto">
+      <div className="bg-white w-full max-w-4xl rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 print:border-none print:shadow-none print:max-w-none flex flex-col my-auto overflow-hidden">
         {/* Print Action Bar (Hidden when printed) */}
-        <div className="px-5 py-3 border-b border-slate-200 bg-slate-50 rounded-t-2xl flex items-center justify-between print:hidden">
-          <div className="flex items-center gap-2">
-            <Printer className="w-5 h-5 text-teal-600" />
-            <span className="font-bold text-slate-800 text-sm">
+        <div className="px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#111c2e] flex items-center justify-between gap-2 print:hidden">
+          <div className="flex items-center gap-2 min-w-0">
+            <Printer className="w-5 h-5 text-teal-600 dark:text-teal-400 shrink-0" />
+            <span className="font-bold text-slate-800 dark:text-slate-100 text-sm truncate">
               Xem trước Phiếu Khuyến cáo Dược lâm sàng (A4)
             </span>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={onExportPdf}
-              className="px-3 py-1.5 text-xs font-semibold text-teal-700 bg-teal-50 hover:bg-teal-100 rounded-lg border border-teal-200 flex items-center gap-1.5"
+              className="px-3 py-1.5 text-xs font-semibold text-teal-700 dark:text-teal-200 bg-teal-50 dark:bg-teal-950/60 hover:bg-teal-100 dark:hover:bg-teal-900/70 rounded-lg border border-teal-200 dark:border-teal-800 flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
-              <Download className="w-4 h-4" />
-              Tải file PDF
+              <Download className="w-4 h-4 shrink-0" />
+              <span>Tải file PDF</span>
             </button>
             <button
               type="button"
               onClick={() => window.print()}
-              className="px-3 py-1.5 text-xs font-semibold text-white bg-teal-600 hover:bg-teal-700 rounded-lg flex items-center gap-1.5"
+              className="px-3 py-1.5 text-xs font-semibold text-white bg-teal-600 hover:bg-teal-700 rounded-lg flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
-              <Printer className="w-4 h-4" />
-              In trực tiếp
+              <Printer className="w-4 h-4 shrink-0" />
+              <span>In trực tiếp</span>
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-200"
+              aria-label="Đóng"
+              className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-100 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
         </div>
 
-        {/* Printable Document Sheet */}
-        <div className="p-6 sm:p-8 text-slate-900 font-sans text-xs space-y-4 print:p-0">
+        {/* Printable Document Sheet (Always crisp white A4 paper for print accuracy) */}
+        <div className="p-6 sm:p-8 bg-white text-slate-900 font-sans text-xs space-y-4 print:p-0">
           {/* Header */}
           <div className="border-b-2 border-slate-900 pb-3 flex justify-between items-start">
             <div>
@@ -76,7 +77,7 @@ export const ClinicalReportPrint: React.FC<ClinicalReportPrintProps> = ({
                 PHIẾU HỖ TRỢ QUYẾT ĐỊNH LIỀU VANCOMYCIN (CDSS)
               </h1>
               <p className="text-[11px] text-slate-600 mt-0.5">
-                Căn cứ: Hướng dẫn ASHP/IDSA 2020 & Bảng hiệu chỉnh liều BVĐK Cà Mau
+                Căn cứ: Hướng dẫn ASHP/IDSA 2020 &amp; Bảng hiệu chỉnh liều BVĐK Cà Mau
               </p>
             </div>
             <div className="text-right text-[11px] text-slate-500 font-mono">
@@ -87,7 +88,7 @@ export const ClinicalReportPrint: React.FC<ClinicalReportPrintProps> = ({
           {/* Section 1: Patient Details */}
           <div className="border border-slate-300 rounded-lg p-3 bg-slate-50/50">
             <h2 className="font-bold text-slate-900 text-xs uppercase mb-2">
-              1. Thông tin Bệnh nhân & Đánh giá Chức năng Thận
+              1. Thông tin Bệnh nhân &amp; Đánh giá Chức năng Thận
             </h2>
             <div className="grid grid-cols-3 gap-2">
               <p>Đối tượng: <strong>{patient.gender === 'male' ? 'Nam' : 'Nữ'}, {patient.age} {patient.ageUnit === 'years' ? 'tuổi' : 'tháng'}</strong></p>
@@ -113,7 +114,7 @@ export const ClinicalReportPrint: React.FC<ClinicalReportPrintProps> = ({
 
               {patient.concomitantNephrotoxins.length > 0 && (
                 <p className="col-span-3 text-red-700 font-semibold">
-                  ⚠️ Thuốc độc thận dùng kèm: {patient.concomitantNephrotoxins.join(', ')}
+                  Cảnh báo thuốc độc thận dùng kèm: {patient.concomitantNephrotoxins.join(', ')}
                 </p>
               )}
             </div>

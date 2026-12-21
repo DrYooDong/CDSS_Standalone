@@ -40,7 +40,7 @@
 
     <script type="module" src="./src/main.tsx"></script>
   </head>
-  <body class="cdss-legacy-dark bg-[#f4f7f9] dark:bg-[#0b1120] text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-teal-600 selection:text-white">
+  <body class="bg-[#f4f7f9] dark:bg-[#0b1120] text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-teal-600 selection:text-white">
     <!-- CliniPortal Master Navigation Bar -->
     <header class="cdss-portal-navbar">
       <div class="cdss-portal-nav-breadcrumbs">
@@ -65,22 +65,26 @@
 
     <div id="root"></div>
 
-    <!-- Offline file:/// Fallback Loader -->
+    <!-- Offline file:/// Fallback Loader (only activated when opened directly from disk) -->
     <script>
-      function checkAndLoadIife() {
-        const rootEl = document.getElementById('root');
-        if (rootEl && rootEl.children.length === 0) {
-          console.info('Module pending or blocked under file:///, activating standalone IIFE bundle...');
-          const s = document.createElement('script');
-          s.src = './assets/hepa-app.iife.js?v=' + Date.now();
-          document.body.appendChild(s);
+      if (window.location.protocol === 'file:') {
+        function checkAndLoadIife() {
+          var rootEl = document.getElementById('root');
+          if (rootEl && rootEl.children.length === 0) {
+            var css = document.createElement('link');
+            css.rel = 'stylesheet';
+            css.href = './assets/hepa-app.css';
+            document.head.appendChild(css);
+            var s = document.createElement('script');
+            s.src = './assets/hepa-app.iife.js';
+            document.body.appendChild(s);
+          }
         }
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => setTimeout(checkAndLoadIife, 150));
-      } else {
-        setTimeout(checkAndLoadIife, 150);
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', function () { setTimeout(checkAndLoadIife, 150); });
+        } else {
+          setTimeout(checkAndLoadIife, 150);
+        }
       }
     </script>
   </body>

@@ -25,7 +25,6 @@ import {
   ShieldAlert,
   BookOpen,
   Printer,
-  Sparkles,
   FileDown,
 } from 'lucide-react';
 
@@ -119,16 +118,16 @@ export default function App() {
           <div className="flex flex-wrap items-center gap-1.5 text-xs">
             {/* Quick Case Selector Dropdown */}
             <div className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-900 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700">
-              <Sparkles className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400 shrink-0" />
+              <BookOpen className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400 shrink-0" />
               <select
                 onChange={e => handleQuickCaseSelect(e.target.value)}
                 defaultValue=""
-                className="bg-transparent text-[11px] font-semibold text-slate-700 dark:text-slate-200 focus:outline-none cursor-pointer max-w-[130px] sm:max-w-[180px] truncate"
+                className="bg-transparent text-[11px] font-semibold text-slate-700 dark:text-slate-200 focus:outline-none cursor-pointer max-w-[140px] sm:max-w-[190px] truncate"
                 title="Chọn nhanh ca mẫu thực chiến để nạp vào hệ thống"
               >
-                <option value="" disabled className="dark:bg-slate-900">Nạp ca mẫu...</option>
+                <option value="" disabled className="bg-white dark:bg-slate-900">Nạp ca mẫu...</option>
                 {CLINICAL_CASES.map((c, i) => (
-                  <option key={c.id} value={c.id} className="dark:bg-slate-900">
+                  <option key={c.id} value={c.id} className="bg-white dark:bg-slate-900">
                     Ca #{i + 1}: {c.title}
                   </option>
                 ))}
@@ -136,12 +135,12 @@ export default function App() {
             </div>
 
             {/* Chọn chuẩn ULN */}
-            <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-900 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700">
+            <div className="flex items-center gap-0.5 bg-slate-100 dark:bg-slate-900 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700 whitespace-nowrap">
               <span className="text-slate-500 dark:text-slate-400 font-semibold px-1.5 text-[10px]">ULN</span>
               <button
                 type="button"
                 onClick={() => setStandard('acg2017')}
-                className={`px-2 py-1 rounded font-semibold transition text-[11px] cursor-pointer ${
+                className={`px-2 py-1 rounded font-semibold transition text-[11px] whitespace-nowrap cursor-pointer ${
                   standard === 'acg2017'
                     ? 'bg-white dark:bg-slate-800 text-teal-800 dark:text-teal-300 shadow-2xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -153,7 +152,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setStandard('who')}
-                className={`px-2 py-1 rounded font-semibold transition text-[11px] cursor-pointer ${
+                className={`px-2 py-1 rounded font-semibold transition text-[11px] whitespace-nowrap cursor-pointer ${
                   standard === 'who'
                     ? 'bg-white dark:bg-slate-800 text-teal-800 dark:text-teal-300 shadow-2xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -168,10 +167,10 @@ export default function App() {
             <button
               type="button"
               onClick={handleExportPDF}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-semibold transition text-[11px] cursor-pointer"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-semibold transition text-[11px] whitespace-nowrap cursor-pointer"
               title="Xuất phiếu phân tích hội chẩn định dạng PDF"
             >
-              <FileDown className="w-3.5 h-3.5" />
+              <FileDown className="w-3.5 h-3.5 shrink-0" />
               <span className="hidden sm:inline">Xuất PDF</span>
             </button>
 
@@ -179,10 +178,10 @@ export default function App() {
             <button
               type="button"
               onClick={handlePrint}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold transition text-[11px] cursor-pointer"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold transition text-[11px] whitespace-nowrap cursor-pointer"
               title="In phiếu hội chẩn lâm sàng"
             >
-              <Printer className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
+              <Printer className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 shrink-0" />
               <span className="hidden sm:inline">In A4</span>
             </button>
           </div>

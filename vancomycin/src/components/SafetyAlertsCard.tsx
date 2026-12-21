@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { 
-  ShieldAlert, 
-  AlertTriangle, 
-  CheckCircle2, 
-  Flame, 
+import {
+  ShieldAlert,
+  AlertTriangle,
+  CheckCircle2,
+  Flame,
   Info,
   ChevronDown,
   ChevronUp
@@ -70,92 +70,95 @@ export const SafetyAlertsCard: React.FC<SafetyAlertsCardProps> = ({
   }
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200/90 shadow-2xs p-3.5 sm:p-4 transition-all">
-      {/* Sleek Header */}
-      <div className="flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-slate-100">
-        <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+    <div className="bg-white dark:bg-[#111c2e] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-4 transition-colors">
+      {/* Header */}
+      <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-100 dark:border-slate-800">
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="w-7 h-7 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-100 dark:border-rose-900/60 flex items-center justify-center shrink-0">
             <ShieldAlert className="w-3.5 h-3.5" />
           </div>
-          <div>
-            <h2 className="text-xs sm:text-sm font-bold text-slate-900 tracking-tight">
-              An toàn & Kiểm soát Nguy cơ AKI
-            </h2>
-          </div>
+          <h2 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 tracking-tight truncate">
+            An toàn &amp; Kiểm soát Nguy cơ AKI
+          </h2>
         </div>
 
-        <div className="flex items-center gap-1.5">
-          <span className={`px-2 py-0.5 rounded-md text-[10px] font-semibold tracking-tight ${
-            riskFactors.length > 0 
-              ? 'bg-amber-50 text-amber-800 border border-amber-200/60' 
-              : 'bg-emerald-50 text-emerald-700 border border-emerald-200/60'
+        <div className="flex items-center gap-1.5 shrink-0">
+          <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold tracking-tight whitespace-nowrap ${
+            riskFactors.length > 0
+              ? 'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/70'
+              : 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/70'
           }`}>
             {riskFactors.length > 0 ? `${riskFactors.length} yếu tố nguy cơ` : 'Nguy cơ cơ bản'}
           </span>
           <button
             type="button"
             onClick={() => setShowGuidelines(!showGuidelines)}
-            className="p-1 text-slate-400 hover:text-slate-600 rounded hover:bg-slate-100 transition-all"
+            className="p-1 text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 rounded hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
             title="Xem tiêu chuẩn KDIGO & Ngưỡng độc tính"
+            aria-label="Mở rộng tiêu chuẩn KDIGO"
           >
             {showGuidelines ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
           </button>
         </div>
       </div>
 
-      {/* Identified Risk Factors (Compact List) */}
+      {/* Identified Risk Factors */}
       {riskFactors.length > 0 ? (
-        <div className="space-y-1.5 mb-2">
+        <div className="space-y-2 mb-2.5">
           {riskFactors.map((r, i) => (
-            <div 
-              key={i} 
-              className={`p-2 rounded-lg border text-xs flex items-start gap-2 transition-all ${
-                r.highRisk ? 'bg-rose-50/50 border-rose-200/70 text-rose-950' : 'bg-amber-50/50 border-amber-200/70 text-amber-950'
+            <div
+              key={i}
+              className={`p-2.5 rounded-xl border text-xs flex items-start gap-2 transition-colors ${
+                r.highRisk
+                  ? 'bg-rose-50/70 dark:bg-rose-950/30 border-rose-200/80 dark:border-rose-900/60 text-rose-950 dark:text-rose-100'
+                  : 'bg-amber-50/70 dark:bg-amber-950/30 border-amber-200/80 dark:border-amber-900/60 text-amber-950 dark:text-amber-100'
               }`}
             >
-              <AlertTriangle className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${r.highRisk ? 'text-rose-600' : 'text-amber-600'}`} />
+              <AlertTriangle className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${
+                r.highRisk ? 'text-rose-600 dark:text-rose-400' : 'text-amber-600 dark:text-amber-400'
+              }`} />
               <div className="min-w-0 flex-1">
                 <span className="font-semibold text-[11px] block">{r.title}</span>
-                <p className="text-[10px] text-slate-600 leading-tight mt-0.5">{r.desc}</p>
+                <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-snug mt-0.5">{r.desc}</p>
               </div>
             </div>
           ))}
         </div>
       ) : (
-        <div className="p-2 rounded-lg bg-emerald-50/50 border border-emerald-200/60 text-[11px] text-emerald-800 flex items-center gap-2 mb-2">
-          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+        <div className="p-2.5 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900/60 text-[11px] text-emerald-900 dark:text-emerald-200 flex items-center gap-2 mb-2.5">
+          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
           <span>Chưa ghi nhận yếu tố độc thận phối hợp. Theo dõi SCr định kỳ mỗi 48h.</span>
         </div>
       )}
 
-      {/* Collapsible / Micro KDIGO & Threshold Strip */}
+      {/* Collapsible KDIGO & Threshold Strip */}
       {showGuidelines ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px] mt-2 pt-2 border-t border-slate-100">
-          <div className="p-2 bg-slate-50/80 rounded-lg border border-slate-200/60">
-            <strong className="font-semibold text-slate-800 flex items-center gap-1 mb-0.5">
-              <Info className="w-3 h-3 text-teal-600" /> Tiêu chuẩn AKI (KDIGO):
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] mt-2 pt-2.5 border-t border-slate-100 dark:border-slate-800">
+          <div className="p-2.5 bg-slate-50 dark:bg-[#0b1120] rounded-xl border border-slate-200/70 dark:border-slate-800">
+            <strong className="font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-1 mb-1">
+              <Info className="w-3 h-3 text-teal-600 dark:text-teal-400 shrink-0" /> Tiêu chuẩn AKI (KDIGO):
             </strong>
-            <p className="text-slate-600 leading-tight">
-              SCr tăng <strong>≥ 0.3 mg/dL</strong> (≥ 26.5 µmol/L) trong 48h, hoặc tăng <strong>≥ 50%</strong> so với nền trong 7 ngày.
+            <p className="text-slate-600 dark:text-slate-300 leading-snug">
+              SCr tăng <strong className="text-slate-900 dark:text-slate-100">≥ 0.3 mg/dL</strong> (≥ 26.5 µmol/L) trong 48h, hoặc tăng <strong className="text-slate-900 dark:text-slate-100">≥ 50%</strong> so với nền trong 7 ngày.
             </p>
           </div>
 
-          <div className="p-2 bg-slate-50/80 rounded-lg border border-slate-200/60">
-            <strong className="font-semibold text-slate-800 flex items-center gap-1 mb-0.5">
-              <Flame className="w-3 h-3 text-rose-500" /> Ngưỡng độc tính:
+          <div className="p-2.5 bg-slate-50 dark:bg-[#0b1120] rounded-xl border border-slate-200/70 dark:border-slate-800">
+            <strong className="font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-1 mb-1">
+              <Flame className="w-3 h-3 text-rose-500 dark:text-rose-400 shrink-0" /> Ngưỡng độc tính:
             </strong>
-            <p className="text-slate-600 leading-tight">
-              Nguy cơ AKI tăng gấp 3–4 lần khi <strong>AUC24 &gt; 600 – 800 mg·h/L</strong> hoặc nồng độ đáy <strong>Trough &gt; 15 – 20 mg/L</strong>.
+            <p className="text-slate-600 dark:text-slate-300 leading-snug">
+              Nguy cơ AKI tăng gấp 3–4 lần khi <strong className="text-slate-900 dark:text-slate-100">AUC24 &gt; 600 – 800 mg·h/L</strong> hoặc nồng độ đáy <strong className="text-slate-900 dark:text-slate-100">Trough &gt; 15 – 20 mg/L</strong>.
             </p>
           </div>
         </div>
       ) : (
-        <div className="flex items-center justify-between text-[10px] text-slate-400 pt-1">
-          <span>Tiêu chuẩn KDIGO: SCr tăng ≥ 0.3 mg/dL hoặc ≥ 50%</span>
-          <button 
-            type="button" 
+        <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 pt-1">
+          <span className="truncate">Tiêu chuẩn KDIGO: SCr tăng ≥ 0.3 mg/dL hoặc ≥ 50%</span>
+          <button
+            type="button"
             onClick={() => setShowGuidelines(true)}
-            className="text-teal-700 font-medium hover:underline"
+            className="text-teal-700 dark:text-teal-400 font-semibold hover:underline shrink-0 cursor-pointer"
           >
             Chi tiết &rarr;
           </button>

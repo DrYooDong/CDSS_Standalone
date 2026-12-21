@@ -19,6 +19,7 @@ import {
   GitBranch,
   ChevronRight,
   RotateCcw,
+  ShieldCheck,
 } from 'lucide-react';
 
 interface DiliProtocolsTabProps {
@@ -26,10 +27,26 @@ interface DiliProtocolsTabProps {
   input: HepaInputData;
 }
 
+const RUCAM_CATEGORY_VI: Record<string, string> = {
+  highly_probable: 'RẤT CÓ KHẢ NĂNG',
+  probable: 'CÓ KHẢ NĂNG',
+  possible: 'CÓ THỂ',
+  unlikely: 'ÍT KHẢ NĂNG',
+  excluded: 'LOẠI TRỪ',
+};
+
+const HBV_RISK_VI: Record<string, string> = {
+  high: 'NGUY CƠ CAO',
+  moderate: 'NGUY CƠ TRUNG BÌNH',
+  low: 'NGUY CƠ THẤP',
+};
+
+const FIELD_CLASS =
+  'w-full p-2 border border-slate-300 dark:border-slate-700 rounded-lg text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-teal-500/40 focus:border-teal-500 focus:outline-none transition-colors';
+
 export const DiliProtocolsTab: React.FC<DiliProtocolsTabProps> = ({ result, input }) => {
   const [subTab, setSubTab] = useState<'tb' | 'rucam' | 'trees' | 'safety'>('tb');
 
-  // Trạng thái cho Thang điểm RUCAM
   const [rucamInput, setRucamInput] = useState<RucamAssessmentInput>({
     drugName: 'Amoxicillin-Clavulanate (Augmentin)',
     injuryType: result.rRatio > 5 ? 'hepatocellular' : 'cholestatic_or_mixed',
@@ -46,7 +63,6 @@ export const DiliProtocolsTab: React.FC<DiliProtocolsTabProps> = ({ result, inpu
 
   const rucamResult = DiliEngine.evaluateRucam(rucamInput);
 
-  // Đánh giá quyết định thuốc lao dựa trên xét nghiệm hiện tại
   const tbDecision = DiliEngine.evaluateAntiTbDili({
     alt: input.alt,
     ast: input.ast,
@@ -58,7 +74,6 @@ export const DiliProtocolsTab: React.FC<DiliProtocolsTabProps> = ({ result, inpu
     isSevereTbCase: true,
   });
 
-  // Đánh giá nguy cơ tái hoạt HBV
   const [hbsAgStatus, setHbsAgStatus] = useState<boolean>(true);
   const [antiHbcStatus, setAntiHbcStatus] = useState<boolean>(true);
   const [chemoCategory, setChemoCategory] = useState<
@@ -74,7 +89,6 @@ export const DiliProtocolsTab: React.FC<DiliProtocolsTabProps> = ({ result, inpu
     drugCategory: chemoCategory,
   });
 
-  // State cho Cây quyết định lâm sàng
   const [selectedTreeId, setSelectedTreeId] = useState<string>('tree-transaminases');
   const currentTree = DECISION_TREES.find(t => t.id === selectedTreeId) || DECISION_TREES[0];
   const [selectedNodeId, setSelectedNodeId] = useState<string>(currentTree.rootId);
@@ -99,52 +113,35 @@ export const DiliProtocolsTab: React.FC<DiliProtocolsTabProps> = ({ result, inpu
   return (
     <div className="space-y-4">
       {/* THANH ĐIỀU HƯỚNG PHỤ */}
-      <div className="flex items-center justify-between border-b border-slate-200 pb-2">
-        <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-lg border border-slate-200 text-xs font-bold">
-          <button
-            type="button"
-            onClick={() => setSubTab('tb')}
-            className={`px-3 py-1 rounded-md transition flex items-center gap-1.5 ${
-              subTab === 'tb' ? 'bg-white text-teal-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            <Pill className="w-3.5 h-3.5" />
-            <span>Phác Đồ Thuốc Lao</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setSubTab('rucam')}
-            className={`px-3 py-1 rounded-md transition flex items-center gap-1.5 ${
-              subTab === 'rucam' ? 'bg-white text-teal-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            <ShieldAlert className="w-3.5 h-3.5" />
-            <span>Thang Điểm RUCAM</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setSubTab('trees')}
-            className={`px-3 py-1 rounded-md transition flex items-center gap-1.5 ${
-              subTab === 'trees' ? 'bg-white text-teal-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            <GitBranch className="w-3.5 h-3.5" />
-            <span>Lưu Đồ ACG (6 Cây)</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setSubTab('safety')}
-            className={`px-3 py-1 rounded-md transition flex items-center gap-1.5 ${
-              subTab === 'safety' ? 'bg-white text-teal-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            <CheckCircle2 className="w-3.5 h-3.5" />
-            <span>Statin &amp; HBV</span>
-          </button>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-2.5">
+        <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-bold overflow-x-auto scrollbar-none max-w-full">
+          {[
+            { id: 'tb', label: 'Phác Đồ Thuốc Lao', icon: Pill },
+            { id: 'rucam', label: 'Thang Điểm RUCAM', icon: ShieldAlert },
+            { id: 'trees', label: 'Lưu Đồ ACG (6 Cây)', icon: GitBranch },
+            { id: 'safety', label: 'Statin & HBV', icon: CheckCircle2 },
+          ].map(tab => {
+            const Icon = tab.icon;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setSubTab(tab.id as any)}
+                className={`px-2.5 py-1.5 rounded-md transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                  subTab === tab.id
+                    ? 'bg-white dark:bg-slate-800 text-teal-700 dark:text-teal-300 shadow-2xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5 shrink-0" />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
         </div>
 
-        <span className="text-[11px] text-slate-400 font-medium hidden sm:inline">
-          ATS / CDC / Bộ Y Tế &amp; ACG 2024
+        <span className="text-[11px] text-slate-400 dark:text-slate-500 font-medium hidden sm:inline whitespace-nowrap">
+          ATS / Bộ Y Tế &amp; ACG 2024
         </span>
       </div>
 
@@ -153,20 +150,28 @@ export const DiliProtocolsTab: React.FC<DiliProtocolsTabProps> = ({ result, inpu
         <div className="space-y-3">
           {/* Banner quyết định tức thời */}
           <div
-            className={`p-3.5 rounded-xl border-l-4 shadow-xs ${
+            className={`p-3.5 rounded-xl border shadow-2xs transition-colors ${
               tbDecision.action === 'stop_all_immediately'
-                ? 'bg-rose-50 border-rose-600 text-rose-950'
+                ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800/80 text-rose-950 dark:text-rose-100'
                 : tbDecision.action === 'rechallenge_ready'
-                ? 'bg-emerald-50 border-emerald-600 text-emerald-950'
-                : 'bg-amber-50 border-amber-600 text-amber-950'
+                ? 'bg-emerald-50 dark:bg-emerald-950/35 border-emerald-300 dark:border-emerald-800/80 text-emerald-950 dark:text-emerald-100'
+                : 'bg-amber-50 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800/80 text-amber-950 dark:text-amber-100'
             }`}
           >
             <div className="flex items-start gap-2.5">
-              <Pill className="w-5 h-5 shrink-0 mt-0.5 text-rose-600" />
-              <div className="space-y-1 text-xs">
-                <div className="flex items-center gap-2">
+              <Pill
+                className={`w-5 h-5 shrink-0 mt-0.5 ${
+                  tbDecision.action === 'stop_all_immediately'
+                    ? 'text-rose-600 dark:text-rose-400'
+                    : tbDecision.action === 'rechallenge_ready'
+                    ? 'text-emerald-600 dark:text-emerald-400'
+                    : 'text-amber-600 dark:text-amber-400'
+                }`}
+              />
+              <div className="space-y-1 text-xs min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
                   <span
-                    className={`text-[9px] font-black px-2 py-0.2 rounded uppercase ${
+                    className={`text-[10px] font-bold px-2 py-0.5 rounded whitespace-nowrap ${
                       tbDecision.action === 'stop_all_immediately'
                         ? 'bg-rose-600 text-white'
                         : tbDecision.action === 'rechallenge_ready'
@@ -180,11 +185,13 @@ export const DiliProtocolsTab: React.FC<DiliProtocolsTabProps> = ({ result, inpu
                       ? 'SẴN SÀNG THỬ LẠI'
                       : 'THEO DÕI SÁT'}
                   </span>
-                  <h4 className="font-bold text-slate-900">{tbDecision.title}</h4>
+                  <h4 className="font-bold text-slate-900 dark:text-slate-100">{tbDecision.title}</h4>
                 </div>
-                <p className="font-medium text-slate-800">{tbDecision.severityReason}</p>
+                <p className="font-medium text-slate-800 dark:text-slate-200 leading-relaxed">
+                  {tbDecision.severityReason}
+                </p>
                 {tbDecision.temporaryBridgeRegimen && (
-                  <div className="font-bold pt-0.5 text-rose-900 leading-tight">
+                  <div className="font-bold pt-0.5 text-rose-900 dark:text-rose-300 leading-relaxed">
                     <span className="underline">Phác đồ bắc cầu:</span> {tbDecision.temporaryBridgeRegimen}
                   </div>
                 )}
@@ -194,41 +201,45 @@ export const DiliProtocolsTab: React.FC<DiliProtocolsTabProps> = ({ result, inpu
 
           {/* Phác đồ thay thế tạm thời & Quy trình tái sử dụng */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-            {/* Phác đồ bắc cầu */}
-            <div className="p-3.5 bg-white rounded-xl border border-slate-200 shadow-xs space-y-2">
-              <span className="font-bold text-slate-900 uppercase tracking-wide block">
-                Phác Đồ Cầu Nối Ít Độc Gan (Bridging Regimen)
+            <div className="p-4 bg-white dark:bg-[#111c2e] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-2.5">
+              <span className="font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wide block">
+                Phác Đồ Cầu Nối Ít Độc Gan (Bridging)
               </span>
-              <p className="text-slate-600 leading-tight">
+              <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
                 Áp dụng khi lao nặng/tiến triển mà phải dừng INH, RIF, PZA:
               </p>
-              <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200 font-mono text-slate-800 space-y-1">
-                <div className="font-bold text-teal-800">• Levofloxacin (hoặc Moxifloxacin)</div>
-                <div className="font-bold text-teal-800">• Ethambutol (E)</div>
-                <div className="font-bold text-teal-800">• Amikacin (hoặc Streptomycin tiêm)</div>
+              <div className="p-3 bg-slate-50 dark:bg-slate-900/70 rounded-lg border border-slate-200 dark:border-slate-800 font-mono text-slate-800 dark:text-slate-100 space-y-1">
+                <div className="font-bold text-teal-800 dark:text-teal-300">• Levofloxacin (hoặc Moxifloxacin)</div>
+                <div className="font-bold text-teal-800 dark:text-teal-300">• Ethambutol (E)</div>
+                <div className="font-bold text-teal-800 dark:text-teal-300">• Amikacin (hoặc Streptomycin tiêm)</div>
               </div>
-              <span className="text-[11px] text-slate-500 block italic">
+              <span className="text-[11px] text-slate-500 dark:text-slate-400 block italic">
                 Duy trì đến khi men gan hạ về &lt; 2 lần ULN trước khi thử lại thuốc.
               </span>
             </div>
 
-            {/* Quy trình tái sử dụng */}
-            <div className="p-3.5 bg-white rounded-xl border border-slate-200 shadow-xs space-y-2">
-              <span className="font-bold text-slate-900 uppercase tracking-wide block">
+            <div className="p-4 bg-white dark:bg-[#111c2e] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-2.5">
+              <span className="font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wide block">
                 Quy Trình Tái Sử Dụng Tuần Tự (Rechallenge)
               </span>
-              <div className="space-y-1.5 text-slate-700">
-                <div className="p-2 bg-slate-50 rounded border border-slate-200">
-                  <strong className="text-slate-900">Bước 1: Rifampicin (R)</strong>
-                  <p className="text-[11px] text-slate-600">Ít gây hoại tử tế bào gan nhất. Khởi đầu liều chuẩn, thử men gan sau 3-7 ngày.</p>
+              <div className="space-y-2 text-slate-700 dark:text-slate-300">
+                <div className="p-2.5 bg-slate-50 dark:bg-slate-900/70 rounded-lg border border-slate-200 dark:border-slate-800">
+                  <strong className="text-slate-900 dark:text-slate-100">Bước 1: Rifampicin (R)</strong>
+                  <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 leading-relaxed">
+                    Ít gây hoại tử tế bào gan nhất. Khởi đầu liều chuẩn, thử men gan sau 3–7 ngày.
+                  </p>
                 </div>
-                <div className="p-2 bg-slate-50 rounded border border-slate-200">
-                  <strong className="text-slate-900">Bước 2: Isoniazid (H)</strong>
-                  <p className="text-[11px] text-slate-600">Thêm INH nếu R dung nạp tốt sau 1 tuần. Kiểm tra lại men gan sau 3-7 ngày.</p>
+                <div className="p-2.5 bg-slate-50 dark:bg-slate-900/70 rounded-lg border border-slate-200 dark:border-slate-800">
+                  <strong className="text-slate-900 dark:text-slate-100">Bước 2: Isoniazid (H)</strong>
+                  <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 leading-relaxed">
+                    Thêm INH nếu R dung nạp tốt sau 1 tuần. Kiểm tra lại men gan sau 3–7 ngày.
+                  </p>
                 </div>
-                <div className="p-2 bg-slate-50 rounded border border-slate-200">
-                  <strong className="text-slate-900">Bước 3: Pyrazinamide (Z)</strong>
-                  <p className="text-[11px] text-slate-600">Độc gan cao nhất. Tránh tái sử dụng nếu đã viêm gan nặng hoặc chỉ dùng khi bắt buộc.</p>
+                <div className="p-2.5 bg-slate-50 dark:bg-slate-900/70 rounded-lg border border-slate-200 dark:border-slate-800">
+                  <strong className="text-slate-900 dark:text-slate-100">Bước 3: Pyrazinamide (Z)</strong>
+                  <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 leading-relaxed">
+                    Độc gan cao nhất. Tránh tái sử dụng nếu đã viêm gan nặng hoặc chỉ dùng khi bắt buộc.
+                  </p>
                 </div>
               </div>
             </div>
@@ -238,18 +249,20 @@ export const DiliProtocolsTab: React.FC<DiliProtocolsTabProps> = ({ result, inpu
 
       {/* 2. THANG ĐIỂM RUCAM 2016 */}
       {subTab === 'rucam' && (
-        <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-4 space-y-3">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
+        <div className="bg-white dark:bg-[#111c2e] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-4 space-y-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-2.5">
             <div className="flex items-center gap-2">
-              <ShieldAlert className="w-4 h-4 text-rose-600" />
-              <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wide">
-                Thang Điểm RUCAM 2016 — Đánh Giá Quan Hệ Nhân Quả DILI
+              <ShieldAlert className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
+              <h3 className="text-xs font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wide">
+                Thang Điểm RUCAM 2016 — Quan Hệ Nhân Quả DILI
               </h3>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-slate-600">Điểm: {rucamResult.totalScore}</span>
+              <span className="text-xs font-mono font-bold text-slate-600 dark:text-slate-300">
+                Điểm: {rucamResult.totalScore}
+              </span>
               <span
-                className={`text-xs font-black px-2 py-0.5 rounded text-white ${
+                className={`text-[10px] font-bold px-2 py-0.5 rounded text-white whitespace-nowrap ${
                   rucamResult.totalScore > 8
                     ? 'bg-rose-600'
                     : rucamResult.totalScore >= 6
@@ -259,19 +272,18 @@ export const DiliProtocolsTab: React.FC<DiliProtocolsTabProps> = ({ result, inpu
                     : 'bg-slate-500'
                 }`}
               >
-                {(rucamResult.category || 'unlikely').replace('_', ' ').toUpperCase()}
+                {RUCAM_CATEGORY_VI[rucamResult.category || 'unlikely'] || (rucamResult.category || 'unlikely').toUpperCase()}
               </span>
             </div>
           </div>
 
-          {/* Form cấu hình nhanh RUCAM */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div className="space-y-1">
-              <label className="font-bold text-slate-700 block">Thuốc nghi ngờ:</label>
+              <label className="font-bold text-slate-700 dark:text-slate-200 block">Thuốc nghi ngờ:</label>
               <select
                 value={rucamInput.drugName}
                 onChange={e => setRucamInput({ ...rucamInput, drugName: e.target.value })}
-                className="w-full p-2 border border-slate-300 rounded-lg text-xs bg-slate-50 focus:ring-1 focus:ring-teal-500"
+                className={FIELD_CLASS}
               >
                 {COMMON_DILI_DRUGS.map((d, i) => (
                   <option key={i} value={d.name}>
@@ -282,61 +294,72 @@ export const DiliProtocolsTab: React.FC<DiliProtocolsTabProps> = ({ result, inpu
             </div>
 
             <div className="space-y-1">
-              <label className="font-bold text-slate-700 block">Thời gian từ lúc dùng thuốc tới khi tăng men (ngày):</label>
+              <label className="font-bold text-slate-700 dark:text-slate-200 block">
+                Thời gian khởi phát sau dùng thuốc (ngày):
+              </label>
               <input
                 type="number"
                 value={rucamInput.timeToOnsetDays}
                 onChange={e => setRucamInput({ ...rucamInput, timeToOnsetDays: Number(e.target.value) || 0 })}
-                className="w-full p-1.5 border border-slate-300 rounded-lg text-xs bg-slate-50 focus:ring-1 focus:ring-teal-500"
+                className={`${FIELD_CLASS} font-mono font-semibold`}
               />
             </div>
 
             <div className="space-y-1">
-              <label className="font-bold text-slate-700 block">Mức độ giảm men sau khi ngừng thuốc (%):</label>
+              <label className="font-bold text-slate-700 dark:text-slate-200 block">
+                Mức độ giảm men sau khi ngừng thuốc (%):
+              </label>
               <select
                 value={rucamInput.courseAfterStoppingPercentDrop}
-                onChange={e => setRucamInput({ ...rucamInput, courseAfterStoppingPercentDrop: Number(e.target.value) })}
-                className="w-full p-2 border border-slate-300 rounded-lg text-xs bg-slate-50 focus:ring-1 focus:ring-teal-500"
+                onChange={e =>
+                  setRucamInput({ ...rucamInput, courseAfterStoppingPercentDrop: Number(e.target.value) })
+                }
+                className={FIELD_CLASS}
               >
-                <option value={60}>Giảm &gt; 50% trong 8 ngày (Tế bào gan) (+3 điểm)</option>
-                <option value={40}>Giảm 50% trong 30 ngày (+2 điểm)</option>
-                <option value={10}>Không giảm hoặc men tiếp tục tăng (-2 điểm)</option>
+                <option value={60}>Giảm &gt; 50% trong 8 ngày (Tế bào gan) (+3đ)</option>
+                <option value={40}>Giảm 50% trong 30 ngày (+2đ)</option>
+                <option value={10}>Không giảm hoặc tiếp tục tăng (-2đ)</option>
               </select>
             </div>
 
             <div className="space-y-1">
-              <label className="font-bold text-slate-700 block">Loại trừ các nguyên nhân không do thuốc (Bilan A, B, C, CMV, EBV...):</label>
+              <label className="font-bold text-slate-700 dark:text-slate-200 block">
+                Loại trừ nguyên nhân không do thuốc (A, B, C, CMV...):
+              </label>
               <select
                 value={rucamInput.otherCausesExcludedLevel}
-                onChange={e => setRucamInput({ ...rucamInput, otherCausesExcludedLevel: e.target.value as any })}
-                className="w-full p-2 border border-slate-300 rounded-lg text-xs bg-slate-50 focus:ring-1 focus:ring-teal-500"
+                onChange={e =>
+                  setRucamInput({ ...rucamInput, otherCausesExcludedLevel: e.target.value as any })
+                }
+                className={FIELD_CLASS}
               >
-                <option value="complete">Đã loại trừ đầy đủ (Nhóm 1 + Nhóm 2) (+2 điểm)</option>
-                <option value="partial">Loại trừ một phần (+1 điểm)</option>
-                <option value="none">Chưa khảo sát (0 điểm)</option>
+                <option value="complete">Đã loại trừ đầy đủ (Nhóm 1 + Nhóm 2) (+2đ)</option>
+                <option value="partial">Loại trừ một phần (+1đ)</option>
+                <option value="none">Chưa khảo sát (0đ)</option>
               </select>
             </div>
           </div>
 
-          <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs text-slate-700 space-y-1">
-            <span className="font-bold text-slate-900 block">Kết luận nhân quả RUCAM:</span>
-            <p className="leading-tight font-semibold text-slate-800">{rucamResult.categoryLabelVi}</p>
-            <p className="text-[11px] text-teal-800 font-medium">{rucamResult.recommendation}</p>
+          <div className="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-lg border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 space-y-1">
+            <span className="font-bold text-slate-900 dark:text-slate-100 block">Kết luận nhân quả RUCAM:</span>
+            <p className="leading-relaxed font-semibold text-slate-800 dark:text-slate-100">
+              {rucamResult.categoryLabelVi}
+            </p>
+            <p className="text-[11px] text-teal-800 dark:text-teal-300 font-medium">{rucamResult.recommendation}</p>
           </div>
         </div>
       )}
 
       {/* 3. LƯU ĐỒ XỬ TRÍ ACG (6 CÂY QUYẾT ĐỊNH) */}
       {subTab === 'trees' && (
-        <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-4 space-y-3">
-          {/* Chọn cây */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-            <div className="flex items-center gap-2">
-              <GitBranch className="w-4 h-4 text-teal-600" />
+        <div className="bg-white dark:bg-[#111c2e] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-4 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-2.5">
+            <div className="flex items-center gap-2 flex-1 min-w-[200px]">
+              <GitBranch className="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0" />
               <select
                 value={selectedTreeId}
                 onChange={e => handleSelectTree(e.target.value)}
-                className="font-bold text-xs p-1.5 border border-slate-300 rounded-lg bg-slate-50 focus:ring-1 focus:ring-teal-500"
+                className={`${FIELD_CLASS} font-bold`}
               >
                 {DECISION_TREES.map(t => (
                   <option key={t.id} value={t.id}>
@@ -348,42 +371,42 @@ export const DiliProtocolsTab: React.FC<DiliProtocolsTabProps> = ({ result, inpu
             <button
               type="button"
               onClick={handleResetToRoot}
-              className="text-xs px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition flex items-center gap-1"
+              className="text-xs px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold transition flex items-center gap-1 whitespace-nowrap cursor-pointer"
             >
               <RotateCcw className="w-3 h-3" />
               <span>Về gốc</span>
             </button>
           </div>
 
-          {/* Chi tiết node hiện tại */}
-          <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="font-bold text-slate-900 text-sm">{currentNode.label}</span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-800 uppercase">
+          <div className="p-3.5 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 text-xs space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-bold text-slate-900 dark:text-slate-100 text-sm">{currentNode.label}</span>
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-teal-100 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 uppercase">
                 {currentNode.category}
               </span>
             </div>
-            <p className="text-slate-700 leading-tight">{currentNode.description}</p>
+            <p className="text-slate-700 dark:text-slate-300 leading-relaxed">{currentNode.description}</p>
 
             {currentNode.immediateOrders && currentNode.immediateOrders.length > 0 && (
-              <div className="bg-white p-2.5 rounded-lg border border-slate-200 space-y-1">
-                <span className="font-bold text-teal-800 uppercase text-[10px] tracking-wide block">
+              <div className="bg-white dark:bg-[#111c2e] p-3 rounded-lg border border-slate-200 dark:border-slate-800 space-y-1.5">
+                <span className="font-bold text-teal-800 dark:text-teal-300 uppercase text-[10px] tracking-wide block">
                   Chỉ định xét nghiệm &amp; can thiệp ngay:
                 </span>
                 {currentNode.immediateOrders.map((ord, i) => (
-                  <div key={i} className="flex items-start gap-1.5 text-slate-700">
-                    <span className="text-teal-600 font-bold">•</span>
+                  <div key={i} className="flex items-start gap-1.5 text-slate-700 dark:text-slate-300 leading-relaxed">
+                    <span className="text-teal-600 dark:text-teal-400 font-bold">•</span>
                     <span>{ord}</span>
                   </div>
                 ))}
               </div>
             )}
 
-            {/* Các nhánh rẽ kế tiếp */}
             {currentNode.childrenIds && currentNode.childrenIds.length > 0 && (
-              <div className="pt-2 border-t border-slate-200 space-y-1.5">
-                <span className="font-bold text-slate-800 text-[11px] block">Chọn nhánh diễn tiến tiếp theo:</span>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              <div className="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2">
+                <span className="font-bold text-slate-800 dark:text-slate-200 text-[11px] block">
+                  Chọn nhánh diễn tiến tiếp theo:
+                </span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {currentNode.childrenIds.map(childId => {
                     const childNode = currentTree.nodes[childId];
                     if (!childNode) return null;
@@ -392,10 +415,12 @@ export const DiliProtocolsTab: React.FC<DiliProtocolsTabProps> = ({ result, inpu
                         key={childId}
                         type="button"
                         onClick={() => handleSelectNode(childId)}
-                        className="p-2 text-left bg-white hover:bg-teal-50 border border-slate-200 hover:border-teal-300 rounded-lg transition flex items-center justify-between group"
+                        className="p-2.5 text-left bg-white dark:bg-[#111c2e] hover:bg-teal-50 dark:hover:bg-teal-950/40 border border-slate-200 dark:border-slate-700 hover:border-teal-400 dark:hover:border-teal-600 rounded-lg transition flex items-center justify-between gap-2 group cursor-pointer"
                       >
-                        <span className="font-semibold text-slate-800 group-hover:text-teal-900">{childNode.label}</span>
-                        <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-teal-600 shrink-0" />
+                        <span className="font-semibold text-slate-800 dark:text-slate-100 group-hover:text-teal-800 dark:group-hover:text-teal-300">
+                          {childNode.label}
+                        </span>
+                        <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-teal-600 dark:group-hover:text-teal-400 shrink-0" />
                       </button>
                     );
                   })}
@@ -409,59 +434,57 @@ export const DiliProtocolsTab: React.FC<DiliProtocolsTabProps> = ({ result, inpu
       {/* 4. AN TOÀN STATIN & NGUY CƠ TÁI HOẠT HBV */}
       {subTab === 'safety' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-          {/* An toàn Statin */}
-          <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-xs space-y-2">
-            <span className="font-bold text-slate-900 uppercase tracking-wide flex items-center gap-1.5">
-              <span>💊</span>
-              <span>An Toàn Dùng Statin Khi Men Gan Tăng (BSG 2018 &amp; BMJ)</span>
+          <div className="p-4 bg-white dark:bg-[#111c2e] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-2.5">
+            <span className="font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wide flex items-center gap-1.5">
+              <ShieldCheck className="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0" />
+              <span>An Toàn Statin Khi Men Gan Tăng (BSG 2018)</span>
             </span>
-            <div className="p-2.5 bg-emerald-50 rounded-lg border border-emerald-200 text-emerald-950 space-y-1">
-              <span className="font-bold block">ALT/AST &lt; 3x ULN:</span>
-              <p className="leading-tight">
+            <div className="p-3 bg-emerald-50 dark:bg-emerald-950/35 rounded-lg border border-emerald-200 dark:border-emerald-800/80 text-emerald-950 dark:text-emerald-100 space-y-1">
+              <span className="font-bold block">ALT/AST &lt; 3× ULN:</span>
+              <p className="leading-relaxed text-slate-700 dark:text-slate-300">
                 Hoàn toàn an toàn để khởi đầu hoặc tiếp tục điều trị Statin. Không tự ý ngưng thuốc làm tăng biến cố tim mạch.
               </p>
             </div>
-            <div className="p-2.5 bg-amber-50 rounded-lg border border-amber-200 text-amber-950 space-y-1">
-              <span className="font-bold block">ALT/AST 3 - 5x ULN:</span>
-              <p className="leading-tight">
+            <div className="p-3 bg-amber-50 dark:bg-amber-950/35 rounded-lg border border-amber-200 dark:border-amber-800/80 text-amber-950 dark:text-amber-100 space-y-1">
+              <span className="font-bold block">ALT/AST 3 – 5× ULN:</span>
+              <p className="leading-relaxed text-slate-700 dark:text-slate-300">
                 Kiểm tra lại sau 2 tuần. Nếu vẫn cao, giảm liều Statin hoặc tạm ngưng và khảo sát nguyên nhân khác.
               </p>
             </div>
           </div>
 
-          {/* Nguy cơ tái hoạt HBV */}
-          <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-xs space-y-2">
-            <span className="font-bold text-slate-900 uppercase tracking-wide flex items-center gap-1.5">
-              <span>🧬</span>
-              <span>Đánh Giá Nguy Cơ Tái Hoạt HBV (EASL/AASLD)</span>
+          <div className="p-4 bg-white dark:bg-[#111c2e] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-2.5">
+            <span className="font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wide flex items-center gap-1.5">
+              <ShieldAlert className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
+              <span>Nguy Cơ Tái Hoạt HBV (EASL / AASLD)</span>
             </span>
 
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-3">
-                <label className="flex items-center gap-1.5 font-semibold">
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center gap-4 text-slate-700 dark:text-slate-200">
+                <label className="flex items-center gap-1.5 font-semibold cursor-pointer">
                   <input
                     type="checkbox"
                     checked={hbsAgStatus}
                     onChange={e => setHbsAgStatus(e.target.checked)}
-                    className="rounded text-teal-600"
+                    className="w-4 h-4 accent-teal-600 rounded"
                   />
-                  <span>HBsAg Dương Tính</span>
+                  <span>HBsAg (+)</span>
                 </label>
-                <label className="flex items-center gap-1.5 font-semibold">
+                <label className="flex items-center gap-1.5 font-semibold cursor-pointer">
                   <input
                     type="checkbox"
                     checked={antiHbcStatus}
                     onChange={e => setAntiHbcStatus(e.target.checked)}
-                    className="rounded text-teal-600"
+                    className="w-4 h-4 accent-teal-600 rounded"
                   />
-                  <span>Anti-HBc Dương Tính</span>
+                  <span>Anti-HBc (+)</span>
                 </label>
               </div>
 
               <select
                 value={chemoCategory}
                 onChange={e => setChemoCategory(e.target.value as any)}
-                className="w-full p-2 border border-slate-300 rounded-lg text-xs bg-slate-50"
+                className={FIELD_CLASS}
               >
                 <option value="anti_cd20_rituximab">Kháng thể Anti-CD20 (Rituximab, Ofatumumab)</option>
                 <option value="high_dose_corticoid">Corticosteroid liều cao (&gt; 20mg Prednisone &gt; 4 tuần)</option>
@@ -471,15 +494,22 @@ export const DiliProtocolsTab: React.FC<DiliProtocolsTabProps> = ({ result, inpu
             </div>
 
             <div
-              className={`p-2.5 rounded-lg border text-xs ${
+              className={`p-3 rounded-lg border text-xs space-y-1 ${
                 hbvReactivation.riskLevel === 'high'
-                  ? 'bg-rose-50 border-rose-300 text-rose-950 font-bold'
-                  : 'bg-amber-50 border-amber-300 text-amber-950'
+                  ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800/80 text-rose-950 dark:text-rose-100'
+                  : 'bg-amber-50 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800/80 text-amber-950 dark:text-amber-100'
               }`}
             >
-              <span>Phân tầng: {(hbvReactivation.riskLevel || 'low').toUpperCase()} RISK ({hbvReactivation.riskPercentDescription})</span>
-              <p className="text-[11px] font-normal mt-0.5">{hbvReactivation.durationInstruction}</p>
-              <p className="text-[11px] font-semibold text-teal-800 mt-0.5">Thuốc dự phòng: {hbvReactivation.recommendedAgent}</p>
+              <div className="font-bold">
+                Phân tầng: {HBV_RISK_VI[hbvReactivation.riskLevel || 'low'] || 'NGUY CƠ THẤP'} (
+                {hbvReactivation.riskPercentDescription})
+              </div>
+              <p className="text-[11px] text-slate-700 dark:text-slate-300 leading-relaxed">
+                {hbvReactivation.durationInstruction}
+              </p>
+              <p className="text-[11px] font-semibold text-teal-800 dark:text-teal-300">
+                Thuốc dự phòng: {hbvReactivation.recommendedAgent}
+              </p>
             </div>
           </div>
         </div>
